@@ -38,6 +38,7 @@ Typed environment access for the Nowly monorepo.
 | `NOLO_INSTALLATION_ID` | No | - |
 | `NOLO_REPOSITORY` | No | `nowly-presence/presences` |
 | `NOLO_BASE_BRANCH` | No | `stable` |
+| `AZURE_TRANSLATOR_KEY` | No | - |
 | `WORKERS_AI_ACCOUNT_ID` | No | `R2_ACCOUNT_ID` |
 | `WORKERS_AI_API_TOKEN` | No | - |
 | `WORKERS_AI_MODEL` | No | `@cf/google/gemma-4-26b-a4b-it` |

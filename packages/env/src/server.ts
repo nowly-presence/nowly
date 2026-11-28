@@ -42,6 +42,7 @@ export const serverEnv = createEnv({
     NOLO_INSTALLATION_ID: required.optional(),
     NOLO_REPOSITORY: required.default("nowly-presence/presences"),
     NOLO_BASE_BRANCH: required.default("stable"),
+    AZURE_TRANSLATOR_KEY: required.optional(),
     WORKERS_AI_ACCOUNT_ID: required.optional(),
     WORKERS_AI_API_TOKEN: required.optional(),
     WORKERS_AI_MODEL: required.default("@cf/google/gemma-4-26b-a4b-it"),
