@@ -31,7 +31,7 @@ type DockProps<T extends string> = {
 };
 
 const ITEM_CHROME = 18 + 8 + 28;
-const ICON_ITEM_WIDTH = 40;
+const ICON_ITEM_WIDTH = 34;
 const GROUP_GAP = 8;
 const GROUP_PADDING = 8;
 const ITEM_GAP = 4;
@@ -89,7 +89,7 @@ const DockDrop = <T extends string>({ action, center, revealed }: { action: Dock
   </>
 );
 
-const ItemContent = <T extends string>({ item, active, showLabel }: { item: DockItem<T>; active: boolean; showLabel: boolean }) => (
+const ItemContent = <T extends string>({ item, active, showLabel, compact }: { item: DockItem<T>; active: boolean; showLabel: boolean; compact: boolean }) => (
   <>
     <span className="relative flex shrink-0">
       {active ? item.activeIcon : item.icon}
@@ -100,7 +100,7 @@ const ItemContent = <T extends string>({ item, active, showLabel }: { item: Dock
         </span>
       )}
     </span>
-    {showLabel && <span className="whitespace-nowrap">{item.label}</span>}
+    {showLabel && <span className={compact ? "min-w-0 truncate" : "whitespace-nowrap"}>{item.label}</span>}
   </>
 );
 
@@ -160,7 +160,7 @@ export const Dock = <T extends string>({ items, value, onChange, label, layout, 
   const draggedItem = drag ? byValue.get(drag.tab) : undefined;
 
   return (
-    <nav aria-label={label} className="pointer-events-none fixed inset-x-0 bottom-0 z-30 flex justify-center px-4 pt-6 pb-3">
+    <nav aria-label={label} className="pointer-events-none fixed inset-x-0 bottom-0 z-30 flex justify-center px-2 pt-6 pb-3">
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-canvas via-canvas/85 to-transparent" />
       <div ref={measureRef} aria-hidden className="invisible absolute flex whitespace-nowrap">
         {items.map((item) => (
@@ -187,7 +187,10 @@ export const Dock = <T extends string>({ items, value, onChange, label, layout, 
                 layout
                 transition={REFLOW}
                 data-dock-group={groupIndex}
-                className="flex min-w-fit items-center rounded-xl border border-tertiary-edge bg-tertiary p-1"
+                className={cn(
+                  "flex items-center rounded-xl border border-tertiary-edge bg-tertiary p-1",
+                  compact && group.includes(value) ? "min-w-0" : "min-w-fit"
+                )}
                 style={{
                   gap: ITEM_GAP,
                   flexGrow: group.length > 1 ? group.length : 0,
@@ -215,12 +218,13 @@ export const Dock = <T extends string>({ items, value, onChange, label, layout, 
                         if (!consumeClick()) onChange(item.value);
                       }}
                       className={cn(
-                        "relative flex h-10 w-full touch-none items-center justify-center gap-2 rounded-md px-3.5 text-label-md font-medium whitespace-nowrap transition-colors duration-300 ease-out-soft select-none",
+                        "relative flex h-10 w-full min-w-0 touch-none items-center justify-center rounded-md text-label-md font-medium whitespace-nowrap transition-colors duration-300 ease-out-soft select-none",
+                        compact ? (active ? "gap-1.5 px-2.5" : "px-0") : "gap-2 px-3.5",
                         active ? "bg-tertiary-line text-on-tertiary" : "text-on-tertiary-muted hover:text-on-tertiary",
                         placeholder && "invisible"
                       )}
                     >
-                      <ItemContent item={item} active={active} showLabel={showLabel} />
+                      <ItemContent item={item} active={active} showLabel={showLabel} compact={compact} />
                     </button>
                   );
                   return (
@@ -231,8 +235,8 @@ export const Dock = <T extends string>({ items, value, onChange, label, layout, 
                       transition={REFLOW}
                       data-dock-tab={item.value}
                       className={cn(
-                        "relative",
-                        compact && active ? "flex-none" : "min-w-0 flex-1",
+                        "relative min-w-0",
+                        compact && active ? "flex-initial" : "flex-1",
                         placeholder && "rounded-md border border-dashed border-tertiary-line"
                       )}
                       style={compact && !active ? { minWidth: ICON_ITEM_WIDTH } : undefined}
@@ -257,7 +261,7 @@ export const Dock = <T extends string>({ items, value, onChange, label, layout, 
             height: drag.height
           }}
         >
-          <ItemContent item={draggedItem} active={draggedItem.value === value} showLabel={draggedItem.value === value || !compact} />
+          <ItemContent item={draggedItem} active={draggedItem.value === value} showLabel={draggedItem.value === value || !compact} compact={compact} />
         </div>
       )}
     </nav>
