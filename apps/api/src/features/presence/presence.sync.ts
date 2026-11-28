@@ -103,12 +103,15 @@ export const processPresenceSync = async (body: PresenceSyncBody): Promise<Prese
     const currentVersion = await getPresenceVersion(p.slug);
 
     const author = p.author || (currentVersion ? (await getVersionHistory(p.slug))[0]?.author || "unknown" : "unknown");
-    const changelogs = p.changelog
-      ? translateChangelog(p.changelog)
+    const { changelog: changelogs, aiGenerated } = p.changelog
+      ? { changelog: translateChangelog(p.changelog), aiGenerated: false }
       : await generateChangelog({
+          slug: p.slug,
           type: p.type,
           name: p.name,
           changedFiles: p.changedFiles,
+          changes: body.changes,
+          prTitle: body.prTitle,
           ...(p.type === "new" ? { descriptions: p.description } : {})
         });
     const changelog = JSON.stringify(changelogs);
@@ -134,7 +137,7 @@ export const processPresenceSync = async (body: PresenceSyncBody): Promise<Prese
       bundleSizeLabel: bundleSizeBytes != null ? formatBytes(bundleSizeBytes) : undefined,
       bundleSha256,
       versionType: p.versionType ?? (firstPublication ? "new" : "patch"),
-      aiGeneratedChangelog: false,
+      aiGeneratedChangelog: aiGenerated,
       createdAt,
       timestamp
     };

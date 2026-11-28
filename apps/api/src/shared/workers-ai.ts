@@ -3,6 +3,7 @@ import { z } from "zod";
 
 const CLOUDFLARE_API = "https://api.cloudflare.com/client/v4";
 const CODE_FENCE = /^```(?:json)?|```$/g;
+const TIMEOUT_MS = 20_000;
 
 const RunSchema = z.object({
   success: z.boolean(),
@@ -14,13 +15,6 @@ const RunSchema = z.object({
     .nullable()
     .optional()
 });
-
-export class WorkersAiHttpError extends Error {
-  constructor(readonly status: number) {
-    super(`Workers AI answered ${status}`);
-    this.name = "WorkersAiHttpError";
-  }
-}
 
 export type ChatMessage = {
   role: "system" | "user";
@@ -54,10 +48,11 @@ export const runJsonModel = async (messages: ChatMessage[], schema: Record<strin
         type: "json_schema",
         json_schema: schema
       }
-    })
+    }),
+    signal: AbortSignal.timeout(TIMEOUT_MS)
   });
 
-  if (!response.ok) throw new WorkersAiHttpError(response.status);
+  if (!response.ok) throw new Error(`Workers AI answered ${response.status}`);
 
   const body = RunSchema.parse(await response.json());
 

@@ -4,8 +4,13 @@ import { presence, presenceVersion } from "@nowly/database/schema/presence";
 import { asc, eq } from "drizzle-orm";
 import { createHash, generateKeyPairSync, verify } from "node:crypto";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+import { fakeAzure } from "./azure.fixture";
 import { createTestDatabase, type TestDatabase } from "./database";
 import { inject, mount } from "./http";
+
+vi.mock("@/shared/translation/pacing", () => ({
+  waitForTurn: async () => undefined
+}));
 
 const authorization = "Bearer test-secret";
 
@@ -159,6 +164,41 @@ describe("presence publication", () => {
         timestamp: latest.updatedAt
       }
     ]);
+  });
+
+  it("writes the synced note from the commit titles and marks it as AI written", async () => {
+    vi.stubEnv("AZURE_TRANSLATOR_KEY", "translator-test-placeholder");
+    vi.stubEnv("WORKERS_AI_API_TOKEN", "token");
+    vi.stubEnv("WORKERS_AI_ACCOUNT_ID", "account");
+    const azure = fakeAzure();
+    vi.stubGlobal("fetch", async (input: string | URL | Request, init?: RequestInit) =>
+      String(input).startsWith("https://api.cloudflare.com/")
+        ? Response.json({
+            success: true,
+            result: {
+              response: { note: "The timer now pauses." }
+            }
+          })
+        : azure.fetch(input, init)
+    );
+
+    const response = await request("POST", "sync", {
+      presences: [
+        {
+          slug: "spotify",
+          type: "modified",
+          name: "Spotify",
+          changelog: ""
+        }
+      ],
+      changes: "a1b2c3d fix(spotify): freeze the timer when paused"
+    });
+
+    expect(response.statusCode).toBe(200);
+    expect(response.json().results[0].changelog).toBe("The timer now pauses.");
+    const [release] = await database.db.select().from(presenceVersion);
+    expect(release.aiGeneratedChangelog).toBe(true);
+    expect(JSON.parse(release.changelog)["fr-FR"]).toBe("fr: The timer now pauses.");
   });
 
   it("rolls back the catalog when writing release history fails", async () => {

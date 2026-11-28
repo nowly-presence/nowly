@@ -1,15 +1,23 @@
+import { noteFromTitles, releaseTitles, writeReleaseNote } from "@/shared/release-note";
+import { hasTranslator, translateTexts } from "@/shared/translation";
 import { buildLocalizedValue, buildLocaleObject, FALLBACK_LOCALE, LocaleRecordSchema, SUPPORTED_LOCALES, type LocaleString } from "@nowly/locales";
 import { z } from "zod";
 
 const ChangelogSchema = LocaleRecordSchema(z.string().min(1));
+// The publication waits for the answer: past this, the template is better than a late note.
+const MAX_WAIT_MS = 60_000;
 
 export interface ChangelogContext {
+  slug: string;
   type: "new" | "modified";
   name: string;
   names?: Record<string, string>;
   description?: string;
   descriptions?: Record<string, string>;
   changedFiles?: string[];
+  /** `git log --oneline` of the released range. */
+  changes?: string;
+  prTitle?: string;
 }
 
 type Changelog = z.infer<typeof ChangelogSchema>;
@@ -161,15 +169,64 @@ const fallbackChangelogs = (ctx: ChangelogContext): Changelog => {
   return buildLocalizedValue(messages, messages[FALLBACK_LOCALE]);
 };
 
-/**
- * User-provided changelogs stay authoritative. We intentionally do not call an
- * external translator here: release notes must remain deterministic and never
- * expose a provider failure or raw diff in the public library.
- */
+/** User-provided changelogs stay authoritative: the same text, untranslated, in every locale. */
 export const translateChangelog = (text: string): Changelog => buildLocaleObject(text);
 
+const translateNote = async (note: string, name: string): Promise<Changelog> => {
+  const translations = await translateTexts([note], {
+    from: FALLBACK_LOCALE,
+    to: SUPPORTED_LOCALES.filter((locale) => locale !== FALLBACK_LOCALE),
+    terms: [name],
+    maxWaitMs: MAX_WAIT_MS
+  });
+
+  return ChangelogSchema.parse({
+    ...Object.fromEntries(
+      [...translations].map(([locale, [text]]) => [
+        locale,
+        text.trim()
+      ])
+    ),
+    [FALLBACK_LOCALE]: note
+  });
+};
+
 /**
- * Generate a short, deterministic note from changed file categories.
- * Raw diffs are never used as user-facing copy.
+ * A note about the released commits, written in English by a model and
+ * translated. Without a usable commit title, or when the translation fails, the
+ * template built from the changed file categories is used: publishing is never
+ * blocked, and no raw diff or provider failure reaches the public library.
  */
-export const generateChangelog = async (ctx: ChangelogContext): Promise<Changelog> => fallbackChangelogs(ctx);
+export const generateChangelog = async (ctx: ChangelogContext): Promise<{
+  changelog: Changelog;
+  aiGenerated: boolean;
+}> => {
+  const template = {
+    changelog: fallbackChangelogs(ctx),
+    aiGenerated: false
+  };
+
+  if (ctx.type === "new" || !hasTranslator()) return template;
+
+  const titles = releaseTitles(ctx.slug, ctx.changes, ctx.prTitle);
+
+  if (!titles.length) return template;
+
+  const areas = Object.entries(changedFileFlags(ctx.changedFiles || [])).flatMap(([area, changed]) => (changed ? [area] : []));
+
+  const written = await writeReleaseNote(ctx.name, titles, areas);
+
+  const note = written ?? noteFromTitles(titles);
+
+  if (!note) return template;
+
+  try {
+    return {
+      changelog: await translateNote(note, ctx.name),
+      aiGenerated: written !== null
+    };
+  } catch (error) {
+    console.warn("Release note not translated, using the template.", error);
+    return template;
+  }
+};
