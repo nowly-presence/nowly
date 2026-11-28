@@ -1,6 +1,6 @@
 import { getDb } from "@/db/client";
 import { githubInstallationClient, hasGithubApp } from "@/shared/github-app";
-import { hasWorkersAi } from "@/shared/workers-ai";
+import { hasTranslator } from "@/shared/translation";
 import { user } from "@nowly/database/schema/auth";
 import { presenceSubmission, presenceSubmissionEvent, presenceSubmissionRevision } from "@nowly/database/schema/creator";
 import { buildTextFiles, normalizeDraft, parseCreatorDefinition, presenceFolder, validateDraft } from "@nowly/presence-creator";
@@ -83,7 +83,7 @@ const buildPullRequest = async (row: typeof presenceSubmission.$inferSelect): Pr
   const assets = AssetsSchema.safeParse(revision?.assets);
 
   if (!revision || !definition || !assets.success) throw new Error("The revision has no valid definition or images.");
-  if (row.translate && !hasWorkersAi()) throw new Error("Automatic translation is not configured.");
+  if (row.translate && !hasTranslator()) throw new Error("Automatic translation is not configured.");
 
   const prepared = row.translate ? await translateDefinition(definition) : definition;
 

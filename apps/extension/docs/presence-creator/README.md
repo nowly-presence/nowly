@@ -377,14 +377,13 @@ Votes sort the queue; they never approve on their own.
 When `translate` is `true` (`translationMode` `auto`), the author only wrote in `definition.baseLocale`. On approval, before regenerating:
 
 - translate into every language of the presences repository: `description`, `longDescription`, each `features` entry, and for each page `details`, `state`, `button.label`;
-- **keep the `{name}` tokens intact** (mask them before the call, restore them after, and check that each translation holds exactly the same tokens; otherwise keep the base text for that language);
-- respect the length limits (120, 600, 80, 128, 32): translate again shorter or truncate cleanly;
-- set `translationMode` to `manual` and `locales` to the full list in the definition used for the PR;
-- add a translation client (the API has none today) with a structured output validated by zod.
+- **keep the `{name}` tokens intact** (protect them from the translator and check that each translation holds exactly the same tokens; otherwise keep the base text for that language);
+- respect the length limits (120, 600, 80, 128, 32): a too long button label keeps the base text, any other text is cut at a word;
+- set `translationMode` to `manual` and `locales` to the full list in the definition used for the PR.
 
 Built-in texts ("Browsing", the "Show buttons" settings) are already translated in `creator-builtin-strings.ts`.
 
-Built with Cloudflare Workers AI (small model, JSON mode) in `apps/api/src/features/presence-submissions/submission-translation.ts`. It runs in the Nolo job before the files are generated and targets `en-US`, `fr-FR` and `es-ES` (rules in that folder's `AGENTS.md`).
+Built with Azure Translator (`apps/api/src/shared/translation`) in `apps/api/src/features/presence-submissions/submission-translation.ts`. It runs in the Nolo job before the files are generated and targets every site locale (rules in that folder's `AGENTS.md`).
 
 ## 12. Nolo bot: opening the PR
 

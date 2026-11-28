@@ -35,7 +35,7 @@ Creator submissions, their revisions, reviews and history. Contract with the ext
 
 ## Automatic translation
 
-- `submission-translation.ts`, through `@/shared/workers-ai` (Cloudflare Workers AI REST API, JSON mode, model `WORKERS_AI_MODEL`, default `@cf/google/gemma-4-26b-a4b-it`). Runs inside the PR job when the submission has `translate`; without `WORKERS_AI_API_TOKEN` the job fails with a stored `pr_error` and retries later.
-- Targets `TRANSLATION_LOCALES` (all 11 site locales, `SUPPORTED_LOCALES`), one call per language, four in parallel. Texts: `description`, `longDescription`, features, and per page `details`, `state`, button label.
-- `{name}` tokens are masked as `{0}`, `{1}` before the call and restored after. A text whose tokens differ, that still holds a mask, or that is missing keeps the base text for that language. Too long texts are cut on a word boundary to the creator limits (120, 600, 80, 128, 32).
+- `submission-translation.ts`, through `@/shared/translation` (Azure Translator, `AZURE_TRANSLATOR_KEY`). Runs inside the PR job when the submission has `translate`; without the key the job fails with a stored `pr_error` and retries later.
+- Targets `TRANSLATION_LOCALES` (all 11 site locales, `SUPPORTED_LOCALES`), from `baseLocale`, one multi-target request per batch (chunking, pacing and retries live in the shared module). Texts: `description`, `longDescription`, features, and per page `details`, `state`, button label and condition texts.
+- `{name}` tokens, URLs, code, domains, product names and the presence name are protected from translation. A text whose tokens differ or that is missing keeps the base text for that language. A too long button label keeps the base text; any other too long text is cut on a word boundary to the creator limits (120, 600, 80, 128).
 - The translated definition is set to `translationMode: "manual"` with every target in `locales`; it is used for the PR only, the stored revision keeps what the author sent.
