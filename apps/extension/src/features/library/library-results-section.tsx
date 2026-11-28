@@ -112,20 +112,6 @@ export const LibraryResultsSection = ({ results, newSlugs, browsing, query, cate
         </Group>
       )}
       {totalPages > 1 && <LibraryPagination page={currentPage} pageCount={totalPages} onPageChange={setPage} />}
-      {results.length > 0 && (
-        <Card className="mt-3 flex items-center gap-3 p-4">
-          <span className="flex size-10 shrink-0 items-center justify-center rounded-md bg-primary-soft text-primary">
-            <RiMagicLine className="size-5" />
-          </span>
-          <div className="flex min-w-0 flex-1 flex-col">
-            <span className="text-label-lg font-medium">{t("creator.cta.title")}</span>
-            <span className="text-label-md text-muted">{t("creator.cta.description")}</span>
-          </div>
-          <Button size="sm" onClick={() => setTab("creator")}>
-            {t("creator.cta.short")}
-          </Button>
-        </Card>
-      )}
     </Section>
   );
 };

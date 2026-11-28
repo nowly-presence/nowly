@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { clearPendingSidepanelNav, loadPendingSidepanelNav, loadPersistedAppView, persistAppView, SIDEPANEL_NAV_KEY } from "@/shared/sidepanel-view";
-import type { PersistedAppView } from "@/shared/types";
+import type { PersistedAppView, PresenceMetadata } from "@/shared/types";
 
 export type Tab = PersistedAppView;
 
@@ -39,6 +39,8 @@ export type Route = {
   id: string;
 } | {
   name: "admin-announcement";
+} | {
+  name: "library-categories";
 };
 
 type NavValue = {
@@ -46,10 +48,12 @@ type NavValue = {
   route: Route | null;
   stack: Route[];
   libraryQuery: string;
+  libraryCategory: PresenceMetadata["category"] | "all";
   setTab: (tab: Tab) => void;
   push: (route: Route) => void;
   pop: () => void;
   setLibraryQuery: (query: string) => void;
+  setLibraryCategory: (category: PresenceMetadata["category"] | "all") => void;
 };
 
 const NavContext = createContext<NavValue | null>(null);
@@ -60,6 +64,7 @@ export const NavigationProvider = ({ children }: {
   const [tab, setTabState] = useState<Tab>("activity");
   const [stack, setStack] = useState<Route[]>([]);
   const [libraryQuery, setLibraryQuery] = useState("");
+  const [libraryCategory, setLibraryCategory] = useState<PresenceMetadata["category"] | "all">("all");
 
   const setTab = useCallback((next: Tab) => {
     setTabState(next);
@@ -118,8 +123,10 @@ export const NavigationProvider = ({ children }: {
     setTab,
     push,
     pop,
-    setLibraryQuery
-  }), [tab, stack, libraryQuery, setTab, push, pop]);
+    setLibraryQuery,
+    libraryCategory,
+    setLibraryCategory
+  }), [tab, stack, libraryQuery, libraryCategory, setTab, push, pop]);
   return (
     <NavContext.Provider value={value}>
       {children}

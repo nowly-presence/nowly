@@ -12,7 +12,7 @@ export const LibraryPagination = ({ page, pageCount, onPageChange }: LibraryPagi
   const { t } = useI18n();
 
   return (
-    <nav className="flex items-center justify-between gap-3 px-1" aria-label={t("library.pagination")}>
+    <nav className="mt-4 flex items-center justify-between gap-3 px-1" aria-label={t("library.pagination")}>
       <Button variant="secondary" size="sm" icon={<RiArrowLeftSLine className="size-4" />} disabled={page <= 1} onClick={() => onPageChange(page - 1)}>
         {t("library.pagePrevious")}
       </Button>

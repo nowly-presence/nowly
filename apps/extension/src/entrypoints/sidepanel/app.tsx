@@ -32,6 +32,7 @@ const CreatorView = lazy(async () => ({ default: (await import("@/features/creat
 const ConnectionView = lazy(async () => ({ default: (await import("@/features/diagnostics/connection-view")).ConnectionView }));
 const DiscordIpcView = lazy(async () => ({ default: (await import("@/features/discord-ipc/discord-ipc-view")).DiscordIpcView }));
 const LibraryView = lazy(async () => ({ default: (await import("@/features/library/library-view")).LibraryView }));
+const LibraryCategoriesView = lazy(async () => ({ default: (await import("@/features/library/library-categories-view")).LibraryCategoriesView }));
 const RuntimeLogsView = lazy(async () => ({ default: (await import("@/features/runtime-logs/runtime-logs-view")).RuntimeLogsView }));
 const OnboardingView = lazy(async () => ({ default: (await import("@/features/onboarding/onboarding-view")).OnboardingView }));
 const PresenceDetailView = lazy(async () => ({ default: (await import("@/features/presence/presence-detail-view")).PresenceDetailView }));
@@ -153,6 +154,7 @@ const AppContent = () => {
                 {route.name === "admin-report" && <AdminReportView id={route.id} />}
                 {route.name === "admin-review" && <AdminReviewView id={route.id} />}
                 {route.name === "admin-announcement" && <AdminAnnouncementView />}
+                {route.name === "library-categories" && <LibraryCategoriesView />}
               </Suspense>
             </Layer>
           ))}

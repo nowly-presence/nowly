@@ -5,7 +5,6 @@ import { useExtensionState } from "@/hooks/extension-state-provider";
 import { useI18n } from "@/hooks/i18n-provider";
 import { useNav } from "@/hooks/navigation-provider";
 import { formatCompact } from "@/lib/format";
-import { CATEGORIES } from "@/lib/presence-categories";
 import { fromCatalog } from "@/lib/presence-view";
 import { Button } from "@/ui/button";
 import { Card } from "@/ui/card";
@@ -13,7 +12,7 @@ import { DotSeparator } from "@/ui/dot-separator";
 import { EmptyState } from "@/ui/empty-state";
 import { LiveDot } from "@/ui/live-dot";
 import { Skeleton } from "@/ui/skeleton";
-import { filterCatalog, newPresenceSlugs, trendingPresences, type LibraryCategory, type LibrarySort } from "@/features/library/library-catalog";
+import { filterCatalog, newPresenceSlugs, trendingPresences, type LibrarySort } from "@/features/library/library-catalog";
 import { LibraryResultsSection } from "@/features/library/library-results-section";
 import { LibrarySearchBar } from "@/features/library/library-search-bar";
 import { TrendingCarousel } from "@/features/library/trending-carousel";
@@ -21,8 +20,7 @@ import { TrendingCarousel } from "@/features/library/trending-carousel";
 export const LibraryView = () => {
   const { state, refresh } = useExtensionState();
   const { t, locale } = useI18n();
-  const { libraryQuery, setLibraryQuery } = useNav();
-  const [category, setCategory] = useState<LibraryCategory>("all");
+  const { push, libraryQuery, setLibraryQuery, libraryCategory: category, setLibraryCategory } = useNav();
   const [sort, setSort] = useState<LibrarySort>("popular");
 
   useEffect(() => {
@@ -30,7 +28,6 @@ export const LibraryView = () => {
   }, [refresh]);
 
   const views = useMemo(() => state.catalog.items.map((item) => fromCatalog(item, locale)), [state.catalog.items, locale]);
-  const categories = useMemo(() => CATEGORIES.filter((value) => views.some((view) => view.category === value)), [views]);
   const activeNow = useMemo(() => views.reduce((sum, view) => sum + (view.activeUsers ?? 0), 0), [views]);
   const results = useMemo(() =>
     filterCatalog(views, {
@@ -46,8 +43,9 @@ export const LibraryView = () => {
   const loading = state.catalog.status === "loading" || state.catalog.status === "idle";
 
   return (
-    <ScreenBody className="gap-5">
+    <ScreenBody>
       <ScreenTitle
+        attached
         title={t("library.title")}
         subtitle={
           views.length > 0 ? (
@@ -67,7 +65,13 @@ export const LibraryView = () => {
         }
       />
 
-      <LibrarySearchBar query={libraryQuery} onQueryChange={setLibraryQuery} category={category} onCategoryChange={setCategory} categories={categories} />
+      <LibrarySearchBar
+        query={libraryQuery}
+        onQueryChange={setLibraryQuery}
+        category={category}
+        onClearCategory={() => setLibraryCategory("all")}
+        onOpenCategories={() => push({ name: "library-categories" })}
+      />
 
       {state.catalog.status === "error" && views.length === 0 ? (
         <Card>
