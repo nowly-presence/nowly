@@ -893,7 +893,7 @@
     "badge": "プライバシー",
     "title": "プライバシーポリシー",
     "description": "Nowlyがあなたのデータをどう扱うか、何があなたのデバイスに留まるか、何があなたの同意に依存するか。",
-    "last-updated": "2026-11-10",
+    "last-updated": "2026-11-28",
     "data-region": "欧州連合（Contabo GmbH提供のVPS、ドイツ）",
     "intro": "本ポリシーは、管理者である<strong>{publisherName}</strong>による個人データの処理を説明します。Rich Presenceメッセージはデスクトップアプリから端末内のDiscordへ送信されます。ただし、同期、画像取得、依頼されたアップロード、任意の統計には当社APIや事業者が関与します。すべての機能が端末内で完結するわけではありません。",
     "sections": [
@@ -947,7 +947,7 @@
       },
       {
         "title": "処理者および移転",
-        "body": "当社は以下を使用しています：<ul><li>ウェブサイト、API、PostgreSQLを稼働させるVPSのホスティングプロバイダーとしての<strong>Contabo GmbH</strong>（ドイツ）。サーバーは発行者が管理しています。処理は<strong>{dataRegion}</strong>で行われます。これはEU域内のホスティングであり、米国への移転ではありません。<a href=\"https://contabo.com/en/legal/privacy-policy/\">Contaboのプライバシーポリシー</a>。</li><li>静的ファイル（サムネイル、デスクトップインストーラー、Canary zip）の配信とサイトの保護のための<strong>Cloudflare</strong>。移転はSCC、該当する場合はEU-USデータプライバシーフレームワークに基づく場合があります。</li><li>拡張機能の配布のための<strong>Google</strong>（Chrome Web Store）および<strong>Mozilla</strong>（Firefox Add-ons）。それぞれのストアは独自の条件でインストーラーおよびアカウントデータを処理します。</li><li>ウェブサイトで広告が<strong>有効化された場合のみ</strong>の<strong>Google AdSense</strong>（有効化しない限りオフです）。その場合Googleは、Google独自の条件に従い、広告Cookieについて独立した、または共同の管理者として行動します。</li></ul><strong>カスタムAPI URL</strong>を設定した場合、トラフィックはあなたが選択したサーバーに送られます。本ポリシーはそのサーバーには適用されません。"
+        "body": "当社は以下を使用しています：<ul><li>ウェブサイト、API、PostgreSQLを稼働させるVPSのホスティングプロバイダーとしての<strong>Contabo GmbH</strong>（ドイツ）。サーバーは発行者が管理しています。処理は<strong>{dataRegion}</strong>で行われます。これはEU域内のホスティングであり、米国への移転ではありません。<a href=\"https://contabo.com/en/legal/privacy-policy/\">Contaboのプライバシーポリシー</a>。</li><li>静的ファイル（サムネイル、デスクトップインストーラー、Canary zip）の配信とサイトの保護のための<strong>Cloudflare</strong>。移転はSCC、該当する場合はEU-USデータプライバシーフレームワークに基づく場合があります。</li><li>Nowlyで公開されるテキスト（お知らせ、プレゼンスのリリースノート、自動翻訳を指定して送信されたクリエイターのプレゼンスのテキスト）を機械翻訳するための<strong>Microsoft</strong>（Azure AI Translator）。移転はSCC、該当する場合はEU-USデータプライバシーフレームワークに基づく場合があります。</li><li>プレゼンスのリリースノートを作成するための<strong>Cloudflare Workers AI</strong>。送信されるのはプレゼンス更新のコミットタイトル、プレゼンス名、変更されたファイルの種類のみで、ユーザーデータは含まれません。</li><li>拡張機能の配布のための<strong>Google</strong>（Chrome Web Store）および<strong>Mozilla</strong>（Firefox Add-ons）。それぞれのストアは独自の条件でインストーラーおよびアカウントデータを処理します。</li><li>ウェブサイトで広告が<strong>有効化された場合のみ</strong>の<strong>Google AdSense</strong>（有効化しない限りオフです）。その場合Googleは、Google独自の条件に従い、広告Cookieについて独立した、または共同の管理者として行動します。</li></ul><strong>カスタムAPI URL</strong>を設定した場合、トラフィックはあなたが選択したサーバーに送られます。本ポリシーはそのサーバーには適用されません。"
       },
       {
         "title": "画像プロキシ",

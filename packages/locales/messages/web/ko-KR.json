@@ -893,7 +893,7 @@
     "badge": "개인정보 보호",
     "title": "개인정보처리방침",
     "description": "Nowly가 당신의 데이터를 어떻게 처리하는지, 무엇이 기기에 남는지, 무엇이 동의에 달려 있는지.",
-    "last-updated": "2026-11-10",
+    "last-updated": "2026-11-28",
     "data-region": "유럽연합(Contabo GmbH가 제공하는 VPS, 독일)",
     "intro": "본 방침은 관리자인 <strong>{publisherName}</strong>의 개인정보 처리를 설명합니다. Rich Presence 메시지는 데스크톱 앱을 통해 기기 내 Discord로 전달됩니다. 모든 기능이 로컬에서만 실행된다는 뜻은 아닙니다. 동기화, 이미지 요청, 요청한 업로드 및 선택적 통계에는 API나 제공업체가 관여합니다.",
     "sections": [
@@ -947,7 +947,7 @@
       },
       {
         "title": "처리자 및 이전",
-        "body": "당사는 다음을 이용합니다:<ul><li>웹사이트, API, PostgreSQL을 운영하는 VPS의 호스팅 제공업체로서의 <strong>Contabo GmbH</strong>(독일). 발행인이 서버를 관리합니다. 처리는 <strong>{dataRegion}</strong>에서 이루어집니다. 이는 EU 역내 호스팅이며 미국으로의 이전이 아닙니다. <a href=\"https://contabo.com/en/legal/privacy-policy/\">Contabo 개인정보처리방침</a>.</li><li>정적 파일(썸네일, 데스크톱 설치 프로그램, Canary zip)을 전송하고 사이트를 보호하기 위한 <strong>Cloudflare</strong>. 이전은 SCC 및 해당하는 경우 EU-US 데이터 프라이버시 프레임워크에 의존할 수 있습니다.</li><li>확장 프로그램 배포를 위한 <strong>Google</strong>(Chrome 웹 스토어) 및 <strong>Mozilla</strong>(Firefox Add-ons); 각 스토어는 자체 약관에 따라 설치 프로그램 및 계정 데이터를 처리합니다.</li><li>웹사이트에서 광고가 <strong>활성화된 경우에만</strong> 사용되는 <strong>Google AdSense</strong>(활성화하지 않는 한 꺼져 있음). 이 경우 Google은 Google의 약관에 따라 광고 쿠키에 대해 독립적이거나 공동 관리자로서 행동합니다.</li></ul><strong>사용자 지정 API URL</strong>을 설정하면 트래픽은 선택한 서버로 이동합니다. 본 방침은 해당 서버에 적용되지 않습니다."
+        "body": "당사는 다음을 이용합니다:<ul><li>웹사이트, API, PostgreSQL을 운영하는 VPS의 호스팅 제공업체로서의 <strong>Contabo GmbH</strong>(독일). 발행인이 서버를 관리합니다. 처리는 <strong>{dataRegion}</strong>에서 이루어집니다. 이는 EU 역내 호스팅이며 미국으로의 이전이 아닙니다. <a href=\"https://contabo.com/en/legal/privacy-policy/\">Contabo 개인정보처리방침</a>.</li><li>정적 파일(썸네일, 데스크톱 설치 프로그램, Canary zip)을 전송하고 사이트를 보호하기 위한 <strong>Cloudflare</strong>. 이전은 SCC 및 해당하는 경우 EU-US 데이터 프라이버시 프레임워크에 의존할 수 있습니다.</li><li>Nowly를 통해 게시되는 텍스트(공지, 프레즌스 릴리스 노트, 자동 번역으로 제출된 크리에이터 프레즌스의 텍스트)를 기계 번역하기 위한 <strong>Microsoft</strong>(Azure AI Translator). 이전은 SCC 및 해당하는 경우 EU-US 데이터 프라이버시 프레임워크에 의존할 수 있습니다.</li><li>프레즌스 릴리스 노트를 작성하기 위한 <strong>Cloudflare Workers AI</strong>. 프레즌스 업데이트의 커밋 제목, 프레즌스 이름, 변경된 파일 종류만 전송되며 사용자 데이터는 전송되지 않습니다.</li><li>확장 프로그램 배포를 위한 <strong>Google</strong>(Chrome 웹 스토어) 및 <strong>Mozilla</strong>(Firefox Add-ons); 각 스토어는 자체 약관에 따라 설치 프로그램 및 계정 데이터를 처리합니다.</li><li>웹사이트에서 광고가 <strong>활성화된 경우에만</strong> 사용되는 <strong>Google AdSense</strong>(활성화하지 않는 한 꺼져 있음). 이 경우 Google은 Google의 약관에 따라 광고 쿠키에 대해 독립적이거나 공동 관리자로서 행동합니다.</li></ul><strong>사용자 지정 API URL</strong>을 설정하면 트래픽은 선택한 서버로 이동합니다. 본 방침은 해당 서버에 적용되지 않습니다."
       },
       {
         "title": "이미지 프록시",
