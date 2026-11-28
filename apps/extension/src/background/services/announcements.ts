@@ -38,6 +38,7 @@ export const refreshAnnouncements = (locale?: string): Promise<AnnouncementsStat
       ) throw new Error("INVALID_ENDPOINT");
 
       url.searchParams.set("locale", selectedLocale);
+      url.searchParams.set("full", "1");
       const response = await fetch(url, {
         signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
         credentials: "omit",
