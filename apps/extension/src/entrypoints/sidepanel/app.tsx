@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { RiApps2Fill, RiApps2Line, RiQuillPenFill, RiQuillPenLine, RiPulseFill, RiPulseLine, RiSettings3Fill, RiSettings3Line, RiMegaphoneFill, RiMegaphoneLine, RiMagicFill, RiMagicLine } from "@remixicon/react";
 import { AnnouncementsBanner } from "@/features/announcements/announcements-banner";
 import { FeatureReveal } from "@/components/shared/feature-reveal";
+import { AppBackdrop } from "@/features/layout/app-backdrop";
 import { Dock } from "@/features/layout/dock";
 import { DOCK_TABS, normalizeDockLayout, restoreDockLayoutTabs, visibleDockTabs } from "@/shared/dock-layout";
 import { useResolvedTheme } from "@/hooks/use-theme";
@@ -119,7 +120,8 @@ const AppContent = () => {
 
   return (
     <FeatureRevealProvider enabled={state.ready && stack.length === 0}>
-      <div className="flex h-full flex-col overflow-hidden">
+      <div className="relative isolate flex h-full flex-col overflow-hidden">
+        <AppBackdrop />
         {showAnnouncement && <AnnouncementsBanner />}
         <main ref={mainRef} className="relative min-h-0 flex-1 overflow-hidden">
           {TABS.filter((value) => visited.has(value)).map((value) => (
@@ -136,7 +138,7 @@ const AppContent = () => {
             </Layer>
           ))}
           {stack.map((route, depth) => (
-            <Layer key={routeKey(route, depth)} active={depth === stack.length - 1} className="animate-push bg-canvas">
+            <Layer key={routeKey(route, depth)} active={depth === stack.length - 1} className="animate-push">
               <Suspense fallback={<PanelLoading />}>
                 {route.name === "presence" && <PresenceDetailView slug={route.slug} />}
                 {route.name === "announcement" && <AnnouncementsDetailView id={route.id} />}

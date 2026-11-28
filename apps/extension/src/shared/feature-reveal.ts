@@ -5,6 +5,11 @@ export const TEXT_SIZE_REVEAL = {
   version: "2.6.0"
 } as const;
 
+export const BACKGROUND_ANIMATION_REVEAL = {
+  id: "background-animation",
+  version: "2.6.0"
+} as const;
+
 export type FeatureRevealsState = Record<string, number>;
 
 const parseVersion = (value: string): number[] => value.split(".").map((part) => Number.parseInt(part, 10) || 0);

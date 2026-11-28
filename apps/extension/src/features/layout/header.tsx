@@ -23,7 +23,7 @@ export const Header = ({ theme }: {
   const paused = state.settings.presencePaused === true;
 
   return (
-    <header className="sticky top-0 z-20 flex h-14 items-center justify-between gap-3 bg-canvas/90 px-4 backdrop-blur-md">
+    <header className="sticky top-0 z-20 mx-auto flex h-14 w-full max-w-xl items-center justify-between gap-3 bg-bar px-4 backdrop-blur-md">
       <Wordmark theme={theme} />
       <div className="flex items-center gap-1.5">
         <button

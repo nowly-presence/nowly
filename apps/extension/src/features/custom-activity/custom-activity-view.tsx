@@ -1,3 +1,4 @@
+import { ImportRow } from "@/components/shared/import-row";
 import { ScreenBody, ScreenTitle } from "@/components/shared/screen";
 import { CustomActivityDropOverlay } from "@/features/custom-activity/custom-activity-drop-overlay";
 import { CustomActivityEmptyState } from "@/features/custom-activity/custom-activity-empty-state";
@@ -15,7 +16,7 @@ import { Button } from "@/ui/button";
 import { Group } from "@/ui/card";
 import { Section } from "@/ui/section";
 import { Skeleton } from "@/ui/skeleton";
-import { RiAddLine, RiInformationLine, RiUpload2Line } from "@remixicon/react";
+import { RiAddLine } from "@remixicon/react";
 import { useRef, useState, type ChangeEvent } from "react";
 
 export const CustomActivityView = () => {
@@ -76,7 +77,17 @@ export const CustomActivityView = () => {
 
   return (
     <ScreenBody className="gap-5">
-      <ScreenTitle title={t("custom.title")} subtitle={t("custom.subtitle")} />
+      <ScreenTitle
+        title={t("custom.title")}
+        subtitle={t("custom.subtitle")}
+        action={
+          items.length > 0 && canCreate ? (
+            <Button size="sm" icon={<RiAddLine className="size-3.5" />} onClick={() => setTemplatesOpen(true)}>
+              {t("custom.create")}
+            </Button>
+          ) : undefined
+        }
+      />
 
       {items.length === 0 ? (
         <CustomActivityEmptyState onCreate={() => open(null)} onTemplates={() => setTemplatesOpen(true)} />
@@ -94,35 +105,13 @@ export const CustomActivityView = () => {
                 onToggle={(checked) => void actions.setActive(checked ? activity.id : null)}
               />
             ))}
-
-            <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3">
-              <p className="min-w-0 flex-1 text-label-md text-muted">{t("custom.list.createAnother")}</p>
-              <div className="flex shrink-0 items-center gap-2">
-                <Button
-                  size="sm"
-                  variant="secondary"
-                  icon={<RiUpload2Line />}
-                  loading={share.importing}
-                  disabled={!canCreate}
-                  onClick={() => fileRef.current?.click()}
-                >
-                  {t("custom.import")}
-                </Button>
-                {canCreate && (
-                  <Button size="sm" icon={<RiAddLine />} onClick={() => setTemplatesOpen(true)}>
-                    {t("custom.create")}
-                  </Button>
-                )}
-              </div>
-            </div>
           </Group>
 
-          <div className="flex items-start gap-3 rounded-sm border border-line bg-surface px-4 py-3 text-label-md text-muted">
-            <RiInformationLine className="mt-0.5 size-4 shrink-0" aria-hidden />
-            <p>{t("custom.list.replacesTabs")}</p>
-          </div>
+          <p className="px-1 text-label-sm text-muted">{t("custom.list.replacesTabs")}</p>
         </Section>
       )}
+
+      {canCreate && <ImportRow title={t("custom.import.title")} description={t("custom.import.hint")} onClick={() => fileRef.current?.click()} />}
 
       <input ref={fileRef} type="file" accept=".json,application/json" multiple hidden onChange={pickFiles} />
 

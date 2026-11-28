@@ -507,7 +507,62 @@
   60% { box-shadow: 0 0 0 5px rgb(34 197 94 / 0); }
 }
 
+@keyframes backdrop-drift {
+  50% { translate: -28px 18px; scale: 1.12; }
+}
+@keyframes backdrop-orbit {
+  to { rotate: 360deg; }
+}
+
+@keyframes category-orbit {
+  from { transform: rotate(var(--angle)) translateY(-104px) rotate(calc(-1 * var(--angle))); }
+  to { transform: rotate(calc(var(--angle) + 360deg)) translateY(-104px) rotate(calc(-1 * var(--angle) - 360deg)); }
+}
+
+@layer components {
+  .category-all { --category: var(--primary); }
+  .category-streaming { --category: #e0525f; }
+  .category-music { --category: #9b6cf0; }
+  .category-video { --category: #f2803d; }
+  .category-social { --category: #3b8ef5; }
+  .category-gaming { --category: #2fa873; }
+  .category-tools { --category: #c78f1f; }
+  .category-ai { --category: #1597a8; }
+  .category-learning { --category: #5d6ee6; }
+  .category-creator { --category: #d94f9c; }
+  .category-other { --category: #6f7c8c; }
+  .category-tile {
+    color: var(--category);
+    background: color-mix(in oklab, var(--category) 18%, transparent);
+  }
+  .category-orbit {
+    animation: category-orbit 12s linear infinite;
+  }
+
+  .app-backdrop {
+    --backdrop-intensity: 0.13;
+  }
+  .backdrop-halo {
+    background: radial-gradient(circle at 35% 65%, var(--primary), transparent 70%);
+    opacity: calc(var(--strength) * var(--backdrop-intensity));
+    animation: backdrop-drift 14s ease-in-out infinite;
+  }
+  .backdrop-ring {
+    border: 1.5px solid var(--primary);
+    opacity: calc(0.3 * var(--backdrop-intensity));
+  }
+  .backdrop-comet {
+    background: conic-gradient(transparent 0 250deg, var(--primary) 359deg, transparent 360deg);
+    mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px));
+    opacity: calc(2 * var(--backdrop-intensity));
+    animation: backdrop-orbit 9s linear infinite;
+  }
+}
+
 @layer utilities {
+  .bg-bar {
+    background-color: color-mix(in srgb, color-mix(in srgb, var(--surface) 55%, var(--neutral)) 90%, transparent);
+  }
   .scrollbar-none {
     scrollbar-width: none;
   }

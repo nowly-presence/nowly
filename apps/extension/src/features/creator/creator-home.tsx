@@ -1,5 +1,7 @@
 import { useRef, useState, type ChangeEvent } from "react";
-import { RiAddLine, RiBookOpenLine, RiCursorLine, RiDeleteBinLine, RiDownload2Line, RiImageLine, RiMagicLine, RiSendPlaneLine, RiUpload2Line } from "@remixicon/react";
+import { RiAddLine, RiBookOpenLine, RiCursorLine, RiDeleteBinLine, RiDownload2Line, RiImageLine, RiMagicLine, RiSendPlaneLine } from "@remixicon/react";
+import { ImportRow } from "@/components/shared/import-row";
+import { IntroCard } from "@/components/shared/intro-card";
 import { ScreenBody, ScreenTitle } from "@/components/shared/screen";
 import { useNav } from "@/hooks/navigation-provider";
 import { useI18n } from "@/hooks/i18n-provider";
@@ -8,8 +10,7 @@ import type { CreatorDraft } from "@nowly/presence-creator/creator-types";
 import { Badge } from "@/ui/badge";
 import { Button } from "@/ui/button";
 import { ButtonGroup } from "@/ui/button-group";
-import { Card, Group } from "@/ui/card";
-import { IconTile } from "@/ui/icon-tile";
+import { Group } from "@/ui/card";
 import { Row } from "@/ui/row";
 import { Section } from "@/ui/section";
 import { Sheet } from "@/ui/sheet";
@@ -145,14 +146,7 @@ const Welcome = ({ onCreate }: {
   ];
 
   return (
-    <Card className="flex flex-col gap-5 p-5">
-      <span className="flex size-11 items-center justify-center rounded-md bg-primary-soft text-primary">
-        <RiMagicLine className="size-5" />
-      </span>
-      <div className="flex flex-col gap-1.5">
-        <h2 className="text-headline-sm font-medium tracking-[-0.3px] text-balance">{t("creator.home.title")}</h2>
-        <p className="text-body-sm text-muted">{t("creator.home.description")}</p>
-      </div>
+    <IntroCard icon={<RiMagicLine className="size-5" />} title={t("creator.home.title")} description={t("creator.home.description")}>
       <ol className="flex flex-col gap-2.5">
         {steps.map((step) => (
           <li key={step.label} className="flex items-center gap-3 text-body-sm">
@@ -164,7 +158,7 @@ const Welcome = ({ onCreate }: {
       <Button icon={<RiAddLine className="size-4" />} onClick={onCreate}>
         {t("creator.home.create")}
       </Button>
-    </Card>
+    </IntroCard>
   );
 };
 
@@ -223,16 +217,7 @@ export const CreatorHome = ({ drafts, ready, onCreate, onOpen, onDelete, onImpor
         </>
       )}
 
-      {ready && (
-        <Group>
-          <Row
-            leading={<IconTile icon={<RiUpload2Line className="size-[18px] text-muted" />} />}
-            title={t("creator.home.import")}
-            description={t("creator.home.importHint")}
-            onClick={() => fileRef.current?.click()}
-          />
-        </Group>
-      )}
+      {ready && <ImportRow title={t("creator.home.import")} description={t("creator.home.importHint")} onClick={() => fileRef.current?.click()} />}
 
       <Sheet
         open={Boolean(pendingDelete)}

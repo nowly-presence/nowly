@@ -1,11 +1,11 @@
 import { useMemo } from "react";
-import { RiGlobalLine, RiTranslate2 } from "@remixicon/react";
+import { RiComputerLine, RiGlobalLine, RiMoonLine, RiSunLine, RiTranslate2 } from "@remixicon/react";
 import { FeatureReveal } from "@/components/shared/feature-reveal";
 import { useExtensionState } from "@/hooks/extension-state-provider";
 import { useI18n } from "@/hooks/i18n-provider";
 import { commonPresenceLocales } from "@/lib/presence-locales";
 import { isLocale, isLongLocale, LOCALE_LONG_MAP, LOCALE_NAMES, longLocaleName, PRESENCE_LOCALES, UI_LOCALES } from "@/shared/locales";
-import { TEXT_SIZE_REVEAL } from "@/shared/feature-reveal";
+import { BACKGROUND_ANIMATION_REVEAL, TEXT_SIZE_REVEAL } from "@/shared/feature-reveal";
 import type { AppearanceMode, TextSize } from "@/shared/types";
 import { Group } from "@/ui/card";
 import { FieldRow } from "@/ui/field-row";
@@ -44,7 +44,7 @@ export const AppearanceSection = () => {
   return (
     <Section title={t("settings.appearance")}>
       <Group>
-        <FieldRow title={t("settings.theme")} layout="stacked">
+        <FieldRow title={t("settings.theme")}>
           <Segmented<AppearanceMode>
             label={t("settings.theme")}
             value={settings.appearance ?? "system"}
@@ -52,21 +52,24 @@ export const AppearanceSection = () => {
             options={[
               {
                 value: "system",
-                label: t("settings.themeSystem")
+                label: t("settings.themeSystem"),
+                icon: <RiComputerLine className="size-4" />
               },
               {
                 value: "light",
-                label: t("settings.themeLight")
+                label: t("settings.themeLight"),
+                icon: <RiSunLine className="size-4" />
               },
               {
                 value: "dark",
-                label: t("settings.themeDark")
+                label: t("settings.themeDark"),
+                icon: <RiMoonLine className="size-4" />
               }
             ]}
           />
         </FieldRow>
         <FieldRow title={t("settings.textSize")} layout="stacked">
-          <FeatureReveal {...TEXT_SIZE_REVEAL} chained text={t("reveal.textSize")} hint={t("reveal.textSizeHint")}>
+          <FeatureReveal {...TEXT_SIZE_REVEAL} chained nextId={BACKGROUND_ANIMATION_REVEAL.id} text={t("reveal.textSize")} hint={t("reveal.textSizeHint")}>
             <OptionCards<TextSize>
               label={t("settings.textSize")}
               value={settings.textSize ?? "medium"}
@@ -100,6 +103,17 @@ export const AppearanceSection = () => {
           label={t("settings.seasonalThemes")}
           onChange={(checked) => void updateSettings({ seasonalThemes: checked })}
         />
+        <div>
+          <FeatureReveal {...BACKGROUND_ANIMATION_REVEAL} chained text={t("reveal.backgroundAnimation")} hint={t("reveal.backgroundAnimationHint")}>
+            <SwitchRow
+              title={t("settings.backgroundAnimation")}
+              description={t("settings.backgroundAnimationHint")}
+              checked={settings.backgroundAnimation === true}
+              label={t("settings.backgroundAnimation")}
+              onChange={(checked) => void updateSettings({ backgroundAnimation: checked })}
+            />
+          </FeatureReveal>
+        </div>
         <FieldRow title={t("settings.language")} controlClassName="w-44">
           <Select
             aria-label={t("settings.language")}

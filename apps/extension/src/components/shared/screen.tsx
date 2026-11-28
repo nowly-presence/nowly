@@ -2,21 +2,31 @@ import type { ReactNode } from "react";
 import { RiArrowLeftLine } from "@remixicon/react";
 import { cn } from "@/ui/cn";
 
-export const ScreenTitle = ({ title, badge, subtitle, action }: { title: string; badge?: ReactNode; subtitle?: ReactNode; action?: ReactNode }) => (
-  <div className="flex items-center justify-between gap-3 pt-2">
-    <div className="flex min-w-0 flex-col gap-1">
-      <h1 className="text-headline-sm font-medium tracking-[-0.3px] text-ink">
-        {title}
-        {badge && <span className="ml-2 inline-flex align-middle">{badge}</span>}
-      </h1>
-      {subtitle && <p className="text-body-sm text-muted">{subtitle}</p>}
-    </div>
-    {action}
+export const ScreenTitle = ({ title, badge, subtitle, action, attached }: {
+  title: string;
+  badge?: ReactNode;
+  subtitle?: ReactNode;
+  action?: ReactNode;
+  attached?: boolean;
+}) => (
+  <div
+    className={cn(
+      "flex flex-col gap-1 rounded-lg border bg-surface/55 p-4 backdrop-blur-sm",
+      action || attached ? "border-line" : "border-transparent",
+      attached && "rounded-b-none border-b-0 pb-0"
+    )}
+  >
+    <h1 className="flex flex-wrap items-center gap-x-2 text-headline-sm font-medium tracking-[-0.3px] text-ink">
+      {title}
+      {badge}
+    </h1>
+    {subtitle && <p className="text-body-sm text-muted">{subtitle}</p>}
+    {action && <div className="mt-2 flex justify-end">{action}</div>}
   </div>
 );
 
 export const BackHeader = ({ title, onBack, backLabel, action }: { title?: string; onBack: () => void; backLabel: string; action?: ReactNode }) => (
-  <header className="sticky top-0 z-20 flex h-14 items-center gap-2 bg-canvas/90 px-2 backdrop-blur-md">
+  <header className="sticky top-0 z-20 mx-auto flex h-14 w-full max-w-xl items-center gap-2 bg-bar px-2 backdrop-blur-md">
     <button
       type="button"
       onClick={onBack}
@@ -32,5 +42,5 @@ export const BackHeader = ({ title, onBack, backLabel, action }: { title?: strin
 );
 
 export const ScreenBody = ({ children, className }: { children: ReactNode; className?: string }) => (
-  <div className={cn("flex animate-enter flex-col gap-6 px-4 pt-2 pb-28", className)}>{children}</div>
+  <div className={cn("mx-auto flex w-full max-w-xl animate-enter flex-col gap-6 px-4 pt-2 pb-28", className)}>{children}</div>
 );
