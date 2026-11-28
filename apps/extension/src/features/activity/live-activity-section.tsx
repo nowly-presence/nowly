@@ -37,13 +37,10 @@ export const LiveActivitySection = ({ hasPresences }: LiveActivitySectionProps) 
 
   if (!hasPresences && state.customActivities.items.length === 0) return null;
 
-  if (settings.showPlayer === false) {
-    return ipcBlocked ? (
-      <Section title={t("activity.now")}>
-        <DiscordIpcAlert />
-      </Section>
-    ) : null;
-  }
+  const live = Boolean(activity && (custom || liveStored));
+  const needsAttention = paused || connection === "no-host" || (connection === "no-discord" && !ipcBlocked);
+
+  if (!live && !needsAttention && !ipcBlocked) return null;
 
   return (
     <Section title={t("activity.now")}>
@@ -77,9 +74,9 @@ export const LiveActivitySection = ({ hasPresences }: LiveActivitySectionProps) 
             })
           }
         />
-      ) : ipcBlocked && !paused && connection === "no-discord" ? null : (
-        <IdleCard connection={connection} paused={paused} onResume={resume} hasPresences={hasPresences} />
-      )}
+      ) : needsAttention ? (
+        <IdleCard connection={connection} paused={paused} onResume={resume} />
+      ) : null}
     </Section>
   );
 };

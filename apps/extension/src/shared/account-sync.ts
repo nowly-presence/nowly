@@ -8,7 +8,6 @@ export type ExtensionSyncKey = (typeof EXTENSION_SYNC_KEYS)[number];
 
 export const SYNCED_SETTINGS_KEYS = [
   "presenceDisplayMode",
-  "showPlayer",
   "suggestPresences",
   "hiddenSuggestions",
   "scheduleEnabled",

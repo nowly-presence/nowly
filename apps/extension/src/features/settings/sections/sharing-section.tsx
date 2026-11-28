@@ -29,13 +29,6 @@ export const SharingSection = () => {
           onChange={(checked) => void updateSettings({ presencePaused: checked })}
         />
         <SwitchRow
-          title={t("settings.showPlayer")}
-          description={t("settings.showPlayerHint")}
-          checked={settings.showPlayer !== false}
-          label={t("settings.showPlayer")}
-          onChange={(checked) => void updateSettings({ showPlayer: checked })}
-        />
-        <SwitchRow
           title={t("settings.showCustomActivitiesInActivity")}
           description={t("settings.showCustomActivitiesInActivityHint")}
           checked={settings.showCustomActivitiesInActivity !== false}

@@ -16,7 +16,7 @@ const fixtureSource = `(() => {
   const data = globalThis.bulkFixture = {
     presences: {netflix:entry('netflix','Netflix','store'),spotify:entry('spotify','Spotify','store'),local:entry('local','Local fixture','local')},
     updates: {...(config.count>0?{netflix:'2'}:{}),...(config.count>1?{spotify:'2'}:{}),local:'2',unknown:'2'},
-    settings:{appearance:'light',seasonalThemes:false,presenceDisplayMode:config.grid?'grid':'category',showPlayer:true},
+    settings:{appearance:'light',seasonalThemes:false,presenceDisplayMode:config.grid?'grid':'category'},
     calls:[],pending:[],maxConcurrent:0,concurrent:0,
     finish(slug, ok=true) { const pending = this.pending.find(item=>item.slug===slug); if(!pending)throw new Error('No pending update '+slug); this.pending=this.pending.filter(item=>item!==pending);this.concurrent--;if(ok){delete this.updates[slug];this.presences[slug].release.version='2';}pending.resolve(ok?{ok:true}:{ok:false,error:'RELEASE_SIGNATURE_INVALID'}); }
   };

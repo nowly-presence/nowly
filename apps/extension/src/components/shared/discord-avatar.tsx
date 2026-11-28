@@ -3,13 +3,14 @@ import { RiDiscordFill } from "@remixicon/react";
 import type { DiscordProfileSnapshot } from "@/shared/types";
 import { cn } from "@/ui/cn";
 
-export const DiscordAvatar = ({ profile, size = 36, className }: {
+export const DiscordAvatar = ({ profile, src: imageUrl, size = 36, className }: {
   profile?: DiscordProfileSnapshot | null;
+  src?: string | null;
   size?: number;
   className?: string;
 }) => {
   const [failed, setFailed] = useState(false);
-  const src = profile?.avatar ? `https://cdn.discordapp.com/avatars/${profile.id}/${profile.avatar}.png?size=128` : null;
+  const src = imageUrl ?? (profile?.avatar ? `https://cdn.discordapp.com/avatars/${profile.id}/${profile.avatar}.png?size=128` : null);
 
   if (!src || failed) {
     return (

@@ -267,7 +267,7 @@ describe("account sync", () => {
           version: 1,
           base: {
             appearance: "light",
-            showPlayer: true
+            suggestPresences: true
           }
         },
         presences: {
@@ -291,7 +291,7 @@ describe("account sync", () => {
     };
     local.values.settings = {
       appearance: "dark",
-      showPlayer: true
+      suggestPresences: true
     };
     api.putSyncDocument
       .mockResolvedValueOnce({
@@ -299,7 +299,7 @@ describe("account sync", () => {
         remote: {
           value: {
             appearance: "light",
-            showPlayer: false
+            suggestPresences: false
           },
           version: 2
         }
@@ -316,7 +316,7 @@ describe("account sync", () => {
       "settings",
       {
         appearance: "dark",
-        showPlayer: false
+        suggestPresences: false
       },
       {}
     );
@@ -326,7 +326,7 @@ describe("account sync", () => {
       "settings",
       {
         appearance: "dark",
-        showPlayer: false
+        suggestPresences: false
       },
       2
     );
@@ -337,7 +337,7 @@ describe("account sync", () => {
           version: 3,
           base: {
             appearance: "dark",
-            showPlayer: false
+            suggestPresences: false
           }
         }
       }

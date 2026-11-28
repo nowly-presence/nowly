@@ -65,7 +65,6 @@ export const installMockChrome = async (): Promise<void> => {
     featureReveals: previewParams.reveal ? {} : { "custom-activity": now, "account-sync": now },
     settings: {
       presenceDisplayMode: "category",
-      showPlayer: true,
       suggestPresences: true,
       showTrending: true,
       scheduleEnabled: false,

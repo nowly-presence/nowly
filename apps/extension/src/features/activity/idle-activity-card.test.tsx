@@ -32,8 +32,7 @@ const card = () =>
   IdleCard({
     connection: "no-host",
     paused: false,
-    onResume: vi.fn(),
-    hasPresences: false
+    onResume: vi.fn()
   });
 
 const buttonsIn = (node: ReactNode): Array<ComponentProps<typeof Button>> => {

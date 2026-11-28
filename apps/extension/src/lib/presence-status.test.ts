@@ -2,10 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { ExtensionSettings, StoredPresence } from "@/shared/types";
 import { connectionOf, isOutsideSchedule, presenceStatus } from "@/lib/presence-status";
 
-const settings: ExtensionSettings = {
-  presenceDisplayMode: "category",
-  showPlayer: true
-};
+const settings: ExtensionSettings = { presenceDisplayMode: "category" };
 
 const stored = (overrides: Partial<StoredPresence> = {}): StoredPresence => ({
   metadata: {

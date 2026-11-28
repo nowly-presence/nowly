@@ -42,7 +42,6 @@ const presence = (slug: string, updatedAt: number) => ({
 
 const baseSettings: ExtensionSettings = {
   presenceDisplayMode: "category",
-  showPlayer: true,
   scheduleEnabled: false,
   activitySelectionMode: "focused",
   activityPriorityOrder: []

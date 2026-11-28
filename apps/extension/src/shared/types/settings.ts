@@ -10,7 +10,6 @@ export type ActivitySelectionMode = "focused" | "priority";
 
 export type ExtensionSettings = {
   presenceDisplayMode: PresenceDisplayMode;
-  showPlayer: boolean;
   suggestPresences?: boolean;
   showTrending?: boolean;
   hiddenSuggestions?: string[];

@@ -40,18 +40,18 @@ describe("projection helpers", () => {
     expect(
       projectSettings({
         presenceDisplayMode: "category",
-        showPlayer: true,
+        suggestPresences: true,
         preserveSiteTimer: true
       })
     ).toEqual({
       presenceDisplayMode: "category",
-      showPlayer: true,
+      suggestPresences: true,
       preserveSiteTimer: true
     });
 
     const settings: ExtensionSettings = {
       presenceDisplayMode: "grid",
-      showPlayer: false,
+      suggestPresences: false,
       appearance: "dark",
       developerMode: true,
       customApiBaseUrl: "http://localhost:3001",
@@ -59,7 +59,7 @@ describe("projection helpers", () => {
     };
     expect(projectSettings(settings)).toEqual({
       presenceDisplayMode: "grid",
-      showPlayer: false,
+      suggestPresences: false,
       appearance: "dark"
     });
   });
@@ -153,19 +153,19 @@ describe("mergeThreeWay", () => {
       "keeps changes made to different fields on each side",
       {
         appearance: "light",
-        showPlayer: true
+        suggestPresences: true
       },
       {
         appearance: "dark",
-        showPlayer: true
+        suggestPresences: true
       },
       {
         appearance: "light",
-        showPlayer: false
+        suggestPresences: false
       },
       {
         appearance: "dark",
-        showPlayer: false
+        suggestPresences: false
       }
     ],
     [

@@ -104,11 +104,7 @@ export const createMockRouter = ({ local, session, catalog, installedSlugs, tabA
 
   const readPresences = () => local.read<InstalledPresences>("presences", {});
   const writePresences = (presences: InstalledPresences) => local.set({ presences });
-  const readSettings = () =>
-    local.read<ExtensionSettings>("settings", {
-      presenceDisplayMode: "category",
-      showPlayer: true
-    });
+  const readSettings = () => local.read<ExtensionSettings>("settings", { presenceDisplayMode: "category" });
   const readCustom = () =>
     local.read<CustomActivitiesState>("customActivities", {
       items: [],

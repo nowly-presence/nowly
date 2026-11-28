@@ -22,46 +22,64 @@ vi.mock("@/shared/discord-ipc-prompt", () => ({
   discordIpcIssueOf: (native: unknown) => discordIpcIssueOf(native)
 }));
 
-const stateWith = (showPlayer: boolean) => ({
+const stateWith = (
+  native: {
+    connected: boolean;
+    discordConnected?: boolean;
+    status: string;
+  },
+  presencePaused = false
+) => ({
   state: {
     activity: undefined,
     presences: {},
-    native: {
-      connected: false,
-      discordConnected: false,
-      status: "idle"
-    },
+    native,
     customActivities: {
       items: [{ id: "custom" }]
     },
-    settings: { showPlayer }
+    settings: { presencePaused }
   },
   updateSettings: vi.fn(),
   refresh: {}
 });
 
+const connected = {
+  connected: true,
+  discordConnected: true,
+  status: "discord connected"
+};
+
 const section = () => renderToStaticMarkup(<LiveActivitySection hasPresences />);
 
-describe("LiveActivitySection preview toggle", () => {
+describe("LiveActivitySection without a live activity", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     discordIpcIssueOf.mockReturnValue({ active: false });
   });
 
-  it("renders the idle section while the preview is enabled", () => {
-    extensionState.mockReturnValue(stateWith(true));
-    expect(section()).toContain(en["action.downloadApp"]);
-  });
-
-  it("renders nothing while the preview is disabled", () => {
-    extensionState.mockReturnValue(stateWith(false));
+  it("renders nothing when everything is connected", () => {
+    extensionState.mockReturnValue(stateWith(connected));
     expect(section()).toBe("");
   });
 
-  it("keeps the section for the Discord IPC alert when the preview is disabled", () => {
-    extensionState.mockReturnValue(stateWith(false));
+  it("keeps the app download card when the host is missing", () => {
+    extensionState.mockReturnValue(
+      stateWith({
+        connected: false,
+        status: "idle"
+      })
+    );
+    expect(section()).toContain(en["action.downloadApp"]);
+  });
+
+  it("keeps the resume card while sharing is paused", () => {
+    extensionState.mockReturnValue(stateWith(connected, true));
+    expect(section()).toContain(en["activity.pausedTitle"]);
+  });
+
+  it("keeps the Discord IPC alert", () => {
+    extensionState.mockReturnValue(stateWith(connected));
     discordIpcIssueOf.mockReturnValue({ active: true });
     expect(section()).toContain(en["discordIpc.alertDescription"]);
-    expect(section()).not.toContain(en["action.downloadApp"]);
   });
 });

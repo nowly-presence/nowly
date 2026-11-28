@@ -1,5 +1,5 @@
 import { AccountConnectButton } from "@/components/shared/account-connect-button";
-import { ConnectionRow } from "@/features/settings/connection-row";
+import { AccountIdentityRow } from "@/components/shared/account-identity-row";
 import { AccountChoiceSheet } from "@/features/settings/account-choice-sheet";
 import { useExtensionState } from "@/hooks/extension-state-provider";
 import { useI18n } from "@/hooks/i18n-provider";
@@ -25,7 +25,6 @@ const SignedOut = () => {
   const { t } = useI18n();
   return (
     <Group>
-      <ConnectionRow />
       <Row align="start" title={t("account.signedOutTitle")} description={t("account.signedOutHint")} />
       <div className="px-4 pb-3">
         <AccountConnectButton className="w-full" />
@@ -134,7 +133,7 @@ export const AccountSection = () => {
         <SignedOut />
       ) : (
         <Group>
-          <ConnectionRow />
+          <AccountIdentityRow user={account.user} />
           <Row
             title={<SyncStatus account={account} />}
             trailing={

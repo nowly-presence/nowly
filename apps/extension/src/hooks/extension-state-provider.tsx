@@ -41,10 +41,7 @@ const INITIAL: ExtensionState = {
   announcements: emptyAnnouncements(),
   ready: false,
   presences: {},
-  settings: {
-    presenceDisplayMode: "category",
-    showPlayer: true
-  },
+  settings: { presenceDisplayMode: "category" },
   activity: null,
   native: {
     connected: false,

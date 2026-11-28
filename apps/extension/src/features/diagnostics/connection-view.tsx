@@ -1,13 +1,15 @@
 import { useCallback, useEffect, useState } from "react";
-import { RiCheckboxCircleFill, RiCloseCircleFill, RiComputerLine, RiDownloadLine, RiErrorWarningFill, RiFileList3Line, RiRefreshLine, RiRestartLine } from "@remixicon/react";
+import { RiCheckboxCircleFill, RiCloseCircleFill, RiComputerLine, RiDownloadLine, RiFileList3Line, RiRefreshLine } from "@remixicon/react";
 import type { DiagnosticSnapshot } from "@/background/router/contracts";
 import { extensionDetailsUrl, openUrl } from "@/shared/browser-links";
 import { HOST_DOWNLOAD_URL } from "@/shared/constants";
 import { Button } from "@/ui/button";
 import { LiveDot } from "@/ui/live-dot";
+import { AccountIdentityRow } from "@/components/shared/account-identity-row";
 import { DiscordAvatar } from "@/components/shared/discord-avatar";
 import { BackHeader, ScreenBody } from "@/components/shared/screen";
 import { Card, Group } from "@/ui/card";
+import { Frame } from "@/ui/frame";
 import { Row } from "@/ui/row";
 import { Section } from "@/ui/section";
 import type { MessageKey } from "@/hooks/i18n-provider";
@@ -47,11 +49,6 @@ const CHECKS: {
     key: "presenceInstalled",
     label: "check.presence",
     hint: "check.presenceHint"
-  },
-  {
-    key: "activityDetected",
-    label: "check.activity",
-    hint: "check.activityHint"
   }
 ];
 
@@ -60,7 +57,7 @@ export const ConnectionView = () => {
   const { t } = useI18n();
   const { pop, push, setTab } = useNav();
   const [diagnostic, setDiagnostic] = useState<DiagnosticSnapshot | null>(null);
-  const [busy, setBusy] = useState<"reconnect" | "restart" | null>(null);
+  const [busy, setBusy] = useState(false);
   const connection = connectionOf(state.native);
   const profile = state.onboarding.nativeProfile;
   const ipcBlocked = discordIpcIssueOf(state.native).active;
@@ -77,12 +74,16 @@ export const ConnectionView = () => {
     return () => window.clearInterval(id);
   }, [load]);
 
-  const reconnect = async (kind: "reconnect" | "restart") => {
-    setBusy(kind);
-    const native = await sendMessage(kind === "restart" ? "RESTART_NATIVE" : "CONNECT_NATIVE").catch(() => null);
-    if (native) patch({ native });
+  const reconnect = async () => {
+    setBusy(true);
+
+    for (const message of ["CONNECT_NATIVE", "RESTART_NATIVE"] as const) {
+      const native = await sendMessage(message).catch(() => null);
+      if (native) patch({ native });
+    }
+
     load();
-    setBusy(null);
+    setBusy(false);
   };
 
   const fix = (key: keyof DiagnosticSnapshot) => {
@@ -118,36 +119,41 @@ export const ConnectionView = () => {
     <div className="flex min-h-full flex-col">
       <BackHeader title={t("connection.title")} onBack={pop} backLabel={t("action.back")} />
       <ScreenBody className="pt-1">
-        <Card className="flex flex-col gap-4 p-4">
-          <div className="flex items-center gap-3">
-            <DiscordAvatar profile={connection === "discord" ? profile : null} size={44} />
-            <div className="flex min-w-0 flex-1 flex-col">
-              <span className="truncate text-label-lg font-medium">
-                {connection === "discord" && profile ? (profile.globalName ?? profile.username) : t(`connection.state.${connection}`)}
-              </span>
-              <span className="flex items-center gap-1.5 truncate text-label-md text-muted">
-                {connection === "discord" ? (
-                  <>
-                    <LiveDot pulse={false} />
-                    {profile
-                      ? t("connection.connectedAs", { username: profile.username })
-                      : t("connection.state.discord")}
-                  </>
-                ) : (
-                  t(`connection.hint.${connection}`)
-                )}
-              </span>
+        <Section title={t("link.deviceTitle")}>
+          <Card className="flex flex-col gap-4 p-4">
+            <div className="flex items-center gap-3">
+              <DiscordAvatar profile={connection === "discord" ? profile : null} size={44} />
+              <div className="flex min-w-0 flex-1 flex-col">
+                <span className="truncate text-label-lg font-medium">
+                  {connection === "discord" && profile ? (profile.globalName ?? profile.username) : t(`connection.state.${connection}`)}
+                </span>
+                <span className="flex items-center gap-1.5 truncate text-label-md text-muted">
+                  {connection === "discord" ? (
+                    <>
+                      <LiveDot pulse={false} />
+                      {profile
+                        ? t("connection.connectedAs", { username: profile.username })
+                        : t("connection.state.discord")}
+                    </>
+                  ) : (
+                    t(`connection.hint.${connection}`)
+                  )}
+                </span>
+              </div>
             </div>
-          </div>
-          <div className="grid grid-cols-2 gap-2">
-            <Button variant="secondary" size="sm" loading={busy === "reconnect"} icon={<RiRefreshLine />} onClick={() => void reconnect("reconnect")}>
+            <Button variant="secondary" size="sm" loading={busy} icon={<RiRefreshLine />} onClick={() => void reconnect()}>
               {t("connection.reconnect")}
             </Button>
-            <Button variant="secondary" size="sm" loading={busy === "restart"} icon={<RiRestartLine />} onClick={() => void reconnect("restart")}>
-              {t("connection.restart")}
-            </Button>
-          </div>
-        </Card>
+          </Card>
+        </Section>
+
+        {state.account.signedIn && (
+          <Section title={t("link.accountTitle")}>
+            <Group>
+              <AccountIdentityRow user={state.account.user} onClick={() => setTab("settings")} />
+            </Group>
+          </Section>
+        )}
 
         <Section title={t("connection.desktop")}>
           <Group>
@@ -179,36 +185,30 @@ export const ConnectionView = () => {
           </Group>
         </Section>
 
-        <Section title={t("connection.checklist")}>
-          <Group>
-            {CHECKS.map((check) => {
-              const ok = diagnostic?.[check.key];
-              const optional = check.key === "activityDetected";
-              return (
-                <Row
-                  key={check.key}
-                  align="start"
-                  leading={
-                    ok ? (
-                      <RiCheckboxCircleFill className="size-5 text-success" />
-                    ) : optional ? (
-                      <RiErrorWarningFill className="size-5 text-line-strong" />
-                    ) : (
-                      <RiCloseCircleFill className="size-5 text-danger" />
-                    )
-                  }
-                  title={t(check.label)}
-                  description={ok ? undefined : check.key === "discordConnected" && ipcBlocked ? t("discordIpc.checkHint") : t(check.hint)}
-                  trailing={!ok && fix(check.key)}
-                />
-              );
-            })}
-          </Group>
-        </Section>
-
-        <Button variant="secondary" icon={<RiFileList3Line />} onClick={() => push({ name: "logs" })}>
-          {t("connection.openLogs")}
-        </Button>
+        <Frame
+          title={t("connection.checklist")}
+          description={t("connection.checklistHint")}
+          padded={false}
+          action={
+            <Button variant="secondary" size="sm" icon={<RiFileList3Line />} onClick={() => push({ name: "logs" })}>
+              {t("connection.openLogs")}
+            </Button>
+          }
+        >
+          {CHECKS.map((check) => {
+            const ok = diagnostic?.[check.key];
+            return (
+              <Row
+                key={check.key}
+                align="start"
+                leading={ok ? <RiCheckboxCircleFill className="size-5 text-success" /> : <RiCloseCircleFill className="size-5 text-danger" />}
+                title={t(check.label)}
+                description={ok ? undefined : check.key === "discordConnected" && ipcBlocked ? t("discordIpc.checkHint") : t(check.hint)}
+                trailing={!ok && fix(check.key)}
+              />
+            );
+          })}
+        </Frame>
       </ScreenBody>
     </div>
   );

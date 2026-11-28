@@ -4,7 +4,6 @@ import type { ExtensionSettings } from "@/shared/types";
 export const DEFAULT_SETTINGS: ExtensionSettings = {
   presenceDisplayMode: "category",
   textSize: "medium",
-  showPlayer: true,
   suggestPresences: true,
   showTrending: true,
   scheduleEnabled: false,
@@ -20,7 +19,7 @@ export const DEFAULT_SETTINGS: ExtensionSettings = {
   canaryShowStableBrand: false
 };
 
-const LEGACY_SETTINGS_KEYS = ["separateActivePresence", "theme", "canaryTheme", "seasonalThemeMigrated"] as const;
+const LEGACY_SETTINGS_KEYS = ["separateActivePresence", "theme", "canaryTheme", "seasonalThemeMigrated", "showPlayer"] as const;
 const LEGACY_SEASONAL_APPEARANCE = "seasonal";
 
 const migrateStoredSettings = (stored: Record<string, unknown>): {
