@@ -10,7 +10,7 @@ stores: [chrome, firefox]
 - Deine Entwürfe werden zwischen deinen Geräten synchronisiert und lassen sich als JSON-Datei importieren oder exportieren.
 - Reiche deine Presence zur Prüfung ein und verfolge ihren Status, mit dem Feedback des Teams Feld für Feld. Bearbeite und sende sie erneut, solange sie nicht veröffentlicht ist.
 - Deine Presences werden automatisch in alle Nowly-Sprachen übersetzt.
-- In der Bibliothek sind deine Kreationen nach Status gruppiert und lassen sich auf ihrer Seite bearbeiten.
+- Im Tab „Erstellen“ sind deine Kreationen nach Status gruppiert. Eine veröffentlichte lässt sich auch auf ihrer Presence-Seite bearbeiten.
 - Der Presence-Creator ist in der Beta.
 - Eine erkannte Seite kann mehreren Adressen entsprechen, zum Beispiel `/movie/` und `/tv/`.
 - Bedingungen ändern den Status je nach Inhalt der Seite: Texte, Bilder, Aktivitätstyp, Zeit, Buttons oder vollständiges Ausblenden der Presence. Das Team sieht sie bei der Prüfung.
@@ -30,6 +30,7 @@ stores: [chrome, firefox]
 - Der Discord-Autor erstellter Presences erscheint mit seinem Avatar.
 - Geteilte Aktivitätslinks zeigen jetzt ein Vorschaubild auf Discord und in sozialen Netzwerken.
 - Die Website zeigt kein Cookie-Banner mehr: Die Reichweitenmessung funktioniert jetzt ohne Cookies.
+- Die Seite der Desktop-App verlinkt den VirusTotal-Bericht des Installationsprogramms.
 
 ## Erweiterung
 
@@ -40,9 +41,26 @@ stores: [chrome, firefox]
 - Die Schaltfläche „Nicht mehr synchronisieren“ ist kürzer und der Synchronisierungshinweis gekürzt.
 - Die Bibliothek ist jetzt seitenweise aufgeteilt, mit 20 Presences pro Seite. Das Trend-Karussell lässt sich ausblenden und in den Einstellungen wieder einblenden.
 - Nowly zeigt jetzt in Firefox für Mobilgeräte, wo die Erweiterung nicht laufen kann, einen Bildschirm „Nicht verfügbar“ an.
+- Die Bildschirmköpfe sehen neu aus: Schaltflächen verschieben den Text nicht mehr, und bei breitem Panel bleibt der Inhalt zentriert.
+- Neuer animierter Hintergrund, standardmäßig aus und von Nolo nach der Textgröße vorgestellt. In den Einstellungen ein- oder ausschalten.
+- In der Bibliothek steht die Suche beim Titel und bleibt beim Scrollen erreichbar. Kategorien öffnen sich auf einer eigenen Seite, und beim Darüberfahren erscheinen die Logos ihrer Presences.
+- Die Tabs „Erstellen“ und „Eigene“ sehen jetzt ähnlich aus, leer wie mit Liste, mit derselben Importzeile.
+- Der Abschnitt „Gerade auf Discord“ wird ausgeblendet, wenn nichts geteilt wird.
+- In den Einstellungen wählst du das Design über Symbole, und „Discord auf diesem Gerät“ steht getrennt vom „Nowly-Konto“.
+- Die Einstellung „Live-Vorschau“ wurde entfernt.
+- Die Seite „Verbindung“ hat nur noch eine Schaltfläche „Neu verbinden“ und eine kürzere Schaltfläche „Protokolle“; die Aktivitätsprüfung entfällt.
+
+## Desktop-App
+
+- Unter Windows kannst du den Installationsordner wählen.
+- Das Windows-Installationsprogramm fügt keine Ausnahme mehr in Windows Defender hinzu.
+- Jede Version wird mit VirusTotal geprüft.
 
 ## Korrekturen
 
 - Die Erweiterung meldet keine Erkennung in einem anderen Tab mehr, nachdem dieser Tab die Seite gewechselt hat oder ersetzt wurde.
 - Alle Anmelde-Buttons öffnen dieselbe Kontoseite, die warnt, wenn die Erweiterung mit einem anderen Konto verknüpft ist.
 - Unter Windows funktioniert die Desktop-App jetzt mit Opera und Opera GX.
+- Die Navigationsleiste bleibt in einem schmalen Panel vollständig sichtbar.
+- Die auf Discord gezeigte Aktivität bevorzugt jetzt den fokussierten Tab, und Tabwechsel in Hintergrundfenstern werden ignoriert.
+- Die Erweiterung sendet eine unveränderte Aktivität nicht mehr erneut an die Desktop-App.

@@ -10,7 +10,7 @@ stores: [chrome, firefox]
 - Your drafts sync between your devices and can be imported or exported as a JSON file.
 - Send your presence for review and follow its status, with the team's feedback field by field. Edit and resend it until it is published.
 - Your presences are automatically translated into every Nowly language.
-- In the Library, your creations are grouped by status and can be edited from their page.
+- In the Create tab, your creations are grouped by status. A published one can also be edited from its presence page.
 - The presence creator is in beta.
 - A detected page can match several addresses, for example `/movie/` and `/tv/`.
 - Conditions change the status depending on what the page shows: texts, images, activity type, time, buttons, or hiding the presence altogether. The team sees them during review.
@@ -30,6 +30,7 @@ stores: [chrome, firefox]
 - The Discord author of created presences appears with their avatar.
 - Shared activity links now show a preview image on Discord and social networks.
 - The website no longer shows a cookie banner: audience measurement now works without cookies.
+- The desktop app page links to the VirusTotal report of the installer.
 
 ## Extension
 
@@ -40,9 +41,26 @@ stores: [chrome, firefox]
 - The "Stop syncing" button is shorter and the sync hint is trimmed.
 - The Library is now paginated, with 20 presences per page. The Trending carousel can be hidden, then shown again from Settings.
 - Nowly now shows an "unavailable" screen on Firefox for mobile, where the extension cannot run.
+- Screen headers have a new look: buttons no longer push the text around, and content stays centred when the panel is wide.
+- New animated background, off by default and introduced by Nolo after the text size. Turn it on or off in Settings.
+- In the Library, search sits with the title and stays in reach while scrolling. Categories now open on their own page, and hovering one shows the logos of its presences.
+- The Create and Custom tabs now look alike, both when empty and with a list, with the same import row.
+- The "Now on Discord" section is hidden when nothing is being shared.
+- In Settings, the theme is picked with icons, and "Discord on this device" is shown apart from your "Nowly account".
+- The "Live preview" setting is removed.
+- The Connection page has a single "Reconnect" button and a shorter "Logs" button, and drops the activity check.
+
+## Desktop app
+
+- On Windows, you can choose the install folder.
+- The Windows installer no longer adds a Windows Defender exclusion.
+- Each release is scanned with VirusTotal.
 
 ## Fixes
 
 - The extension no longer reports a detection in another tab after that tab navigated away or was replaced.
 - Every sign-in button opens the same account page, which warns you if the extension is linked to another account.
 - On Windows, the desktop app now works with Opera and Opera GX.
+- The navigation bar stays fully visible in a narrow panel.
+- The activity shown on Discord now favours the focused tab, and tab switches in background windows are ignored.
+- The extension no longer resends an unchanged activity to the desktop app.

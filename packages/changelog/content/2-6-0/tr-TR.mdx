@@ -10,7 +10,7 @@ stores: [chrome, firefox]
 - Taslakların cihazların arasında senkronize edilir ve JSON dosyası olarak içe veya dışa aktarılabilir.
 - Varlığını incelemeye gönder ve durumunu, ekibin alan alan geri bildirimleriyle birlikte takip et. Yayımlanana kadar düzenleyip yeniden gönderebilirsin.
 - Varlıkların Nowly'nin tüm dillerine otomatik olarak çevrilir.
-- Kütüphane'de oluşturduklarının durumuna göre gruplanır ve sayfalarından düzenlenebilir.
+- Oluştur sekmesinde oluşturdukların durumuna göre gruplanır. Yayınlanmış olanı varlık sayfasından da düzenleyebilirsin.
 - Varlık oluşturucu beta sürümünde.
 - Algılanan bir sayfa birden fazla adresle eşleşebilir, örneğin `/movie/` ve `/tv/`.
 - Koşullar, durumu sayfanın içeriğine göre değiştirir: metinler, görseller, etkinlik türü, süre, düğmeler veya durumu tamamen gizleme. Ekip bunları inceleme sırasında görür.
@@ -30,6 +30,7 @@ stores: [chrome, firefox]
 - Oluşturulan varlıkların Discord yazarı avatarıyla birlikte görünür.
 - Paylaşılan etkinlik bağlantıları artık Discord'da ve sosyal ağlarda bir önizleme görseli gösteriyor.
 - Site artık çerez bannerı göstermiyor: kitle ölçümü artık çerezsiz çalışıyor.
+- Masaüstü uygulaması sayfasında yükleyicinin VirusTotal raporuna bağlantı var.
 
 ## Uzantı
 
@@ -40,9 +41,26 @@ stores: [chrome, firefox]
 - "Senkronizasyonu durdur" düğmesi kısaldı ve senkronizasyon ipucu kısaltıldı.
 - Kitaplık artık sayfalandırılıyor, sayfa başına 20 presence gösteriliyor. Şu an popüler şeridi gizlenebilir ve ayarlardan yeniden gösterilebilir.
 - Nowly artık eklentinin çalışamadığı mobil Firefox'ta bir "kullanılamıyor" ekranı gösteriyor.
+- Ekran başlıkları yenilendi: düğmeler artık metni kaydırmıyor ve panel genişken içerik ortada kalıyor.
+- Yeni hareketli arka plan varsayılan olarak kapalı ve Nolo tarafından metin boyutundan sonra tanıtılıyor. Ayarlar'dan açıp kapatabilirsin.
+- Kütüphane'de arama başlıkla birlikte duruyor ve kaydırırken elinin altında kalıyor. Kategoriler kendi sayfasında açılıyor; birinin üzerine gelince varlıklarının logoları görünüyor.
+- Oluştur ve Özel sekmeleri artık boşken de listeyle de benziyor ve aynı içe aktarma satırını kullanıyor.
+- Hiçbir şey paylaşılmadığında "Şu an Discord'da" bölümü gizleniyor.
+- Ayarlar'da tema simgelerle seçiliyor ve "Bu cihazdaki Discord", "Nowly hesabı"ndan ayrı gösteriliyor.
+- "Canlı önizleme" ayarı kaldırıldı.
+- Bağlantı sayfasında tek bir "Yeniden bağlan" düğmesi ve bir "Günlükler" düğmesi var; etkinlik denetimi kaldırıldı.
+
+## Masaüstü uygulaması
+
+- Windows'ta kurulum klasörünü seçebilirsin.
+- Windows yükleyicisi artık Windows Defender'a dışlama eklemiyor.
+- Her sürüm VirusTotal ile taranıyor.
 
 ## Düzeltmeler
 
 - Sekme başka bir sayfaya geçtikten veya değiştirildikten sonra uzantı artık başka bir sekmede algılama göstermiyor.
 - Tüm giriş düğmeleri aynı hesap sayfasını açar; uzantı başka bir hesaba bağlıysa bu sayfa seni uyarır.
 - Windows'ta masaüstü uygulaması artık Opera ve Opera GX ile çalışıyor.
+- Gezinme çubuğu dar panelde tamamen görünür kalıyor.
+- Discord'da gösterilen etkinlik artık odaktaki sekmeyi öne alıyor; arka plandaki pencerelerde sekme değişiklikleri yok sayılıyor.
+- Uzantı, değişmeyen bir etkinliği masaüstü uygulamasına artık tekrar göndermiyor.

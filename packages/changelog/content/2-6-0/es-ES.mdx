@@ -10,7 +10,7 @@ stores: [chrome, firefox]
 - Tus borradores se sincronizan entre tus dispositivos y se pueden importar o exportar como archivo JSON.
 - Envía tu presencia para su revisión y sigue su estado, con los comentarios del equipo campo por campo. Edítala y vuelve a enviarla mientras no esté publicada.
 - Tus presencias se traducen automáticamente a todos los idiomas de Nowly.
-- En la Biblioteca, tus creaciones se agrupan por estado y se editan desde su página.
+- En la pestaña Crear, tus creaciones se agrupan por estado. Una publicada también se puede editar desde la página de su presencia.
 - El creador de presencias está en versión beta.
 - Una página detectada puede corresponder a varias direcciones, por ejemplo `/movie/` y `/tv/`.
 - Las condiciones cambian el estado según lo que muestra la página: textos, imágenes, tipo de actividad, tiempo, botones o la ocultación total de la presencia. El equipo las ve durante la revisión.
@@ -30,6 +30,7 @@ stores: [chrome, firefox]
 - El autor de Discord de las presencias creadas aparece con su avatar.
 - Los enlaces de actividad compartidos ahora muestran una imagen de vista previa en Discord y las redes sociales.
 - El sitio ya no muestra un banner de cookies: la medición de audiencia funciona ahora sin cookies.
+- La página de la aplicación de escritorio enlaza el informe de VirusTotal del instalador.
 
 ## Extensión
 
@@ -40,9 +41,26 @@ stores: [chrome, firefox]
 - El botón «Dejar de sincronizar» es más corto y la indicación de sincronización se ha acortado.
 - La Biblioteca ahora está paginada, con 20 presencias por página. El carrusel de tendencias se puede ocultar y volver a mostrar desde los ajustes.
 - Nowly ahora muestra una pantalla de «no disponible» en Firefox para móvil, donde la extensión no puede funcionar.
+- Las cabeceras de pantalla cambian: los botones ya no desplazan el texto y el contenido queda centrado cuando el panel es ancho.
+- Nuevo fondo animado, desactivado de forma predeterminada y presentado por Nolo después del tamaño del texto. Actívalo o desactívalo en Ajustes.
+- En la Biblioteca, la búsqueda acompaña al título y sigue a mano al desplazarte. Las categorías se abren en su propia página y, al pasar el cursor por una, se ven los logotipos de sus presencias.
+- Las pestañas Crear y Personal ahora se parecen, tanto vacías como con una lista, con la misma fila de importación.
+- La sección «Ahora en Discord» se oculta cuando no se comparte nada.
+- En Ajustes, el tema se elige con iconos, y «Discord en este dispositivo» aparece separado de tu «Cuenta de Nowly».
+- Se elimina el ajuste «Vista previa en directo».
+- La página Conexión tiene un solo botón «Reconectar» y un botón «Registros», y desaparece la comprobación de actividad.
+
+## Aplicación de escritorio
+
+- En Windows puedes elegir la carpeta de instalación.
+- El instalador de Windows ya no añade una exclusión en Windows Defender.
+- Cada versión se analiza con VirusTotal.
 
 ## Correcciones
 
 - La extensión ya no indica una detección en otra pestaña cuando esa pestaña ha cambiado de página o ha sido reemplazada.
 - Todos los botones de inicio de sesión abren la misma página de la cuenta, que avisa si la extensión está vinculada a otra cuenta.
 - En Windows, la aplicación de escritorio ahora funciona con Opera y Opera GX.
+- La barra de navegación se ve entera en un panel estrecho.
+- La actividad mostrada en Discord ahora da prioridad a la pestaña activa, y se ignoran los cambios de pestaña en ventanas en segundo plano.
+- La extensión ya no vuelve a enviar a la aplicación de escritorio una actividad sin cambios.

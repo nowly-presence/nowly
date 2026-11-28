@@ -10,7 +10,7 @@ stores: [chrome, firefox]
 - Vos brouillons se synchronisent entre vos appareils et peuvent être importés ou exportés en fichier JSON.
 - Envoyez votre présence pour relecture et suivez son statut, avec les retours de l'équipe champ par champ. Modifiez-la et renvoyez-la tant qu'elle n'est pas publiée.
 - Vos présences sont traduites automatiquement dans toutes les langues de Nowly.
-- Dans la Bibliothèque, vos créations sont regroupées par statut et se modifient depuis leur page.
+- Dans l'onglet Créer, vos créations sont regroupées par statut. Une présence publiée se modifie aussi depuis sa page.
 - Le créateur de présence est en version bêta.
 - Une page détectée peut correspondre à plusieurs adresses, par exemple `/movie/` et `/tv/`.
 - Les conditions modifient le statut selon le contenu de la page : textes, images, type d'activité, durée, boutons, ou masquage complet de la présence. L'équipe les voit lors de la relecture.
@@ -30,6 +30,7 @@ stores: [chrome, firefox]
 - L'auteur Discord des présences créées apparaît avec son avatar.
 - Les liens d'activité partagés affichent désormais une image d'aperçu sur Discord et les réseaux sociaux.
 - Le site n'affiche plus de bandeau de cookies : la mesure d'audience fonctionne désormais sans cookies.
+- La page de l'application de bureau renvoie vers le rapport VirusTotal de l'installateur.
 
 ## Extension
 
@@ -40,9 +41,26 @@ stores: [chrome, firefox]
 - Le bouton « Ne plus synchroniser » est plus court et l'indication de synchronisation est raccourcie.
 - La Bibliothèque est désormais paginée, avec 20 présences par page. Le carrousel Tendances peut être masqué, puis réaffiché depuis les réglages.
 - Nowly affiche désormais un écran « indisponible » sur Firefox mobile, où l'extension ne peut pas fonctionner.
+- Les en-têtes d'écran changent : les boutons ne décalent plus le texte, et le contenu reste centré quand le panneau est large.
+- Nouveau fond animé, désactivé par défaut et présenté par Nolo après la taille du texte. Activez-le ou désactivez-le dans les réglages.
+- Dans la Bibliothèque, la recherche accompagne le titre et reste à portée au défilement. Les catégories s'ouvrent sur leur propre page, et le survol de l'une d'elles montre les logos de ses présences.
+- Les onglets Créer et Personnalisés se ressemblent désormais, vides comme avec une liste, avec la même ligne d'import.
+- La section « En ce moment sur Discord » est masquée quand rien n'est partagé.
+- Dans les réglages, le thème se choisit avec des icônes, et « Discord sur cet appareil » est séparé de votre « Compte Nowly ».
+- Le réglage « Aperçu en direct » est supprimé.
+- La page Connexion n'a plus qu'un bouton « Reconnecter » et un bouton « Journaux », et la vérification de l'activité disparaît.
+
+## Application de bureau
+
+- Sous Windows, vous pouvez choisir le dossier d'installation.
+- L'installateur Windows n'ajoute plus d'exclusion Windows Defender.
+- Chaque version est analysée avec VirusTotal.
 
 ## Corrections
 
 - L'extension n'affiche plus une détection dans un autre onglet après que cet onglet a changé de page ou a été remplacé.
 - Tous les boutons de connexion ouvrent la même page du compte, qui avertit si l'extension est liée à un autre compte.
 - Sous Windows, l'application de bureau fonctionne désormais avec Opera et Opera GX.
+- La barre de navigation reste entièrement visible dans un panneau étroit.
+- L'activité affichée sur Discord privilégie désormais l'onglet actif, et les changements d'onglet dans les fenêtres en arrière-plan sont ignorés.
+- L'extension ne renvoie plus à l'application de bureau une activité inchangée.

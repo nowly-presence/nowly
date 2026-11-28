@@ -10,7 +10,7 @@ stores: [chrome, firefox]
 - Twoje szkice synchronizują się między urządzeniami i można je importować oraz eksportować jako plik JSON.
 - Wyślij obecność do sprawdzenia i śledź jej status, z uwagami zespołu pole po polu. Edytuj i wysyłaj ją ponownie, dopóki nie zostanie opublikowana.
 - Twoje obecności są automatycznie tłumaczone na wszystkie języki Nowly.
-- W Bibliotece Twoje twory są pogrupowane według statusu i można je edytować na ich stronie.
+- W zakładce Twórz Twoje twory są pogrupowane według statusu. Opublikowany można też edytować na stronie jego obecności.
 - Kreator obecności jest w wersji beta.
 - Wykrywana strona może pasować do kilku adresów, na przykład `/movie/` i `/tv/`.
 - Warunki zmieniają status w zależności od zawartości strony: teksty, obrazy, typ aktywności, czas, przyciski albo całkowite ukrycie obecności. Zespół widzi je podczas weryfikacji.
@@ -30,6 +30,7 @@ stores: [chrome, firefox]
 - Autor z Discorda utworzonych obecności pojawia się z awatarem.
 - Udostępnione linki do aktywności pokazują teraz obraz podglądu na Discordzie i w sieciach społecznościowych.
 - Strona nie wyświetla już banera cookies: pomiar odwiedzin działa teraz bez plików cookie.
+- Strona aplikacji na komputer zawiera link do raportu VirusTotal dla instalatora.
 
 ## Rozszerzenie
 
@@ -40,9 +41,26 @@ stores: [chrome, firefox]
 - Przycisk „Zakończ synchronizację” jest krótszy, a podpowiedź synchronizacji skrócona.
 - Biblioteka jest teraz podzielona na strony, po 20 prezencji na stronę. Karuzelę z popularnymi pozycjami można ukryć i ponownie włączyć w ustawieniach.
 - Nowly pokazuje teraz ekran „niedostępne” w Firefoksie na telefony, gdzie rozszerzenie nie może działać.
+- Nowy wygląd nagłówków ekranów: przyciski nie przesuwają już tekstu, a w szerokim panelu treść pozostaje wyśrodkowana.
+- Nowe animowane tło, domyślnie wyłączone i przedstawiane przez Nolo po rozmiarze tekstu. Włączysz je lub wyłączysz w Ustawieniach.
+- W Bibliotece wyszukiwarka jest razem z tytułem i zostaje pod ręką podczas przewijania. Kategorie otwierają się na osobnej stronie, a po najechaniu na kategorię widać logo jej obecności.
+- Zakładki Twórz i Własne wyglądają teraz podobnie, zarówno puste, jak i z listą, z tym samym wierszem importu.
+- Sekcja „Teraz na Discordzie” jest ukryta, gdy nic nie jest udostępniane.
+- W Ustawieniach motyw wybiera się ikonami, a „Discord na tym urządzeniu” jest oddzielony od „Konta Nowly”.
+- Usunięto ustawienie „Podgląd na żywo”.
+- Strona Połączenie ma jeden przycisk „Połącz ponownie” i przycisk „Dzienniki”, a sprawdzanie aktywności zniknęło.
+
+## Aplikacja na komputer
+
+- W systemie Windows możesz wybrać folder instalacji.
+- Instalator dla Windows nie dodaje już wyjątku w Windows Defender.
+- Każda wersja jest skanowana w VirusTotal.
 
 ## Poprawki
 
 - Rozszerzenie nie pokazuje już wykrycia w innej karcie, gdy ta karta przeszła na inną stronę lub została zastąpiona.
 - Wszystkie przyciski logowania otwierają tę samą stronę konta, która ostrzega, jeśli rozszerzenie jest połączone z innym kontem.
 - W systemie Windows aplikacja na komputer działa teraz z przeglądarkami Opera i Opera GX.
+- Pasek nawigacji jest w całości widoczny w wąskim panelu.
+- Aktywność pokazywana na Discordzie preferuje teraz aktywną kartę, a przełączanie kart w oknach w tle jest ignorowane.
+- Rozszerzenie nie wysyła już ponownie do aplikacji na komputer niezmienionej aktywności.
