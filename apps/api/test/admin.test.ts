@@ -17,10 +17,6 @@ vi.mock("@/features/auth/better-auth", () => ({
     api: { getSession: vi.fn(async () => (mockSession.userId ? { user: { id: mockSession.userId } } : null)) }
   })
 }));
-vi.mock("@/shared/workers-ai", () => ({
-  hasWorkersAi: () => false,
-  runJsonModel: vi.fn()
-}));
 vi.mock("@/features/announcements/announcements.changelog", () => ({
   readReleaseAnnouncements: async () => []
 }));

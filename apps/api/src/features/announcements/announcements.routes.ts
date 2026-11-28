@@ -1,6 +1,7 @@
 import type { AppEnv } from "@/context";
 import { requireSecretOrCapability } from "@/features/admin/admin.middleware";
-import { canTranslateAnnouncements, EnglishSourceRequiredError, translateAnnouncement, translateAnnouncementLocale } from "@/features/announcements/announcements.translation";
+import { kickAnnouncementTranslations } from "@/features/announcements/announcements.job";
+import { canTranslateAnnouncements, translateAnnouncementLocale } from "@/features/announcements/announcements.translation";
 import { createAnnouncement, deleteAnnouncement, getAnnouncementFeed, listManagedAnnouncements, updateAnnouncement } from "@/features/announcements/announcements.service";
 import { jsonBody } from "@/shared/request-body";
 import { ANNOUNCEMENT_BODY_LIMIT, ANNOUNCEMENT_LOCALES, AnnouncementInputSchema } from "@nowly/shared/announcements";
@@ -16,7 +17,35 @@ const TranslateRequestSchema = z.strictObject({
   description: z.string().trim().min(1).max(600),
   content: z.string().trim().max(20_000).default("")
 });
-const QuerySchema = z.strictObject({ locale: z.enum(ANNOUNCEMENT_LOCALES).default("en") });
+const QuerySchema = z.strictObject({
+  locale: z.enum(ANNOUNCEMENT_LOCALES).default("en"),
+  full: z.literal("1").optional()
+});
+const PublicationSchema = z.object({
+  translate: z.boolean().optional(),
+  publishAt: z.iso.datetime({ offset: true }).optional()
+});
+// The staff dashboard of older deployments asks one language at a time, so the last requests queue.
+const PREVIEW_MAX_WAIT_MS = 120_000;
+
+/** Splits the publication options from the announcement itself, or returns null when either is invalid. */
+const parsePublication = (body: unknown) => {
+  const { translate, publishAt, ...announcement } = body && typeof body === "object" && !Array.isArray(body) ? (body as Record<string, unknown>) : {};
+  const options = PublicationSchema.safeParse({ translate, publishAt });
+  const input = AnnouncementInputSchema.safeParse(announcement);
+
+  if (!options.success || !input.success) return null;
+
+  const { expiresAt } = input.data;
+
+  if (options.data.publishAt && expiresAt && Date.parse(expiresAt) <= Date.parse(options.data.publishAt)) return null;
+
+  return {
+    input: input.data,
+    ...options.data
+  };
+};
+
 const MAX_CLIENTS = 128;
 const POLL_MS = 2_000;
 const MAX_STREAM_MS = 5 * 60_000;
@@ -87,7 +116,7 @@ export const createAnnouncementsRoutes = () => {
   return new Hono<AppEnv>()
     .get("/manage", requireSecretOrCapability("announce"), async (c) => {
       c.header("Cache-Control", "no-store");
-      return c.json({ items: await listManagedAnnouncements() });
+      return c.json(await listManagedAnnouncements());
     })
     .post("/translate", requireSecretOrCapability("announce"), tooLarge, async (c) => {
       const request = TranslateRequestSchema.safeParse(await jsonBody(c));
@@ -101,22 +130,27 @@ export const createAnnouncementsRoutes = () => {
       try {
         return c.json({
           locale,
-          translation: await translateAnnouncementLocale(source, locale)
+          translation: await translateAnnouncementLocale(source, locale, PREVIEW_MAX_WAIT_MS)
         });
       } catch {
         return c.json({ error: "TRANSLATION_FAILED" }, 502);
       }
     })
     .put("/:id", requireSecretOrCapability("announce"), tooLarge, async (c) => {
-      const input = AnnouncementInputSchema.safeParse(await jsonBody(c));
+      const request = parsePublication(await jsonBody(c));
 
-      if (!input.success) return c.json({ error: "INVALID_ANNOUNCEMENT" }, 400);
+      if (!request || request.publishAt) return c.json({ error: "INVALID_ANNOUNCEMENT" }, 400);
 
-      const item = await updateAnnouncement(c.req.param("id"), input.data, c.get("actor"));
+      const translate = request.translate === undefined ? undefined : request.translate && canTranslateAnnouncements();
+
+      if (translate && !request.input.translations.en) return c.json({ error: "ENGLISH_REQUIRED" }, 400);
+
+      const item = await updateAnnouncement(c.req.param("id"), request.input, c.get("actor"), translate);
 
       if (!item) return c.json({ error: "NOT_FOUND" }, 404);
 
       invalidate();
+      kickAnnouncementTranslations();
       return c.json(item);
     })
     .delete("/:id", requireSecretOrCapability("announce"), async (c) => {
@@ -133,31 +167,20 @@ export const createAnnouncementsRoutes = () => {
         onError: (c) => c.json({ error: "ANNOUNCEMENT_TOO_LARGE" }, 413)
       }),
       async (c) => {
-        const body = await jsonBody(c);
+        const request = parsePublication(await jsonBody(c));
 
-        const { translate, ...announcement } =
-          body && typeof body === "object" && !Array.isArray(body) ? (body as Record<string, unknown>) : { translate: undefined };
+        if (!request) return c.json({ error: "INVALID_ANNOUNCEMENT" }, 400);
 
-        if (translate !== undefined && typeof translate !== "boolean") return c.json({ error: "INVALID_ANNOUNCEMENT" }, 400);
+        const translate = request.translate !== false && canTranslateAnnouncements();
 
-        const input = AnnouncementInputSchema.safeParse(announcement);
+        if (translate && !request.input.translations.en) return c.json({ error: "ENGLISH_REQUIRED" }, 400);
 
-        if (!input.success) return c.json({ error: "INVALID_ANNOUNCEMENT" }, 400);
-
-        let prepared = input.data;
-
-        if (translate !== false && canTranslateAnnouncements()) {
-          try {
-            prepared = await translateAnnouncement(input.data);
-          } catch (error) {
-            if (error instanceof EnglishSourceRequiredError) return c.json({ error: "ENGLISH_REQUIRED" }, 400);
-
-            return c.json({ error: "TRANSLATION_FAILED" }, 502);
-          }
-        }
-
-        const item = await createAnnouncement(prepared, c.get("actor"));
+        const item = await createAnnouncement(request.input, c.get("actor"), {
+          translate,
+          publishAt: request.publishAt
+        });
         invalidate();
+        kickAnnouncementTranslations();
         return c.json(item, 201);
       }
     )
@@ -167,7 +190,7 @@ export const createAnnouncementsRoutes = () => {
       if (!query.success) return c.json({ error: "INVALID_QUERY" }, 400);
 
       c.header("Cache-Control", "no-store");
-      return c.json(await getAnnouncementFeed(query.data.locale));
+      return c.json(await getAnnouncementFeed(query.data.locale, query.data.full === "1"));
     })
     .get("/events", async (c) => {
       if (clients.size >= MAX_CLIENTS) return c.json({ error: "STREAM_LIMIT" }, 503);

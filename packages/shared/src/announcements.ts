@@ -1,9 +1,12 @@
 import { z } from "zod";
 
 export const ANNOUNCEMENT_LIMIT = 100;
-export const ANNOUNCEMENT_BODY_LIMIT = 131_072;
+export const ANNOUNCEMENT_BODY_LIMIT = 1_048_576;
 export const ANNOUNCEMENT_FEED_LIMIT = 3_000_000;
-export const ANNOUNCEMENT_TRANSLATIONS_MAX_BYTES = 24_000;
+export const ANNOUNCEMENT_TRANSLATIONS_MAX_BYTES = 900_000;
+export const ANNOUNCEMENT_CONTENT_MAX_LENGTH = 20_000;
+// A translation runs longer than its English source.
+const TRANSLATED_CONTENT_MAX_LENGTH = 40_000;
 const timestamp = z.iso.datetime({ offset: true });
 export const ANNOUNCEMENT_LOCALES = ["en", "fr", "es", "de", "pt-BR", "pl", "ja", "ko", "tr", "ms", "el"] as const;
 
@@ -12,17 +15,18 @@ export type AnnouncementLocale = (typeof ANNOUNCEMENT_LOCALES)[number];
 const TranslationSchema = z.strictObject({
   title: z.string().trim().min(1).max(160),
   description: z.string().trim().min(1).max(600),
-  content: z.string().trim().max(20_000).default("")
+  content: z.string().trim().max(TRANSLATED_CONTENT_MAX_LENGTH).default("")
 });
-const TranslationsSchema = z
+export const AnnouncementTranslationsSchema = z
   .partialRecord(z.enum(ANNOUNCEMENT_LOCALES), TranslationSchema)
   .refine((value) => Object.keys(value).length > 0, "At least one translation is required")
+  .refine((value) => (value.en?.content.length ?? 0) <= ANNOUNCEMENT_CONTENT_MAX_LENGTH, "The English content is too long")
   .refine(
     (value) => new TextEncoder().encode(JSON.stringify(value)).byteLength <= ANNOUNCEMENT_TRANSLATIONS_MAX_BYTES,
     `Translations exceed ${ANNOUNCEMENT_TRANSLATIONS_MAX_BYTES} bytes`
   );
 const fields = {
-  translations: TranslationsSchema,
+  translations: AnnouncementTranslationsSchema,
   kind: z.enum(["normal", "warning", "maintenance"]),
   severity: z
     .union([
@@ -70,7 +74,16 @@ export type AnnouncementFeed = z.infer<typeof AnnouncementFeedSchema>;
 export const selectAnnouncementTranslation = (item: Pick<Announcement, "translations">, locale: string) => {
   const requested = ANNOUNCEMENT_LOCALES.find((supported) => supported === locale);
   const translation = requested ? item.translations[requested] : undefined;
-  return translation ?? item.translations.en ?? ANNOUNCEMENT_LOCALES.flatMap((key) => (item.translations[key] ? [item.translations[key]] : []))[0];
+  const english = item.translations.en;
+
+  // A long content is not translated, or does not fit in every language: the English one is shown.
+  if (translation && !translation.content && english?.content)
+    return {
+      ...translation,
+      content: english.content
+    };
+
+  return translation ?? english ?? ANNOUNCEMENT_LOCALES.flatMap((key) => (item.translations[key] ? [item.translations[key]] : []))[0];
 };
 
 export const isAnnouncementVisible = (item: Announcement, now = Date.now()): boolean =>

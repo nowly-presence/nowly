@@ -1,5 +1,5 @@
 import { announcement } from "@nowly/database/schema/announcement";
-import { ANNOUNCEMENT_LOCALES, AnnouncementSchema, selectAnnouncementTranslation } from "@nowly/shared/announcements";
+import { ANNOUNCEMENT_FEED_LIMIT, ANNOUNCEMENT_LOCALES, AnnouncementSchema, selectAnnouncementTranslation } from "@nowly/shared/announcements";
 import { Hono } from "hono";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { createAnnouncementsRoutes } from "@/features/announcements/announcements.routes";
@@ -240,7 +240,7 @@ describe("announcements API", () => {
       (
         await post({
           ...input,
-          content: "x".repeat(131_073)
+          content: "x".repeat(1_048_577)
         })
       ).statusCode
     ).toBe(413);
@@ -354,6 +354,170 @@ describe("announcements API", () => {
         "ja"
       )?.title
     ).toBe("EN");
+  });
+
+  it("shows the English content under a translation that has none", () => {
+    const en = {
+      title: "EN",
+      description: "EN",
+      content: "English content"
+    };
+    const translations = {
+      en,
+      fr: {
+        title: "FR",
+        description: "FR",
+        content: ""
+      },
+      de: {
+        title: "DE",
+        description: "DE",
+        content: "Deutscher Inhalt"
+      }
+    };
+
+    expect(selectAnnouncementTranslation({ translations }, "fr")).toEqual({
+      title: "FR",
+      description: "FR",
+      content: "English content"
+    });
+    expect(selectAnnouncementTranslation({ translations }, "de")).toEqual(translations.de);
+    expect(
+      selectAnnouncementTranslation(
+        {
+          translations: { fr: translations.fr }
+        },
+        "fr"
+      )
+    ).toEqual(translations.fr);
+  });
+
+  const long = (letter: string, length: number) => ({
+    title: "News",
+    description: "Notice",
+    content: letter.repeat(length)
+  });
+  const everyLocale = (content: ReturnType<typeof long>) => Object.fromEntries(ANNOUNCEMENT_LOCALES.map((locale) => [locale, content]));
+  const feed = async (query: string) => (await inject(server, { url: `/announcements?${query}` })).json();
+
+  it("accepts a 20 000 character content in every language", async () => {
+    expect(
+      (
+        await post({
+          ...input,
+          translations: everyLocale(long("あ", 20_000))
+        })
+      ).statusCode
+    ).toBe(201);
+  });
+
+  it("keeps the authored English content under 20 000 characters", async () => {
+    expect(
+      (
+        await post({
+          ...input,
+          translations: { en: long("a", 20_001) }
+        })
+      ).statusCode
+    ).toBe(400);
+    expect(
+      (
+        await post({
+          ...input,
+          translations: { fr: long("a", 24_000) }
+        })
+      ).statusCode
+    ).toBe(201);
+  });
+
+  it("sends only the asked language and English", async () => {
+    await seed(row({ translations: everyLocale(long("a", 10)) }));
+    expect(Object.keys((await feed("locale=ja")).items[0].translations).sort()).toEqual(["en", "ja"]);
+    expect(Object.keys((await feed("locale=ja&full=1")).items[0].translations).sort()).toEqual(["en", "ja"]);
+  });
+
+  it("sends long contents whole to the versions that ask for them", async () => {
+    await seed(
+      row({
+        translations: {
+          en: long("a", 20_000),
+          ja: long("あ", 12_000)
+        }
+      })
+    );
+    const result = await feed("locale=ja&full=1");
+    expect(result.items[0].translations.ja.content).toHaveLength(12_000);
+    expect(result.items[0].translations.en.content).toHaveLength(20_000);
+  });
+
+  it.each([
+    [
+      "both languages when they fit",
+      {
+        en: long("a", 5_000),
+        ja: long("あ", 3_000)
+      },
+      {
+        en: 5_000,
+        ja: 3_000
+      }
+    ],
+    [
+      "the asked language alone",
+      {
+        en: long("a", 20_000),
+        ja: long("あ", 6_000)
+      },
+      { ja: 6_000 }
+    ],
+    [
+      "English when the asked language is too heavy",
+      {
+        en: long("a", 20_000),
+        ja: long("あ", 12_000)
+      },
+      { en: 20_000 }
+    ],
+    [
+      "no content when nothing fits",
+      {
+        en: long("あ", 12_000),
+        ja: long("あ", 12_000)
+      },
+      { ja: 0 }
+    ]
+  ])("fits older versions with %s", async (_, translations, expected) => {
+    await seed(row({ translations }));
+    const [item] = (await feed("locale=ja")).items;
+    expect(
+      Object.fromEntries(
+        Object.entries(
+          item.translations as Record<
+            string,
+            {
+              content: string;
+            }
+          >
+        ).map(([locale, texts]) => [locale, texts.content.length])
+      )
+    ).toEqual(expected);
+  });
+
+  it("keeps the feed under the size clients accept", async () => {
+    await seed(
+      ...Array.from({ length: 80 }, (_, index) =>
+        row({
+          id: `post-${index}`,
+          translations: {
+            en: long("a", 20_000),
+            ja: long("あ", 12_000)
+          }
+        })
+      )
+    );
+    const response = await inject(server, { url: "/announcements?locale=ja&full=1" });
+    expect(Buffer.byteLength(response.body)).toBeLessThanOrEqual(ANNOUNCEMENT_FEED_LIMIT);
+    expect(response.json().items.length).toBeGreaterThan(0);
   });
 
   it("streams an initial invalidation and an invalidation after publication", async () => {
