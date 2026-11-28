@@ -1,5 +1,5 @@
-import { ANNOUNCEMENT_LOCALES, ANNOUNCEMENT_TRANSLATIONS_MAX_BYTES, type Announcement, type AnnouncementInput, type AnnouncementLocale } from "@nowly/shared/announcements";
-import { translateAnnouncementText, type AnnouncementTexts } from "@/features/staff/lib/staff-api";
+import type { Announcement, AnnouncementInput, AnnouncementLocale } from "@nowly/shared/announcements";
+import type { AnnouncementTexts } from "@/features/staff/lib/staff-api";
 
 export type AnnouncementKind = Announcement["kind"];
 
@@ -11,17 +11,12 @@ export type AnnouncementDraft = {
   pinned: boolean;
   startsAt: string;
   endsAt: string;
+  publishAt: string;
 };
 
 export type AnnouncementStatus = "scheduled" | "live" | "ended";
 
-export type TranslationProgress = {
-  done: number;
-  total: number;
-};
-
 const SOURCE_LOCALE: AnnouncementLocale = "en";
-const TRANSLATION_CONCURRENCY = 4;
 const DEFAULT_SEVERITY = 1;
 const PAD = 2;
 
@@ -32,7 +27,8 @@ export const EMPTY_DRAFT: AnnouncementDraft = {
   kind: "normal",
   pinned: false,
   startsAt: "",
-  endsAt: ""
+  endsAt: "",
+  publishAt: ""
 };
 
 const pad = (value: number): string => String(value).padStart(PAD, "0");
@@ -44,7 +40,7 @@ export const toLocalInputValue = (iso: string | null): string => {
   return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
 };
 
-const fromLocalInputValue = (value: string): string | null => (value ? new Date(value).toISOString() : null);
+export const fromLocalInputValue = (value: string): string | null => (value ? new Date(value).toISOString() : null);
 
 export const sourceTexts = (item: Announcement): AnnouncementTexts => {
   const translation = item.translations[SOURCE_LOCALE] ?? Object.values(item.translations)[0];
@@ -60,13 +56,16 @@ export const draftFromAnnouncement = (item: Announcement): AnnouncementDraft => 
   kind: item.kind,
   pinned: item.pinned,
   startsAt: toLocalInputValue(item.startsAt),
-  endsAt: toLocalInputValue(item.endsAt)
+  endsAt: toLocalInputValue(item.endsAt),
+  publishAt: ""
 });
 
 export const isDraftValid = (draft: AnnouncementDraft): boolean => {
   const starts = draft.startsAt ? Date.parse(draft.startsAt) : null;
   const ends = draft.endsAt ? Date.parse(draft.endsAt) : null;
-  return draft.title.trim().length > 0 && draft.description.trim().length > 0 && (starts === null || ends === null || starts < ends);
+  const publication = draft.publishAt ? Date.parse(draft.publishAt) : null;
+  const inOrder = (from: number | null, to: number | null): boolean => from === null || to === null || from < to;
+  return draft.title.trim().length > 0 && draft.description.trim().length > 0 && inOrder(starts, ends) && inOrder(publication, ends);
 };
 
 export const textsChanged = (draft: AnnouncementDraft, item: Announcement): boolean => {
@@ -77,12 +76,10 @@ export const textsChanged = (draft: AnnouncementDraft, item: Announcement): bool
 export const announcementStatus = (item: Announcement, now: number): AnnouncementStatus | null => {
   if ((item.expiresAt && Date.parse(item.expiresAt) <= now) || (item.endsAt && Date.parse(item.endsAt) <= now)) return "ended";
 
-  if (item.startsAt && Date.parse(item.startsAt) > now) return "scheduled";
+  if (Date.parse(item.publishedAt) > now || (item.startsAt && Date.parse(item.startsAt) > now)) return "scheduled";
 
   return item.endsAt || item.expiresAt ? "live" : null;
 };
-
-const byteLength = (value: unknown): number => new TextEncoder().encode(JSON.stringify(value)).byteLength;
 
 export const buildInput = (draft: AnnouncementDraft, translations: AnnouncementInput["translations"], previous?: Announcement): AnnouncementInput => {
   const isMaintenance = draft.kind === "maintenance";
@@ -96,51 +93,6 @@ export const buildInput = (draft: AnnouncementDraft, translations: AnnouncementI
     endsAt: isMaintenance ? fromLocalInputValue(draft.endsAt) : (previous?.endsAt ?? null),
     expiresAt: previous?.expiresAt ?? null
   };
-};
-
-export const translateAll = async (source: AnnouncementTexts, onProgress: (progress: TranslationProgress) => void): Promise<
-  AnnouncementInput["translations"]
-> => {
-  const locales = ANNOUNCEMENT_LOCALES.filter((locale) => locale !== SOURCE_LOCALE);
-
-  const generated: AnnouncementInput["translations"] = {};
-  let done = 0;
-  let next = 0;
-  let unavailable = false;
-  let failures = 0;
-  onProgress({
-    done,
-    total: locales.length
-  });
-
-  const worker = async (): Promise<void> => {
-    while (!unavailable && next < locales.length) {
-      const locale = locales[next++];
-      const outcome = await translateAnnouncementText(locale, source).catch((): "failed" => "failed");
-
-      if (outcome === "unavailable") unavailable = true;
-      else if (outcome === "failed") failures += 1;
-      else generated[locale] = outcome;
-
-      onProgress({
-        done: ++done,
-        total: locales.length
-      });
-    }
-  };
-
-  await Promise.all(Array.from({ length: TRANSLATION_CONCURRENCY }, worker));
-
-  if (!unavailable && failures === locales.length) throw new Error("TRANSLATION_FAILED");
-
-  const withContent = {
-    ...generated,
-    [SOURCE_LOCALE]: source
-  };
-
-  if (byteLength(withContent) <= ANNOUNCEMENT_TRANSLATIONS_MAX_BYTES) return withContent;
-
-  return Object.fromEntries(Object.entries(withContent).map(([locale, texts]) => [locale, locale === SOURCE_LOCALE ? texts : { ...texts, content: "" }]));
 };
 
 export const keepTranslations = (item: Announcement, draft: AnnouncementDraft): AnnouncementInput["translations"] => ({

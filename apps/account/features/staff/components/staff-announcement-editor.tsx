@@ -1,7 +1,7 @@
 "use client";
 
 import { StaffAnnouncementFields } from "@/features/staff/components/staff-announcement-fields";
-import { buildInput, draftFromAnnouncement, isDraftValid, keepTranslations, textsChanged, translateAll, type AnnouncementDraft, type TranslationProgress } from "@/features/staff/lib/announcement-draft";
+import { buildInput, draftFromAnnouncement, isDraftValid, keepTranslations, textsChanged, type AnnouncementDraft } from "@/features/staff/lib/announcement-draft";
 import { updateAnnouncement } from "@/features/staff/lib/staff-api";
 import type { Announcement } from "@nowly/shared/announcements";
 import { Button, Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, Spinner } from "@nowly/ui";
@@ -15,7 +15,6 @@ export const StaffAnnouncementEditor = ({ item, onSaved, onClose }: {
 }) => {
   const t = useTranslations("staff");
   const [draft, setDraft] = useState<AnnouncementDraft>(() => draftFromAnnouncement(item));
-  const [progress, setProgress] = useState<TranslationProgress | null>(null);
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
   const retranslate = textsChanged(draft, item);
@@ -33,13 +32,12 @@ export const StaffAnnouncementEditor = ({ item, onSaved, onClose }: {
       description: draft.description.trim(),
       content: draft.content.trim()
     };
-    (retranslate ? translateAll(source, setProgress) : Promise.resolve(keepTranslations(item, draft)))
-      .then((translations) => updateAnnouncement(item.id, buildInput(draft, translations, item)))
+    const translations = retranslate ? { en: source } : keepTranslations(item, draft);
+    updateAnnouncement(item.id, buildInput(draft, translations, item), retranslate ? true : undefined)
       .then(onSaved)
       .catch(() => {
         setFailed(true);
         setBusy(false);
-        setProgress(null);
       });
   };
 
@@ -58,7 +56,7 @@ export const StaffAnnouncementEditor = ({ item, onSaved, onClose }: {
           </Button>
           <Button disabled={busy || !isDraftValid(draft)} onClick={onSave}>
             {busy ? <Spinner /> : null}
-            {progress ? t("announcements-translating", progress) : t("announcements-save")}
+            {t("announcements-save")}
           </Button>
         </DialogFooter>
       </DialogContent>

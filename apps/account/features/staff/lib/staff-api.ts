@@ -1,7 +1,7 @@
 import { apiFetch as request, ensureOk, isRecord } from "@/lib/api-client";
 import type { AdminUser } from "@/features/account/lib/account-api";
 import type { UserRole } from "@nowly/shared/roles";
-import type { Announcement, AnnouncementInput, AnnouncementLocale } from "@nowly/shared/announcements";
+import type { Announcement, AnnouncementInput } from "@nowly/shared/announcements";
 
 export type AuditEvent = {
   id: string;
@@ -94,54 +94,50 @@ export type AnnouncementTexts = {
   content: string;
 };
 
-export type TranslationOutcome = AnnouncementTexts | "unavailable" | "failed";
-
-const HTTP_UNAVAILABLE = 503;
-
-export const fetchManagedAnnouncements = async (): Promise<Announcement[]> => {
-  const body = (await (await ensureOk(await request("/announcements/manage"))).json()) as {
-    items: Announcement[];
-  };
-  return body.items;
+export type AnnouncementTranslation = {
+  id: string;
+  hidden: boolean;
+  failed: boolean;
 };
 
-export const createAnnouncement = async (input: AnnouncementInput): Promise<void> => {
+export type ManagedAnnouncements = {
+  items: Announcement[];
+  translating: AnnouncementTranslation[];
+};
+
+export const fetchManagedAnnouncements = async (): Promise<ManagedAnnouncements> => {
+  const body = (await (await ensureOk(await request("/announcements/manage"))).json()) as {
+    items: Announcement[];
+    translating?: AnnouncementTranslation[];
+  };
+  return {
+    items: body.items,
+    translating: body.translating ?? []
+  };
+};
+
+export const createAnnouncement = async (input: AnnouncementInput, publishAt: string | undefined): Promise<void> => {
   await ensureOk(
     await request("/announcements", {
       method: "POST",
       body: JSON.stringify({
         ...input,
-        translate: false
+        translate: true,
+        publishAt
       })
     })
   );
 };
 
-export const updateAnnouncement = async (id: string, input: AnnouncementInput): Promise<void> => {
+export const updateAnnouncement = async (id: string, input: AnnouncementInput, translate?: boolean): Promise<void> => {
   await ensureOk(
     await request(`/announcements/${encodeURIComponent(id)}`, {
       method: "PUT",
-      body: JSON.stringify(input)
+      body: JSON.stringify({ ...input, translate })
     })
   );
 };
 
 export const deleteAnnouncement = async (id: string): Promise<void> => {
   await ensureOk(await request(`/announcements/${encodeURIComponent(id)}`, { method: "DELETE" }));
-};
-
-export const translateAnnouncementText = async (locale: AnnouncementLocale, source: AnnouncementTexts): Promise<TranslationOutcome> => {
-  const response = await request("/announcements/translate", {
-    method: "POST",
-    body: JSON.stringify({ locale, ...source })
-  });
-
-  if (response.status === HTTP_UNAVAILABLE) return "unavailable";
-
-  if (!response.ok) return "failed";
-
-  const body = (await response.json()) as {
-    translation: AnnouncementTexts | null;
-  };
-  return body.translation ?? "failed";
 };

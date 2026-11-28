@@ -1,13 +1,15 @@
 "use client";
 
 import { announcementStatus, sourceTexts } from "@/features/staff/lib/announcement-draft";
-import type { Announcement } from "@nowly/shared/announcements";
+import type { AnnouncementTranslation } from "@/features/staff/lib/staff-api";
+import { ANNOUNCEMENT_LOCALES, type Announcement } from "@nowly/shared/announcements";
 import { Badge, Button, DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@nowly/ui";
 import { RiDeleteBinLine, RiEditLine, RiMoreLine, RiPushpinLine, RiUnpinLine } from "@nowly/ui/icons";
 import { useFormatter, useTranslations } from "next-intl";
 
 type Props = {
   item: Announcement;
+  translation?: AnnouncementTranslation;
   now: number;
   busy: boolean;
   onEdit: () => void;
@@ -15,7 +17,7 @@ type Props = {
   onDelete: () => void;
 };
 
-export const StaffAnnouncementRow = ({ item, now, busy, onEdit, onTogglePinned, onDelete }: Props) => {
+export const StaffAnnouncementRow = ({ item, translation, now, busy, onEdit, onTogglePinned, onDelete }: Props) => {
   const t = useTranslations("staff");
   const format = useFormatter();
   const texts = sourceTexts(item);
@@ -25,8 +27,18 @@ export const StaffAnnouncementRow = ({ item, now, busy, onEdit, onTogglePinned, 
       dateStyle: "medium",
       timeStyle: "short"
     });
+  const scheduled = Date.parse(item.publishedAt) > now;
+  const publication = scheduled
+    ? t("announcements-publishes-on", { date: date(item.publishedAt) })
+    : translation?.hidden
+      ? null
+      : t("announcements-published-on", { date: date(item.publishedAt) });
+  const progress = {
+    done: Object.keys(item.translations).filter((locale) => locale !== "en").length,
+    total: ANNOUNCEMENT_LOCALES.length - 1
+  };
   const details = [
-    t("announcements-published-on", { date: date(item.publishedAt) }),
+    publication,
     item.startsAt ? t("announcements-starts-on", { date: date(item.startsAt) }) : null,
     item.endsAt ? t("announcements-ends-on", { date: date(item.endsAt) }) : null
   ].filter(Boolean);
@@ -38,6 +50,13 @@ export const StaffAnnouncementRow = ({ item, now, busy, onEdit, onTogglePinned, 
           <span className="truncate">{texts.title}</span>
           <Badge variant="outline">{t(`announcements-kind-${item.kind}`)}</Badge>
           {status ? <Badge variant="outline">{t(`announcements-status-${status}`)}</Badge> : null}
+          {translation ? (
+            <Badge variant={translation.failed ? "destructive" : "outline"}>
+              {translation.failed
+                ? t("announcements-translation-failed")
+                : t("announcements-translating", progress)}
+            </Badge>
+          ) : null}
           {item.pinned ? (
             <Badge variant="outline">
               <RiPushpinLine data-icon="inline-start" />
@@ -64,7 +83,7 @@ export const StaffAnnouncementRow = ({ item, now, busy, onEdit, onTogglePinned, 
           <DropdownMenuSeparator />
           <DropdownMenuItem variant="destructive" onClick={onDelete}>
             <RiDeleteBinLine />
-            {t("announcements-delete")}
+            {scheduled ? t("announcements-cancel-schedule") : t("announcements-delete")}
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>

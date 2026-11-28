@@ -2,6 +2,7 @@
 
 import { OptionCards, type OptionCardsItem } from "@/features/shell/components/option-cards";
 import type { AnnouncementDraft, AnnouncementKind } from "@/features/staff/lib/announcement-draft";
+import { ANNOUNCEMENT_CONTENT_MAX_LENGTH } from "@nowly/shared/announcements";
 import { Checkbox, Field, FieldLabel, Input, Textarea } from "@nowly/ui";
 import { RiAlertLine, RiMegaphoneLine, RiToolsLine } from "@nowly/ui/icons";
 import { useTranslations } from "next-intl";
@@ -13,9 +14,10 @@ const KIND_ICONS = {
 } as const;
 const KINDS: readonly AnnouncementKind[] = ["normal", "warning", "maintenance"];
 
-export const StaffAnnouncementFields = ({ draft, onChange }: {
+export const StaffAnnouncementFields = ({ draft, onChange, canSchedule = false }: {
   draft: AnnouncementDraft;
   onChange: (value: Partial<AnnouncementDraft>) => void;
+  canSchedule?: boolean;
 }) => {
   const t = useTranslations("staff");
   const reversed = draft.startsAt !== "" && draft.endsAt !== "" && Date.parse(draft.startsAt) >= Date.parse(draft.endsAt);
@@ -53,7 +55,12 @@ export const StaffAnnouncementFields = ({ draft, onChange }: {
       </Field>
       <Field>
         <FieldLabel>{t("announcements-field-content")}</FieldLabel>
-        <Textarea value={draft.content} placeholder={t("announcements-placeholder-content")} onChange={(event) => onChange({ content: event.target.value })} />
+        <Textarea
+          value={draft.content}
+          maxLength={ANNOUNCEMENT_CONTENT_MAX_LENGTH}
+          placeholder={t("announcements-placeholder-content")}
+          onChange={(event) => onChange({ content: event.target.value })}
+        />
       </Field>
       {draft.kind === "maintenance" ? (
         <div className="flex flex-col gap-2">
@@ -75,6 +82,15 @@ export const StaffAnnouncementFields = ({ draft, onChange }: {
           <p className={reversed ? "text-xs text-destructive" : "text-xs text-muted-foreground"}>
             {reversed ? t("announcements-window-invalid") : t("announcements-window-hint")}
           </p>
+        </div>
+      ) : null}
+      {canSchedule ? (
+        <div className="flex flex-col gap-2">
+          <Field>
+            <FieldLabel>{t("announcements-field-publish")}</FieldLabel>
+            <Input type="datetime-local" value={draft.publishAt} onChange={(event) => onChange({ publishAt: event.target.value })} />
+          </Field>
+          <p className="text-xs text-muted-foreground">{t("announcements-publish-hint")}</p>
         </div>
       ) : null}
       <label className="flex items-center gap-2 text-sm text-foreground">
