@@ -893,7 +893,7 @@
     "badge": "Gizlilik",
     "title": "Gizlilik Politikası",
     "description": "Nowly'nin verilerini nasıl işlediği, cihazında ne kaldığı ve neyin iznine bağlı olduğu.",
-    "last-updated": "2026-11-28",
+    "last-updated": "2026-11-29",
     "data-region": "Avrupa Birliği (Contabo GmbH tarafından sağlanan VPS, Almanya)",
     "intro": "Bu politika, veri sorumlusu <strong>{publisherName}</strong> tarafından kişisel verilerin işlenmesini açıklar. Rich Presence mesajları masaüstü uygulamasıyla cihazdaki Discord'a ulaşır. Ancak tüm özellikler çevrimdışı değildir: eşitleme, görsel istekleri, talep edilen yüklemeler ve isteğe bağlı istatistikler API veya sağlayıcılarımızı kullanır.",
     "sections": [
@@ -932,6 +932,10 @@
       {
         "title": "Nowly hesabı ve eşitleme (isteğe bağlı)",
         "body": "Giriş yapmak <strong>isteğe bağlıdır</strong>: hesap olmadan uzantı tam olarak eskisi gibi çalışır. nowly.me üzerinde ya da uzantı ayarlarından Discord ile giriş yaparsan Discord kullanıcı kimliğini, adını, avatarını ve e-posta adresini alır ve bir Nowly hesabı oluştururuz. Uzantıyı tarayıcıların arasında eşitlemek için API'miz şunların bir kopyasını saklar:<ul><li>uzantı ayarların (tema, diller, zamanlamalar, öncelik sırası), geliştirici ayarları hariç;</li><li>kurulu presence'ların listesi, açık olup olmadıkları ve zamanlamaları;</li><li>her presence için ayarların;</li><li>keşfettiğin yenilikler.</li></ul>Mevcut etkinliğini, sekmelerini, ziyaret ettiğin sayfaları ya da geçmişini <strong>asla</strong> saklamayız. Bağladığın cihazlar, verdikleri beğenilerle birlikte hesabına bağlanır. Hukuki dayanak: talep ettiğin hizmetin sunulması (GVKT md. 6(1)(b)). Bu veriler hesabın var olduğu sürece saklanır. Uzantıda “Eşitlemeyi durdur” eşitlenmiş kopyayı siler. <a href=\"/account\">Hesap sayfasında</a> verilerini indirebilir, bir cihazın bağlantısını kaldırabilir ya da her şeyi silen hesap silme işlemini yapabilirsin."
+      },
+      {
+        "title": "Kozmetikler ve sezonluk etkinlikler",
+        "body": "Uzantı, API'mizden ve Cloudflare R2'den (cdn.nowly.me/cosmetics) o anda sunulan hediyeleri ve süslemeleri, gösterdiği tekliflerin durumunu (örneğin Advent takviminin kapıları) ve aldığınız kozmetiklerin dosyalarını indirir. Bu istekler hiçbir tanımlayıcı içermez; her istek gibi IP adresinizi iletir ve bunu güvenlik ve istek sınırlama için işleriz. Bir kapının ya da hediyenin açılıp açılamayacağına sunucumuzun saati ve uzantının bu isteklerle gönderdiği cihazınızın UTC farkı (UTC−12 ile UTC+14 arasıyla sınırlı) karar verir; cihazınızın tarihi asla kullanılmaz.<br/><br/>Hesapsız bir hediye açtığınızda API'miz rastgele bir alım numarası, teklifi, kozmetiği ve günü cihaz ya da hesap tanımlayıcısı olmadan kaydeder; uzantınız imzalı bir makbuz saklar. Oturum açtıysanız ya da daha sonra oturum açıp uzantınız makbuzlarını gönderdiğinde, alım Nowly hesabınıza bağlanır ve koleksiyonunuz cihazlarınızda sizinle gelir. Alınan kozmetikler, makbuzlar ve kuşanılan öğeler tarayıcı depolamanızda da kalır.<br/><br/>Hesabınıza bağlı alımlar veri dışa aktarımınızda yer alır ve hesabınızla birlikte silinir. Bağlı olmayan alımlar kişisel veri içermez ve makbuzları doğrulamak için saklanır. İndirilen kozmetikler uzantının yalıtılmış bir sayfasında çalışır; ağa, depolamanıza ya da etkinliğinize erişemez. Hukuki dayanaklar: talep edilen hizmetin sunulması (GDPR md. 6(1)(b)) ve güvenlik ile kötüye kullanımın önlenmesine ilişkin meşru menfaatler (md. 6(1)(f))."
       },
       {
         "title": "Discord",

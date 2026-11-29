@@ -893,7 +893,7 @@
     "badge": "Privacy",
     "title": "Privacy Policy",
     "description": "How Nowly handles your data, what stays on your device, and what depends on your consent.",
-    "last-updated": "2026-11-28",
+    "last-updated": "2026-11-29",
     "data-region": "European Union (VPS provided by Contabo GmbH, Germany)",
     "intro": "This policy describes how <strong>{publisherName}</strong> processes personal data as controller. Rich Presence messages reach Discord through the desktop app on your device. This local transmission does not mean that all features are offline: account sync, image requests, user-requested uploads and optional analytics involve our API or providers as described below.",
     "sections": [
@@ -932,6 +932,10 @@
       {
         "title": "Nowly account and sync (optional)",
         "body": "Signing in is <strong>optional</strong>: without an account, the extension works exactly as before. If you sign in with Discord, on nowly.me or from the extension settings, we receive your Discord user ID, name, avatar and email address, and we create a Nowly account. To sync the extension between your browsers, our API then stores a copy of:<ul><li>your extension settings (theme, languages, schedules, priority order), except developer settings;</li><li>the list of presences you installed, whether they are on, and their schedules;</li><li>your settings for each presence;</li><li>the new features you have already discovered.</li></ul>We <strong>never</strong> store your current activity, your tabs, the pages you visit or your history. The devices you connect are linked to your account, together with the likes they gave. Legal basis: providing the service you ask for (Art. 6(1)(b)). This data is kept as long as your account exists. In the extension, “Stop syncing” erases the synced copy. On the <a href=\"/account\">account page</a> you can download your data, unlink a device or delete your account, which erases all of it."
+      },
+      {
+        "title": "Cosmetics and seasonal events",
+        "body": "The extension downloads, from our API and from Cloudflare R2 (cdn.nowly.me/cosmetics), the gifts and decorations currently offered, the state of the offers it shows (for example the doors of the advent calendar) and the cosmetic files you receive. These requests carry no identifier; like any request, they reveal your IP address, which we process for security and rate limiting. Whether a door or a gift can be opened is decided by our server's clock and your device's UTC offset, which the extension sends with these requests (bounded between UTC−12 and UTC+14); the date of your device is never used.<br/><br/>When you open a gift without an account, our API records a random claim number, the offer, the cosmetic and the day, with no device or account identifier, and your extension keeps a signed receipt. If you are signed in, or when you sign in later and your extension sends its receipts, the claim is linked to your Nowly account so that your collection follows you across devices. Received cosmetics, receipts and equipped items also stay in your browser storage.<br/><br/>Claims linked to your account appear in your data export and are deleted with your account. Unlinked claims contain no personal data and are kept to check receipts. Downloaded cosmetics run in an isolated page of the extension, without access to the network, your storage or your activity. Legal bases: providing the requested service (GDPR Art. 6(1)(b)) and legitimate interests in security and abuse prevention (Art. 6(1)(f))."
       },
       {
         "title": "Discord",

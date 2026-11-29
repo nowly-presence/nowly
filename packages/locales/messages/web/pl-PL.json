@@ -893,7 +893,7 @@
     "badge": "Prywatność",
     "title": "Polityka prywatności",
     "description": "Jak Nowly traktuje Twoje dane, co zostaje na Twoim urządzeniu, a co zależy od Twojej zgody.",
-    "last-updated": "2026-11-28",
+    "last-updated": "2026-11-29",
     "data-region": "Unia Europejska (VPS dostarczany przez Contabo GmbH, Niemcy)",
     "intro": "Polityka opisuje przetwarzanie danych osobowych przez administratora <strong>{publisherName}</strong>. Wiadomości Rich Presence trafiają do Discorda lokalnie przez aplikację komputerową. Nie wszystkie funkcje są jednak lokalne: synchronizacja, żądania obrazów, zlecone przesyłanie plików i opcjonalne statystyki korzystają z API lub dostawców.",
     "sections": [
@@ -932,6 +932,10 @@
       {
         "title": "Konto Nowly i synchronizacja (opcjonalne)",
         "body": "Logowanie jest <strong>opcjonalne</strong>: bez konta rozszerzenie działa dokładnie tak jak wcześniej. Jeśli zalogujesz się przez Discord, na nowly.me lub w ustawieniach rozszerzenia, otrzymujemy twój identyfikator użytkownika Discord, nazwę, awatar i adres e-mail oraz tworzymy konto Nowly. Aby synchronizować rozszerzenie między przeglądarkami, nasze API przechowuje kopię:<ul><li>ustawień rozszerzenia (motyw, języki, harmonogramy, kolejność priorytetów), z wyjątkiem ustawień deweloperskich;</li><li>listy zainstalowanych obecności, informacji, czy są włączone, i ich harmonogramów;</li><li>twoich ustawień każdej obecności;</li><li>nowości, które już odkryłeś.</li></ul><strong>Nigdy</strong> nie przechowujemy twojej bieżącej aktywności, kart, odwiedzanych stron ani historii. Urządzenia, które połączysz, są powiązane z twoim kontem, razem z polubieniami, które dały. Podstawa prawna: świadczenie usługi, o którą prosisz (art. 6 ust. 1 lit. b RODO). Dane są przechowywane, dopóki istnieje twoje konto. W rozszerzeniu opcja „Wyłącz synchronizację” usuwa zsynchronizowaną kopię. Na <a href=\"/account\">stronie konta</a> możesz pobrać swoje dane, odłączyć urządzenie lub usunąć konto, co usuwa wszystko."
+      },
+      {
+        "title": "Kosmetyki i wydarzenia sezonowe",
+        "body": "Rozszerzenie pobiera z naszego API i Cloudflare R2 (cdn.nowly.me/cosmetics) aktualnie oferowane prezenty i dekoracje, stan wyświetlanych ofert (na przykład okienek kalendarza adwentowego) oraz pliki otrzymanych kosmetyków. Te żądania nie zawierają żadnego identyfikatora; jak każde żądanie ujawniają Twój adres IP, który przetwarzamy dla bezpieczeństwa i ograniczania liczby żądań. O tym, czy okienko lub prezent można otworzyć, decyduje zegar naszego serwera i przesunięcie UTC Twojego urządzenia, które rozszerzenie wysyła z tymi żądaniami (ograniczone do zakresu od UTC−12 do UTC+14); data Twojego urządzenia nigdy nie jest używana.<br/><br/>Gdy otwierasz prezent bez konta, nasze API zapisuje losowy numer odbioru, ofertę, kosmetyk i dzień, bez identyfikatora urządzenia ani konta, a Twoje rozszerzenie przechowuje podpisane potwierdzenie. Jeśli jesteś zalogowany lub zalogujesz się później, a rozszerzenie wyśle potwierdzenia, odbiór zostaje powiązany z Twoim kontem Nowly, aby kolekcja była dostępna na Twoich urządzeniach. Otrzymane kosmetyki, potwierdzenia i założone przedmioty pozostają też w pamięci Twojej przeglądarki.<br/><br/>Odbiory powiązane z kontem pojawiają się w eksporcie danych i są usuwane wraz z kontem. Odbiory niepowiązane nie zawierają danych osobowych i są przechowywane w celu weryfikacji potwierdzeń. Pobrane kosmetyki działają na odizolowanej stronie rozszerzenia, bez dostępu do sieci, Twojej pamięci ani Twojej aktywności. Podstawy prawne: świadczenie żądanej usługi (RODO art. 6 ust. 1 lit. b) oraz prawnie uzasadnione interesy w zakresie bezpieczeństwa i zapobiegania nadużyciom (art. 6 ust. 1 lit. f)."
       },
       {
         "title": "Discord",

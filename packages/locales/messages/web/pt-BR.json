@@ -893,7 +893,7 @@
     "badge": "Privacidade",
     "title": "Política de Privacidade",
     "description": "Como o Nowly trata seus dados, o que fica no seu dispositivo e o que depende do seu consentimento.",
-    "last-updated": "2026-11-28",
+    "last-updated": "2026-11-29",
     "data-region": "União Europeia (VPS fornecido pela Contabo GmbH, Alemanha)",
     "intro": "Esta política descreve o tratamento de dados pessoais por <strong>{publisherName}</strong>, controlador. As mensagens Rich Presence chegam ao Discord localmente pelo aplicativo desktop. Isso não significa que todos os recursos funcionem offline: sincronização, solicitações de imagens, envios solicitados e estatísticas opcionais usam nossa API ou fornecedores.",
     "sections": [
@@ -932,6 +932,10 @@
       {
         "title": "Conta Nowly e sincronização (opcionais)",
         "body": "Entrar é <strong>opcional</strong>: sem conta, a extensão funciona exatamente como antes. Se você entrar com o Discord, no nowly.me ou nas configurações da extensão, recebemos seu ID de usuário do Discord, seu nome, seu avatar e seu e-mail, e criamos uma conta Nowly. Para sincronizar a extensão entre seus navegadores, nossa API guarda uma cópia de:<ul><li>suas configurações da extensão (tema, idiomas, horários, ordem de prioridade), exceto as configurações de desenvolvedor;</li><li>a lista de presenças instaladas, se estão ativadas e seus horários;</li><li>suas configurações de cada presença;</li><li>as novidades que você já descobriu.</li></ul><strong>Nunca</strong> guardamos sua atividade atual, suas abas, as páginas que você visita nem seu histórico. Os dispositivos que você conecta ficam vinculados à sua conta, junto com as curtidas que deram. Base legal: a prestação do serviço que você solicita (art. 6(1)(b) do RGPD). Esses dados são mantidos enquanto sua conta existir. Na extensão, “Parar de sincronizar” apaga a cópia sincronizada. Na <a href=\"/account\">página da sua conta</a>, você pode baixar seus dados, desvincular um dispositivo ou excluir sua conta, o que apaga tudo."
+      },
+      {
+        "title": "Cosméticos e eventos sazonais",
+        "body": "A extensão baixa, da nossa API e do Cloudflare R2 (cdn.nowly.me/cosmetics), os presentes e decorações oferecidos no momento, o estado das ofertas que exibe (por exemplo, as portas do calendário do Advento) e os arquivos dos cosméticos que você recebe. Essas solicitações não levam nenhum identificador; como qualquer solicitação, revelam seu endereço IP, que tratamos para segurança e limitação de taxa. Se uma porta ou um presente pode ser aberto é decidido pelo relógio do nosso servidor e pelo fuso (UTC) do seu dispositivo, que a extensão envia com essas solicitações (limitado entre UTC−12 e UTC+14); a data do seu dispositivo nunca é usada.<br/><br/>Quando você abre um presente sem conta, nossa API registra um número de resgate aleatório, a oferta, o cosmético e o dia, sem identificador de dispositivo ou de conta, e sua extensão guarda um recibo assinado. Se você estiver conectado, ou quando se conectar depois e sua extensão enviar os recibos, o resgate é vinculado à sua conta Nowly para que sua coleção acompanhe você nos seus dispositivos. Os cosméticos recebidos, os recibos e os itens equipados também ficam no armazenamento do seu navegador.<br/><br/>Os resgates vinculados à sua conta aparecem na exportação dos seus dados e são excluídos com a sua conta. Os resgates não vinculados não contêm dados pessoais e são mantidos para verificar os recibos. Os cosméticos baixados rodam em uma página isolada da extensão, sem acesso à rede, ao seu armazenamento ou à sua atividade. Bases legais: prestação do serviço solicitado (GDPR art. 6(1)(b)) e interesses legítimos de segurança e prevenção de abusos (art. 6(1)(f))."
       },
       {
         "title": "Discord",
