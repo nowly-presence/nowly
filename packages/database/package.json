@@ -47,6 +47,8 @@
     "./schema/report/*": "./src/schema/report/*.ts",
     "./schema/creator": "./src/schema/creator/index.ts",
     "./schema/creator/*": "./src/schema/creator/*.ts",
+    "./schema/cosmetic": "./src/schema/cosmetic/index.ts",
+    "./schema/cosmetic/*": "./src/schema/cosmetic/*.ts",
     "./migrate": "./src/migrate.ts"
   },
   "scripts": {
