@@ -947,7 +947,7 @@
       },
       {
         "title": "Retenção",
-        "body": "<ul><li><strong>Logs locais da extensão e do desktop</strong>: até você apagar, redefinir ou desinstalar.</li><li><strong>Cookie de idioma</strong>: 1 ano, renovado quando você muda de idioma.</li><li>As marcas locais ficam até a revogação ou exclusão local. Não há prazo automático de exclusão de agregados Umami implementado aqui; a configuração do servidor não foi verificada. Novos agregados não podem ser localizados pelo ID do dispositivo.</li><li><strong>JWT (se você fizer login)</strong>: cerca de 30 dias, a menos que você saia ou nós o revoguemos.</li></ul>"
+        "body": "<ul><li><strong>Logs locais da extensão e do desktop</strong>: até você apagar, redefinir ou desinstalar.</li><li><strong>Cookie de idioma</strong>: 1 ano, renovado quando você muda de idioma.</li><li>As marcas locais ficam até a revogação ou exclusão local. Não há prazo automático de exclusão de agregados Umami implementado aqui; a configuração do servidor não foi verificada. Novos agregados não podem ser localizados pelo ID do dispositivo.</li><li><strong>JWT (se você fizer login)</strong>: cerca de 30 dias, a menos que você saia ou nós o revoguemos.</li><li><strong>Resgates de cosméticos</strong>: os vinculados a uma conta Nowly até a exclusão da conta; os não vinculados, que não contêm dados pessoais, enquanto os recibos puderem ser verificados, sem prazo de exclusão automática.</li></ul>"
       },
       {
         "title": "Processadores e transferências",
@@ -983,7 +983,7 @@
     "badge": "Jurídico",
     "title": "Termos de Serviço",
     "description": "As regras para usar o Nowly, a extensão de navegador, o app de desktop e o site.",
-    "last-updated": "2026-10-24",
+    "last-updated": "2026-11-30",
     "sections": [
       {
         "title": "Aceitação",
@@ -1012,6 +1012,10 @@
       {
         "title": "Doações",
         "body": "O Nowly continua utilizável sem pagamento. O apoio voluntário via <a href=\"https://ko-fi.com/nowly\">Ko-fi</a> ou <a href=\"https://github.com/sponsors/nowly-presence\">GitHub Sponsors</a> é processado por essas plataformas sob seus próprios termos. Uma doação não compra recursos extras do produto, a menos que digamos claramente o contrário no momento. Reembolsos seguem as regras da plataforma e, quando aplicável, direitos obrigatórios do consumidor."
+      },
+      {
+        "title": "Cosméticos e eventos sazonais",
+        "body": "O Nowly pode oferecer cosméticos gratuitos (temas, companheiros, ambientes, efeitos, decorações), por exemplo pelo calendário do Advento ou por presentes exibidos ao abrir a extensão. Eles são oferecidos sem contrapartida, não têm valor monetário e não podem ser comprados, vendidos, trocados nem convertidos em dinheiro.<ul><li><strong>Licença</strong>: suas artes, modelos, sons e scripts não são cobertos pela licença MIT do código-fonte. Concedemos a você um direito pessoal, não exclusivo, intransferível e revogável de usar no Nowly os cosméticos que receber, sem direito de copiá-los, extraí-los ou redistribuí-los.</li><li><strong>Ofertas</strong>: cada oferta fica disponível nas datas que definirmos, que podem variar conforme o fuso horário. Podemos alterar, adiar, encerrar ou retirar uma oferta ou um cosmético, especialmente por motivos técnicos, de segurança ou legais, sem compensação.</li><li><strong>Coleção</strong>: sem conta, seus cosméticos ficam apenas no seu navegador e podem ser perdidos se você apagar os dados dele ou desinstalar a extensão. Com uma conta Nowly, sua coleção fica vinculada a ela e é excluída junto com ela.</li><li>É proibido obter cosméticos contornando as condições previstas (recibos falsificados, solicitações automatizadas, relógio do dispositivo alterado), o que pode levar à sua remoção.</li></ul>"
       },
       {
         "title": "Propriedade intelectual",

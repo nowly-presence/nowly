@@ -947,7 +947,7 @@
       },
       {
         "title": "Pengekalan",
-        "body": "<ul><li><strong>Log sambungan dan desktop setempat</strong>: sehingga anda memadam, menetapkan semula, atau menyahpasang.</li><li><strong>Kuki bahasa</strong>: 1 tahun, disegarkan semula apabila anda menukar bahasa.</li><li>Penanda setempat kekal sehingga persetujuan ditarik atau dipadam. Tiada tempoh pemadaman automatik Umami dilaksanakan di sini; tetapan pelayan belum disahkan. Agregat baharu tidak boleh dicari dengan ID peranti.</li><li><strong>JWT (jika anda log masuk)</strong>: kira-kira 30 hari melainkan anda log keluar atau kami membatalkannya.</li></ul>"
+        "body": "<ul><li><strong>Log sambungan dan desktop setempat</strong>: sehingga anda memadam, menetapkan semula, atau menyahpasang.</li><li><strong>Kuki bahasa</strong>: 1 tahun, disegarkan semula apabila anda menukar bahasa.</li><li>Penanda setempat kekal sehingga persetujuan ditarik atau dipadam. Tiada tempoh pemadaman automatik Umami dilaksanakan di sini; tetapan pelayan belum disahkan. Agregat baharu tidak boleh dicari dengan ID peranti.</li><li><strong>JWT (jika anda log masuk)</strong>: kira-kira 30 hari melainkan anda log keluar atau kami membatalkannya.</li><li><strong>Tuntutan kosmetik</strong>: tuntutan yang dipautkan kepada akaun Nowly sehingga akaun dipadam; tuntutan yang tidak dipautkan, yang tidak mengandungi data peribadi, selagi resit boleh disemak, tanpa tempoh pemadaman automatik.</li></ul>"
       },
       {
         "title": "Pemproses dan pemindahan",
@@ -983,7 +983,7 @@
     "badge": "Undang-undang",
     "title": "Terma Perkhidmatan",
     "description": "Peraturan untuk menggunakan Nowly, sambungan pelayar, aplikasi desktop, dan laman web.",
-    "last-updated": "2026-10-24",
+    "last-updated": "2026-11-30",
     "sections": [
       {
         "title": "Penerimaan",
@@ -1012,6 +1012,10 @@
       {
         "title": "Derma",
         "body": "Nowly kekal boleh digunakan tanpa bayaran. Sokongan sukarela melalui <a href=\"https://ko-fi.com/nowly\">Ko-fi</a> atau <a href=\"https://github.com/sponsors/nowly-presence\">GitHub Sponsors</a> diproses oleh platform tersebut di bawah terma mereka sendiri. Derma tidak membeli ciri produk tambahan melainkan kami menyatakan sebaliknya dengan jelas pada masa itu. Bayaran balik mengikut peraturan platform dan, apabila terpakai, hak pengguna wajib."
+      },
+      {
+        "title": "Kosmetik dan acara bermusim",
+        "body": "Nowly boleh menawarkan kosmetik percuma (tema, teman, suasana, kesan, hiasan), contohnya melalui kalendar Advent atau hadiah yang dipaparkan apabila sambungan dibuka. Kosmetik ditawarkan tanpa bayaran, tiada nilai kewangan dan tidak boleh dibeli, dijual, ditukar atau ditukarkan kepada wang.<ul><li><strong>Lesen</strong>: karya seni, model, bunyi dan skrip kosmetik tidak dilindungi oleh Lesen MIT kod sumber. Kami memberi anda hak peribadi, bukan eksklusif, tidak boleh dipindah milik dan boleh dibatalkan untuk menggunakan kosmetik yang anda terima dalam Nowly, tanpa hak untuk menyalin, mengekstrak atau mengedarkannya semula.</li><li><strong>Tawaran</strong>: setiap tawaran tersedia pada tarikh yang kami tetapkan, yang mungkin berbeza mengikut zon waktu. Kami boleh mengubah, menangguhkan, menamatkan atau menarik balik tawaran atau kosmetik, terutamanya atas sebab teknikal, keselamatan atau undang-undang, tanpa pampasan.</li><li><strong>Koleksi</strong>: tanpa akaun, kosmetik anda disimpan dalam pelayar sahaja dan mungkin hilang jika anda memadam datanya atau menyahpasang sambungan. Dengan akaun Nowly, koleksi anda dipautkan kepadanya dan dipadam bersamanya.</li><li>Mendapatkan kosmetik dengan memintas syarat yang ditetapkan (resit palsu, permintaan automatik, jam peranti diubah) adalah dilarang dan boleh menyebabkan kosmetik itu dibuang.</li></ul>"
       },
       {
         "title": "Harta intelek",

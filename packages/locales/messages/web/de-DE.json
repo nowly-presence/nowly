@@ -947,7 +947,7 @@
       },
       {
         "title": "Aufbewahrung",
-        "body": "<ul><li><strong>Lokale Erweiterungs- und Desktop-Logs</strong>: bis du sie löschst, zurücksetzt oder deinstallierst.</li><li><strong>Sprach-Cookie</strong>: 1 Jahr, aktualisiert bei Sprachwechsel.</li><li>Lokale Markierungen bleiben bis zum Widerruf oder lokalen Löschen. Für Umami-Aggregate ist hier keine automatische Löschfrist implementiert; die Serverkonfiguration ist ungeprüft. Neue Aggregate sind nicht über Gerätekennungen auffindbar.</li><li><strong>JWT (falls du dich anmeldest)</strong>: etwa 30 Tage, sofern du dich nicht abmeldest oder wir es widerrufen.</li></ul>"
+        "body": "<ul><li><strong>Lokale Erweiterungs- und Desktop-Logs</strong>: bis du sie löschst, zurücksetzt oder deinstallierst.</li><li><strong>Sprach-Cookie</strong>: 1 Jahr, aktualisiert bei Sprachwechsel.</li><li>Lokale Markierungen bleiben bis zum Widerruf oder lokalen Löschen. Für Umami-Aggregate ist hier keine automatische Löschfrist implementiert; die Serverkonfiguration ist ungeprüft. Neue Aggregate sind nicht über Gerätekennungen auffindbar.</li><li><strong>JWT (falls du dich anmeldest)</strong>: etwa 30 Tage, sofern du dich nicht abmeldest oder wir es widerrufen.</li><li><strong>Kosmetik-Einlösungen</strong>: mit einem Nowly-Konto verknüpfte Einlösungen bis zur Löschung des Kontos; nicht verknüpfte Einlösungen, die keine personenbezogenen Daten enthalten, solange Belege geprüft werden können, ohne automatische Löschfrist.</li></ul>"
       },
       {
         "title": "Auftragsverarbeiter und Übermittlungen",
@@ -983,7 +983,7 @@
     "badge": "Rechtliches",
     "title": "Nutzungsbedingungen",
     "description": "Die Regeln für die Nutzung von Nowly, der Browser-Erweiterung, Desktop-App und Website.",
-    "last-updated": "2026-10-24",
+    "last-updated": "2026-11-30",
     "sections": [
       {
         "title": "Zustimmung",
@@ -1012,6 +1012,10 @@
       {
         "title": "Spenden",
         "body": "Nowly bleibt kostenlos nutzbar. Freiwillige Unterstützung über <a href=\"https://ko-fi.com/nowly\">Ko-fi</a> oder <a href=\"https://github.com/sponsors/nowly-presence\">GitHub Sponsors</a> wird von diesen Plattformen nach deren eigenen Bedingungen verarbeitet. Eine Spende kauft keine zusätzlichen Produktfunktionen, sofern wir zum Zeitpunkt nichts anderes klar mitteilen. Rückerstattungen richten sich nach den Regeln der Plattform und, wo anwendbar, zwingenden Verbraucherrechten."
+      },
+      {
+        "title": "Kosmetik und saisonale Aktionen",
+        "body": "Nowly kann kostenlose Kosmetik anbieten (Designs, Begleiter, Stimmungen, Effekte, Dekorationen), zum Beispiel über den Adventskalender oder Geschenke, die beim Öffnen der Erweiterung erscheinen. Sie wird ohne Gegenleistung angeboten, hat keinen Geldwert und kann weder gekauft, verkauft, getauscht noch in Geld umgewandelt werden.<ul><li><strong>Lizenz</strong>: Grafiken, Modelle, Klänge und Skripte der Kosmetik fallen nicht unter die MIT-Lizenz des Quellcodes. Wir gewähren dir ein persönliches, nicht exklusives, nicht übertragbares und widerrufliches Recht, die erhaltene Kosmetik in Nowly zu nutzen, aber kein Recht, sie zu kopieren, zu extrahieren oder weiterzugeben.</li><li><strong>Angebote</strong>: Jedes Angebot gilt in dem von uns festgelegten Zeitraum, der je nach Zeitzone abweichen kann. Wir können ein Angebot oder eine Kosmetik ändern, verschieben, beenden oder zurückziehen, insbesondere aus technischen, sicherheitsbezogenen oder rechtlichen Gründen, ohne Entschädigung.</li><li><strong>Sammlung</strong>: Ohne Konto wird deine Kosmetik nur in deinem Browser gespeichert und kann verloren gehen, wenn du seine Daten löschst oder die Erweiterung deinstallierst. Mit einem Nowly-Konto ist deine Sammlung damit verknüpft und wird mit ihm gelöscht.</li><li>Kosmetik unter Umgehung der vorgesehenen Bedingungen zu erlangen (gefälschte Belege, automatisierte Anfragen, verstellte Geräteuhr), ist verboten und kann zu ihrer Entfernung führen.</li></ul>"
       },
       {
         "title": "Geistiges Eigentum",

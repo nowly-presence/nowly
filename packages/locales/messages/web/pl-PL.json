@@ -947,7 +947,7 @@
       },
       {
         "title": "Przechowywanie",
-        "body": "<ul><li><strong>Lokalne dzienniki rozszerzenia i desktopu</strong>: do momentu usunięcia, resetu lub odinstalowania.</li><li><strong>Plik cookie języka</strong>: 1 rok, odświeżany przy zmianie języka.</li><li>Lokalne znaczniki pozostają do wycofania zgody lub usunięcia. Nie wdrożono tu automatycznego terminu usuwania agregatów Umami; konfiguracji serwera nie zweryfikowano. Nowych agregatów nie można znaleźć po ID urządzenia.</li><li><strong>JWT (jeśli się zalogujesz)</strong>: około 30 dni, chyba że się wylogujesz lub my go unieważnimy.</li></ul>"
+        "body": "<ul><li><strong>Lokalne dzienniki rozszerzenia i desktopu</strong>: do momentu usunięcia, resetu lub odinstalowania.</li><li><strong>Plik cookie języka</strong>: 1 rok, odświeżany przy zmianie języka.</li><li>Lokalne znaczniki pozostają do wycofania zgody lub usunięcia. Nie wdrożono tu automatycznego terminu usuwania agregatów Umami; konfiguracji serwera nie zweryfikowano. Nowych agregatów nie można znaleźć po ID urządzenia.</li><li><strong>JWT (jeśli się zalogujesz)</strong>: około 30 dni, chyba że się wylogujesz lub my go unieważnimy.</li><li><strong>Odbiory kosmetyków</strong>: powiązane z kontem Nowly do usunięcia konta; niepowiązane, które nie zawierają danych osobowych, tak długo, jak można weryfikować potwierdzenia, bez automatycznego terminu usunięcia.</li></ul>"
       },
       {
         "title": "Podmioty przetwarzające i transfery",
@@ -983,7 +983,7 @@
     "badge": "Prawne",
     "title": "Warunki korzystania",
     "description": "Zasady korzystania z Nowly, rozszerzenia przeglądarki, aplikacji desktopowej i strony internetowej.",
-    "last-updated": "2026-10-24",
+    "last-updated": "2026-11-30",
     "sections": [
       {
         "title": "Akceptacja",
@@ -1012,6 +1012,10 @@
       {
         "title": "Darowizny",
         "body": "Nowly pozostaje użyteczne bez płatności. Dobrowolne wsparcie przez <a href=\"https://ko-fi.com/nowly\">Ko-fi</a> lub <a href=\"https://github.com/sponsors/nowly-presence\">GitHub Sponsors</a> jest przetwarzane przez te platformy na ich własnych warunkach. Darowizna nie kupuje dodatkowych funkcji produktu, chyba że wyraźnie powiemy inaczej w danym momencie. Zwroty podlegają zasadom platformy i, gdy ma to zastosowanie, obowiązkowym prawom konsumenckim."
+      },
+      {
+        "title": "Kosmetyki i wydarzenia sezonowe",
+        "body": "Nowly może oferować darmowe kosmetyki (motywy, towarzyszy, nastroje, efekty, dekoracje), na przykład w kalendarzu adwentowym lub jako prezenty wyświetlane przy otwarciu rozszerzenia. Są oferowane nieodpłatnie, nie mają wartości pieniężnej i nie można ich kupić, sprzedać, wymienić ani zamienić na pieniądze.<ul><li><strong>Licencja</strong>: ich grafiki, modele, dźwięki i skrypty nie są objęte licencją MIT kodu źródłowego. Udzielamy ci osobistego, niewyłącznego, nieprzenoszalnego i odwołalnego prawa do korzystania w Nowly z otrzymanych kosmetyków, bez prawa do ich kopiowania, wyodrębniania lub rozpowszechniania.</li><li><strong>Oferty</strong>: każda oferta jest dostępna w ustalonych przez nas terminach, które mogą się różnić w zależności od strefy czasowej. Możemy zmienić, przesunąć, zakończyć lub wycofać ofertę albo kosmetyk, w szczególności z przyczyn technicznych, bezpieczeństwa lub prawnych, bez rekompensaty.</li><li><strong>Kolekcja</strong>: bez konta twoje kosmetyki są przechowywane tylko w przeglądarce i mogą zostać utracone, jeśli usuniesz jej dane lub odinstalujesz rozszerzenie. Z kontem Nowly kolekcja jest z nim powiązana i usuwana razem z nim.</li><li>Zdobywanie kosmetyków z obejściem przewidzianych warunków (sfałszowane potwierdzenia, zautomatyzowane żądania, zmieniony zegar urządzenia) jest zabronione i może skutkować ich usunięciem.</li></ul>"
       },
       {
         "title": "Własność intelektualna",

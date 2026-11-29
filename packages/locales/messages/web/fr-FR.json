@@ -947,7 +947,7 @@
       },
       {
         "title": "Durées de conservation",
-        "body": "<ul><li><strong>Données locales</strong> (extension et journaux bureau) : jusqu’à suppression, réinitialisation ou désinstallation.</li><li><strong>Cookie de langue</strong> : 1 an, renouvelé si vous changez de langue.</li><li>Les repères locaux restent jusqu’au retrait ou à leur suppression locale. Aucune échéance de purge automatique des agrégats Umami n’est implémentée ici ; la rétention configurée sur le serveur n’est pas vérifiée. Les nouveaux agrégats ne peuvent pas être retrouvés par identifiant d’appareil.</li><li><strong>JWT</strong> (si vous vous connectez) : environ 30 jours, sauf déconnexion ou révocation.</li></ul>"
+        "body": "<ul><li><strong>Données locales</strong> (extension et journaux bureau) : jusqu’à suppression, réinitialisation ou désinstallation.</li><li><strong>Cookie de langue</strong> : 1 an, renouvelé si vous changez de langue.</li><li>Les repères locaux restent jusqu’au retrait ou à leur suppression locale. Aucune échéance de purge automatique des agrégats Umami n’est implémentée ici ; la rétention configurée sur le serveur n’est pas vérifiée. Les nouveaux agrégats ne peuvent pas être retrouvés par identifiant d’appareil.</li><li><strong>JWT</strong> (si vous vous connectez) : environ 30 jours, sauf déconnexion ou révocation.</li><li><strong>Réclamations de cosmétiques</strong> : celles liées à un compte Nowly jusqu’à la suppression du compte ; celles non liées, qui ne contiennent aucune donnée personnelle, tant que les reçus peuvent être vérifiés, sans délai de suppression automatique.</li></ul>"
       },
       {
         "title": "Sous-traitants et transferts",
@@ -983,7 +983,7 @@
     "badge": "Légal",
     "title": "Conditions d’utilisation",
     "description": "Les règles d'utilisation de Nowly, de l'extension navigateur, de l'application bureau et du site web.",
-    "last-updated": "2026-10-24",
+    "last-updated": "2026-11-30",
     "sections": [
       {
         "title": "Acceptation",
@@ -1012,6 +1012,10 @@
       {
         "title": "Dons",
         "body": "Nowly reste utilisable sans paiement. Le soutien volontaire via <a href=\"https://ko-fi.com/nowly\">Ko-fi</a> ou <a href=\"https://github.com/sponsors/nowly-presence\">GitHub Sponsors</a> est traité par ces plateformes selon leurs conditions. Un don n’achète pas de fonctionnalité supplémentaire, sauf indication claire au moment du don. Les remboursements suivent les règles de la plateforme et, le cas échéant, les droits impératifs des consommateurs."
+      },
+      {
+        "title": "Cosmétiques et événements saisonniers",
+        "body": "Nowly peut offrir des cosmétiques gratuits (thèmes, compagnons, ambiances, effets, décors), par exemple par le calendrier de l’Avent ou par des cadeaux affichés à l’ouverture de l’extension. Ils sont offerts sans contrepartie, n’ont aucune valeur monétaire et ne peuvent être ni achetés, ni vendus, ni échangés, ni convertis en argent.<ul><li><strong>Licence</strong> : leurs dessins, modèles, sons et scripts ne sont pas couverts par la licence MIT du code source. Nous vous accordons un droit personnel, non exclusif, non cessible et révocable d’utiliser dans Nowly les cosmétiques que vous recevez, sans droit de les copier, de les extraire ou de les redistribuer.</li><li><strong>Offres</strong> : chaque offre est disponible pendant les dates que nous fixons, qui peuvent varier selon le fuseau horaire. Nous pouvons modifier, reporter, arrêter ou retirer une offre ou un cosmétique, notamment pour des raisons techniques, de sécurité ou légales, sans compensation.</li><li><strong>Collection</strong> : sans compte, vos cosmétiques sont gardés uniquement dans votre navigateur et peuvent être perdus si vous effacez ses données ou désinstallez l’extension. Avec un compte Nowly, votre collection y est liée et est supprimée avec lui.</li><li>Il est interdit d’obtenir des cosmétiques en contournant les conditions prévues (reçus falsifiés, requêtes automatisées, horloge de l’appareil modifiée), ce qui peut entraîner leur retrait.</li></ul>"
       },
       {
         "title": "Propriété intellectuelle",

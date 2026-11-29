@@ -947,7 +947,7 @@
       },
       {
         "title": "Saklama",
-        "body": "<ul><li><strong>Yerel uzantı ve masaüstü günlükleri</strong>: sen silene, sıfırlayana veya kaldırana kadar.</li><li><strong>Dil çerezi</strong>: 1 yıl, dil değiştirdiğinde yenilenir.</li><li>Yerel işaretler onay geri çekilene veya silinene kadar kalır. Burada Umami toplu verileri için otomatik silme süresi uygulanmamıştır; sunucu ayarı doğrulanmamıştır. Yeni toplu veriler cihaz kimliğiyle bulunamaz.</li><li><strong>JWT (giriş yaparsan)</strong>: çıkış yapmadığın veya biz iptal etmediğimiz sürece yaklaşık 30 gün.</li></ul>"
+        "body": "<ul><li><strong>Yerel uzantı ve masaüstü günlükleri</strong>: sen silene, sıfırlayana veya kaldırana kadar.</li><li><strong>Dil çerezi</strong>: 1 yıl, dil değiştirdiğinde yenilenir.</li><li>Yerel işaretler onay geri çekilene veya silinene kadar kalır. Burada Umami toplu verileri için otomatik silme süresi uygulanmamıştır; sunucu ayarı doğrulanmamıştır. Yeni toplu veriler cihaz kimliğiyle bulunamaz.</li><li><strong>JWT (giriş yaparsan)</strong>: çıkış yapmadığın veya biz iptal etmediğimiz sürece yaklaşık 30 gün.</li><li><strong>Kozmetik talepleri</strong>: bir Nowly hesabına bağlı talepler hesap silinene kadar; kişisel veri içermeyen bağlı olmayan talepler, makbuzlar doğrulanabildiği sürece, otomatik silme süresi olmadan.</li></ul>"
       },
       {
         "title": "İşleyiciler ve aktarımlar",
@@ -983,7 +983,7 @@
     "badge": "Yasal",
     "title": "Hizmet Şartları",
     "description": "Nowly'yi, tarayıcı uzantısını, masaüstü uygulamasını ve web sitesini kullanma kuralları.",
-    "last-updated": "2026-10-24",
+    "last-updated": "2026-11-30",
     "sections": [
       {
         "title": "Kabul",
@@ -1012,6 +1012,10 @@
       {
         "title": "Bağışlar",
         "body": "Nowly ödeme yapmadan kullanılabilir olmaya devam eder. <a href=\"https://ko-fi.com/nowly\">Ko-fi</a> veya <a href=\"https://github.com/sponsors/nowly-presence\">GitHub Sponsors</a> aracılığıyla yapılan gönüllü destek, bu platformlar tarafından kendi şartlarına göre işlenir. O anda açıkça aksini belirtmediğimiz sürece bir bağış ek ürün özellikleri satın almaz. İadeler platformun kurallarına ve uygulanabildiği durumlarda zorunlu tüketici haklarına tabidir."
+      },
+      {
+        "title": "Kozmetikler ve sezonluk etkinlikler",
+        "body": "Nowly, örneğin Advent takvimi veya uzantı açıldığında gösterilen hediyeler aracılığıyla ücretsiz kozmetikler (temalar, yol arkadaşları, ortamlar, efektler, süslemeler) sunabilir. Bunlar karşılıksız sunulur, parasal değeri yoktur ve satın alınamaz, satılamaz, takas edilemez veya paraya çevrilemez.<ul><li><strong>Lisans</strong>: kozmetiklerin çizimleri, modelleri, sesleri ve betikleri kaynak kodun MIT Lisansı kapsamında değildir. Aldığın kozmetikleri Nowly içinde kullanman için sana kişisel, münhasır olmayan, devredilemez ve geri alınabilir bir hak tanırız; bunları kopyalama, çıkarma veya yeniden dağıtma hakkı tanımayız.</li><li><strong>Teklifler</strong>: her teklif, belirlediğimiz tarihlerde kullanılabilir ve bu tarihler saat dilimine göre değişebilir. Bir teklifi veya kozmetiği, özellikle teknik, güvenlik veya hukuki nedenlerle, tazminat ödemeden değiştirebilir, erteleyebilir, sonlandırabilir veya geri çekebiliriz.</li><li><strong>Koleksiyon</strong>: hesap olmadan kozmetiklerin yalnızca tarayıcında saklanır ve verilerini silersen veya uzantıyı kaldırırsan kaybolabilir. Nowly hesabıyla koleksiyonun hesabına bağlanır ve hesapla birlikte silinir.</li><li>Kozmetikleri öngörülen koşulları atlatarak elde etmek (sahte makbuzlar, otomatik istekler, değiştirilmiş cihaz saati) yasaktır ve kaldırılmalarına yol açabilir.</li></ul>"
       },
       {
         "title": "Fikri mülkiyet",

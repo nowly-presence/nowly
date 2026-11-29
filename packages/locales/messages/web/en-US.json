@@ -947,7 +947,7 @@
       },
       {
         "title": "Retention",
-        "body": "<ul><li><strong>Local extension and desktop logs</strong>: until you delete them, reset, or uninstall.</li><li><strong>Language cookie</strong>: 1 year, refreshed when you change language.</li><li>Local return markers remain until withdrawal or local deletion. Aggregate Umami statistics have no automatic deletion deadline implemented here; configured server retention is not verified. New aggregates cannot be located by device ID.</li><li><strong>JWT (if you log in)</strong>: about 30 days unless you log out or we revoke it.</li></ul>"
+        "body": "<ul><li><strong>Local extension and desktop logs</strong>: until you delete them, reset, or uninstall.</li><li><strong>Language cookie</strong>: 1 year, refreshed when you change language.</li><li>Local return markers remain until withdrawal or local deletion. Aggregate Umami statistics have no automatic deletion deadline implemented here; configured server retention is not verified. New aggregates cannot be located by device ID.</li><li><strong>JWT (if you log in)</strong>: about 30 days unless you log out or we revoke it.</li><li><strong>Cosmetic claims</strong>: claims linked to a Nowly account until the account is deleted; unlinked claims, which contain no personal data, for as long as receipts can be checked, with no automatic deletion deadline.</li></ul>"
       },
       {
         "title": "Processors and transfers",
@@ -983,7 +983,7 @@
     "badge": "Legal",
     "title": "Terms of Service",
     "description": "The rules for using Nowly, the browser extension, desktop app, and the website.",
-    "last-updated": "2026-10-24",
+    "last-updated": "2026-11-30",
     "sections": [
       {
         "title": "Acceptance",
@@ -1012,6 +1012,10 @@
       {
         "title": "Donations",
         "body": "Nowly remains usable without payment. Voluntary support via <a href=\"https://ko-fi.com/nowly\">Ko-fi</a> or <a href=\"https://github.com/sponsors/nowly-presence\">GitHub Sponsors</a> is processed by those platforms under their own terms. A donation does not buy extra product features unless we clearly say otherwise at the time. Refunds follow the platform’s rules and, where they apply, mandatory consumer rights."
+      },
+      {
+        "title": "Cosmetics and seasonal events",
+        "body": "Nowly may offer free cosmetics (themes, companions, ambiences, effects, decorations), for example through the advent calendar or gifts shown when the extension opens. They are offered at no cost, have no monetary value and cannot be bought, sold, exchanged or converted into money.<ul><li><strong>Licence</strong>: their artwork, models, sounds and scripts are not covered by the MIT License of the source code. We grant you a personal, non-exclusive, non-transferable and revocable right to use the cosmetics you receive within Nowly, and no right to copy, extract or redistribute them.</li><li><strong>Offers</strong>: each offer is available during the dates we choose, which may differ by time zone. We may change, postpone, end or withdraw an offer or a cosmetic, notably for technical, security or legal reasons, without compensation.</li><li><strong>Collection</strong>: without an account, your cosmetics are kept only in your browser and may be lost if you clear its data or uninstall the extension. With a Nowly account, your collection is linked to it and is deleted with it.</li><li>Trying to obtain cosmetics by bypassing the intended conditions (forged receipts, automated requests, changed device clock) is prohibited and may lead to their removal.</li></ul>"
       },
       {
         "title": "Intellectual property",
