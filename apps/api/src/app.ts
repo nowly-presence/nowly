@@ -6,6 +6,7 @@ import { createAnnouncementsRoutes } from "@/features/announcements/announcement
 import { assetsRoutes } from "@/features/assets/assets.routes";
 import { getAuth } from "@/features/auth/better-auth";
 import { contactRoutes } from "@/features/contact/contact.routes";
+import { cosmeticsAdminRoutes, cosmeticsRoutes } from "@/features/cosmetics/cosmetics.routes";
 import { customAssetsCronRoutes, customAssetsRoutes } from "@/features/custom-assets/custom-assets.routes";
 import { deviceRoutes } from "@/features/device/device.routes";
 import { imageProxyRoutes } from "@/features/image-proxy/image-proxy.routes";
@@ -75,6 +76,8 @@ export const createApp = ({ logRequests = false }: AppOptions = {}) => {
   app.route("/presences", assetsRoutes);
   app.route("/presences", presenceRoutes);
   app.route("/security", securityRoutes);
+  app.route("/cosmetics", cosmeticsRoutes);
+  app.route("/admin/cosmetics", cosmeticsAdminRoutes);
   app.route("/admin", adminRoutes);
   app.route("/", presenceSubmissionRoutes);
   app.route("/", presenceReportRoutes);

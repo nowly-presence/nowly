@@ -30,11 +30,16 @@ export type AuditAction =
   | "report.note"
   | "report.status"
   | "report.assign"
-  | "report.delete";
+  | "report.delete"
+  | "cosmetic.create"
+  | "cosmetic.update"
+  | "cosmetic.retire"
+  | "cosmetic-offer.update"
+  | "cosmetic-offer.delete";
 
 export type AuditEntry = {
   action: AuditAction;
-  targetType: "announcement" | "user" | "submission" | "presence" | "report";
+  targetType: "announcement" | "user" | "submission" | "presence" | "report" | "cosmetic" | "cosmetic-offer";
   targetId: string | null;
   details?: Record<string, unknown>;
 };
