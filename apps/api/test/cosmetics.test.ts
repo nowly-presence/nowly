@@ -26,7 +26,6 @@ const ADMIN = "admin-1";
 const ALICE = "alice";
 const BOB = "bob";
 const { privateKey, publicKey } = generateKeyPairSync("ec", { namedCurve: "prime256v1" });
-const IMAGE = "data:image/png;base64,iVBORw0KGgo=";
 
 let database: TestDatabase;
 let storage: string;
