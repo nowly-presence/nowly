@@ -9,6 +9,11 @@ packages/sdk/
 packages/cli/
 packages/presences/
 packages/internal-cli/
+packages/cosmetics/
+
+# Local design notes and plans
+docs/superpowers/
+.superpowers/
 
 # Native host (Go binaries)
 apps/native/dist/
