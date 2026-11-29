@@ -29,10 +29,23 @@
     "watching": "Menonton {name}",
     "competing": "Bertanding dalam {name}"
   },
-  "custom-activity-section": {
-    "announcement": "Baharu: cipta aktiviti anda sendiri di Discord",
-    "eyebrow": "Aktiviti tersuai",
+  "creator-section": {
+    "announcement": "Baharu: cipta kehadiran tanpa kod",
+    "eyebrow": "Pencipta kehadiran (beta)",
     "title": "Tiada dalam pustaka? Cipta sendiri.",
+    "description": "Pilih halaman laman web dan paparan di Discord, tanpa menulis kod."
+  },
+  "account-section": {
+    "eyebrow": "Akaun Nowly",
+    "title": "Akaun, jika anda mahu.",
+    "description": "Tetapan anda pada setiap pelayar, serta profil awam jika anda menghidupkannya.",
+    "cta": "Buka akaun saya",
+    "toggle": "Jadikan halaman saya awam",
+    "bio": "Siri pada waktu malam, muzik sepanjang hari."
+  },
+  "custom-activity-section": {
+    "eyebrow": "Aktiviti tersuai",
+    "title": "Status anda, dengan kata-kata anda.",
     "description": "Projek peribadi, permainan bersama rakan atau senarai lagu anda. Paparkannya pada profil Discord anda."
   },
   "metadata": {

@@ -29,10 +29,23 @@
     "watching": "{name} 시청 중",
     "competing": "{name} 경쟁 중"
   },
-  "custom-activity-section": {
-    "announcement": "새 기능: Discord에서 나만의 활동 만들기",
-    "eyebrow": "사용자 지정 활동",
+  "creator-section": {
+    "announcement": "새 기능: 코딩 없이 프레즌스 만들기",
+    "eyebrow": "프레즌스 크리에이터 (베타)",
     "title": "라이브러리에 없나요? 직접 만들어 보세요.",
+    "description": "코드 없이 사이트의 페이지와 Discord에 표시할 내용을 선택하세요."
+  },
+  "account-section": {
+    "eyebrow": "Nowly 계정",
+    "title": "원할 때만 만드는 계정.",
+    "description": "모든 브라우저에서 같은 설정을. 공개 프로필은 직접 켤 때만.",
+    "cta": "내 계정 열기",
+    "toggle": "내 페이지를 공개하기",
+    "bio": "저녁에는 드라마, 하루 종일 음악."
+  },
+  "custom-activity-section": {
+    "eyebrow": "사용자 지정 활동",
+    "title": "나의 상태를 나의 말로.",
     "description": "개인 프로젝트, 친구들과의 게임, 즐겨 듣는 음악. 지금 하는 일을 Discord 프로필에 담아 보세요."
   },
   "metadata": {

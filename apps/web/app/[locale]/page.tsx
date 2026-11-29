@@ -1,4 +1,6 @@
+import { AccountSection } from "@/features/home/components/account-section";
 import { CommunitySection } from "@/features/home/components/community-section";
+import { CreatorSection } from "@/features/home/components/creator-section";
 import { CtaSection } from "@/features/home/components/cta-section";
 import { CustomActivitySection } from "@/features/home/components/custom-activity-section";
 import { FaqSection } from "@/features/home/components/faq-section";
@@ -35,6 +37,8 @@ const HomePage = async () => {
       <PlatformsSection />
       <FeaturesSection />
       <StepsSection />
+      <CreatorSection />
+      <AccountSection />
       <CustomActivitySection />
       <FaqSection />
       <OpenSourceSection />

@@ -29,10 +29,23 @@
     "watching": "Schaut {name}",
     "competing": "Tritt in {name} an"
   },
-  "custom-activity-section": {
-    "announcement": "Neu: Erstelle deine eigenen Aktivitäten auf Discord",
-    "eyebrow": "Eigene Aktivitäten",
+  "creator-section": {
+    "announcement": "Neu: Erstelle Präsenzen ohne Code",
+    "eyebrow": "Präsenz-Ersteller (Beta)",
     "title": "Nicht in der Bibliothek? Selbst gestalten.",
+    "description": "Wähle die Seiten einer Website und was Discord zeigt, ganz ohne Code."
+  },
+  "account-section": {
+    "eyebrow": "Nowly-Konto",
+    "title": "Ein Konto, wenn du willst.",
+    "description": "Deine Einstellungen in jedem Browser und ein öffentliches Profil, wenn du es aktivierst.",
+    "cta": "Mein Konto öffnen",
+    "toggle": "Meine Seite öffentlich machen",
+    "bio": "Abends Serien, den ganzen Tag Musik."
+  },
+  "custom-activity-section": {
+    "eyebrow": "Eigene Aktivitäten",
+    "title": "Dein Status, in deinen Worten.",
     "description": "Ein eigenes Projekt, ein Spiel mit Freunden oder deine Playlist. Zeige auf Discord, was dich beschäftigt."
   },
   "metadata": {

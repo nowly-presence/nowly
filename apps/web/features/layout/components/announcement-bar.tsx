@@ -6,13 +6,13 @@ import { useTranslations } from "next-intl";
 
 export const AnnouncementBar = () => {
   const pathname = usePathname();
-  const t = useTranslations("custom-activity-section");
+  const t = useTranslations("creator-section");
 
   if (pathname !== "/") return null;
 
   return (
     <a
-      href="#custom-activity"
+      href="#presence-creator"
       className="group flex min-h-9 items-center justify-center gap-2 bg-primary px-5 py-2 text-center text-xs font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-primary-foreground sm:text-sm"
     >
       {t("announcement")}

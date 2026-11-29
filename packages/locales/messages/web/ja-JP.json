@@ -29,10 +29,23 @@
     "watching": "{name}を視聴中",
     "competing": "{name}に参戦中"
   },
-  "custom-activity-section": {
-    "announcement": "新機能：Discordで自分だけのアクティビティを作成",
-    "eyebrow": "カスタムアクティビティ",
+  "creator-section": {
+    "announcement": "新機能：コードなしでプレゼンスを作成",
+    "eyebrow": "プレゼンスクリエイター（ベータ版）",
     "title": "ライブラリにないなら、自分で作ろう。",
+    "description": "サイトのページとDiscordに表示する内容を、コードなしで選べます。"
+  },
+  "account-section": {
+    "eyebrow": "Nowlyアカウント",
+    "title": "アカウントは、使いたい人だけ。",
+    "description": "どのブラウザーでも同じ設定を。公開プロフィールはオンにした場合だけ。",
+    "cta": "アカウントを開く",
+    "toggle": "ページを公開する",
+    "bio": "夜はドラマ、一日中音楽。"
+  },
+  "custom-activity-section": {
+    "eyebrow": "カスタムアクティビティ",
+    "title": "あなたの言葉で、あなたのステータスを。",
     "description": "個人のプロジェクト、友達とのゲーム、お気に入りの音楽。今していることをDiscordのプロフィールに。"
   },
   "metadata": {

@@ -29,10 +29,23 @@
     "watching": "{name} izliyor",
     "competing": "{name} yarışmasında"
   },
-  "custom-activity-section": {
-    "announcement": "Yeni: Discord’da kendi etkinliklerini oluştur",
-    "eyebrow": "Özel etkinlikler",
+  "creator-section": {
+    "announcement": "Yeni: Kod yazmadan varlık oluştur",
+    "eyebrow": "Varlık oluşturucu (beta)",
     "title": "Kütüphanede yok mu? Kendin oluştur.",
+    "description": "Kod yazmadan bir sitenin sayfalarını ve Discord’un ne göstereceğini seç."
+  },
+  "account-section": {
+    "eyebrow": "Nowly hesabı",
+    "title": "İstersen bir hesap.",
+    "description": "Ayarların her tarayıcında, istersen açabileceğin herkese açık bir profil de.",
+    "cta": "Hesabımı aç",
+    "toggle": "Sayfamı herkese açık yap",
+    "bio": "Akşamları dizi, gün boyu müzik."
+  },
+  "custom-activity-section": {
+    "eyebrow": "Özel etkinlikler",
+    "title": "Durumun, kendi sözlerinle.",
     "description": "Kişisel bir proje, arkadaşlarla oyun veya çalma listen. Yaptıklarını Discord profilinde göster."
   },
   "metadata": {

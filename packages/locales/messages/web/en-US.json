@@ -29,10 +29,23 @@
     "watching": "Watching {name}",
     "competing": "Competing in {name}"
   },
-  "custom-activity-section": {
-    "announcement": "New: create your own activities on Discord",
-    "eyebrow": "Custom activities",
+  "creator-section": {
+    "announcement": "New: create presences without code",
+    "eyebrow": "Presence creator (beta)",
     "title": "Not in the library? Make it yours.",
+    "description": "Pick a website’s pages and what Discord shows, without writing code."
+  },
+  "account-section": {
+    "eyebrow": "Nowly account",
+    "title": "An account, if you want one.",
+    "description": "Your settings on every browser, and a public profile if you turn it on.",
+    "cta": "Open my account",
+    "toggle": "Make my page public",
+    "bio": "Shows in the evening, music all day."
+  },
+  "custom-activity-section": {
+    "eyebrow": "Custom activities",
+    "title": "Your status, in your own words.",
     "description": "A side project, a game with friends, your current playlist. Give what you love a place on your Discord profile."
   },
   "metadata": {

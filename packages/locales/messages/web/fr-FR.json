@@ -29,10 +29,23 @@
     "watching": "Regarde {name}",
     "competing": "Participe à {name}"
   },
-  "custom-activity-section": {
-    "announcement": "Nouveau : créez vos propres activités sur Discord",
-    "eyebrow": "Activités personnalisées",
+  "creator-section": {
+    "announcement": "Nouveau : créez vos présences sans coder",
+    "eyebrow": "Créateur de présence (bêta)",
     "title": "Pas dans la bibliothèque ? À vous de créer.",
+    "description": "Choisissez les pages d’un site et ce que Discord affiche, sans écrire de code."
+  },
+  "account-section": {
+    "eyebrow": "Compte Nowly",
+    "title": "Un compte, si vous le voulez.",
+    "description": "Vos réglages sur tous vos navigateurs, et un profil public si vous l’activez.",
+    "cta": "Ouvrir mon compte",
+    "toggle": "Rendre ma page publique",
+    "bio": "Séries le soir, musique toute la journée."
+  },
+  "custom-activity-section": {
+    "eyebrow": "Activités personnalisées",
+    "title": "Votre statut, avec vos mots.",
     "description": "Un projet perso, une partie entre amis, votre playlist du moment. Faites une place à ce qui vous occupe sur votre profil Discord."
   },
   "metadata": {
