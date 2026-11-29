@@ -123,6 +123,7 @@ export const LiveCard =
     return (
       <div className={cn("relative", className)}>
         <article
+          data-activity-type={presence.type ?? 0}
           className={cn(
             "relative z-10 flex flex-col gap-3 overflow-hidden rounded-lg border border-tertiary-edge bg-tertiary text-on-tertiary",
             compact ? "p-3" : "p-4"
@@ -147,7 +148,16 @@ export const LiveCard =
           </div>
 
           <div className="flex items-center gap-3">
-            <button type="button" onClick={onOpen} disabled={!onOpen} tabIndex={-1} aria-hidden className="shrink-0 rounded-md enabled:hover:opacity-90">
+            <button
+              type="button"
+              onClick={onOpen}
+              disabled={!onOpen}
+              tabIndex={-1}
+              aria-hidden
+              data-activity-artwork
+              data-cosmetic="artwork"
+              className="shrink-0 rounded-md enabled:hover:opacity-90"
+            >
               {artwork ?? (
                 <ActivityImage
                   src={imageSrc(presence.largeImage, slug, fallbackImage)}

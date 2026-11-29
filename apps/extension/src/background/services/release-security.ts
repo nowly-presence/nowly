@@ -91,7 +91,9 @@ const ensurePublicKey = async (refresh = false): Promise<string> => {
   return remote ?? FALLBACK_PRESENCE_SIGNING_PUBLIC_KEY;
 };
 
-const verifyWithKey = async (keyB64: string, release: PresenceRelease): Promise<boolean> => {
+const verifyWithKey = async (keyB64: string, release: {
+  signature: string;
+}, payload: string = signedPayload(release as PresenceRelease)): Promise<boolean> => {
   try {
     const key = await crypto.subtle.importKey(
       "spki",
@@ -111,32 +113,38 @@ const verifyWithKey = async (keyB64: string, release: PresenceRelease): Promise<
       },
       key,
       base64UrlToArrayBuffer(release.signature),
-      new TextEncoder().encode(signedPayload(release))
+      new TextEncoder().encode(payload)
     );
   } catch {
     return false;
   }
 };
 
-const verifySignature = async (release: PresenceRelease): Promise<boolean> => {
-  if (!TRUSTS_REMOTE_KEY) return verifyWithKey(FALLBACK_PRESENCE_SIGNING_PUBLIC_KEY, release);
+const verifySignature = async (release: {
+  signature: string;
+}, payload?: string): Promise<boolean> => {
+  if (!TRUSTS_REMOTE_KEY) return verifyWithKey(FALLBACK_PRESENCE_SIGNING_PUBLIC_KEY, release, payload);
 
   const primaryKey = await ensurePublicKey();
 
-  if (await verifyWithKey(primaryKey, release)) return true;
+  if (await verifyWithKey(primaryKey, release, payload)) return true;
 
   if (primaryKey !== FALLBACK_PRESENCE_SIGNING_PUBLIC_KEY) {
-    return verifyWithKey(FALLBACK_PRESENCE_SIGNING_PUBLIC_KEY, release);
+    return verifyWithKey(FALLBACK_PRESENCE_SIGNING_PUBLIC_KEY, release, payload);
   }
 
   const refreshedKey = await ensurePublicKey(true);
 
   if (refreshedKey !== primaryKey) {
-    return verifyWithKey(refreshedKey, release);
+    return verifyWithKey(refreshedKey, release, payload);
   }
 
   return false;
 };
+
+export const verifySignedPayload = (payload: string, signature: string): Promise<boolean> => verifySignature({ signature }, payload);
+
+export { sha256Base64Url };
 
 export const verifyPresenceRelease = async (release: PresenceRelease, expectedSlug?: string): Promise<{
   ok: boolean;

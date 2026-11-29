@@ -14,7 +14,7 @@ export const Wordmark = ({ theme, className }: {
 
   if (failed) {
     return (
-      <span className={cn("inline-flex items-center gap-1.5 text-[19px] leading-none font-medium tracking-[-0.4px] text-ink", className)}>
+      <span data-cosmetic="logo" className={cn("inline-flex items-center gap-1.5 text-[19px] leading-none font-medium tracking-[-0.4px] text-ink", className)}>
         <span className="size-2 rounded-full bg-primary" aria-hidden />
         nowly
       </span>
@@ -23,6 +23,7 @@ export const Wordmark = ({ theme, className }: {
 
   return (
     <img
+      data-cosmetic="logo"
       src={brandLockup(variant)}
       alt="Nowly"
       className={cn("h-10 w-auto min-w-0 select-none", className)}

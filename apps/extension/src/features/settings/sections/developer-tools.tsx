@@ -2,16 +2,14 @@ import { useRef, useState } from "react";
 import { RiUploadCloud2Line } from "@remixicon/react";
 import { useExtensionState } from "@/hooks/extension-state-provider";
 import { useFeatureReveals } from "@/hooks/feature-reveal-provider";
-import { useI18n, type MessageKey } from "@/hooks/i18n-provider";
+import { useI18n } from "@/hooks/i18n-provider";
 import { useNav } from "@/hooks/navigation-provider";
 import { useSeason } from "@/hooks/season-provider";
 import { sendMessage } from "@/lib/messages";
 import { IS_CANARY } from "@/shared/brand";
 import { API_BASE_URL } from "@/shared/constants";
-import { replayHalloweenPrank } from "@/shared/halloween-prank";
 import { saveReviewPrompt } from "@/shared/review-prompt";
-import { replaySeasonMoment } from "@/shared/season-moments";
-import { ENABLED_SEASONS, isSeasonOverride, saveSeasonOverride, type Season } from "@/shared/seasonal-themes";
+import { isSeasonOverride, saveSeasonOverride } from "@/shared/seasonal-themes";
 import { bytesToBase64 } from "@/shared/zip-bytes";
 import { Button } from "@/ui/button";
 import { FieldRow } from "@/ui/field-row";
@@ -22,15 +20,6 @@ import { useToast } from "@/ui/toast";
 
 const HTTP_URL = /^https?:\/\/.+/;
 const SEASON_AUTO = "auto";
-
-const SEASON_LABELS: Record<Season, MessageKey> = {
-  spring: "settings.seasonSpring",
-  summer: "settings.seasonSummer",
-  autumn: "settings.seasonAutumn",
-  winter: "settings.seasonWinter",
-  halloween: "settings.seasonHalloween",
-  "new-year": "settings.seasonNewYear"
-};
 
 export const DeveloperTools = () => {
   const { state, refresh, updateSettings } = useExtensionState();
@@ -145,10 +134,10 @@ export const DeveloperTools = () => {
                   value: SEASON_AUTO,
                   label: t("settings.seasonAuto")
                 },
-                ...ENABLED_SEASONS.map((season) => ({
-                  value: season,
-                  label: t(SEASON_LABELS[season])
-                })),
+                {
+                  value: "winter",
+                  label: t("settings.seasonWinter")
+                },
                 {
                   value: "none",
                   label: t("settings.seasonNone")
@@ -156,23 +145,6 @@ export const DeveloperTools = () => {
               ]}
             />
           </FieldRow>
-          <Row
-            title={t("settings.replayPrank")}
-            trailing={
-              <Button size="sm" variant="secondary" onClick={() => void replayHalloweenPrank()}>
-                {t("action.replay")}
-              </Button>
-            }
-          />
-          <Row
-            title={t("settings.replayMoment")}
-            description={t("settings.replayMomentHint")}
-            trailing={
-              <Button size="sm" variant="secondary" onClick={() => void replaySeasonMoment()}>
-                {t("action.replay")}
-              </Button>
-            }
-          />
           <Row
             title={t("settings.replayReveals")}
             description={t("settings.replayRevealsHint")}

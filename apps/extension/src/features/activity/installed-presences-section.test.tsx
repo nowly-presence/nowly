@@ -52,9 +52,6 @@ vi.mock("./presence-grid-card", () => ({
 vi.mock("./presence-list-row", () => ({
   PresenceListRow: () => <div>List row</div>
 }));
-vi.mock("@/components/shared/seasonal-decor", () => ({
-  SeasonalDecor: () => null
-}));
 
 const metadata: StoredPresence["metadata"] = {
   slug: "fixture",

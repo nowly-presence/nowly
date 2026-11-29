@@ -1,5 +1,6 @@
 @import "tailwindcss" source(none);
 @import "../../ui/tokens.css";
+@import "../../ui/cosmetics.css";
 @source "../../";
 
 @layer base {

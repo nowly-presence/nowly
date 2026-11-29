@@ -41,6 +41,8 @@ export type Route = {
   name: "admin-announcement";
 } | {
   name: "library-categories";
+} | {
+  name: "locker";
 };
 
 type NavValue = {

@@ -58,11 +58,28 @@ export const installMockChrome = async (): Promise<void> => {
         ]
       : [];
 
+  const cosmeticPackages = Object.fromEntries(
+    await Promise.all(
+      previewParams.packages.map(async (id) => [
+        id,
+        await (await fetch(`/__fixtures/cosmetics/${id}.json`)).json()
+      ])
+    )
+  );
+
   await local.set({
+    cosmeticPackages,
+    equippedPackages: previewParams.packages,
     presences,
     currentActivity,
     customActivities,
-    featureReveals: previewParams.reveal ? {} : { "custom-activity": now, "account-sync": now },
+    featureReveals: previewParams.reveal
+      ? {}
+      : {
+          "custom-activity": now,
+          "account-sync": now,
+          ...(previewParams.advent || previewParams.capture ? { creator: now, announcements: now, "text-size": now } : {})
+        },
     settings: {
       presenceDisplayMode: "category",
       suggestPresences: true,
@@ -95,8 +112,6 @@ export const installMockChrome = async (): Promise<void> => {
     reviewPrompt: { firstSeenAt: previewParams.review ? 0 : now },
     supportPrompt: { usageDays: previewParams.support ? SUPPORT_PROMPT_MIN_USAGE_DAYS : 0 },
     ...(previewParams.season ? { seasonOverride: previewParams.season } : {}),
-    ...(previewParams.prank ? { halloweenPrank: { replay: true } } : {}),
-    ...(previewParams.moment ? { seasonMoments: { replay: true } } : {}),
     ...(previewParams.customActivityId
       ? {
           sidepanelPendingNav: {

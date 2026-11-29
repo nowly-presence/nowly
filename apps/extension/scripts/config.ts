@@ -6,6 +6,7 @@ export type Channel = "stable" | "canary";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 export const ROOT = join(__dirname, "..");
+export const COSMETICS_DIR = process.env.NOWLY_COSMETICS_DIR ?? join(ROOT, "..", "..", "packages", "cosmetics");
 
 export const alias = {
   "@": resolve(ROOT, "src"),

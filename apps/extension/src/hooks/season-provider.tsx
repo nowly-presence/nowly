@@ -1,9 +1,9 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { useExtensionState } from "@/hooks/extension-state-provider";
-import { isSeasonOverride, loadSeasonOverride, msUntilNextDay, resolveSeason, SEASON_OVERRIDE_KEY, SEASON_PERIODS, type Season, type SeasonOverride } from "@/shared/seasonal-themes";
+import { isSeasonOverride, loadSeasonOverride, msUntilNextDay, resolveSeason, SEASON_OVERRIDE_KEY, type SeasonOverride, type ThemedSeason } from "@/shared/seasonal-themes";
 
 type SeasonValue = {
-  season: Season | null;
+  season: ThemedSeason | null;
   seasonal: boolean;
   today: Date;
   override: SeasonOverride | null;
@@ -74,9 +74,7 @@ export const SeasonProvider = ({ children }: {
   });
 
   useEffect(() => {
-    const root = document.documentElement;
-
-    for (const period of SEASON_PERIODS) root.classList.toggle(`season-${period.season}`, period.season === season);
+    document.documentElement.classList.toggle("season-winter", season === "winter");
   }, [season]);
 
   const value = useMemo(() => ({ season, seasonal, today, override }), [season, seasonal, today, override]);

@@ -17,6 +17,7 @@ import { applyPublication, publicationStatus } from "@/background/services/activ
 import { getOwnedPublication, publishActivity } from "@/background/services/activity-publication-publisher";
 import { createAnnouncement, deletePresence, fetchHiddenPresences, fetchReviewQueue, fetchSubmissionDetail, getStaffAccess, loadCreatorPresenceDraft, probeCreatorPresence, publishSubmission, retryPullRequest, sendReview, setPresenceHidden } from "@/background/services/admin-api";
 import { getCustomActivityDeletionPlan } from "@/background/services/custom-activity-deletion-plan";
+import { claimCosmetic, fetchOfferStates, refreshCurrentOffers, syncCosmeticLocker } from "@/background/services/cosmetics";
 
 import { getAccountSnapshot } from "@/background/services/account-sync";
 import { getCurrentActivity, getDebug, getPresenceSettings } from "@/background/storage/presences.store";
@@ -44,6 +45,10 @@ export const buildHandlerRegistry = (): HandlerRegistry => ({
   ADMIN_CREATE_ANNOUNCEMENT: ({ announcement }) => createAnnouncement(announcement),
   ADMIN_PROBE_CREATOR_PRESENCE: ({ slug }) => probeCreatorPresence(slug),
   ADMIN_LOAD_CREATOR_PRESENCE: ({ slug }) => loadCreatorPresenceDraft(slug),
+  COSMETIC_OFFER_STATES: ({ keys }) => fetchOfferStates(keys),
+  COSMETIC_CLAIM: ({ key }) => claimCosmetic(key),
+  COSMETIC_CURRENT: () => refreshCurrentOffers(),
+  COSMETIC_SYNC: () => syncCosmeticLocker(),
   GET_ANNOUNCEMENTS: getAnnouncementsSnapshot,
   REFRESH_ANNOUNCEMENTS: handleRefreshAnnouncements,
   MARK_ANNOUNCEMENT: handleMarkAnnouncement,
