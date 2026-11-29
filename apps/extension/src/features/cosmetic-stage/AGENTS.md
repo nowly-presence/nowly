@@ -17,7 +17,7 @@ Packages target only `data-cosmetic` attributes and color tokens: `header`, `log
 
 ## Firefox
 
-The manifest has no isolated page on Firefox (the `sandbox` key exists only from Firefox 154, and Mozilla forbids remote code): package styles apply and scripts never run.
+Firefox gets the same isolated page and sandbox CSP as Chromium (`scripts/generate-manifest.ts`), so package scripts run there too. A Firefox that ignores the `sandbox` key loads the frame under the extension CSP: `eval` is refused, the frame stays silent and is removed, and only styles apply. Downloaded scripts may be refused at store review (Mozilla and Chrome forbid remote code); if a review refuses them, turn scripts off for that browser in `cosmetic-stage.tsx` and drop the `sandbox` key from its manifest.
 
 ## Preview
 

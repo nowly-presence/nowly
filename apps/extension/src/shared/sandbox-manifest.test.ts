@@ -22,9 +22,14 @@ describe("cosmetic sandbox in the manifest", () => {
     });
   });
 
-  it("keeps scripts out of Firefox and its default upgrade of insecure requests", () => {
+  it("declares the same isolated page on Firefox and keeps its default upgrade of insecure requests", () => {
     const manifest = manifestOf("firefox");
-    expect(manifest.sandbox).toBeUndefined();
-    expect(manifest.content_security_policy).toEqual({ extension_pages: "script-src 'self'; object-src 'self'; frame-src 'self'; upgrade-insecure-requests" });
+    expect(manifest.sandbox).toEqual({
+      pages: ["sandbox/index.html"]
+    });
+    expect(manifest.content_security_policy).toEqual({
+      extension_pages: "script-src 'self'; object-src 'self'; frame-src 'self'; upgrade-insecure-requests",
+      sandbox: "sandbox allow-scripts; default-src 'none'; script-src 'self' 'unsafe-eval'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'"
+    });
   });
 });

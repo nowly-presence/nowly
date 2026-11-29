@@ -9,7 +9,6 @@ import { localDay } from "@nowly/shared/cosmetic-offers";
 
 const LAYERS = ["back", "front"] as const;
 const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
-const SCRIPTS_ALLOWED = import.meta.env.BROWSER !== "firefox";
 
 const useReducedMotion = () => {
   const [still, setStill] = useState(() => window.matchMedia(REDUCED_MOTION).matches);
@@ -54,8 +53,7 @@ export const CosmeticStage = ({ packages }: {
   return (
     <>
       <CosmeticStyles packages={packages} />
-      {SCRIPTS_ALLOWED &&
-        !still &&
+      {!still &&
         layers.map(({ layer, scripted }) =>
           scripted.length === 0 ? null : (
             <StageFrame
