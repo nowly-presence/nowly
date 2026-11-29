@@ -35,9 +35,10 @@
     "./activity-icons": "./src/activity-icons.ts",
     "./web-bridge": "./src/web-bridge.ts",
     "./web-bridge-protocol": "./src/web-bridge-protocol.ts",
-    "./seasons": "./src/seasons.ts",
-    "./season-shapes": "./src/season-shapes.ts",
-    "./roles": "./src/roles.ts"
+    "./roles": "./src/roles.ts",
+    "./cosmetic-packages": "./src/cosmetic-packages.ts",
+    "./cosmetic-library": "./src/cosmetic-library.ts",
+    "./cosmetic-offers": "./src/cosmetic-offers.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit"

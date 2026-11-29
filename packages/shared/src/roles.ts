@@ -2,7 +2,7 @@ export const USER_ROLES = ["user", "moderator", "admin"] as const;
 
 export type UserRole = (typeof USER_ROLES)[number];
 
-export const ADMIN_CAPABILITIES = ["review", "publish", "announce", "manage"] as const;
+export const ADMIN_CAPABILITIES = ["review", "publish", "announce", "manage", "cosmetics"] as const;
 
 export type AdminCapability = (typeof ADMIN_CAPABILITIES)[number];
 
