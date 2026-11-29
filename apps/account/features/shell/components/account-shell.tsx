@@ -3,7 +3,7 @@
 import { useSessionUser } from "@/features/account/components/session-provider";
 import { SidebarShell, type SidebarItem } from "@/features/shell/components/sidebar-shell";
 import { ACCOUNT_TABS } from "@/features/shell/lib/account-tabs";
-import { hasStaffAccess } from "@/features/staff/lib/staff-nav";
+import { hasModerationAccess } from "@/features/staff/shell/navigation";
 import { RiComputerLine, RiGlobalLine, RiMagicLine, RiShapesLine, RiShieldUserLine, RiUserLine } from "@nowly/ui/icons";
 import { useTranslations } from "next-intl";
 import type { ComponentType, PropsWithChildren } from "react";
@@ -39,7 +39,7 @@ export const AccountShell = ({ children }: PropsWithChildren) => {
       navLabel={shell("account-nav-label")}
       items={items}
       links={
-        hasStaffAccess(user.capabilities)
+        hasModerationAccess(user.capabilities)
           ? [
               {
                 href: "/moderation",

@@ -1,4 +1,4 @@
-import { StaffReviewDetail } from "@/features/staff/components/staff-review-detail";
+import { ReviewDetail } from "@/features/staff/review/review-detail";
 import { accountMetadata } from "@/lib/page-metadata";
 
 export const generateMetadata = () => accountMetadata("submission-title", "submission-description");
@@ -9,7 +9,7 @@ const Page = async ({ params }: {
   }>;
 }) => {
   const { id } = await params;
-  return <StaffReviewDetail id={id} />;
+  return <ReviewDetail id={id} />;
 };
 
 export default Page;

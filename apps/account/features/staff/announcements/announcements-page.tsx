@@ -2,15 +2,15 @@
 
 import { Frame } from "@/features/shell/components/frame";
 import { PageHeader } from "@/features/shell/components/page-header";
-import { StaffAnnouncementFields } from "@/features/staff/components/staff-announcement-fields";
-import { StaffAnnouncementList } from "@/features/staff/components/staff-announcement-list";
-import { buildInput, EMPTY_DRAFT, fromLocalInputValue, isDraftValid, type AnnouncementDraft } from "@/features/staff/lib/announcement-draft";
-import { createAnnouncement } from "@/features/staff/lib/staff-api";
+import { AnnouncementFields } from "@/features/staff/announcements/announcement-fields";
+import { AnnouncementList } from "@/features/staff/announcements/announcement-list";
+import { buildInput, EMPTY_DRAFT, fromLocalInputValue, isDraftValid, type AnnouncementDraft } from "@/features/staff/announcements/announcement-draft";
+import { createAnnouncement } from "@/features/staff/api";
 import { Button, Spinner } from "@nowly/ui";
 import { useTranslations } from "next-intl";
 import { useState, type FormEvent } from "react";
 
-export const StaffAnnouncements = () => {
+export const AnnouncementsPage = () => {
   const t = useTranslations("staff");
   const [draft, setDraft] = useState<AnnouncementDraft>(EMPTY_DRAFT);
   const [busy, setBusy] = useState(false);
@@ -65,10 +65,10 @@ export const StaffAnnouncements = () => {
               </>
             }
           >
-            <StaffAnnouncementFields draft={draft} onChange={patch} canSchedule />
+            <AnnouncementFields draft={draft} onChange={patch} canSchedule />
           </Frame>
         </form>
-        <StaffAnnouncementList revision={revision} />
+        <AnnouncementList revision={revision} />
       </div>
     </>
   );

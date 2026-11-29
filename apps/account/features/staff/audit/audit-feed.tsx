@@ -1,6 +1,6 @@
 "use client";
 
-import type { AuditEvent } from "@/features/staff/lib/staff-api";
+import type { AuditEvent } from "@/features/staff/api";
 import { isRecord } from "@/lib/api-client";
 import { useFormatter, useTranslations } from "next-intl";
 
@@ -16,7 +16,7 @@ const detailOf = (details: unknown): string => {
   return "";
 };
 
-export const StaffAuditRows = ({ events, failed }: {
+export const AuditRows = ({ events, failed }: {
   events: AuditEvent[] | null;
   failed: boolean;
 }) => {

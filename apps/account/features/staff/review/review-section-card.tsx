@@ -3,7 +3,7 @@
 import { SubmissionConditions } from "@/features/account/components/submission-conditions";
 import type { SubmissionAssets, SubmissionDefinition } from "@/features/account/lib/submission-api";
 import { pageButtons, pickText } from "@/features/account/lib/submission-text";
-import type { ReviewSection } from "@/features/staff/lib/review-sections";
+import type { ReviewSection } from "@/features/staff/review/review-sections";
 import { Badge } from "@nowly/ui";
 import { useLocale, useTranslations } from "next-intl";
 import type { ReactNode } from "react";
@@ -17,7 +17,7 @@ const Row = ({ label, children }: { label: string; children: ReactNode }) => (
   </div>
 );
 
-export const StaffReviewSection = ({ section, definition, assets }: {
+export const ReviewSectionCard = ({ section, definition, assets }: {
   section: ReviewSection;
   definition: SubmissionDefinition;
   assets: SubmissionAssets;

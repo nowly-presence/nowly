@@ -3,8 +3,8 @@
 import { SubmissionStatusBadge } from "@/features/account/components/submission-status-badge";
 import { fetchReviewQueue, type QueueItem, type SubmissionStatus } from "@/features/account/lib/submission-api";
 import { PageHeader } from "@/features/shell/components/page-header";
-import { StaffPeekPanel } from "@/features/staff/components/staff-peek-panel";
-import { StaffPresenceBanner } from "@/features/staff/components/staff-presence-banner";
+import { PeekPanel } from "@/features/staff/review/peek-panel";
+import { PresenceBanner } from "@/features/staff/presences/presence-banner";
 import { Button, DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuGroup, DropdownMenuLabel, DropdownMenuTrigger } from "@nowly/ui";
 import { RiLayoutColumnLine } from "@nowly/ui/icons";
 import { cn } from "@nowly/ui/utils";
@@ -14,7 +14,7 @@ import { useCallback, useEffect, useState } from "react";
 const BOARD_STATUSES: readonly SubmissionStatus[] = ["submitted", "changes_requested", "approved", "in_progress", "published", "rejected"];
 const DEFAULT_COLUMNS: readonly SubmissionStatus[] = ["submitted", "changes_requested", "approved"];
 
-export const StaffReviewBoard = () => {
+export const ReviewBoard = () => {
   const t = useTranslations("staff");
   const account = useTranslations("accountPage");
   const format = useFormatter();
@@ -85,7 +85,7 @@ export const StaffReviewBoard = () => {
                         item.id === selectedId && "ring-2 ring-primary"
                       )}
                     >
-                      <StaffPresenceBanner slug={item.slug} />
+                      <PresenceBanner slug={item.slug} />
                       <span className="flex flex-col gap-0.5 px-3 pt-6 pb-3">
                         <span className="truncate text-sm font-medium text-foreground">{item.name}</span>
                         <span className="truncate text-xs text-muted-foreground">
@@ -99,7 +99,7 @@ export const StaffReviewBoard = () => {
               );
             })}
           </div>
-          <StaffPeekPanel item={selected} onChanged={load} />
+          <PeekPanel item={selected} onChanged={load} />
         </div>
       ) : null}
     </>

@@ -1,7 +1,7 @@
 "use client";
 
 import { OptionCards, type OptionCardsItem } from "@/features/shell/components/option-cards";
-import type { AnnouncementDraft, AnnouncementKind } from "@/features/staff/lib/announcement-draft";
+import type { AnnouncementDraft, AnnouncementKind } from "@/features/staff/announcements/announcement-draft";
 import { ANNOUNCEMENT_CONTENT_MAX_LENGTH } from "@nowly/shared/announcements";
 import { Checkbox, Field, FieldLabel, Input, Textarea } from "@nowly/ui";
 import { RiAlertLine, RiMegaphoneLine, RiToolsLine } from "@nowly/ui/icons";
@@ -14,7 +14,7 @@ const KIND_ICONS = {
 } as const;
 const KINDS: readonly AnnouncementKind[] = ["normal", "warning", "maintenance"];
 
-export const StaffAnnouncementFields = ({ draft, onChange, canSchedule = false }: {
+export const AnnouncementFields = ({ draft, onChange, canSchedule = false }: {
   draft: AnnouncementDraft;
   onChange: (value: Partial<AnnouncementDraft>) => void;
   canSchedule?: boolean;

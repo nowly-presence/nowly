@@ -1,5 +1,5 @@
 import type { Announcement, AnnouncementInput, AnnouncementLocale } from "@nowly/shared/announcements";
-import type { AnnouncementTexts } from "@/features/staff/lib/staff-api";
+import type { AnnouncementTexts } from "@/features/staff/api";
 
 export type AnnouncementKind = Announcement["kind"];
 

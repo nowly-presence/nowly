@@ -1,7 +1,7 @@
 "use client";
 
-import { announcementStatus, sourceTexts } from "@/features/staff/lib/announcement-draft";
-import type { AnnouncementTranslation } from "@/features/staff/lib/staff-api";
+import { announcementStatus, sourceTexts } from "@/features/staff/announcements/announcement-draft";
+import type { AnnouncementTranslation } from "@/features/staff/api";
 import { ANNOUNCEMENT_LOCALES, type Announcement } from "@nowly/shared/announcements";
 import { Badge, Button, DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@nowly/ui";
 import { RiDeleteBinLine, RiEditLine, RiMoreLine, RiPushpinLine, RiUnpinLine } from "@nowly/ui/icons";
@@ -17,7 +17,7 @@ type Props = {
   onDelete: () => void;
 };
 
-export const StaffAnnouncementRow = ({ item, translation, now, busy, onEdit, onTogglePinned, onDelete }: Props) => {
+export const AnnouncementRow = ({ item, translation, now, busy, onEdit, onTogglePinned, onDelete }: Props) => {
   const t = useTranslations("staff");
   const format = useFormatter();
   const texts = sourceTexts(item);

@@ -8,8 +8,8 @@ import { publishSubmission, sendReview, type FieldComment, type ReviewVerdict } 
 import { submissionSubtitle } from "@/features/account/lib/submission-text";
 import { useSubmission } from "@/features/account/lib/use-submission";
 import { Frame } from "@/features/shell/components/frame";
-import { StaffReviewSection } from "@/features/staff/components/staff-review-sections";
-import { REVIEW_SECTIONS, SECTION_FIELD, type ReviewSection, type SectionVerdict } from "@/features/staff/lib/review-sections";
+import { ReviewSectionCard } from "@/features/staff/review/review-section-card";
+import { REVIEW_SECTIONS, SECTION_FIELD, type ReviewSection, type SectionVerdict } from "@/features/staff/review/review-sections";
 import { Link } from "@/i18n/navigation";
 import { Button, Progress, RadioGroup, RadioGroupItem, Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue, Textarea } from "@nowly/ui";
 import { RiArrowLeftLine, RiExternalLinkLine } from "@nowly/ui/icons";
@@ -24,7 +24,7 @@ const MARK_OPTIONS = ["pending", "ok", "fix"] as const;
 
 const PERCENT = 100;
 
-export const StaffReviewDetail = ({ id }: {
+export const ReviewDetail = ({ id }: {
   id: string;
 }) => {
   const t = useTranslations("staff");
@@ -162,7 +162,7 @@ export const StaffReviewDetail = ({ id }: {
                     }
                   >
                     <div className={cn(marks[section] === "fix" && "rounded-[10px] ring-1 ring-destructive/40")}>
-                      <StaffReviewSection section={section} definition={definition} assets={detail.assets} />
+                      <ReviewSectionCard section={section} definition={definition} assets={detail.assets} />
                     </div>
                   </Frame>
                 ))

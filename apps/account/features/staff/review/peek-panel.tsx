@@ -4,7 +4,7 @@ import { SubmissionStatusBadge } from "@/features/account/components/submission-
 import { fetchSubmission, sendReview, type QueueItem, type ReviewVerdict, type SubmissionDetail } from "@/features/account/lib/submission-api";
 import { Frame } from "@/features/shell/components/frame";
 import { allowedVerdicts } from "@nowly/presence-creator/creator-submission-policy";
-import { staffSubmissionHref } from "@/features/staff/lib/staff-nav";
+import { submissionHref } from "@/features/staff/shell/navigation";
 import { Link } from "@/i18n/navigation";
 import { Badge, Button, Textarea } from "@nowly/ui";
 import { buttonVariants } from "@nowly/ui/button-variants";
@@ -16,7 +16,7 @@ type QuickVerdict = Extract<ReviewVerdict, "request_changes" | "reject">;
 
 const MAX_CHANGES = 6;
 
-export const StaffPeekPanel = ({ item, onChanged }: {
+export const PeekPanel = ({ item, onChanged }: {
   item: QueueItem | null;
   onChanged: () => void;
 }) => {
@@ -113,7 +113,7 @@ export const StaffPeekPanel = ({ item, onChanged }: {
           </>
         ) : (
           <div className="flex w-full flex-wrap gap-2">
-            <Link href={staffSubmissionHref(item.id)} className={cn(buttonVariants(), "w-full")}>
+            <Link href={submissionHref(item.id)} className={cn(buttonVariants(), "w-full")}>
               {t("peek-open")}
             </Link>
             {verdicts.includes("request_changes") ? (

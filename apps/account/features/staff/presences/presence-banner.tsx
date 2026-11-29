@@ -3,7 +3,7 @@
 import { presenceLogoUrl, presenceThumbnailUrl } from "@/lib/api-base";
 import { useState } from "react";
 
-export const StaffPresenceBanner = ({ slug }: {
+export const PresenceBanner = ({ slug }: {
   slug: string;
 }) => {
   const [bannerFailed, setBannerFailed] = useState(false);

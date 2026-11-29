@@ -1,8 +1,8 @@
-import { StaffAnnouncements } from "@/features/staff/components/staff-announcements";
+import { AnnouncementsPage } from "@/features/staff/announcements/announcements-page";
 import { accountMetadata } from "@/lib/page-metadata";
 
 export const generateMetadata = () => accountMetadata("account-title", "account-description");
 
-const Page = () => <StaffAnnouncements />;
+const Page = () => <AnnouncementsPage />;
 
 export default Page;

@@ -15,14 +15,14 @@ export type AuditEvent = {
   createdAt: string;
 };
 
-export type StaffPresence = {
+export type PresenceEntry = {
   slug: string;
   name: string;
 };
 
 export type RepositoryRemoval = "removed" | "missing" | "failed" | "disabled";
 
-export const fetchStaffUsers = async (): Promise<AdminUser[]> => {
+export const fetchTeam = async (): Promise<AdminUser[]> => {
   const body = (await (await ensureOk(await request("/admin/users/staff"))).json()) as {
     users: AdminUser[];
   };
@@ -46,12 +46,12 @@ export const fetchAuditEvents = async (before?: string): Promise<AuditEvent[]> =
   return body.events;
 };
 
-export const fetchPublicPresences = async (): Promise<StaffPresence[]> => {
+export const fetchPublicPresences = async (): Promise<PresenceEntry[]> => {
   const body: unknown = await (await ensureOk(await request("/presences"))).json();
 
   const list = Array.isArray(body) ? body : [];
 
-  return list.flatMap((entry): StaffPresence[] => {
+  return list.flatMap((entry): PresenceEntry[] => {
     if (!isRecord(entry) || typeof entry.slug !== "string") return [];
 
     const metadata = isRecord(entry.metadata) ? entry.metadata : null;
@@ -65,9 +65,9 @@ export const fetchPublicPresences = async (): Promise<StaffPresence[]> => {
   });
 };
 
-export const fetchHiddenPresences = async (): Promise<StaffPresence[]> => {
+export const fetchHiddenPresences = async (): Promise<PresenceEntry[]> => {
   const body = (await (await ensureOk(await request("/admin/presences/hidden"))).json()) as {
-    presences: StaffPresence[];
+    presences: PresenceEntry[];
   };
   return body.presences;
 };

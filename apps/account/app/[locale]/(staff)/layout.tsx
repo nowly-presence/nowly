@@ -1,6 +1,6 @@
 import { SessionProvider } from "@/features/account/components/session-provider";
-import { StaffShell } from "@/features/staff/components/staff-shell";
-import { hasStaffAccess } from "@/features/staff/lib/staff-nav";
+import { ModerationShell } from "@/features/staff/shell/moderation-shell";
+import { hasModerationAccess } from "@/features/staff/shell/navigation";
 import { redirect } from "@/i18n/navigation";
 import { readServerSession } from "@/lib/server-session";
 import { getLocale } from "next-intl/server";
@@ -17,14 +17,14 @@ const StaffLayout = async ({ children }: PropsWithChildren) => {
     locale
   });
 
-  if (!hasStaffAccess(user.capabilities)) return redirect({
+  if (!hasModerationAccess(user.capabilities)) return redirect({
     href: "/profile",
     locale
   });
 
   return (
     <SessionProvider user={user}>
-      <StaffShell>{children}</StaffShell>
+      <ModerationShell>{children}</ModerationShell>
     </SessionProvider>
   );
 };

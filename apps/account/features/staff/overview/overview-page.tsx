@@ -2,7 +2,7 @@
 
 import { SubmissionStatusBadge } from "@/features/account/components/submission-status-badge";
 import { fetchReviewQueue, type QueueFilter, type ReviewQueue } from "@/features/account/lib/submission-api";
-import { staffSubmissionHref } from "@/features/staff/lib/staff-nav";
+import { submissionHref } from "@/features/staff/shell/navigation";
 import { Frame } from "@/features/shell/components/frame";
 import { PageHeader } from "@/features/shell/components/page-header";
 import { Link } from "@/i18n/navigation";
@@ -32,7 +32,7 @@ const KPIS = [
 const FILTERS: readonly QueueFilter[] = ["all", "pending", "changes_requested", "published", "rejected"];
 const LATEST_LIMIT = 8;
 
-export const StaffOverview = () => {
+export const OverviewPage = () => {
   const t = useTranslations("staff");
   const account = useTranslations("accountPage");
   const format = useFormatter();
@@ -124,7 +124,7 @@ export const StaffOverview = () => {
                 {queue.items.slice(0, LATEST_LIMIT).map((item) => (
                   <tr key={item.id} className="hover:bg-foreground/4">
                     <td className="py-2.5 pl-4 pr-4">
-                      <Link href={staffSubmissionHref(item.id)} className="font-medium text-foreground hover:underline">
+                      <Link href={submissionHref(item.id)} className="font-medium text-foreground hover:underline">
                         {item.name}
                       </Link>
                     </td>

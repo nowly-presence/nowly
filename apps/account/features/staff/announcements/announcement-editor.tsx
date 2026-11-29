@@ -1,14 +1,14 @@
 "use client";
 
-import { StaffAnnouncementFields } from "@/features/staff/components/staff-announcement-fields";
-import { buildInput, draftFromAnnouncement, isDraftValid, keepTranslations, textsChanged, type AnnouncementDraft } from "@/features/staff/lib/announcement-draft";
-import { updateAnnouncement } from "@/features/staff/lib/staff-api";
+import { AnnouncementFields } from "@/features/staff/announcements/announcement-fields";
+import { buildInput, draftFromAnnouncement, isDraftValid, keepTranslations, textsChanged, type AnnouncementDraft } from "@/features/staff/announcements/announcement-draft";
+import { updateAnnouncement } from "@/features/staff/api";
 import type { Announcement } from "@nowly/shared/announcements";
 import { Button, Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, Spinner } from "@nowly/ui";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 
-export const StaffAnnouncementEditor = ({ item, onSaved, onClose }: {
+export const AnnouncementEditor = ({ item, onSaved, onClose }: {
   item: Announcement;
   onSaved: () => void;
   onClose: () => void;
@@ -48,7 +48,7 @@ export const StaffAnnouncementEditor = ({ item, onSaved, onClose }: {
           <DialogTitle>{t("announcements-edit-title")}</DialogTitle>
           <DialogDescription>{retranslate ? t("announcements-retranslate-hint") : t("announcements-translation-hint")}</DialogDescription>
         </DialogHeader>
-        <StaffAnnouncementFields draft={draft} onChange={patch} />
+        <AnnouncementFields draft={draft} onChange={patch} />
         <DialogFooter>
           {failed ? <span className="mr-auto self-center text-xs text-destructive">{t("error")}</span> : null}
           <Button variant="outline" disabled={busy} onClick={onClose}>

@@ -2,8 +2,8 @@
 
 import { Frame } from "@/features/shell/components/frame";
 import { PageHeader } from "@/features/shell/components/page-header";
-import { StaffAuditRows } from "@/features/staff/components/staff-audit-feed";
-import { useAuditEvents } from "@/features/staff/lib/use-audit-events";
+import { AuditRows } from "@/features/staff/audit/audit-feed";
+import { useAuditEvents } from "@/features/staff/audit/use-audit-events";
 import { Button } from "@nowly/ui";
 import { RiArrowLeftSLine, RiArrowRightSLine } from "@nowly/ui/icons";
 import { useTranslations } from "next-intl";
@@ -11,7 +11,7 @@ import { useState } from "react";
 
 const PAGE_SIZE = 10;
 
-export const StaffAudit = () => {
+export const AuditPage = () => {
   const t = useTranslations("staff");
   const { events, done, failed, busy, loadMore } = useAuditEvents();
   const [page, setPage] = useState(0);
@@ -54,7 +54,7 @@ export const StaffAudit = () => {
           </>
         }
       >
-        <StaffAuditRows events={events ? events.slice(page * PAGE_SIZE, (page + 1) * PAGE_SIZE) : null} failed={failed} />
+        <AuditRows events={events ? events.slice(page * PAGE_SIZE, (page + 1) * PAGE_SIZE) : null} failed={failed} />
       </Frame>
     </>
   );

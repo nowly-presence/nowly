@@ -1,6 +1,6 @@
 "use client";
 
-import { fetchAuditEvents, type AuditEvent } from "@/features/staff/lib/staff-api";
+import { fetchAuditEvents, type AuditEvent } from "@/features/staff/api";
 import { useCallback, useEffect, useState } from "react";
 
 export const useAuditEvents = () => {

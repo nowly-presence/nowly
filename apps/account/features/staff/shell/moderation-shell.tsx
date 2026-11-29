@@ -3,13 +3,13 @@
 import { useSessionUser } from "@/features/account/components/session-provider";
 import { fetchReviewQueue } from "@/features/account/lib/submission-api";
 import { SidebarShell, type SidebarItem } from "@/features/shell/components/sidebar-shell";
-import { isActiveStaffItem, visibleStaffNav, type StaffNavItem } from "@/features/staff/lib/staff-nav";
-import { RiArrowLeftLine, RiBellLine, RiDashboardLine, RiGroupLine, RiHistoryLine, RiInboxLine, RiShapesLine } from "@nowly/ui/icons";
+import { isActiveNavItem, visibleNavItems, type NavItem } from "@/features/staff/shell/navigation";
+import { RiArrowLeftLine, RiBellLine, RiDashboardLine, RiGiftLine, RiGroupLine, RiHistoryLine, RiInboxLine, RiShapesLine } from "@nowly/ui/icons";
 import { useTranslations } from "next-intl";
 import { useEffect, useState, type ComponentType, type PropsWithChildren } from "react";
 
 const NAV_ICONS: Record<
-  StaffNavItem["key"],
+  NavItem["key"],
   ComponentType<{
     className?: string;
   }>
@@ -19,10 +19,11 @@ const NAV_ICONS: Record<
   presences: RiShapesLine,
   users: RiGroupLine,
   announcements: RiBellLine,
+  cosmetics: RiGiftLine,
   audit: RiHistoryLine
 };
 
-export const StaffShell = ({ children }: PropsWithChildren) => {
+export const ModerationShell = ({ children }: PropsWithChildren) => {
   const t = useTranslations("staff");
   const user = useSessionUser();
   const [pending, setPending] = useState<number | null>(null);
@@ -35,11 +36,11 @@ export const StaffShell = ({ children }: PropsWithChildren) => {
       .catch(() => setPending(null));
   }, [user.capabilities]);
 
-  const items: SidebarItem[] = visibleStaffNav(user.capabilities).map((item) => ({
+  const items: SidebarItem[] = visibleNavItems(user.capabilities).map((item) => ({
     href: item.href,
     label: t(`nav-${item.key}`),
     icon: NAV_ICONS[item.key],
-    active: (pathname) => isActiveStaffItem(pathname, item.href),
+    active: (pathname) => isActiveNavItem(pathname, item.href),
     count: item.key === "review" ? pending : null
   }));
 

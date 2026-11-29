@@ -1,9 +1,9 @@
 "use client";
 
 import { Frame } from "@/features/shell/components/frame";
-import { StaffAnnouncementEditor } from "@/features/staff/components/staff-announcement-editor";
-import { StaffAnnouncementRow } from "@/features/staff/components/staff-announcement-row";
-import { deleteAnnouncement, fetchManagedAnnouncements, updateAnnouncement, type ManagedAnnouncements } from "@/features/staff/lib/staff-api";
+import { AnnouncementEditor } from "@/features/staff/announcements/announcement-editor";
+import { AnnouncementRow } from "@/features/staff/announcements/announcement-row";
+import { deleteAnnouncement, fetchManagedAnnouncements, updateAnnouncement, type ManagedAnnouncements } from "@/features/staff/api";
 import type { Announcement } from "@nowly/shared/announcements";
 import { AlertDialog, AlertDialogCancel, AlertDialogAction, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@nowly/ui";
 import { useTranslations } from "next-intl";
@@ -11,7 +11,7 @@ import { useCallback, useEffect, useState } from "react";
 
 const TRANSLATION_POLL_MS = 10_000;
 
-export const StaffAnnouncementList = ({ revision }: {
+export const AnnouncementList = ({ revision }: {
   revision: number;
 }) => {
   const t = useTranslations("staff");
@@ -77,7 +77,7 @@ export const StaffAnnouncementList = ({ revision }: {
         <Frame title={t("announcements-list-title", { count: items.length })} description={t("announcements-list-description")} padded={false}>
           {items.length === 0 ? <p className="p-4 text-sm text-muted-foreground">{t("announcements-empty")}</p> : null}
           {items.map((item) => (
-            <StaffAnnouncementRow
+            <AnnouncementRow
               key={item.id}
               item={item}
               translation={translating.find((entry) => entry.id === item.id)}
@@ -91,7 +91,7 @@ export const StaffAnnouncementList = ({ revision }: {
         </Frame>
       ) : null}
       {editing ? (
-        <StaffAnnouncementEditor
+        <AnnouncementEditor
           item={editing}
           onClose={() => setEditing(null)}
           onSaved={() => {

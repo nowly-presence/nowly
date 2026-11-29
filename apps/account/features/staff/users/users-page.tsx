@@ -4,10 +4,10 @@ import { useSessionUser } from "@/features/account/components/session-provider";
 import { VerifiedBadge } from "@/features/account/components/verified-badge";
 import { searchAdminUsers, setAdminUserVerified, type AdminUser } from "@/features/account/lib/account-api";
 import { Frame } from "@/features/shell/components/frame";
-import { StaffAuditRows } from "@/features/staff/components/staff-audit-feed";
+import { AuditRows } from "@/features/staff/audit/audit-feed";
 import { PageHeader } from "@/features/shell/components/page-header";
-import { useAuditEvents } from "@/features/staff/lib/use-audit-events";
-import { fetchStaffUsers, setAdminUserRole } from "@/features/staff/lib/staff-api";
+import { useAuditEvents } from "@/features/staff/audit/use-audit-events";
+import { fetchTeam, setAdminUserRole } from "@/features/staff/api";
 import { Avatar, AvatarFallback, AvatarImage, Badge, Button, Input } from "@nowly/ui";
 import { RiCheckLine, RiSubtractLine } from "@nowly/ui/icons";
 import { ADMIN_CAPABILITIES, isUserRole, ROLE_CAPABILITIES, USER_ROLES, type UserRole } from "@nowly/shared/roles";
@@ -20,7 +20,7 @@ const RECENT_ACTIONS = ["user.role.update", "user.verified.update"];
 
 const roleOf = (value: string): UserRole => (isUserRole(value) ? value : "user");
 
-export const StaffUsers = () => {
+export const UsersPage = () => {
   const t = useTranslations("staff");
   const self = useSessionUser();
   const [staff, setStaff] = useState<AdminUser[] | null>(null);
@@ -31,7 +31,7 @@ export const StaffUsers = () => {
   const [refresh, setRefresh] = useState(0);
 
   const loadStaff = useCallback((): void => {
-    fetchStaffUsers()
+    fetchTeam()
       .then(setStaff)
       .catch(() => setFailed(true));
   }, []);
@@ -189,7 +189,7 @@ const RecentChanges = () => {
   const recent = events ? events.filter((event) => RECENT_ACTIONS.includes(event.action)).slice(0, RECENT_LIMIT) : null;
   return (
     <Frame className="mt-6" padded={false} title={t("users-recent")} description={t("users-recent-description")}>
-      <StaffAuditRows events={recent} failed={failed} />
+      <AuditRows events={recent} failed={failed} />
     </Frame>
   );
 };

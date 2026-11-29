@@ -2,7 +2,7 @@
 
 import { Frame } from "@/features/shell/components/frame";
 import { PageHeader } from "@/features/shell/components/page-header";
-import { deletePresence, fetchHiddenPresences, fetchPublicPresences, setPresenceHidden, type RepositoryRemoval, type StaffPresence } from "@/features/staff/lib/staff-api";
+import { deletePresence, fetchHiddenPresences, fetchPublicPresences, setPresenceHidden, type RepositoryRemoval, type PresenceEntry } from "@/features/staff/api";
 import { presenceLogoUrl } from "@/lib/api-base";
 import { Badge, Button, Input } from "@nowly/ui";
 import { RiArrowLeftSLine, RiArrowRightSLine } from "@nowly/ui/icons";
@@ -11,10 +11,10 @@ import { useCallback, useEffect, useState } from "react";
 
 const PAGE_SIZE = 10;
 
-export const StaffPresences = () => {
+export const PresencesPage = () => {
   const t = useTranslations("staff");
-  const [visible, setVisible] = useState<StaffPresence[] | null>(null);
-  const [hidden, setHidden] = useState<StaffPresence[]>([]);
+  const [visible, setVisible] = useState<PresenceEntry[] | null>(null);
+  const [hidden, setHidden] = useState<PresenceEntry[]>([]);
   const [query, setQuery] = useState("");
   const [page, setPage] = useState(0);
   const [confirming, setConfirming] = useState<string | null>(null);
@@ -51,7 +51,7 @@ export const StaffPresences = () => {
     run(deletePresence(slug).then(setRemoval));
   };
 
-  const matches = (entry: StaffPresence): boolean => `${entry.name} ${entry.slug}`.toLowerCase().includes(query.trim().toLowerCase());
+  const matches = (entry: PresenceEntry): boolean => `${entry.name} ${entry.slug}`.toLowerCase().includes(query.trim().toLowerCase());
   const all = [
     ...hidden.filter(matches).map((entry) => ({
       entry,
