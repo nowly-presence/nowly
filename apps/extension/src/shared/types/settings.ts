@@ -29,6 +29,7 @@ export type ExtensionSettings = {
   activityPriorityOrder?: string[];
   dockLayout?: string[][];
   hiddenDockTabs?: string[];
+  adventTab?: boolean;
   preserveSiteTimer?: boolean;
   showCustomActivitiesInActivity?: boolean;
 };

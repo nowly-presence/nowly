@@ -36,7 +36,8 @@ vi.mock("@/hooks/use-theme", () => ({
   useResolvedTheme: () => "light"
 }));
 vi.mock("@/hooks/feature-reveal-provider", () => ({
-  FeatureRevealProvider: ({ children }: { children: ReactNode }) => children
+  FeatureRevealProvider: ({ children }: { children: ReactNode }) => children,
+  useFeatureReveals: () => ({ activeId: null })
 }));
 vi.mock("@/components/shared/feature-reveal", () => ({
   FeatureReveal: ({ children }: { children: ReactNode }) => children
@@ -70,12 +71,6 @@ vi.mock("@/features/review/review-prompt", () => ({
 }));
 vi.mock("@/features/discord-ipc/discord-ipc-prompt", () => ({
   DiscordIpcPrompt: () => null
-}));
-vi.mock("@/features/seasonal/halloween-prank", () => ({
-  HalloweenPrank: () => null
-}));
-vi.mock("@/features/seasonal/season-moment", () => ({
-  SeasonMoment: () => null
 }));
 vi.mock("@/features/settings/account-choice-sheet", () => ({
   AccountChoicePrompt: () => null

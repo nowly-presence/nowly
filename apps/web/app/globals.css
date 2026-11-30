@@ -1,7 +1,6 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
-@import "../features/seasonal/season-tokens.css";
 @import "@nowly/ui/theme.css";
 @import "@nowly/ui/site-theme.css";
 @import "../features/home/home.css";

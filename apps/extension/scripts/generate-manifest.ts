@@ -20,6 +20,10 @@ export const generateManifest = (browser: Browser, channel: Channel, version: st
       scripts: ["background.js"]
     };
     delete manifest.minimum_chrome_version;
+    manifest.content_security_policy = {
+      extension_pages: `${manifestConfig.content_security_policy.extension_pages}; upgrade-insecure-requests`,
+      sandbox: manifestConfig.content_security_policy.sandbox
+    };
     delete manifest.key;
     manifest.permissions = manifest.permissions.filter((p: string) => p !== "userScripts" && p !== "sidePanel");
     manifest.optional_permissions = ["userScripts"];

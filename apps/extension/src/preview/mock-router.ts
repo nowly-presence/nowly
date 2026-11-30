@@ -1,3 +1,4 @@
+import { createCosmeticMockHandlers } from "@/preview/mock-cosmetics";
 import type { PayloadOf, ResponseOf, RouterMessageType } from "@/background/router/contracts";
 import type { OnboardingState } from "@/background/storage/onboarding.store";
 import { buildCustomPresence, customActivitySlug } from "@/shared/custom-activity";
@@ -72,7 +73,7 @@ export const createMockRouter = ({ local, session, catalog, installedSlugs, tabA
   let muted = false;
   let account = initialAccount();
   let creatorGranted = false;
-  let announcements = previewAnnouncements();
+  let announcements = previewParams.capture ? { ...previewAnnouncements(), items: [] } : previewAnnouncements();
   let userScriptsEnabled = !previewParams.scriptsDenied;
   const ipcDenied = previewParams.native === "ipc-denied";
   let native: NativeStatus = {
@@ -159,6 +160,7 @@ export const createMockRouter = ({ local, session, catalog, installedSlugs, tabA
 
   const handlers: MockHandlers = {
     ...createPublicationMockHandlers(),
+    ...createCosmeticMockHandlers(),
     GET_ANNOUNCEMENTS: () => announcements,
     REFRESH_ANNOUNCEMENTS: ({ locale }) => ({ ...announcements, locale }),
     MARK_ANNOUNCEMENT: async ({ id, action }) => {

@@ -11,4 +11,4 @@ Styling-only primitives: one component per file, no business logic, no `chrome.*
 - `SortableList` never starts a drag over buttons, links or inputs in a row; `onActivate` fires on a tap (under 4px) or Enter. `Sheet` keeps `onClose` in a ref so a parent re-render never steals focus from its inputs.
 - `StepLayout` and `StepProgress` are shared by the onboarding and the presence creator; the layout pads its sticky footer itself. `CodeBlock` colours tokens from `lib/highlight.ts` (TypeScript and JSON only).
 - `LocaleFlag` copies `@nowly/ui`'s flags (the extension does not depend on `@nowly/ui`). `streaming-text.tsx` is a prototype copy: never edit it.
-- Seasons override tokens only (`.season-<id>`, `.dark.season-<id>`): keep text contrast at least 4.5:1 on `--neutral` and `--surface`, and for `--neutral` on `--primary`.
+- The winter season and theme packages override tokens only (`.season-winter`, package stylesheets): keep text contrast at least 4.5:1 on `--neutral` and `--surface`, and for `--neutral` on `--primary`.

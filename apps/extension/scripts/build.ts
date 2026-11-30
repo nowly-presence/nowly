@@ -66,7 +66,7 @@ const buildScript = (name: string, entry: string) =>
       lib: {
         entry,
         formats: ["iife"] as const,
-        name: `__nowly_${name}`,
+        name: `__nowly_${name.replace("/", "_")}`,
         fileName: () => `${name}.js`
       },
       watch: watch ? {} : null
@@ -74,6 +74,11 @@ const buildScript = (name: string, entry: string) =>
     configFile: false,
     logLevel: "warn"
   });
+
+const buildSandbox = async () => {
+  await buildScript("sandbox/main", join(ROOT, "src", "sandbox", "main.ts"));
+  cpSync(join(ROOT, "src", "sandbox", "index.html"), join(DIST, "sandbox", "index.html"));
+};
 
 const applyCanaryLocales = (localesDir: string): void => {
   for (const locale of readdirSync(localesDir, { withFileTypes: true })) {
@@ -115,6 +120,7 @@ const run = async (): Promise<void> => {
   if (bundled) copyPresenceAssets(DIST);
   await Promise.all([
     buildSidepanel(),
+    buildSandbox(),
     buildScript("background", join(ROOT, "src", "entrypoints", "background", "index.ts")),
     buildScript("content", join(ROOT, "src", "entrypoints", "content", "index.ts"))
   ]);

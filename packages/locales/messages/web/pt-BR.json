@@ -29,10 +29,23 @@
     "watching": "Assistindo {name}",
     "competing": "Competindo em {name}"
   },
-  "custom-activity-section": {
-    "announcement": "Novidade: crie suas próprias atividades no Discord",
-    "eyebrow": "Atividades personalizadas",
+  "creator-section": {
+    "announcement": "Novidade: crie presenças sem programar",
+    "eyebrow": "Criador de presenças (beta)",
     "title": "Não está na biblioteca? Crie a sua.",
+    "description": "Escolha as páginas de um site e o que o Discord mostra, sem escrever código."
+  },
+  "account-section": {
+    "eyebrow": "Conta Nowly",
+    "title": "Uma conta, se você quiser.",
+    "description": "Suas configurações em todos os navegadores e um perfil público se você ativar.",
+    "cta": "Abrir minha conta",
+    "toggle": "Tornar minha página pública",
+    "bio": "Séries à noite, música o dia todo."
+  },
+  "custom-activity-section": {
+    "eyebrow": "Atividades personalizadas",
+    "title": "Seu status, com suas palavras.",
     "description": "Um projeto pessoal, uma partida com amigos ou sua playlist. Mostre o que você faz no seu perfil do Discord."
   },
   "metadata": {
@@ -893,7 +906,7 @@
     "badge": "Privacidade",
     "title": "Política de Privacidade",
     "description": "Como o Nowly trata seus dados, o que fica no seu dispositivo e o que depende do seu consentimento.",
-    "last-updated": "2026-11-28",
+    "last-updated": "2026-11-29",
     "data-region": "União Europeia (VPS fornecido pela Contabo GmbH, Alemanha)",
     "intro": "Esta política descreve o tratamento de dados pessoais por <strong>{publisherName}</strong>, controlador. As mensagens Rich Presence chegam ao Discord localmente pelo aplicativo desktop. Isso não significa que todos os recursos funcionem offline: sincronização, solicitações de imagens, envios solicitados e estatísticas opcionais usam nossa API ou fornecedores.",
     "sections": [
@@ -934,6 +947,10 @@
         "body": "Entrar é <strong>opcional</strong>: sem conta, a extensão funciona exatamente como antes. Se você entrar com o Discord, no nowly.me ou nas configurações da extensão, recebemos seu ID de usuário do Discord, seu nome, seu avatar e seu e-mail, e criamos uma conta Nowly. Para sincronizar a extensão entre seus navegadores, nossa API guarda uma cópia de:<ul><li>suas configurações da extensão (tema, idiomas, horários, ordem de prioridade), exceto as configurações de desenvolvedor;</li><li>a lista de presenças instaladas, se estão ativadas e seus horários;</li><li>suas configurações de cada presença;</li><li>as novidades que você já descobriu.</li></ul><strong>Nunca</strong> guardamos sua atividade atual, suas abas, as páginas que você visita nem seu histórico. Os dispositivos que você conecta ficam vinculados à sua conta, junto com as curtidas que deram. Base legal: a prestação do serviço que você solicita (art. 6(1)(b) do RGPD). Esses dados são mantidos enquanto sua conta existir. Na extensão, “Parar de sincronizar” apaga a cópia sincronizada. Na <a href=\"/account\">página da sua conta</a>, você pode baixar seus dados, desvincular um dispositivo ou excluir sua conta, o que apaga tudo."
       },
       {
+        "title": "Cosméticos e eventos sazonais",
+        "body": "A extensão baixa, da nossa API e do Cloudflare R2 (cdn.nowly.me/cosmetics), os presentes e decorações oferecidos no momento, o estado das ofertas que exibe (por exemplo, as portas do calendário do Advento) e os arquivos dos cosméticos que você recebe. Essas solicitações não levam nenhum identificador; como qualquer solicitação, revelam seu endereço IP, que tratamos para segurança e limitação de taxa. Se uma porta ou um presente pode ser aberto é decidido pelo relógio do nosso servidor e pelo fuso (UTC) do seu dispositivo, que a extensão envia com essas solicitações (limitado entre UTC−12 e UTC+14); a data do seu dispositivo nunca é usada.<br/><br/>Quando você abre um presente sem conta, nossa API registra um número de resgate aleatório, a oferta, o cosmético e o dia, sem identificador de dispositivo ou de conta, e sua extensão guarda um recibo assinado. Se você estiver conectado, ou quando se conectar depois e sua extensão enviar os recibos, o resgate é vinculado à sua conta Nowly para que sua coleção acompanhe você nos seus dispositivos. Os cosméticos recebidos, os recibos e os itens equipados também ficam no armazenamento do seu navegador.<br/><br/>Os resgates vinculados à sua conta aparecem na exportação dos seus dados e são excluídos com a sua conta. Os resgates não vinculados não contêm dados pessoais e são mantidos para verificar os recibos. Os cosméticos baixados rodam em uma página isolada da extensão, sem acesso à rede, ao seu armazenamento ou à sua atividade. Bases legais: prestação do serviço solicitado (GDPR art. 6(1)(b)) e interesses legítimos de segurança e prevenção de abusos (art. 6(1)(f))."
+      },
+      {
         "title": "Discord",
         "body": "O Nowly conversa com o cliente Discord de desktop/navegador via <strong>IPC local</strong>. Campos típicos de Rich Presence incluem nome da plataforma, título, canal ou autor, estado de reprodução/pausa e marcações de tempo. Qualquer pessoa que consiga ver seu perfil do Discord pode ver esse status. Assim que o Discord o recebe, o processamento próprio do Discord se aplica. Veja a <a href=\"https://discord.com/privacy\">política de privacidade do Discord</a>.<br/><br/>A API também pode emitir um token de sessão (JWT, tipicamente 30 dias) após um OAuth opcional do Discord para recursos de conta (por exemplo, avaliações). O site público de marketing não exige uma conta. Se você nunca fizer login, não criamos esse token para você."
       },
@@ -943,7 +960,7 @@
       },
       {
         "title": "Retenção",
-        "body": "<ul><li><strong>Logs locais da extensão e do desktop</strong>: até você apagar, redefinir ou desinstalar.</li><li><strong>Cookie de idioma</strong>: 1 ano, renovado quando você muda de idioma.</li><li>As marcas locais ficam até a revogação ou exclusão local. Não há prazo automático de exclusão de agregados Umami implementado aqui; a configuração do servidor não foi verificada. Novos agregados não podem ser localizados pelo ID do dispositivo.</li><li><strong>JWT (se você fizer login)</strong>: cerca de 30 dias, a menos que você saia ou nós o revoguemos.</li></ul>"
+        "body": "<ul><li><strong>Logs locais da extensão e do desktop</strong>: até você apagar, redefinir ou desinstalar.</li><li><strong>Cookie de idioma</strong>: 1 ano, renovado quando você muda de idioma.</li><li>As marcas locais ficam até a revogação ou exclusão local. Não há prazo automático de exclusão de agregados Umami implementado aqui; a configuração do servidor não foi verificada. Novos agregados não podem ser localizados pelo ID do dispositivo.</li><li><strong>JWT (se você fizer login)</strong>: cerca de 30 dias, a menos que você saia ou nós o revoguemos.</li><li><strong>Resgates de cosméticos</strong>: os vinculados a uma conta Nowly até a exclusão da conta; os não vinculados, que não contêm dados pessoais, enquanto os recibos puderem ser verificados, sem prazo de exclusão automática.</li></ul>"
       },
       {
         "title": "Processadores e transferências",
@@ -979,7 +996,7 @@
     "badge": "Jurídico",
     "title": "Termos de Serviço",
     "description": "As regras para usar o Nowly, a extensão de navegador, o app de desktop e o site.",
-    "last-updated": "2026-10-24",
+    "last-updated": "2026-11-30",
     "sections": [
       {
         "title": "Aceitação",
@@ -1008,6 +1025,10 @@
       {
         "title": "Doações",
         "body": "O Nowly continua utilizável sem pagamento. O apoio voluntário via <a href=\"https://ko-fi.com/nowly\">Ko-fi</a> ou <a href=\"https://github.com/sponsors/nowly-presence\">GitHub Sponsors</a> é processado por essas plataformas sob seus próprios termos. Uma doação não compra recursos extras do produto, a menos que digamos claramente o contrário no momento. Reembolsos seguem as regras da plataforma e, quando aplicável, direitos obrigatórios do consumidor."
+      },
+      {
+        "title": "Cosméticos e eventos sazonais",
+        "body": "O Nowly pode oferecer cosméticos gratuitos (temas, companheiros, ambientes, efeitos, decorações), por exemplo pelo calendário do Advento ou por presentes exibidos ao abrir a extensão. Eles são oferecidos sem contrapartida, não têm valor monetário e não podem ser comprados, vendidos, trocados nem convertidos em dinheiro.<ul><li><strong>Licença</strong>: suas artes, modelos, sons e scripts não são cobertos pela licença MIT do código-fonte. Concedemos a você um direito pessoal, não exclusivo, intransferível e revogável de usar no Nowly os cosméticos que receber, sem direito de copiá-los, extraí-los ou redistribuí-los.</li><li><strong>Ofertas</strong>: cada oferta fica disponível nas datas que definirmos, que podem variar conforme o fuso horário. Podemos alterar, adiar, encerrar ou retirar uma oferta ou um cosmético, especialmente por motivos técnicos, de segurança ou legais, sem compensação.</li><li><strong>Coleção</strong>: sem conta, seus cosméticos ficam apenas no seu navegador e podem ser perdidos se você apagar os dados dele ou desinstalar a extensão. Com uma conta Nowly, sua coleção fica vinculada a ela e é excluída junto com ela.</li><li>É proibido obter cosméticos contornando as condições previstas (recibos falsificados, solicitações automatizadas, relógio do dispositivo alterado), o que pode levar à sua remoção.</li></ul>"
       },
       {
         "title": "Propriedade intelectual",

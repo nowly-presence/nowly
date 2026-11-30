@@ -12,7 +12,13 @@ export type SidepanelPendingNav = {
 };
 
 export const isPersistedAppView = (value: unknown): value is PersistedAppView =>
-  value === "activity" || value === "store" || value === "custom" || value === "creator" || value === "announcements" || value === "settings";
+  value === "activity" ||
+  value === "store" ||
+  value === "custom" ||
+  value === "creator" ||
+  value === "announcements" ||
+  value === "settings" ||
+  value === "advent";
 
 export const isSidepanelPendingNav = (value: unknown): value is SidepanelPendingNav => {
   if (!value || typeof value !== "object") return false;

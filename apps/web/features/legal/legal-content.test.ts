@@ -43,6 +43,13 @@ describe.each(locales)("legal content in %s", (file) => {
     expect(upload?.body).toMatch(/GDPR|RGPD|DSGVO|ΓΚΠΔ|RODO|GVKT/);
   });
 
+  it("discloses downloaded cosmetics and claims in every locale", () => {
+    const cosmetics = privacy.sections.find((section) => section.body.includes("cdn.nowly.me/cosmetics"));
+    expect(cosmetics).toBeDefined();
+    expect(cosmetics?.body).toMatch(/GDPR|RGPD|DSGVO|ΓΚΠΔ|RODO/);
+    expect(cosmetics?.body).toContain("IP");
+  });
+
   it("describes the MIT licence without obsolete non-commercial restrictions", () => {
     const licence = terms.sections[3].body;
     expect(licence).toContain("MIT");

@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { ThemedShot } from "@/features/home/components/themed-shot";
 import { getTranslations } from "next-intl/server";
 
 export const CustomActivitySection = async () => {
@@ -12,22 +12,7 @@ export const CustomActivitySection = async () => {
           <h2 className="text-pretty text-[26px] font-normal leading-tight sm:text-[2.15rem]">{t("title")}</h2>
           <p className="mt-3 max-w-[48ch] text-base leading-relaxed text-muted-foreground sm:text-lg">{t("description")}</p>
         </div>
-        <div className="relative mx-auto aspect-[826/749] w-full max-w-[460px] self-end lg:mt-20 lg:aspect-auto lg:h-[380px] lg:max-w-none">
-          <Image
-            src="https://cdn.nowly.me/assets/custom-activity/custom-activity-cropped.png"
-            alt=""
-            fill
-            sizes="(min-width: 1280px) 520px, (min-width: 1024px) 44vw, (min-width: 640px) 460px, calc(100vw - 40px)"
-            className="hidden object-cover object-top dark:block"
-          />
-          <Image
-            src="https://cdn.nowly.me/assets/custom-activity/custom-activity-cropped-dark.png"
-            alt=""
-            fill
-            sizes="(min-width: 1280px) 520px, (min-width: 1024px) 44vw, (min-width: 640px) 460px, calc(100vw - 40px)"
-            className="object-cover object-top dark:hidden"
-          />
-        </div>
+        <ThemedShot src="https://cdn.nowly.me/assets/custom-activity/custom-activity-cropped" className="aspect-[826/749]" />
       </div>
     </section>
   );

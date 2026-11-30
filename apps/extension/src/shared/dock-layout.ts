@@ -11,7 +11,7 @@ export type DockDropTarget = {
 
 export const DOCK_MAX_GROUPS = 3;
 
-export const DOCK_TABS = ["activity", "store", "announcements", "settings", "custom", "creator"] as const;
+export const DOCK_TABS = ["activity", "store", "announcements", "settings", "custom", "creator", "advent"] as const;
 
 const DEFAULT_DOCK_GROUPS: readonly (readonly string[])[] = [
   ["activity", "store", "announcements", "settings"],
@@ -32,7 +32,8 @@ export const defaultDockLayout = <T extends string>(tabs: readonly T[]): DockLay
     : groups;
 };
 
-export const visibleDockTabs = (hidden: readonly string[] = []) => DOCK_TABS.filter((tab) => tab === "activity" || tab === "settings" || !hidden.includes(tab));
+export const visibleDockTabs = (hidden: readonly string[] = [], advent = false) =>
+  DOCK_TABS.filter((tab) => (tab === "advent" ? advent : tab === "activity" || tab === "settings" || !hidden.includes(tab)));
 
 export const normalizeDockLayout = <T extends string>(layout: unknown, tabs: readonly T[]): DockLayout<T> => {
   const seen = new Set<T>();

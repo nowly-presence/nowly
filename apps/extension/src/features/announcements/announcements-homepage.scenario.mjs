@@ -303,14 +303,7 @@ export default async ({
       if (detail && result.size !== "9px")
         throw new Error(`Detail date size ${result.size}, expected 9px`);
     };
-    const seasons = [
-      "spring",
-      "summer",
-      "autumn",
-      "winter",
-      "halloween",
-      "new-year",
-    ];
+    const seasons = ["winter"];
     const settleStyles = () =>
       evaluate(
         `document.fonts.ready.then(()=>new Promise((resolve,reject)=>{let prior='',stable=0,frames=0;const sample=()=>{const root=document.documentElement;const link=document.querySelector('aside a[href="#announcements"]');const style=getComputedStyle(link??document.body);const signature=JSON.stringify([root.className,getComputedStyle(root).getPropertyValue('--primary'),style.backgroundColor,style.color]);stable=signature===prior?stable+1:0;prior=signature;if(stable>=5){resolve(true);return;}if(++frames>120){reject(new Error('Computed colors did not settle'));return;}requestAnimationFrame(sample);};requestAnimationFrame(sample);}))`,
@@ -337,7 +330,7 @@ export default async ({
           `chrome.storage.local.get('settings').then(({settings})=>{const root=document.documentElement;const link=document.querySelector('aside a[href="#announcements"]');return {classes:root.className,primary:getComputedStyle(root).getPropertyValue('--primary').trim(),background:link&&getComputedStyle(link).backgroundColor,color:link&&getComputedStyle(link).color,title:link?.textContent??null,appearance:settings.appearance,seasonalThemes:settings.seasonalThemes};})`,
         );
       const before = await snapshot();
-      const expectedPrimary = season === "spring" ? "#2c7546" : "#0891b2";
+      const expectedPrimary = season === "winter" ? "#4338a8" : "#0891b2";
       if (
         before.primary !== expectedPrimary ||
         before.appearance !== "light" ||
@@ -574,7 +567,7 @@ export default async ({
     await selectFixture(1);
     await capture(
       "85-fr-homepage-maintenance-spring-primary-background",
-      "spring",
+      "winter",
     );
     assertBackground(
       await evaluate(`(${measureBackground.toString()})('--primary-soft')`),

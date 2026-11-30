@@ -6,6 +6,8 @@ packages:
   - "!packages/cli"
   - "!packages/presences"
   - "!packages/internal-cli"
+  # Cosmetic sources: private, never part of the public repository.
+  - "!packages/cosmetics"
 
 allowBuilds:
   '@parcel/watcher': true

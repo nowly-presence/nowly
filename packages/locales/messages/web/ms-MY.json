@@ -29,10 +29,23 @@
     "watching": "Menonton {name}",
     "competing": "Bertanding dalam {name}"
   },
-  "custom-activity-section": {
-    "announcement": "Baharu: cipta aktiviti anda sendiri di Discord",
-    "eyebrow": "Aktiviti tersuai",
+  "creator-section": {
+    "announcement": "Baharu: cipta kehadiran tanpa kod",
+    "eyebrow": "Pencipta kehadiran (beta)",
     "title": "Tiada dalam pustaka? Cipta sendiri.",
+    "description": "Pilih halaman laman web dan paparan di Discord, tanpa menulis kod."
+  },
+  "account-section": {
+    "eyebrow": "Akaun Nowly",
+    "title": "Akaun, jika anda mahu.",
+    "description": "Tetapan anda pada setiap pelayar, serta profil awam jika anda menghidupkannya.",
+    "cta": "Buka akaun saya",
+    "toggle": "Jadikan halaman saya awam",
+    "bio": "Siri pada waktu malam, muzik sepanjang hari."
+  },
+  "custom-activity-section": {
+    "eyebrow": "Aktiviti tersuai",
+    "title": "Status anda, dengan kata-kata anda.",
     "description": "Projek peribadi, permainan bersama rakan atau senarai lagu anda. Paparkannya pada profil Discord anda."
   },
   "metadata": {
@@ -893,7 +906,7 @@
     "badge": "Privasi",
     "title": "Dasar Privasi",
     "description": "Cara Nowly mengendalikan data anda, apa yang kekal pada peranti anda, dan apa yang bergantung pada persetujuan anda.",
-    "last-updated": "2026-11-28",
+    "last-updated": "2026-11-29",
     "data-region": "Kesatuan Eropah (VPS disediakan oleh Contabo GmbH, Jerman)",
     "intro": "Dasar ini menerangkan pemprosesan data peribadi oleh <strong>{publisherName}</strong> sebagai pengawal. Mesej Rich Presence sampai ke Discord secara setempat melalui aplikasi desktop. Namun tidak semua fungsi di luar talian: penyegerakan, permintaan imej, muat naik yang diminta dan statistik pilihan melibatkan API atau penyedia kami.",
     "sections": [
@@ -934,6 +947,10 @@
         "body": "Log masuk adalah <strong>pilihan</strong>: tanpa akaun, sambungan berfungsi sama seperti sebelum ini. Jika anda log masuk dengan Discord, di nowly.me atau dari tetapan sambungan, kami menerima ID pengguna Discord, nama, avatar dan alamat e-mel anda, dan kami mencipta akaun Nowly. Untuk menyegerakkan sambungan antara pelayar anda, API kami menyimpan salinan:<ul><li>tetapan sambungan anda (tema, bahasa, jadual, susunan keutamaan), kecuali tetapan pembangun;</li><li>senarai presence yang dipasang, sama ada ia dihidupkan, dan jadualnya;</li><li>tetapan anda bagi setiap presence;</li><li>ciri baharu yang telah anda temui.</li></ul>Kami <strong>tidak pernah</strong> menyimpan aktiviti semasa, tab, halaman yang anda lawati atau sejarah anda. Peranti yang anda sambungkan dipautkan kepada akaun anda, bersama suka yang telah diberikan. Asas undang-undang: penyediaan perkhidmatan yang anda minta (Perkara 6(1)(b) GDPR). Data ini disimpan selagi akaun anda wujud. Dalam sambungan, “Berhenti menyegerak” memadam salinan yang disegerakkan. Di <a href=\"/account\">halaman akaun</a>, anda boleh memuat turun data anda, menyahpaut peranti atau memadam akaun anda, yang memadam semuanya."
       },
       {
+        "title": "Kosmetik dan acara bermusim",
+        "body": "Sambungan memuat turun daripada API kami dan Cloudflare R2 (cdn.nowly.me/cosmetics) hadiah dan hiasan yang ditawarkan sekarang, keadaan tawaran yang dipaparkannya (contohnya pintu kalendar Advent) dan fail kosmetik yang anda terima. Permintaan ini tidak membawa sebarang pengecam; seperti mana-mana permintaan, ia mendedahkan alamat IP anda, yang kami proses untuk keselamatan dan had kadar. Sama ada pintu atau hadiah boleh dibuka ditentukan oleh jam pelayan kami dan ofset UTC peranti anda yang dihantar oleh sambungan bersama permintaan ini (dihadkan antara UTC−12 dan UTC+14); tarikh peranti anda tidak pernah digunakan.<br/><br/>Apabila anda membuka hadiah tanpa akaun, API kami merekodkan nombor tuntutan rawak, tawaran, kosmetik dan hari, tanpa pengecam peranti atau akaun, dan sambungan anda menyimpan resit yang ditandatangani. Jika anda log masuk, atau apabila anda log masuk kemudian dan sambungan anda menghantar resitnya, tuntutan itu dipautkan kepada akaun Nowly anda supaya koleksi anda mengikut anda di semua peranti. Kosmetik yang diterima, resit dan item yang dipakai juga kekal dalam storan pelayar anda.<br/><br/>Tuntutan yang dipautkan kepada akaun anda muncul dalam eksport data anda dan dipadam bersama akaun anda. Tuntutan yang tidak dipautkan tidak mengandungi data peribadi dan disimpan untuk menyemak resit. Kosmetik yang dimuat turun berjalan dalam halaman terasing sambungan, tanpa akses kepada rangkaian, storan atau aktiviti anda. Asas undang-undang: penyediaan perkhidmatan yang diminta (GDPR Perkara 6(1)(b)) dan kepentingan sah dalam keselamatan dan pencegahan penyalahgunaan (Perkara 6(1)(f))."
+      },
+      {
         "title": "Discord",
         "body": "Nowly bercakap dengan klien desktop/pelayar Discord melalui <strong>IPC setempat</strong>. Medan Rich Presence yang tipikal termasuk nama platform, tajuk, saluran atau pengarang, status main/jeda, dan cap masa. Sesiapa yang boleh melihat profil Discord anda mungkin melihat status itu. Sebaik sahaja Discord menerimanya, pemprosesan Discord sendiri terpakai. Lihat <a href=\"https://discord.com/privacy\">dasar privasi Discord</a>.<br/><br/>API juga boleh mengeluarkan token sesi (JWT, biasanya 30 hari) selepas OAuth Discord pilihan untuk ciri akaun (contohnya ulasan). Laman pemasaran awam tidak memerlukan akaun. Jika anda tidak pernah log masuk, kami tidak mencipta token itu untuk anda."
       },
@@ -943,7 +960,7 @@
       },
       {
         "title": "Pengekalan",
-        "body": "<ul><li><strong>Log sambungan dan desktop setempat</strong>: sehingga anda memadam, menetapkan semula, atau menyahpasang.</li><li><strong>Kuki bahasa</strong>: 1 tahun, disegarkan semula apabila anda menukar bahasa.</li><li>Penanda setempat kekal sehingga persetujuan ditarik atau dipadam. Tiada tempoh pemadaman automatik Umami dilaksanakan di sini; tetapan pelayan belum disahkan. Agregat baharu tidak boleh dicari dengan ID peranti.</li><li><strong>JWT (jika anda log masuk)</strong>: kira-kira 30 hari melainkan anda log keluar atau kami membatalkannya.</li></ul>"
+        "body": "<ul><li><strong>Log sambungan dan desktop setempat</strong>: sehingga anda memadam, menetapkan semula, atau menyahpasang.</li><li><strong>Kuki bahasa</strong>: 1 tahun, disegarkan semula apabila anda menukar bahasa.</li><li>Penanda setempat kekal sehingga persetujuan ditarik atau dipadam. Tiada tempoh pemadaman automatik Umami dilaksanakan di sini; tetapan pelayan belum disahkan. Agregat baharu tidak boleh dicari dengan ID peranti.</li><li><strong>JWT (jika anda log masuk)</strong>: kira-kira 30 hari melainkan anda log keluar atau kami membatalkannya.</li><li><strong>Tuntutan kosmetik</strong>: tuntutan yang dipautkan kepada akaun Nowly sehingga akaun dipadam; tuntutan yang tidak dipautkan, yang tidak mengandungi data peribadi, selagi resit boleh disemak, tanpa tempoh pemadaman automatik.</li></ul>"
       },
       {
         "title": "Pemproses dan pemindahan",
@@ -979,7 +996,7 @@
     "badge": "Undang-undang",
     "title": "Terma Perkhidmatan",
     "description": "Peraturan untuk menggunakan Nowly, sambungan pelayar, aplikasi desktop, dan laman web.",
-    "last-updated": "2026-10-24",
+    "last-updated": "2026-11-30",
     "sections": [
       {
         "title": "Penerimaan",
@@ -1008,6 +1025,10 @@
       {
         "title": "Derma",
         "body": "Nowly kekal boleh digunakan tanpa bayaran. Sokongan sukarela melalui <a href=\"https://ko-fi.com/nowly\">Ko-fi</a> atau <a href=\"https://github.com/sponsors/nowly-presence\">GitHub Sponsors</a> diproses oleh platform tersebut di bawah terma mereka sendiri. Derma tidak membeli ciri produk tambahan melainkan kami menyatakan sebaliknya dengan jelas pada masa itu. Bayaran balik mengikut peraturan platform dan, apabila terpakai, hak pengguna wajib."
+      },
+      {
+        "title": "Kosmetik dan acara bermusim",
+        "body": "Nowly boleh menawarkan kosmetik percuma (tema, teman, suasana, kesan, hiasan), contohnya melalui kalendar Advent atau hadiah yang dipaparkan apabila sambungan dibuka. Kosmetik ditawarkan tanpa bayaran, tiada nilai kewangan dan tidak boleh dibeli, dijual, ditukar atau ditukarkan kepada wang.<ul><li><strong>Lesen</strong>: karya seni, model, bunyi dan skrip kosmetik tidak dilindungi oleh Lesen MIT kod sumber. Kami memberi anda hak peribadi, bukan eksklusif, tidak boleh dipindah milik dan boleh dibatalkan untuk menggunakan kosmetik yang anda terima dalam Nowly, tanpa hak untuk menyalin, mengekstrak atau mengedarkannya semula.</li><li><strong>Tawaran</strong>: setiap tawaran tersedia pada tarikh yang kami tetapkan, yang mungkin berbeza mengikut zon waktu. Kami boleh mengubah, menangguhkan, menamatkan atau menarik balik tawaran atau kosmetik, terutamanya atas sebab teknikal, keselamatan atau undang-undang, tanpa pampasan.</li><li><strong>Koleksi</strong>: tanpa akaun, kosmetik anda disimpan dalam pelayar sahaja dan mungkin hilang jika anda memadam datanya atau menyahpasang sambungan. Dengan akaun Nowly, koleksi anda dipautkan kepadanya dan dipadam bersamanya.</li><li>Mendapatkan kosmetik dengan memintas syarat yang ditetapkan (resit palsu, permintaan automatik, jam peranti diubah) adalah dilarang dan boleh menyebabkan kosmetik itu dibuang.</li></ul>"
       },
       {
         "title": "Harta intelek",

@@ -1,8 +1,6 @@
 export const EXT_WEB_SOURCE = "Nowly";
 export const WEB_BRIDGE_PING = "PING";
 export const WEB_BRIDGE_DETECTED = "EXT_DETECTED";
-export const SEASON_REQUEST = "GET_SEASON";
-export const SEASON_MESSAGE = "SEASON";
 
 export const WEB_BRIDGE_REQUESTS = {
   GET_INSTALLED: "INSTALLED_PRESENCES",

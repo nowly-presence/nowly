@@ -16,8 +16,8 @@ const BASE_URL = (process.env.NOWLY_REPOS_BASE_URL ?? "https://github.com/nowly-
 
 /** Public repositories cloned on demand. */
 const CLONED = ["sdk", "cli", "presences"];
-/** Private repository: never cloned, but a former submodule checkout is still migrated. */
-const MIGRATED_ONLY = ["internal-cli"];
+/** Private repositories: never cloned, but a local checkout is migrated and pulled. */
+const MIGRATED_ONLY = ["internal-cli", "cosmetics"];
 
 const args = new Set(process.argv.slice(2));
 const auto = args.has("--auto");

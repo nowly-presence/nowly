@@ -29,10 +29,23 @@
     "watching": "Schaut {name}",
     "competing": "Tritt in {name} an"
   },
-  "custom-activity-section": {
-    "announcement": "Neu: Erstelle deine eigenen Aktivitäten auf Discord",
-    "eyebrow": "Eigene Aktivitäten",
+  "creator-section": {
+    "announcement": "Neu: Erstelle Präsenzen ohne Code",
+    "eyebrow": "Präsenz-Ersteller (Beta)",
     "title": "Nicht in der Bibliothek? Selbst gestalten.",
+    "description": "Wähle die Seiten einer Website und was Discord zeigt, ganz ohne Code."
+  },
+  "account-section": {
+    "eyebrow": "Nowly-Konto",
+    "title": "Ein Konto, wenn du willst.",
+    "description": "Deine Einstellungen in jedem Browser und ein öffentliches Profil, wenn du es aktivierst.",
+    "cta": "Mein Konto öffnen",
+    "toggle": "Meine Seite öffentlich machen",
+    "bio": "Abends Serien, den ganzen Tag Musik."
+  },
+  "custom-activity-section": {
+    "eyebrow": "Eigene Aktivitäten",
+    "title": "Dein Status, in deinen Worten.",
     "description": "Ein eigenes Projekt, ein Spiel mit Freunden oder deine Playlist. Zeige auf Discord, was dich beschäftigt."
   },
   "metadata": {
@@ -893,7 +906,7 @@
     "badge": "Datenschutz",
     "title": "Datenschutzerklärung",
     "description": "Wie Nowly deine Daten behandelt, was auf deinem Gerät bleibt und was von deiner Zustimmung abhängt.",
-    "last-updated": "2026-11-28",
+    "last-updated": "2026-11-29",
     "data-region": "Europäische Union (VPS bereitgestellt von Contabo GmbH, Deutschland)",
     "intro": "Diese Richtlinie beschreibt die Verarbeitung personenbezogener Daten durch <strong>{publisherName}</strong> als Verantwortlichen. Rich-Presence-Nachrichten erreichen Discord lokal über die Desktop-App. Das bedeutet nicht, dass alle Funktionen offline sind: Kontosynchronisierung, Bildabrufe, angeforderte Uploads und optionale Statistiken nutzen unsere API oder Dienstleister.",
     "sections": [
@@ -934,6 +947,10 @@
         "body": "Die Anmeldung ist <strong>freiwillig</strong>: Ohne Konto funktioniert die Erweiterung genau wie bisher. Wenn du dich mit Discord anmeldest, auf nowly.me oder in den Einstellungen der Erweiterung, erhalten wir deine Discord-Nutzer-ID, deinen Namen, deinen Avatar und deine E-Mail-Adresse und legen ein Nowly-Konto an. Um die Erweiterung zwischen deinen Browsern zu synchronisieren, speichert unsere API dann eine Kopie von:<ul><li>deinen Einstellungen der Erweiterung (Design, Sprachen, Zeitpläne, Prioritätsreihenfolge), ohne Entwicklereinstellungen;</li><li>der Liste der installierten Presences, ob sie aktiv sind, und ihren Zeitplänen;</li><li>deinen Einstellungen für jede Presence;</li><li>den neuen Funktionen, die du bereits entdeckt hast.</li></ul>Wir speichern <strong>niemals</strong> deine aktuelle Aktivität, deine Tabs, die besuchten Seiten oder deinen Verlauf. Die Geräte, die du verbindest, werden mit deinem Konto verknüpft, zusammen mit den Likes, die sie vergeben haben. Rechtsgrundlage: Erbringung des von dir angeforderten Dienstes (Art. 6 Abs. 1 lit. b DSGVO). Diese Daten werden aufbewahrt, solange dein Konto besteht. In der Erweiterung löscht „Nicht mehr synchronisieren“ die synchronisierte Kopie. Auf der <a href=\"/account\">Kontoseite</a> kannst du deine Daten herunterladen, ein Gerät trennen oder dein Konto löschen, wodurch alles gelöscht wird."
       },
       {
+        "title": "Kosmetik und saisonale Aktionen",
+        "body": "Die Erweiterung lädt über unsere API und Cloudflare R2 (cdn.nowly.me/cosmetics) die aktuell angebotenen Geschenke und Dekorationen, den Zustand der angezeigten Angebote (zum Beispiel der Türchen des Adventskalenders) und die Dateien der Kosmetik, die Sie erhalten. Diese Anfragen enthalten keine Kennung; wie jede Anfrage übermitteln sie Ihre IP-Adresse, die wir für Sicherheit und Ratenbegrenzung verarbeiten. Ob ein Türchen oder Geschenk geöffnet werden kann, entscheiden die Uhr unseres Servers und die UTC-Abweichung Ihres Geräts, die die Erweiterung mit diesen Anfragen sendet (begrenzt auf UTC−12 bis UTC+14); das Datum Ihres Geräts wird nie verwendet.<br/><br/>Wenn Sie ein Geschenk ohne Konto öffnen, speichert unsere API eine zufällige Abholnummer, das Angebot, das Kosmetikobjekt und den Tag, ohne Geräte- oder Kontokennung, und Ihre Erweiterung behält eine signierte Quittung. Sind Sie angemeldet, oder melden Sie sich später an und Ihre Erweiterung sendet ihre Quittungen, wird die Abholung mit Ihrem Nowly-Konto verknüpft, damit Ihre Sammlung Sie auf Ihren Geräten begleitet. Erhaltene Kosmetik, Quittungen und angelegte Objekte bleiben zudem im Speicher Ihres Browsers.<br/><br/>Mit Ihrem Konto verknüpfte Abholungen erscheinen in Ihrem Datenexport und werden mit Ihrem Konto gelöscht. Nicht verknüpfte Abholungen enthalten keine personenbezogenen Daten und werden zur Prüfung der Quittungen aufbewahrt. Heruntergeladene Kosmetik läuft in einer isolierten Seite der Erweiterung, ohne Zugriff auf das Netzwerk, Ihren Speicher oder Ihre Aktivität. Rechtsgrundlagen: Erbringung des angeforderten Dienstes (DSGVO Art. 6 Abs. 1 lit. b) und berechtigte Interessen an Sicherheit und Missbrauchsabwehr (Art. 6 Abs. 1 lit. f)."
+      },
+      {
         "title": "Discord",
         "body": "Nowly kommuniziert über <strong>lokales IPC</strong> mit dem Discord-Desktop-/Browser-Client. Typische Rich-Presence-Felder umfassen Plattformname, Titel, Kanal oder Autor, Wiedergabe-/Pause-Status und Zeitstempel. Jeder, der dein Discord-Profil sehen kann, kann diesen Status sehen. Sobald Discord ihn erhält, gilt Discords eigene Verarbeitung. Siehe <a href=\"https://discord.com/privacy\">Discords Datenschutzerklärung</a>.<br/><br/>Die API kann außerdem nach optionalem Discord-OAuth für Kontofunktionen (z. B. Bewertungen) ein Sitzungstoken (JWT, typischerweise 30 Tage) ausstellen. Die öffentliche Marketing-Website erfordert kein Konto. Meldest du dich nie an, erstellen wir dieses Token nicht für dich."
       },
@@ -943,7 +960,7 @@
       },
       {
         "title": "Aufbewahrung",
-        "body": "<ul><li><strong>Lokale Erweiterungs- und Desktop-Logs</strong>: bis du sie löschst, zurücksetzt oder deinstallierst.</li><li><strong>Sprach-Cookie</strong>: 1 Jahr, aktualisiert bei Sprachwechsel.</li><li>Lokale Markierungen bleiben bis zum Widerruf oder lokalen Löschen. Für Umami-Aggregate ist hier keine automatische Löschfrist implementiert; die Serverkonfiguration ist ungeprüft. Neue Aggregate sind nicht über Gerätekennungen auffindbar.</li><li><strong>JWT (falls du dich anmeldest)</strong>: etwa 30 Tage, sofern du dich nicht abmeldest oder wir es widerrufen.</li></ul>"
+        "body": "<ul><li><strong>Lokale Erweiterungs- und Desktop-Logs</strong>: bis du sie löschst, zurücksetzt oder deinstallierst.</li><li><strong>Sprach-Cookie</strong>: 1 Jahr, aktualisiert bei Sprachwechsel.</li><li>Lokale Markierungen bleiben bis zum Widerruf oder lokalen Löschen. Für Umami-Aggregate ist hier keine automatische Löschfrist implementiert; die Serverkonfiguration ist ungeprüft. Neue Aggregate sind nicht über Gerätekennungen auffindbar.</li><li><strong>JWT (falls du dich anmeldest)</strong>: etwa 30 Tage, sofern du dich nicht abmeldest oder wir es widerrufen.</li><li><strong>Kosmetik-Einlösungen</strong>: mit einem Nowly-Konto verknüpfte Einlösungen bis zur Löschung des Kontos; nicht verknüpfte Einlösungen, die keine personenbezogenen Daten enthalten, solange Belege geprüft werden können, ohne automatische Löschfrist.</li></ul>"
       },
       {
         "title": "Auftragsverarbeiter und Übermittlungen",
@@ -979,7 +996,7 @@
     "badge": "Rechtliches",
     "title": "Nutzungsbedingungen",
     "description": "Die Regeln für die Nutzung von Nowly, der Browser-Erweiterung, Desktop-App und Website.",
-    "last-updated": "2026-10-24",
+    "last-updated": "2026-11-30",
     "sections": [
       {
         "title": "Zustimmung",
@@ -1008,6 +1025,10 @@
       {
         "title": "Spenden",
         "body": "Nowly bleibt kostenlos nutzbar. Freiwillige Unterstützung über <a href=\"https://ko-fi.com/nowly\">Ko-fi</a> oder <a href=\"https://github.com/sponsors/nowly-presence\">GitHub Sponsors</a> wird von diesen Plattformen nach deren eigenen Bedingungen verarbeitet. Eine Spende kauft keine zusätzlichen Produktfunktionen, sofern wir zum Zeitpunkt nichts anderes klar mitteilen. Rückerstattungen richten sich nach den Regeln der Plattform und, wo anwendbar, zwingenden Verbraucherrechten."
+      },
+      {
+        "title": "Kosmetik und saisonale Aktionen",
+        "body": "Nowly kann kostenlose Kosmetik anbieten (Designs, Begleiter, Stimmungen, Effekte, Dekorationen), zum Beispiel über den Adventskalender oder Geschenke, die beim Öffnen der Erweiterung erscheinen. Sie wird ohne Gegenleistung angeboten, hat keinen Geldwert und kann weder gekauft, verkauft, getauscht noch in Geld umgewandelt werden.<ul><li><strong>Lizenz</strong>: Grafiken, Modelle, Klänge und Skripte der Kosmetik fallen nicht unter die MIT-Lizenz des Quellcodes. Wir gewähren dir ein persönliches, nicht exklusives, nicht übertragbares und widerrufliches Recht, die erhaltene Kosmetik in Nowly zu nutzen, aber kein Recht, sie zu kopieren, zu extrahieren oder weiterzugeben.</li><li><strong>Angebote</strong>: Jedes Angebot gilt in dem von uns festgelegten Zeitraum, der je nach Zeitzone abweichen kann. Wir können ein Angebot oder eine Kosmetik ändern, verschieben, beenden oder zurückziehen, insbesondere aus technischen, sicherheitsbezogenen oder rechtlichen Gründen, ohne Entschädigung.</li><li><strong>Sammlung</strong>: Ohne Konto wird deine Kosmetik nur in deinem Browser gespeichert und kann verloren gehen, wenn du seine Daten löschst oder die Erweiterung deinstallierst. Mit einem Nowly-Konto ist deine Sammlung damit verknüpft und wird mit ihm gelöscht.</li><li>Kosmetik unter Umgehung der vorgesehenen Bedingungen zu erlangen (gefälschte Belege, automatisierte Anfragen, verstellte Geräteuhr), ist verboten und kann zu ihrer Entfernung führen.</li></ul>"
       },
       {
         "title": "Geistiges Eigentum",

@@ -187,6 +187,7 @@ export const Dock = <T extends string>({ items, value, onChange, label, layout, 
                 layout
                 transition={REFLOW}
                 data-dock-group={groupIndex}
+                data-cosmetic="dock"
                 className={cn(
                   "flex items-center rounded-xl border border-tertiary-edge bg-tertiary p-1",
                   compact && group.includes(value) ? "min-w-0" : "min-w-fit"

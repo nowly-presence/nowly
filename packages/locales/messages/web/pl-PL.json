@@ -29,10 +29,23 @@
     "watching": "Ogląda {name}",
     "competing": "Rywalizuje w {name}"
   },
-  "custom-activity-section": {
-    "announcement": "Nowość: twórz własne aktywności na Discordzie",
-    "eyebrow": "Własne aktywności",
+  "creator-section": {
+    "announcement": "Nowość: twórz obecności bez kodowania",
+    "eyebrow": "Kreator obecności (beta)",
     "title": "Nie ma w bibliotece? Stwórz własną.",
+    "description": "Wybierz strony serwisu i to, co pokazuje Discord, bez pisania kodu."
+  },
+  "account-section": {
+    "eyebrow": "Konto Nowly",
+    "title": "Konto, jeśli chcesz.",
+    "description": "Twoje ustawienia w każdej przeglądarce i profil publiczny, jeśli go włączysz.",
+    "cta": "Otwórz moje konto",
+    "toggle": "Udostępnij moją stronę publicznie",
+    "bio": "Wieczorem seriale, przez cały dzień muzyka."
+  },
+  "custom-activity-section": {
+    "eyebrow": "Własne aktywności",
+    "title": "Twój status, twoimi słowami.",
     "description": "Własny projekt, gra ze znajomymi lub ulubiona playlista. Pokaż na Discordzie, co cię zajmuje."
   },
   "metadata": {
@@ -893,7 +906,7 @@
     "badge": "Prywatność",
     "title": "Polityka prywatności",
     "description": "Jak Nowly traktuje Twoje dane, co zostaje na Twoim urządzeniu, a co zależy od Twojej zgody.",
-    "last-updated": "2026-11-28",
+    "last-updated": "2026-11-29",
     "data-region": "Unia Europejska (VPS dostarczany przez Contabo GmbH, Niemcy)",
     "intro": "Polityka opisuje przetwarzanie danych osobowych przez administratora <strong>{publisherName}</strong>. Wiadomości Rich Presence trafiają do Discorda lokalnie przez aplikację komputerową. Nie wszystkie funkcje są jednak lokalne: synchronizacja, żądania obrazów, zlecone przesyłanie plików i opcjonalne statystyki korzystają z API lub dostawców.",
     "sections": [
@@ -934,6 +947,10 @@
         "body": "Logowanie jest <strong>opcjonalne</strong>: bez konta rozszerzenie działa dokładnie tak jak wcześniej. Jeśli zalogujesz się przez Discord, na nowly.me lub w ustawieniach rozszerzenia, otrzymujemy twój identyfikator użytkownika Discord, nazwę, awatar i adres e-mail oraz tworzymy konto Nowly. Aby synchronizować rozszerzenie między przeglądarkami, nasze API przechowuje kopię:<ul><li>ustawień rozszerzenia (motyw, języki, harmonogramy, kolejność priorytetów), z wyjątkiem ustawień deweloperskich;</li><li>listy zainstalowanych obecności, informacji, czy są włączone, i ich harmonogramów;</li><li>twoich ustawień każdej obecności;</li><li>nowości, które już odkryłeś.</li></ul><strong>Nigdy</strong> nie przechowujemy twojej bieżącej aktywności, kart, odwiedzanych stron ani historii. Urządzenia, które połączysz, są powiązane z twoim kontem, razem z polubieniami, które dały. Podstawa prawna: świadczenie usługi, o którą prosisz (art. 6 ust. 1 lit. b RODO). Dane są przechowywane, dopóki istnieje twoje konto. W rozszerzeniu opcja „Wyłącz synchronizację” usuwa zsynchronizowaną kopię. Na <a href=\"/account\">stronie konta</a> możesz pobrać swoje dane, odłączyć urządzenie lub usunąć konto, co usuwa wszystko."
       },
       {
+        "title": "Kosmetyki i wydarzenia sezonowe",
+        "body": "Rozszerzenie pobiera z naszego API i Cloudflare R2 (cdn.nowly.me/cosmetics) aktualnie oferowane prezenty i dekoracje, stan wyświetlanych ofert (na przykład okienek kalendarza adwentowego) oraz pliki otrzymanych kosmetyków. Te żądania nie zawierają żadnego identyfikatora; jak każde żądanie ujawniają Twój adres IP, który przetwarzamy dla bezpieczeństwa i ograniczania liczby żądań. O tym, czy okienko lub prezent można otworzyć, decyduje zegar naszego serwera i przesunięcie UTC Twojego urządzenia, które rozszerzenie wysyła z tymi żądaniami (ograniczone do zakresu od UTC−12 do UTC+14); data Twojego urządzenia nigdy nie jest używana.<br/><br/>Gdy otwierasz prezent bez konta, nasze API zapisuje losowy numer odbioru, ofertę, kosmetyk i dzień, bez identyfikatora urządzenia ani konta, a Twoje rozszerzenie przechowuje podpisane potwierdzenie. Jeśli jesteś zalogowany lub zalogujesz się później, a rozszerzenie wyśle potwierdzenia, odbiór zostaje powiązany z Twoim kontem Nowly, aby kolekcja była dostępna na Twoich urządzeniach. Otrzymane kosmetyki, potwierdzenia i założone przedmioty pozostają też w pamięci Twojej przeglądarki.<br/><br/>Odbiory powiązane z kontem pojawiają się w eksporcie danych i są usuwane wraz z kontem. Odbiory niepowiązane nie zawierają danych osobowych i są przechowywane w celu weryfikacji potwierdzeń. Pobrane kosmetyki działają na odizolowanej stronie rozszerzenia, bez dostępu do sieci, Twojej pamięci ani Twojej aktywności. Podstawy prawne: świadczenie żądanej usługi (RODO art. 6 ust. 1 lit. b) oraz prawnie uzasadnione interesy w zakresie bezpieczeństwa i zapobiegania nadużyciom (art. 6 ust. 1 lit. f)."
+      },
+      {
         "title": "Discord",
         "body": "Nowly komunikuje się z klientem desktopowym/przeglądarkowym Discorda przez <strong>lokalne IPC</strong>. Typowe pola Rich Presence obejmują nazwę platformy, tytuł, kanał lub autora, stan odtwarzania/pauzy i znaczniki czasu. Każdy, kto widzi Twój profil Discord, może zobaczyć ten status. Gdy Discord go otrzyma, obowiązuje przetwarzanie własne Discorda. Zobacz <a href=\"https://discord.com/privacy\">politykę prywatności Discorda</a>.<br/><br/>API może też wydać token sesji (JWT, zwykle na 30 dni) po opcjonalnym OAuth Discorda dla funkcji konta (np. recenzji). Publiczna strona marketingowa nie wymaga konta. Jeśli nigdy się nie zalogujesz, nie tworzymy dla Ciebie tego tokenu."
       },
@@ -943,7 +960,7 @@
       },
       {
         "title": "Przechowywanie",
-        "body": "<ul><li><strong>Lokalne dzienniki rozszerzenia i desktopu</strong>: do momentu usunięcia, resetu lub odinstalowania.</li><li><strong>Plik cookie języka</strong>: 1 rok, odświeżany przy zmianie języka.</li><li>Lokalne znaczniki pozostają do wycofania zgody lub usunięcia. Nie wdrożono tu automatycznego terminu usuwania agregatów Umami; konfiguracji serwera nie zweryfikowano. Nowych agregatów nie można znaleźć po ID urządzenia.</li><li><strong>JWT (jeśli się zalogujesz)</strong>: około 30 dni, chyba że się wylogujesz lub my go unieważnimy.</li></ul>"
+        "body": "<ul><li><strong>Lokalne dzienniki rozszerzenia i desktopu</strong>: do momentu usunięcia, resetu lub odinstalowania.</li><li><strong>Plik cookie języka</strong>: 1 rok, odświeżany przy zmianie języka.</li><li>Lokalne znaczniki pozostają do wycofania zgody lub usunięcia. Nie wdrożono tu automatycznego terminu usuwania agregatów Umami; konfiguracji serwera nie zweryfikowano. Nowych agregatów nie można znaleźć po ID urządzenia.</li><li><strong>JWT (jeśli się zalogujesz)</strong>: około 30 dni, chyba że się wylogujesz lub my go unieważnimy.</li><li><strong>Odbiory kosmetyków</strong>: powiązane z kontem Nowly do usunięcia konta; niepowiązane, które nie zawierają danych osobowych, tak długo, jak można weryfikować potwierdzenia, bez automatycznego terminu usunięcia.</li></ul>"
       },
       {
         "title": "Podmioty przetwarzające i transfery",
@@ -979,7 +996,7 @@
     "badge": "Prawne",
     "title": "Warunki korzystania",
     "description": "Zasady korzystania z Nowly, rozszerzenia przeglądarki, aplikacji desktopowej i strony internetowej.",
-    "last-updated": "2026-10-24",
+    "last-updated": "2026-11-30",
     "sections": [
       {
         "title": "Akceptacja",
@@ -1008,6 +1025,10 @@
       {
         "title": "Darowizny",
         "body": "Nowly pozostaje użyteczne bez płatności. Dobrowolne wsparcie przez <a href=\"https://ko-fi.com/nowly\">Ko-fi</a> lub <a href=\"https://github.com/sponsors/nowly-presence\">GitHub Sponsors</a> jest przetwarzane przez te platformy na ich własnych warunkach. Darowizna nie kupuje dodatkowych funkcji produktu, chyba że wyraźnie powiemy inaczej w danym momencie. Zwroty podlegają zasadom platformy i, gdy ma to zastosowanie, obowiązkowym prawom konsumenckim."
+      },
+      {
+        "title": "Kosmetyki i wydarzenia sezonowe",
+        "body": "Nowly może oferować darmowe kosmetyki (motywy, towarzyszy, nastroje, efekty, dekoracje), na przykład w kalendarzu adwentowym lub jako prezenty wyświetlane przy otwarciu rozszerzenia. Są oferowane nieodpłatnie, nie mają wartości pieniężnej i nie można ich kupić, sprzedać, wymienić ani zamienić na pieniądze.<ul><li><strong>Licencja</strong>: ich grafiki, modele, dźwięki i skrypty nie są objęte licencją MIT kodu źródłowego. Udzielamy ci osobistego, niewyłącznego, nieprzenoszalnego i odwołalnego prawa do korzystania w Nowly z otrzymanych kosmetyków, bez prawa do ich kopiowania, wyodrębniania lub rozpowszechniania.</li><li><strong>Oferty</strong>: każda oferta jest dostępna w ustalonych przez nas terminach, które mogą się różnić w zależności od strefy czasowej. Możemy zmienić, przesunąć, zakończyć lub wycofać ofertę albo kosmetyk, w szczególności z przyczyn technicznych, bezpieczeństwa lub prawnych, bez rekompensaty.</li><li><strong>Kolekcja</strong>: bez konta twoje kosmetyki są przechowywane tylko w przeglądarce i mogą zostać utracone, jeśli usuniesz jej dane lub odinstalujesz rozszerzenie. Z kontem Nowly kolekcja jest z nim powiązana i usuwana razem z nim.</li><li>Zdobywanie kosmetyków z obejściem przewidzianych warunków (sfałszowane potwierdzenia, zautomatyzowane żądania, zmieniony zegar urządzenia) jest zabronione i może skutkować ich usunięciem.</li></ul>"
       },
       {
         "title": "Własność intelektualna",

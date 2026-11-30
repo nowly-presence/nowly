@@ -1,3 +1,5 @@
+import { exportCosmeticClaims } from "@/features/cosmetics/cosmetics.service";
+import { cosmeticClaim } from "@nowly/database/schema/cosmetic";
 import { eraseReporterReports, exportReporterReports, type ExportedReport } from "@/features/presence-reports/report.service";
 import { getDb } from "@/db/client";
 import { activityPublication } from "@nowly/database/schema/activity";
@@ -186,6 +188,7 @@ export const unlinkAllAccountDevices = async (userId: string, keepDeviceId: stri
 
 export type AccountExport = {
   activityPublications: unknown[];
+  cosmeticClaims: Awaited<ReturnType<typeof exportCosmeticClaims>>;
   adminActions: AuditEventView[];
   creatorDrafts: Awaited<ReturnType<typeof exportCreatorDrafts>>;
   presenceSubmissions: unknown[];
@@ -240,7 +243,8 @@ export const exportAccountData = async (userId: string): Promise<AccountExport |
     creatorDrafts,
     presenceSubmissions,
     publicProfileSettings,
-    presenceReports
+    presenceReports,
+    cosmeticClaims
   ] = await Promise.all([
     db.select().from(user).where(eq(user.id, userId)).limit(1),
     db
@@ -260,12 +264,14 @@ export const exportAccountData = async (userId: string): Promise<AccountExport |
     exportCreatorDrafts(userId),
     exportAuthoredSubmissions(userId),
     getPublicProfileSettings(userId),
-    exportReporterReports(userId)
+    exportReporterReports(userId),
+    exportCosmeticClaims(userId)
   ]);
 
   if (!profile) return null;
 
   return {
+    cosmeticClaims,
     profile: {
       id: profile.id,
       name: profile.name,
@@ -320,6 +326,7 @@ export const deleteAccountData = async (userId: string): Promise<void> => {
   await getDb().transaction(async (tx) => {
     await tx.update(device).set({ userId: null }).where(eq(device.userId, userId));
     await tx.update(presenceLike).set({ userId: null }).where(eq(presenceLike.userId, userId));
+    await tx.delete(cosmeticClaim).where(eq(cosmeticClaim.userId, userId));
     await tx.delete(syncDocument).where(eq(syncDocument.userId, userId));
     await tx.delete(extensionToken).where(eq(extensionToken.userId, userId));
     await tx.delete(user).where(eq(user.id, userId));

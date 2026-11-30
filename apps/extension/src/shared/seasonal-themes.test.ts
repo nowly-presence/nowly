@@ -1,69 +1,43 @@
 import { describe, expect, it } from "vitest";
-import { isSeasonOverride, msUntilNextDay, resolveSeason, SEASON_PERIODS, seasonForDate } from "@/shared/seasonal-themes";
+import { isSeasonOverride, msUntilNextDay, resolveSeason, seasonForDate } from "@/shared/seasonal-themes";
 
 const local = (year: number, month: number, day: number, hour = 12) => new Date(year, month - 1, day, hour);
 
 describe("seasonal-themes", () => {
-  it("resolves season according to dates, periods, and disabled status", () => {
-    // Halloween 2026
-    expect(seasonForDate(local(2026, 10, 15))).toBe("halloween");
-    expect(seasonForDate(local(2027, 10, 15))).toBeNull();
-
-    // Solstices & equinoxes
-    expect(seasonForDate(local(2026, 3, 20))).toBe("spring");
-    expect(seasonForDate(local(2026, 6, 21))).toBe("summer");
-    expect(seasonForDate(local(2026, 9, 22))).toBe("autumn");
-    expect(seasonForDate(local(2026, 12, 25))).toBe("winter");
-    expect(seasonForDate(local(2026, 12, 31))).toBe("new-year");
-    expect(seasonForDate(local(2027, 1, 1))).toBe("new-year");
-
-    // Brand theme fallback
-    expect(seasonForDate(local(2026, 7, 14))).toBeNull();
-
-    // Period disabling
-    const withoutHalloween = SEASON_PERIODS.map((period) => (period.season === "halloween" ? { ...period, enabled: false } : period));
-    expect(seasonForDate(local(2026, 10, 12), withoutHalloween)).toBeNull();
+  it("themes the whole month of December and nothing else", () => {
+    expect(seasonForDate(local(2026, 11, 30))).toBeNull();
+    expect(seasonForDate(local(2026, 12, 1, 0))).toBe("winter");
+    expect(seasonForDate(local(2026, 12, 31, 23))).toBe("winter");
+    expect(seasonForDate(local(2027, 1, 1, 0))).toBeNull();
+    expect(seasonForDate(local(2026, 10, 31))).toBeNull();
   });
 
-  it("handles settings toggle and overrides", () => {
-    const october = local(2026, 10, 12);
+  it("handles the setting and the override", () => {
+    const june = local(2026, 6, 1);
+
     expect(
       resolveSeason({
         enabled: true,
-        date: october
+        date: june,
+        override: "winter"
       })
-    ).toBe("halloween");
+    ).toBe("winter");
     expect(
       resolveSeason({
         enabled: false,
-        date: october
+        date: june,
+        override: "winter"
       })
     ).toBeNull();
     expect(
       resolveSeason({
         enabled: true,
-        date: local(2026, 6, 1),
-        override: "halloween"
-      })
-    ).toBe("halloween");
-    expect(
-      resolveSeason({
-        enabled: true,
-        date: october,
+        date: local(2026, 12, 5),
         override: "none"
       })
     ).toBeNull();
-    expect(
-      resolveSeason({
-        enabled: false,
-        date: october,
-        override: "halloween"
-      })
-    ).toBeNull();
-
-    expect(isSeasonOverride("halloween")).toBe(true);
-    expect(isSeasonOverride("none")).toBe(true);
-    expect(isSeasonOverride("invalid")).toBe(false);
+    expect(isSeasonOverride("winter")).toBe(true);
+    expect(isSeasonOverride("halloween")).toBe(false);
   });
 
   it("counts down to the next local midnight", () => {

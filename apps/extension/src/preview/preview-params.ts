@@ -24,9 +24,8 @@ const scenarioParam = params.get("scenario");
 const accountParam = params.get("account");
 const nativeParam = params.get("native");
 const seasonParam = params.get("season");
-const prank = params.get("prank") === "1";
-const moment = params.get("moment") === "1";
 const support = params.get("support") === "1";
+const advent = Number(params.get("advent"));
 
 export const previewParams = {
   scenario: SCENARIOS.find((value) => value === scenarioParam) ?? (support ? "idle" : "live"),
@@ -43,9 +42,10 @@ export const previewParams = {
   staff: STAFF_ROLES.find((value) => value === params.get("staff")) ?? "none",
   reveal: params.get("reveal") === "1",
   customLive: CUSTOM_MODES.find((value) => value === params.get("custom")) ?? "none",
-  season: seasonParam ?? (prank ? "halloween" : moment ? "spring" : null),
-  prank,
-  moment,
+  season: seasonParam ?? (advent ? "winter" : null),
+  advent: advent > 0 ? Math.min(24, advent) : null,
+  packages: params.get("packages")?.split(",").filter(Boolean) ?? [],
+  capture: params.get("capture") === "1",
   support,
   account: ACCOUNTS.find((value) => value === accountParam) ?? "out",
   native: NATIVE_STATES.find((value) => value === nativeParam) ?? "ok"

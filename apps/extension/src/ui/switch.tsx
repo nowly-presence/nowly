@@ -15,6 +15,7 @@ export const Switch = ({ checked, onChange, label, disabled, size = "md", classN
     id={id}
     type="button"
     role="switch"
+    data-cosmetic="switch"
     aria-checked={checked}
     aria-label={label}
     disabled={disabled}

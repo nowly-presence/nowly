@@ -1,0 +1,37 @@
+# Downloaded cosmetics
+
+Engine for cosmetic packages. Cosmetics are written and published with the cosmetics kit (`packages/cosmetics`, its own repository). API: `apps/api/src/features/cosmetics/AGENTS.md`.
+
+## Flow
+
+- `background/services/cosmetics.ts` asks the API for key states, claims, current gifts and decors, and the account locker. It keeps a package only after checking its SHA-256 and its ECDSA signature (`verifySignedPayload`, same key as presence releases). Storage keys: `cosmeticPackages`, `cosmeticPackageVersions`, `cosmeticLocker` (claims with their receipts), `cosmeticDecors`, `cosmeticGifts`, `equippedPackages`, `cosmeticVisits`. Logic shared with the UI is in `shared/cosmetic-locker.ts` (tested).
+- `hooks/cosmetics-provider.tsx` exposes owned items, opened keys, equipped ids and `claim`. Signed in, it syncs the locker on open (receipts are imported first).
+- `cosmetic-styles.tsx` applies each package stylesheet to the real interface and mounts the neon filter (`#cos-neon`) when a sheet uses it.
+- `stage-frame.tsx` mounts one isolated frame per layer (`back`, `front`) inside the app root, under modals. It sends a scene snapshot every frame and turns the returned zones into real buttons whose position and look are pinned with inline `!important`. A frame silent for 5 seconds or navigated a second time is removed; a package whose start never completes three times in a row is skipped until it changes (`lib/cosmetics/crash-guard.ts`). Nothing runs with reduced motion.
+- `sandbox/` runs inside the frame: `runtime.ts` is the library (types in `@nowly/shared/cosmetic-library`), `main.ts` the canvas loop; previews (`components/shared/package-preview.tsx`) show the package's `preview.png`, a real capture made by `pnpm cosmetic preview` in the kit. It imports only `shared/` and `lib/`.
+- Seasonal decors are shown only while seasonal themes are on (`useEquippedPackages(seasonal)`).
+
+## Interface hooks
+
+Packages target only `data-cosmetic` attributes and color tokens: `header`, `logo`, `dock`, `card`, `artwork`, `switch`, `button`, `stage-back`, `calendar` (the advent grid, so weather can stop there). `shared/cosmetic-hooks.test.ts` keeps them present. Removing or renaming one breaks published packages. For scene geometry, `card` also matches `main section.rounded-lg` and `main .rounded-lg.border`.
+
+## Firefox
+
+Firefox gets the same isolated page and sandbox CSP as Chromium (`scripts/generate-manifest.ts`), so package scripts run there too. A Firefox that ignores the `sandbox` key loads the frame under the extension CSP: `eval` is refused, the frame stays silent and is removed, and only styles apply. Downloaded scripts may be refused at store review (Mozilla and Chrome forbid remote code); if a review refuses them, turn scripts off for that browser in `cosmetic-stage.tsx` and drop the `sandbox` key from its manifest.
+
+## Preview
+
+`?packages=<id>,<id>` loads packages built by the cosmetics kit (`dist/`) without the API. `?dev=1&view=advent&advent=1` shows the calendar any day. The preview frame is not isolated.
+
+## Not verified on a real build
+
+To check in a loaded extension (`build:chrome`): a script setting `location.href` must be removed after its second load, `fetch` must fail, and whether `for (;;) {}` freezes the panel (if the isolated page shares its thread, only the crash guard helps, on the next opening).
+
+## Known gaps
+
+- The isolated page has no Satoshi font: canvas text falls back to a system font.
+- Equipped items are not synced to the account; the collection is.
+
+## Tooling for the cosmetics kit
+
+`scripts/assemble-cosmetic.ts`, `build-cosmetics.ts`, `capture-previews.ts` and `publish-cosmetics.ts` (with `cosmetic-source.ts`, which splits `manifest.json` into the shipped package manifest and the publishing data) back the kit's `pnpm cosmetic` commands. They read the folder in `NOWLY_COSMETICS_DIR`.

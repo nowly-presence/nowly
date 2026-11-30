@@ -18,6 +18,13 @@ export const manifestConfig = {
   permissions: ["nativeMessaging", "storage", "alarms", "userScripts", "sidePanel", "contextMenus", "unlimitedStorage"],
   optional_permissions: ["notifications"],
   host_permissions: ["<all_urls>"],
+  sandbox: {
+    pages: ["sandbox/index.html"]
+  },
+  content_security_policy: {
+    extension_pages: "script-src 'self'; object-src 'self'; frame-src 'self'",
+    sandbox: "sandbox allow-scripts; default-src 'none'; script-src 'self' 'unsafe-eval'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'"
+  },
   key: DEV_CHROME_MANIFEST_KEY,
   content_scripts: [
     {

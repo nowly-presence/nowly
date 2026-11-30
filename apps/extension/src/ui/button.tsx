@@ -34,6 +34,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
   ({ variant = "primary", size = "md", icon, loading, className, children, disabled, type = "button", ...props }, ref) => (
     <button
       ref={ref}
+      data-cosmetic="button"
       type={type}
       disabled={disabled || loading}
       className={cn(

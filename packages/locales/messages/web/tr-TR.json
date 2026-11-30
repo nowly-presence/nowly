@@ -29,10 +29,23 @@
     "watching": "{name} izliyor",
     "competing": "{name} yarışmasında"
   },
-  "custom-activity-section": {
-    "announcement": "Yeni: Discord’da kendi etkinliklerini oluştur",
-    "eyebrow": "Özel etkinlikler",
+  "creator-section": {
+    "announcement": "Yeni: Kod yazmadan varlık oluştur",
+    "eyebrow": "Varlık oluşturucu (beta)",
     "title": "Kütüphanede yok mu? Kendin oluştur.",
+    "description": "Kod yazmadan bir sitenin sayfalarını ve Discord’un ne göstereceğini seç."
+  },
+  "account-section": {
+    "eyebrow": "Nowly hesabı",
+    "title": "İstersen bir hesap.",
+    "description": "Ayarların her tarayıcında, istersen açabileceğin herkese açık bir profil de.",
+    "cta": "Hesabımı aç",
+    "toggle": "Sayfamı herkese açık yap",
+    "bio": "Akşamları dizi, gün boyu müzik."
+  },
+  "custom-activity-section": {
+    "eyebrow": "Özel etkinlikler",
+    "title": "Durumun, kendi sözlerinle.",
     "description": "Kişisel bir proje, arkadaşlarla oyun veya çalma listen. Yaptıklarını Discord profilinde göster."
   },
   "metadata": {
@@ -893,7 +906,7 @@
     "badge": "Gizlilik",
     "title": "Gizlilik Politikası",
     "description": "Nowly'nin verilerini nasıl işlediği, cihazında ne kaldığı ve neyin iznine bağlı olduğu.",
-    "last-updated": "2026-11-28",
+    "last-updated": "2026-11-29",
     "data-region": "Avrupa Birliği (Contabo GmbH tarafından sağlanan VPS, Almanya)",
     "intro": "Bu politika, veri sorumlusu <strong>{publisherName}</strong> tarafından kişisel verilerin işlenmesini açıklar. Rich Presence mesajları masaüstü uygulamasıyla cihazdaki Discord'a ulaşır. Ancak tüm özellikler çevrimdışı değildir: eşitleme, görsel istekleri, talep edilen yüklemeler ve isteğe bağlı istatistikler API veya sağlayıcılarımızı kullanır.",
     "sections": [
@@ -934,6 +947,10 @@
         "body": "Giriş yapmak <strong>isteğe bağlıdır</strong>: hesap olmadan uzantı tam olarak eskisi gibi çalışır. nowly.me üzerinde ya da uzantı ayarlarından Discord ile giriş yaparsan Discord kullanıcı kimliğini, adını, avatarını ve e-posta adresini alır ve bir Nowly hesabı oluştururuz. Uzantıyı tarayıcıların arasında eşitlemek için API'miz şunların bir kopyasını saklar:<ul><li>uzantı ayarların (tema, diller, zamanlamalar, öncelik sırası), geliştirici ayarları hariç;</li><li>kurulu presence'ların listesi, açık olup olmadıkları ve zamanlamaları;</li><li>her presence için ayarların;</li><li>keşfettiğin yenilikler.</li></ul>Mevcut etkinliğini, sekmelerini, ziyaret ettiğin sayfaları ya da geçmişini <strong>asla</strong> saklamayız. Bağladığın cihazlar, verdikleri beğenilerle birlikte hesabına bağlanır. Hukuki dayanak: talep ettiğin hizmetin sunulması (GVKT md. 6(1)(b)). Bu veriler hesabın var olduğu sürece saklanır. Uzantıda “Eşitlemeyi durdur” eşitlenmiş kopyayı siler. <a href=\"/account\">Hesap sayfasında</a> verilerini indirebilir, bir cihazın bağlantısını kaldırabilir ya da her şeyi silen hesap silme işlemini yapabilirsin."
       },
       {
+        "title": "Kozmetikler ve sezonluk etkinlikler",
+        "body": "Uzantı, API'mizden ve Cloudflare R2'den (cdn.nowly.me/cosmetics) o anda sunulan hediyeleri ve süslemeleri, gösterdiği tekliflerin durumunu (örneğin Advent takviminin kapıları) ve aldığınız kozmetiklerin dosyalarını indirir. Bu istekler hiçbir tanımlayıcı içermez; her istek gibi IP adresinizi iletir ve bunu güvenlik ve istek sınırlama için işleriz. Bir kapının ya da hediyenin açılıp açılamayacağına sunucumuzun saati ve uzantının bu isteklerle gönderdiği cihazınızın UTC farkı (UTC−12 ile UTC+14 arasıyla sınırlı) karar verir; cihazınızın tarihi asla kullanılmaz.<br/><br/>Hesapsız bir hediye açtığınızda API'miz rastgele bir alım numarası, teklifi, kozmetiği ve günü cihaz ya da hesap tanımlayıcısı olmadan kaydeder; uzantınız imzalı bir makbuz saklar. Oturum açtıysanız ya da daha sonra oturum açıp uzantınız makbuzlarını gönderdiğinde, alım Nowly hesabınıza bağlanır ve koleksiyonunuz cihazlarınızda sizinle gelir. Alınan kozmetikler, makbuzlar ve kuşanılan öğeler tarayıcı depolamanızda da kalır.<br/><br/>Hesabınıza bağlı alımlar veri dışa aktarımınızda yer alır ve hesabınızla birlikte silinir. Bağlı olmayan alımlar kişisel veri içermez ve makbuzları doğrulamak için saklanır. İndirilen kozmetikler uzantının yalıtılmış bir sayfasında çalışır; ağa, depolamanıza ya da etkinliğinize erişemez. Hukuki dayanaklar: talep edilen hizmetin sunulması (GDPR md. 6(1)(b)) ve güvenlik ile kötüye kullanımın önlenmesine ilişkin meşru menfaatler (md. 6(1)(f))."
+      },
+      {
         "title": "Discord",
         "body": "Nowly, Discord masaüstü/tarayıcı istemcisiyle <strong>yerel IPC</strong> üzerinden konuşur. Tipik Rich Presence alanları platform adı, başlık, kanal veya yazar, oynatma/duraklatma durumu ve zaman damgalarını içerir. Discord profilini görebilen herkes bu durumu görebilir. Discord bunu aldığında, Discord'un kendi işleme süreci geçerli olur. <a href=\"https://discord.com/privacy\">Discord'un gizlilik politikasına</a> bakabilirsin.<br/><br/>API ayrıca, hesap özellikleri (örneğin değerlendirmeler) için isteğe bağlı Discord OAuth sonrasında bir oturum belirteci (JWT, genellikle 30 gün) verebilir. Herkese açık pazarlama sitesi bir hesap gerektirmez. Hiç giriş yapmazsan, senin için bu belirteci oluşturmayız."
       },
@@ -943,7 +960,7 @@
       },
       {
         "title": "Saklama",
-        "body": "<ul><li><strong>Yerel uzantı ve masaüstü günlükleri</strong>: sen silene, sıfırlayana veya kaldırana kadar.</li><li><strong>Dil çerezi</strong>: 1 yıl, dil değiştirdiğinde yenilenir.</li><li>Yerel işaretler onay geri çekilene veya silinene kadar kalır. Burada Umami toplu verileri için otomatik silme süresi uygulanmamıştır; sunucu ayarı doğrulanmamıştır. Yeni toplu veriler cihaz kimliğiyle bulunamaz.</li><li><strong>JWT (giriş yaparsan)</strong>: çıkış yapmadığın veya biz iptal etmediğimiz sürece yaklaşık 30 gün.</li></ul>"
+        "body": "<ul><li><strong>Yerel uzantı ve masaüstü günlükleri</strong>: sen silene, sıfırlayana veya kaldırana kadar.</li><li><strong>Dil çerezi</strong>: 1 yıl, dil değiştirdiğinde yenilenir.</li><li>Yerel işaretler onay geri çekilene veya silinene kadar kalır. Burada Umami toplu verileri için otomatik silme süresi uygulanmamıştır; sunucu ayarı doğrulanmamıştır. Yeni toplu veriler cihaz kimliğiyle bulunamaz.</li><li><strong>JWT (giriş yaparsan)</strong>: çıkış yapmadığın veya biz iptal etmediğimiz sürece yaklaşık 30 gün.</li><li><strong>Kozmetik talepleri</strong>: bir Nowly hesabına bağlı talepler hesap silinene kadar; kişisel veri içermeyen bağlı olmayan talepler, makbuzlar doğrulanabildiği sürece, otomatik silme süresi olmadan.</li></ul>"
       },
       {
         "title": "İşleyiciler ve aktarımlar",
@@ -979,7 +996,7 @@
     "badge": "Yasal",
     "title": "Hizmet Şartları",
     "description": "Nowly'yi, tarayıcı uzantısını, masaüstü uygulamasını ve web sitesini kullanma kuralları.",
-    "last-updated": "2026-10-24",
+    "last-updated": "2026-11-30",
     "sections": [
       {
         "title": "Kabul",
@@ -1008,6 +1025,10 @@
       {
         "title": "Bağışlar",
         "body": "Nowly ödeme yapmadan kullanılabilir olmaya devam eder. <a href=\"https://ko-fi.com/nowly\">Ko-fi</a> veya <a href=\"https://github.com/sponsors/nowly-presence\">GitHub Sponsors</a> aracılığıyla yapılan gönüllü destek, bu platformlar tarafından kendi şartlarına göre işlenir. O anda açıkça aksini belirtmediğimiz sürece bir bağış ek ürün özellikleri satın almaz. İadeler platformun kurallarına ve uygulanabildiği durumlarda zorunlu tüketici haklarına tabidir."
+      },
+      {
+        "title": "Kozmetikler ve sezonluk etkinlikler",
+        "body": "Nowly, örneğin Advent takvimi veya uzantı açıldığında gösterilen hediyeler aracılığıyla ücretsiz kozmetikler (temalar, yol arkadaşları, ortamlar, efektler, süslemeler) sunabilir. Bunlar karşılıksız sunulur, parasal değeri yoktur ve satın alınamaz, satılamaz, takas edilemez veya paraya çevrilemez.<ul><li><strong>Lisans</strong>: kozmetiklerin çizimleri, modelleri, sesleri ve betikleri kaynak kodun MIT Lisansı kapsamında değildir. Aldığın kozmetikleri Nowly içinde kullanman için sana kişisel, münhasır olmayan, devredilemez ve geri alınabilir bir hak tanırız; bunları kopyalama, çıkarma veya yeniden dağıtma hakkı tanımayız.</li><li><strong>Teklifler</strong>: her teklif, belirlediğimiz tarihlerde kullanılabilir ve bu tarihler saat dilimine göre değişebilir. Bir teklifi veya kozmetiği, özellikle teknik, güvenlik veya hukuki nedenlerle, tazminat ödemeden değiştirebilir, erteleyebilir, sonlandırabilir veya geri çekebiliriz.</li><li><strong>Koleksiyon</strong>: hesap olmadan kozmetiklerin yalnızca tarayıcında saklanır ve verilerini silersen veya uzantıyı kaldırırsan kaybolabilir. Nowly hesabıyla koleksiyonun hesabına bağlanır ve hesapla birlikte silinir.</li><li>Kozmetikleri öngörülen koşulları atlatarak elde etmek (sahte makbuzlar, otomatik istekler, değiştirilmiş cihaz saati) yasaktır ve kaldırılmalarına yol açabilir.</li></ul>"
       },
       {
         "title": "Fikri mülkiyet",

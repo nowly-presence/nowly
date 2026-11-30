@@ -1,4 +1,6 @@
 import type { AnnouncementsState } from "@/shared/announcements";
+import type { CosmeticClaimOutcome, OfferStates } from "@/background/services/cosmetics";
+import type { CosmeticGift } from "@/shared/cosmetic-locker";
 import type { PublicationReview, PublicationStatus, PublicationApply, PublicationResult } from "@nowly/shared";
 import type { LegalConfirmation, LegalConfirmationResult, LegalState } from "@nowly/shared/legal";
 import type { AccountConnectPermission, AccountSnapshot, CurrentActivity, CustomActivitiesState, CustomActivityDetection, CustomActivityDraft, ExtensionSettings, InstalledPresences, NativeStatus, PresenceCatalogItem, PresenceData, PresenceDebug, PresenceSchedule, RuntimeLogEntry, StoredPresence, SyncChoice, TabState, UserScriptsStatus } from "@/shared/types";
@@ -180,6 +182,30 @@ export type RouterMessageMap = {
       id: string;
     };
     response: CustomActivityDeletionPlan;
+  };
+  COSMETIC_OFFER_STATES: {
+    payload: {
+      keys: string[];
+    };
+    response: OfferStates;
+  };
+  COSMETIC_CLAIM: {
+    payload: {
+      key: string;
+    };
+    response: CosmeticClaimOutcome;
+  };
+  COSMETIC_CURRENT: {
+    payload: void;
+    response: {
+      gifts: CosmeticGift[];
+    };
+  };
+  COSMETIC_SYNC: {
+    payload: void;
+    response: {
+      ok: boolean;
+    };
   };
   GET_ANNOUNCEMENTS: {
     payload: void;

@@ -1,8 +1,8 @@
-import { StaffUsers } from "@/features/staff/components/staff-users";
+import { UsersPage } from "@/features/staff/users/users-page";
 import { accountMetadata } from "@/lib/page-metadata";
 
 export const generateMetadata = () => accountMetadata("account-title", "account-description");
 
-const Page = () => <StaffUsers />;
+const Page = () => <UsersPage />;
 
 export default Page;

@@ -75,7 +75,7 @@ describe("roles and capabilities", () => {
     mockSession.userId = ADMIN;
     expect((await inject(server, { url: "/me" })).json()).toMatchObject({
       role: "admin",
-      capabilities: ["review", "publish", "announce", "manage"]
+      capabilities: ["review", "publish", "announce", "manage", "cosmetics"]
     });
 
     mockSession.userId = MEMBER;

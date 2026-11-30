@@ -29,10 +29,23 @@
     "watching": "Regarde {name}",
     "competing": "Participe à {name}"
   },
-  "custom-activity-section": {
-    "announcement": "Nouveau : créez vos propres activités sur Discord",
-    "eyebrow": "Activités personnalisées",
+  "creator-section": {
+    "announcement": "Nouveau : créez vos présences sans coder",
+    "eyebrow": "Créateur de présence (bêta)",
     "title": "Pas dans la bibliothèque ? À vous de créer.",
+    "description": "Choisissez les pages d’un site et ce que Discord affiche, sans écrire de code."
+  },
+  "account-section": {
+    "eyebrow": "Compte Nowly",
+    "title": "Un compte, si vous le voulez.",
+    "description": "Vos réglages sur tous vos navigateurs, et un profil public si vous l’activez.",
+    "cta": "Ouvrir mon compte",
+    "toggle": "Rendre ma page publique",
+    "bio": "Séries le soir, musique toute la journée."
+  },
+  "custom-activity-section": {
+    "eyebrow": "Activités personnalisées",
+    "title": "Votre statut, avec vos mots.",
     "description": "Un projet perso, une partie entre amis, votre playlist du moment. Faites une place à ce qui vous occupe sur votre profil Discord."
   },
   "metadata": {
@@ -893,7 +906,7 @@
     "badge": "Confidentialité",
     "title": "Politique de confidentialité",
     "description": "Comment Nowly traite vos données, ce qui reste sur votre appareil et ce qui dépend de votre consentement.",
-    "last-updated": "2026-11-28",
+    "last-updated": "2026-11-29",
     "data-region": "Union européenne (VPS fourni par Contabo GmbH, Allemagne)",
     "intro": "La présente politique décrit les traitements de données personnelles effectués par <strong>{publisherName}</strong>, responsable de traitement. Les messages Rich Presence parviennent à Discord via l'application bureau sur votre appareil. Cette transmission locale ne signifie pas que toutes les fonctions restent hors ligne : synchronisation du compte, requêtes d'images, envois demandés par l'utilisateur et statistiques facultatives font appel à notre API ou à des prestataires, comme indiqué ci-dessous.",
     "sections": [
@@ -934,6 +947,10 @@
         "body": "La connexion est <strong>facultative</strong> : sans compte, l’extension fonctionne exactement comme avant. Si vous vous connectez avec Discord, sur nowly.me ou depuis les réglages de l’extension, nous recevons votre identifiant Discord, votre nom, votre avatar et votre adresse e-mail, et nous créons un compte Nowly. Pour synchroniser l’extension entre vos navigateurs, notre API conserve ensuite une copie de :<ul><li>vos réglages de l’extension (thème, langues, horaires, ordre de priorité), hors réglages développeur ;</li><li>la liste des présences installées, leur activation et leurs horaires ;</li><li>vos réglages de chaque présence ;</li><li>les nouveautés que vous avez déjà découvertes.</li></ul>Nous ne conservons <strong>jamais</strong> votre activité en cours, vos onglets, les pages que vous visitez ni votre historique. Les appareils que vous connectez sont rattachés à votre compte, avec les « j’aime » qu’ils ont donnés. Base légale : la fourniture du service que vous demandez (art. 6, § 1, b). Ces données sont conservées tant que votre compte existe. Dans l’extension, « Ne plus synchroniser » efface la copie synchronisée. Sur la <a href=\"/account\">page de votre compte</a>, vous pouvez télécharger vos données, délier un appareil ou supprimer votre compte, ce qui efface l’ensemble."
       },
       {
+        "title": "Cosmétiques et événements saisonniers",
+        "body": "L'extension télécharge, depuis notre API et Cloudflare R2 (cdn.nowly.me/cosmetics), les cadeaux et décors proposés en ce moment, l'état des offres qu'elle affiche (par exemple les cases du calendrier de l'Avent) et les fichiers des cosmétiques que vous recevez. Ces requêtes ne contiennent aucun identifiant ; comme toute requête, elles révèlent votre adresse IP, traitée pour la sécurité et la limitation de débit. L'ouverture d'une case ou d'un cadeau est décidée par l'horloge de notre serveur et le décalage horaire (UTC) de votre appareil, que l'extension envoie avec ces requêtes (borné entre UTC−12 et UTC+14) ; la date de votre appareil n'est jamais utilisée.<br/><br/>Lorsque vous ouvrez un cadeau sans compte, notre API enregistre un numéro de réclamation aléatoire, l'offre, le cosmétique et le jour, sans identifiant d'appareil ni de compte, et votre extension conserve un reçu signé. Si vous êtes connecté, ou lorsque vous vous connectez plus tard et que votre extension envoie ses reçus, la réclamation est liée à votre compte Nowly afin que votre collection vous suive sur vos appareils. Les cosmétiques reçus, les reçus et les objets équipés restent aussi dans le stockage de votre navigateur.<br/><br/>Les réclamations liées à votre compte figurent dans l'export de vos données et sont supprimées avec votre compte. Les réclamations non liées ne contiennent aucune donnée personnelle et sont conservées pour vérifier les reçus. Les cosmétiques téléchargés s'exécutent dans une page isolée de l'extension, sans accès au réseau, à votre stockage ni à votre activité. Bases légales : fourniture du service demandé (RGPD art. 6(1)(b)) et intérêts légitimes de sécurité et de prévention des abus (art. 6(1)(f))."
+      },
+      {
         "title": "Discord",
         "body": "Nowly dialogue avec le client Discord par <strong>IPC local</strong>. Les champs typiques sont le nom de la plateforme, le titre, la chaîne ou l’auteur, l’état lecture/pause et les horodatages. Toute personne pouvant voir votre profil Discord peut voir ce statut. Une fois les données reçues, Discord les traite selon sa propre politique. Voir la <a href=\"https://discord.com/privacy\">politique de confidentialité de Discord</a>.<br/><br/>L’API peut aussi délivrer un jeton de session (JWT, en principe 30 jours) après une connexion Discord facultative pour des fonctions de compte (par exemple les avis). Le site public n’exige pas de compte. Si vous ne vous connectez jamais, ce jeton n’est pas créé pour vous."
       },
@@ -943,7 +960,7 @@
       },
       {
         "title": "Durées de conservation",
-        "body": "<ul><li><strong>Données locales</strong> (extension et journaux bureau) : jusqu’à suppression, réinitialisation ou désinstallation.</li><li><strong>Cookie de langue</strong> : 1 an, renouvelé si vous changez de langue.</li><li>Les repères locaux restent jusqu’au retrait ou à leur suppression locale. Aucune échéance de purge automatique des agrégats Umami n’est implémentée ici ; la rétention configurée sur le serveur n’est pas vérifiée. Les nouveaux agrégats ne peuvent pas être retrouvés par identifiant d’appareil.</li><li><strong>JWT</strong> (si vous vous connectez) : environ 30 jours, sauf déconnexion ou révocation.</li></ul>"
+        "body": "<ul><li><strong>Données locales</strong> (extension et journaux bureau) : jusqu’à suppression, réinitialisation ou désinstallation.</li><li><strong>Cookie de langue</strong> : 1 an, renouvelé si vous changez de langue.</li><li>Les repères locaux restent jusqu’au retrait ou à leur suppression locale. Aucune échéance de purge automatique des agrégats Umami n’est implémentée ici ; la rétention configurée sur le serveur n’est pas vérifiée. Les nouveaux agrégats ne peuvent pas être retrouvés par identifiant d’appareil.</li><li><strong>JWT</strong> (si vous vous connectez) : environ 30 jours, sauf déconnexion ou révocation.</li><li><strong>Réclamations de cosmétiques</strong> : celles liées à un compte Nowly jusqu’à la suppression du compte ; celles non liées, qui ne contiennent aucune donnée personnelle, tant que les reçus peuvent être vérifiés, sans délai de suppression automatique.</li></ul>"
       },
       {
         "title": "Sous-traitants et transferts",
@@ -979,7 +996,7 @@
     "badge": "Légal",
     "title": "Conditions d’utilisation",
     "description": "Les règles d'utilisation de Nowly, de l'extension navigateur, de l'application bureau et du site web.",
-    "last-updated": "2026-10-24",
+    "last-updated": "2026-11-30",
     "sections": [
       {
         "title": "Acceptation",
@@ -1008,6 +1025,10 @@
       {
         "title": "Dons",
         "body": "Nowly reste utilisable sans paiement. Le soutien volontaire via <a href=\"https://ko-fi.com/nowly\">Ko-fi</a> ou <a href=\"https://github.com/sponsors/nowly-presence\">GitHub Sponsors</a> est traité par ces plateformes selon leurs conditions. Un don n’achète pas de fonctionnalité supplémentaire, sauf indication claire au moment du don. Les remboursements suivent les règles de la plateforme et, le cas échéant, les droits impératifs des consommateurs."
+      },
+      {
+        "title": "Cosmétiques et événements saisonniers",
+        "body": "Nowly peut offrir des cosmétiques gratuits (thèmes, compagnons, ambiances, effets, décors), par exemple par le calendrier de l’Avent ou par des cadeaux affichés à l’ouverture de l’extension. Ils sont offerts sans contrepartie, n’ont aucune valeur monétaire et ne peuvent être ni achetés, ni vendus, ni échangés, ni convertis en argent.<ul><li><strong>Licence</strong> : leurs dessins, modèles, sons et scripts ne sont pas couverts par la licence MIT du code source. Nous vous accordons un droit personnel, non exclusif, non cessible et révocable d’utiliser dans Nowly les cosmétiques que vous recevez, sans droit de les copier, de les extraire ou de les redistribuer.</li><li><strong>Offres</strong> : chaque offre est disponible pendant les dates que nous fixons, qui peuvent varier selon le fuseau horaire. Nous pouvons modifier, reporter, arrêter ou retirer une offre ou un cosmétique, notamment pour des raisons techniques, de sécurité ou légales, sans compensation.</li><li><strong>Collection</strong> : sans compte, vos cosmétiques sont gardés uniquement dans votre navigateur et peuvent être perdus si vous effacez ses données ou désinstallez l’extension. Avec un compte Nowly, votre collection y est liée et est supprimée avec lui.</li><li>Il est interdit d’obtenir des cosmétiques en contournant les conditions prévues (reçus falsifiés, requêtes automatisées, horloge de l’appareil modifiée), ce qui peut entraîner leur retrait.</li></ul>"
       },
       {
         "title": "Propriété intellectuelle",

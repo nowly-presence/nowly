@@ -1,0 +1,62 @@
+import { useState } from "react";
+import { BackHeader, ScreenBody, ScreenTitle } from "@/components/shared/screen";
+import { LockerCard } from "@/features/locker/locker-card";
+import { useCosmetics } from "@/hooks/cosmetics-provider";
+import { useI18n } from "@/hooks/i18n-provider";
+import { textIn } from "@/shared/cosmetic-locker";
+import { Chip } from "@/ui/chip";
+import { EmptyState } from "@/ui/empty-state";
+
+const SLOTS = ["theme", "companion", "ambience", "style"] as const;
+
+type Slot = (typeof SLOTS)[number];
+
+const slotOf = (value: string | null): Slot => SLOTS.find((slot) => slot === value) ?? "style";
+
+export const LockerView = ({ onBack }: {
+  onBack?: () => void;
+}) => {
+  const { t, locale } = useI18n();
+  const { owned, equipped, packages, toggle } = useCosmetics();
+  const [picked, setSlot] = useState<Slot>("theme");
+  const items = owned.filter((item) => item.type === "cosmetic");
+  const slots = SLOTS.filter((value) => items.some((item) => slotOf(item.slot) === value));
+
+  const slot = slots.includes(picked) ? picked : slots[0];
+
+  return (
+    <>
+      {onBack && <BackHeader onBack={onBack} backLabel={t("action.back")} />}
+      <ScreenBody>
+        <ScreenTitle title={t("locker.title")} subtitle={t("locker.subtitle")} />
+        {items.length === 0 ? (
+          <EmptyState title={t("locker.empty")} />
+        ) : (
+          <>
+            <div className="flex flex-wrap gap-1.5">
+              {slots.map((value) => (
+                <Chip key={value} active={value === slot} onClick={() => setSlot(value)}>
+                  {t(`locker.slot.${value}`)}
+                </Chip>
+              ))}
+            </div>
+            <ul className="grid grid-cols-3 gap-2">
+              {items
+                .filter((item) => slotOf(item.slot) === slot)
+                .map((item) => (
+                  <li key={item.slug}>
+                    <LockerCard
+                      name={textIn(item.name, locale)}
+                      pack={packages[item.slug]}
+                      active={equipped.includes(item.slug)}
+                      onToggle={() => toggle(item.slug)}
+                    />
+                  </li>
+                ))}
+            </ul>
+          </>
+        )}
+      </ScreenBody>
+    </>
+  );
+};

@@ -1,0 +1,60 @@
+import type { AdminCapability } from "@nowly/shared";
+
+export type NavItem = {
+  href:
+    | "/moderation"
+    | "/moderation/review"
+    | "/moderation/presences"
+    | "/moderation/users"
+    | "/moderation/announcements"
+    | "/moderation/audit"
+    | "/moderation/cosmetics";
+  key: "overview" | "review" | "presences" | "users" | "announcements" | "cosmetics" | "audit";
+  capability: AdminCapability;
+};
+
+export const NAV_ITEMS: readonly NavItem[] = [
+  {
+    href: "/moderation",
+    key: "overview",
+    capability: "review"
+  },
+  {
+    href: "/moderation/review",
+    key: "review",
+    capability: "review"
+  },
+  {
+    href: "/moderation/presences",
+    key: "presences",
+    capability: "publish"
+  },
+  {
+    href: "/moderation/users",
+    key: "users",
+    capability: "manage"
+  },
+  {
+    href: "/moderation/announcements",
+    key: "announcements",
+    capability: "announce"
+  },
+  {
+    href: "/moderation/cosmetics",
+    key: "cosmetics",
+    capability: "cosmetics"
+  },
+  {
+    href: "/moderation/audit",
+    key: "audit",
+    capability: "manage"
+  }
+];
+
+export const visibleNavItems = (capabilities: readonly string[]): NavItem[] => NAV_ITEMS.filter((item) => capabilities.includes(item.capability));
+
+export const hasModerationAccess = (capabilities: readonly string[]): boolean => visibleNavItems(capabilities).length > 0;
+
+export const isActiveNavItem = (pathname: string, href: string): boolean => (href === "/moderation" ? pathname === href : pathname.startsWith(href));
+
+export const submissionHref = (id: string): string => `/moderation/review/${encodeURIComponent(id)}`;

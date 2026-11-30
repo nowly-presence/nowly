@@ -3,7 +3,6 @@ import { USER_SCRIPT_MESSAGE_SOURCE, WEB_BASE_URL } from "@/shared/constants";
 import type { WebMessage } from "@/shared/types";
 import { EXT_WEB_SOURCE, isWebBridgeRequest, WEB_BRIDGE_DETECTED, WEB_BRIDGE_PING, WEB_BRIDGE_REQUESTS } from "@nowly/shared/web-bridge-protocol";
 import { toRouterMessageType } from "@/shared/web-bridge-routing";
-import { startWebSeason } from "@/content/web-season";
 import { registerCreatorBridge } from "@/content/creator-picker";
 import { ACCOUNT_ORIGIN_MESSAGE_TYPES, isAllowedAccountOrigin } from "@/shared/web-origin";
 
@@ -149,11 +148,3 @@ chrome.runtime.onMessage.addListener((message) => {
 
 broadcastDetected();
 registerCreatorBridge();
-startWebSeason({
-  target: window,
-  storage: {
-    get: (keys) => chrome.storage.local.get(keys),
-    onChanged: chrome.storage.onChanged
-  },
-  isAllowedOrigin: isAllowedWebOrigin
-});

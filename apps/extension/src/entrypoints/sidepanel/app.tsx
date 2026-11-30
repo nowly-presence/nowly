@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
-import { RiApps2Fill, RiApps2Line, RiQuillPenFill, RiQuillPenLine, RiPulseFill, RiPulseLine, RiSettings3Fill, RiSettings3Line, RiMegaphoneFill, RiMegaphoneLine, RiMagicFill, RiMagicLine } from "@remixicon/react";
+import { RiApps2Fill, RiApps2Line, RiQuillPenFill, RiQuillPenLine, RiPulseFill, RiPulseLine, RiSettings3Fill, RiSettings3Line, RiMegaphoneFill, RiMegaphoneLine, RiMagicFill, RiMagicLine, RiGiftFill, RiGiftLine, RiArchiveFill, RiArchiveLine } from "@remixicon/react";
 import { AnnouncementsBanner } from "@/features/announcements/announcements-banner";
 import { FeatureReveal } from "@/components/shared/feature-reveal";
 import { AppBackdrop } from "@/features/layout/app-backdrop";
@@ -18,9 +18,15 @@ import { AccountChoicePrompt } from "@/features/settings/account-choice-sheet";
 import { Header } from "@/features/layout/header";
 import { Layer } from "@/features/layout/layer";
 import { ReviewPrompt } from "@/features/review/review-prompt";
-import { HalloweenPrank } from "@/features/seasonal/halloween-prank";
-import { SeasonMoment } from "@/features/seasonal/season-moment";
 import { LegalGate } from "@/features/legal/legal-gate";
+import { useCosmetics } from "@/hooks/cosmetics-provider";
+import { useEquippedPackages } from "@/hooks/equipped-packages";
+import { useSeason } from "@/hooks/season-provider";
+import { seasonTab } from "@/shared/season-tab";
+import { AdventView } from "@/features/advent/advent-view";
+import { OfferedGift } from "@/features/advent/offered-gift";
+import { LockerView } from "@/features/locker/locker-view";
+import { CosmeticStage } from "@/features/cosmetic-stage/cosmetic-stage";
 import { Skeleton } from "@/ui/skeleton";
 
 const CustomActivityEditorView = lazy(async () => ({
@@ -80,8 +86,20 @@ export const App = () => (
 const AppContent = () => {
   const { state, updateSettings } = useExtensionState();
   const { t } = useI18n();
-  const { tab, stack, setTab } = useNav();
-  const theme = useResolvedTheme(state.settings.appearance);
+  const { tab: storedTab, stack, setTab, pop } = useNav();
+  const { today, seasonal } = useSeason();
+  const { developerPreview, owned } = useCosmetics();
+  const season = seasonTab({
+    date: today,
+    seasonal,
+    choice: state.settings.adventTab,
+    owned: owned.length,
+    preview: developerPreview
+  });
+  const tab = storedTab === "advent" && !season ? "activity" : storedTab;
+  const packages = useEquippedPackages(seasonal);
+  const themed = packages.some(({ manifest }) => manifest.appearance === "dark");
+  const theme = useResolvedTheme(themed ? "dark" : state.settings.appearance);
   useTextSize(state.settings.textSize);
   const mainRef = useRef<HTMLElement>(null);
   const [visited, setVisited] = useState<Set<Tab>>(() => new Set([tab]));
@@ -123,6 +141,7 @@ const AppContent = () => {
     <FeatureRevealProvider enabled={state.ready && stack.length === 0}>
       <div className="relative isolate flex h-full flex-col overflow-hidden">
         <AppBackdrop />
+        {packages.length > 0 && <CosmeticStage packages={packages} />}
         {showAnnouncement && <AnnouncementsBanner />}
         <main ref={mainRef} className="relative min-h-0 flex-1 overflow-hidden">
           {TABS.filter((value) => visited.has(value)).map((value) => (
@@ -135,6 +154,7 @@ const AppContent = () => {
                 {value === "custom" && <CustomActivityView />}
                 {value === "creator" && <CreatorTab />}
                 {value === "settings" && <SettingsView />}
+                {value === "advent" && (season === "calendar" ? <AdventView /> : <LockerView />)}
               </Suspense>
             </Layer>
           ))}
@@ -155,17 +175,28 @@ const AppContent = () => {
                 {route.name === "admin-review" && <AdminReviewView id={route.id} />}
                 {route.name === "admin-announcement" && <AdminAnnouncementView />}
                 {route.name === "library-categories" && <LibraryCategoriesView />}
+                {route.name === "locker" && <LockerView onBack={pop} />}
               </Suspense>
             </Layer>
           ))}
           {!focused && (
             <Dock<Tab>
               label={t("nav.label")}
-              layout={normalizeDockLayout(state.settings.dockLayout, visibleDockTabs(state.settings.hiddenDockTabs))}
+              layout={normalizeDockLayout(state.settings.dockLayout, visibleDockTabs(state.settings.hiddenDockTabs, season !== null))}
               onLayoutChange={(dockLayout) => void updateSettings({ dockLayout: restoreDockLayoutTabs(dockLayout, DOCK_TABS) })}
               value={tab}
               onChange={selectTab}
               items={[
+                ...(season
+                  ? [
+                      {
+                        value: "advent" as const,
+                        label: t(season === "calendar" ? "nav.advent" : "locker.title"),
+                        icon: season === "calendar" ? <RiGiftLine className="size-[18px]" /> : <RiArchiveLine className="size-[18px]" />,
+                        activeIcon: season === "calendar" ? <RiGiftFill className="size-[18px]" /> : <RiArchiveFill className="size-[18px]" />
+                      }
+                    ]
+                  : []),
                 {
                   value: "activity",
                   label: t("nav.activity"),
@@ -234,9 +265,8 @@ const AppContent = () => {
           )}
           <ReviewPrompt />
           <DiscordIpcPrompt />
-          <HalloweenPrank />
-          <SeasonMoment />
           <AccountChoicePrompt />
+          <OfferedGift />
         </main>
       </div>
     </FeatureRevealProvider>

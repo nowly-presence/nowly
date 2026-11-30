@@ -3,7 +3,11 @@ import react from "@vitejs/plugin-react";
 import { existsSync, readdirSync, readFileSync } from "fs";
 import { join } from "path";
 import { defineConfig, type Plugin } from "vite";
-import { alias, buildDefine, ROOT } from "./config";
+import { alias, buildDefine, COSMETICS_DIR, ROOT } from "./config";
+
+const PORT = Number(process.env.NOWLY_PREVIEW_PORT ?? 5173);
+const ORIGIN = `http://127.0.0.1:${PORT}`;
+const LOCAL_API = process.env.NOWLY_PREVIEW_API;
 
 const PRESENCES_DIR = process.env.NOWLY_PRESENCES_DIR ?? join(ROOT, "..", "..", "packages", "presences", "src");
 
@@ -50,6 +54,16 @@ const fixtures = (): Plugin => ({
         return;
       }
 
+      const cosmetic = url.match(/^\/__fixtures\/cosmetics\/([a-z0-9-]+)\.json/);
+
+      if (cosmetic) {
+        const file = join(COSMETICS_DIR, "dist", `${cosmetic[1]}.json`);
+        res.statusCode = existsSync(file) ? 200 : 404;
+        res.setHeader("Content-Type", "application/json");
+        res.end(existsSync(file) ? readFileSync(file) : "null");
+        return;
+      }
+
       const asset = url.match(/^\/cdn\/presences\/([^/]+)\/assets\/(.+?)(\?.*)?$/);
 
       if (asset) {
@@ -82,11 +96,21 @@ export default defineConfig({
   resolve: { alias },
   define: {
     ...buildDefine("chrome", process.env.NOWLY_PREVIEW_CHANNEL === "stable" ? "stable" : "canary"),
-    "import.meta.env.VITE_CDN_BASE_URL": JSON.stringify("http://127.0.0.1:5173/cdn"),
+    "import.meta.env.VITE_CDN_BASE_URL": JSON.stringify(`${ORIGIN}/cdn`),
+    ...(LOCAL_API ? { "import.meta.env.VITE_API_BASE_URL": JSON.stringify(`${ORIGIN}/__api`) } : {}),
     "import.meta.env.VITE_PREVIEW": JSON.stringify("1")
   },
   server: {
-    port: 5173,
-    host: "127.0.0.1"
+    port: PORT,
+    host: "127.0.0.1",
+    proxy: LOCAL_API
+      ? {
+          "/__api": {
+            target: LOCAL_API,
+            changeOrigin: true,
+            rewrite: (path) => path.replace(/^\/__api/, "")
+          }
+        }
+      : undefined
   }
 });

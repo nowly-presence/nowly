@@ -1,7 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-vi.mock("@/content/web-season", () => ({ startWebSeason: vi.fn() }));
-
 describe("public activity content protocol", () => {
   afterEach(() => {
     vi.useRealTimers();

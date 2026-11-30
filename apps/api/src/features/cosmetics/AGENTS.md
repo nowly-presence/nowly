@@ -1,0 +1,23 @@
+# Cosmetics
+
+Downloadable cosmetics and the offer keys that give them. Engine and package format: `apps/extension/src/features/cosmetic-stage/AGENTS.md`.
+
+## Model
+
+- `cosmetic_items`: one row per package id (`slug`), the latest version only. Each upload writes a new `package.json` (`{ manifest, files }`, validated by `@nowly/shared/cosmetic-packages`) to `cosmetics/<category>/<YYYY_MM_DD>_<slug>-<12 hex>/package.json` and signs `canonicalJson(cosmeticSignedPayload(...))` with `PRESENCE_SIGNING_PRIVATE_KEY`. The random part keeps unreleased files unguessable: never derive a path without it.
+- `cosmetic_offers`: a key (`avent-2026-01`) names a button, never a reward. `kind` is `button` (claimed by a button that knows its key), `gift` (offered on opening, listed by `/cosmetics/current`) or `decor` (shown to everyone during its dates, never claimed). Changing the item of a claimed key takes nothing back.
+- `cosmetic_claims`: unique per account and key. An anonymous claim is stored without a user and its id is the receipt id; importing a receipt moves it to the first account that sends it.
+
+## Rules
+
+- Dates come from the server clock (`offerState`, `@nowly/shared/cosmetic-offers`). A key whose `time_zone` is `local` (the default) opens at each user's midnight: the extension sends its UTC offset (`offset` query, `utcOffset` in the claim), clamped to UTC−12..UTC+14, so a faked zone opens a day at most 14 hours before UTC midnight. Another `time_zone` is a fixed IANA zone. The client never sends a date: strict bodies refuse anything else. `COSMETICS_NOW` fakes the clock outside production, for local checks only.
+- Nothing about a reward leaves the API before a successful claim: `/cosmetics/offers` returns states only, `/cosmetics/current` returns gift titles and the decors already showing. Drafts, retired items, keys without an item and `staff` keys stay invisible.
+- Conditions: `signedIn`, `staff` (role with the `cosmetics` capability, used by "Test in my extension"), `claimedPrefix` (an account claim or a genuine receipt whose key starts with the prefix). A new condition is a schema entry plus one branch in `claimOffer`.
+- Receipts are `base64url(canonicalJson).base64url(HMAC-SHA256)` with `COSMETIC_RECEIPT_SECRET`. Without the secret, anonymous claims still return the item but no receipt and store nothing.
+- A claimed key cannot be deleted: close it (`status: closed`). Claims are in `exportAccountData` and erased with the account.
+- Admin routes (`/admin/cosmetics/*`) need the `cosmetics` capability or the `API_SECRET_KEY` bearer (the kit's `pnpm cosmetic publish`) and are audited (`cosmetic.*`, `cosmetic-offer.*`).
+
+## Storage and local checks
+
+- Production writes to the CDN bucket (`R2_BUCKET`, `R2_*` credentials) under `cosmetics/`, served from `R2_PUBLIC_URL` (`https://cdn.nowly.me/cosmetics/...`).
+- Without R2 and outside production, `COSMETICS_LOCAL_DIR` stores packages on disk and `/cosmetics/local/*` serves them.

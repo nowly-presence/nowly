@@ -11,7 +11,7 @@ describe("dock visibility", () => {
   it("defaults to two bars: main tabs, then custom and creator", () => {
     expect(defaultDockLayout(DOCK_TABS)).toEqual([
       ["activity", "store", "announcements", "settings"],
-      ["custom", "creator"]
+      ["custom", "creator", "advent"]
     ]);
     expect(normalizeDockLayout(undefined, visibleDockTabs(["custom", "creator"]))).toEqual([["activity", "store", "announcements", "settings"]]);
   });
@@ -41,7 +41,7 @@ describe("dock visibility", () => {
       isDefaultDockLayout(
         [
           ["activity", "store", "announcements", "settings"],
-          ["custom", "creator"]
+          ["custom", "creator", "advent"]
         ],
         DOCK_TABS
       )
@@ -179,7 +179,7 @@ describe("moveDockTab", () => {
 describe("restoreDockLayoutTabs", () => {
   it("restores hidden tabs at their previous position in the saved order", () => {
     expect(restoreDockLayoutTabs([["activity", "store", "announcements", "settings"]], DOCK_TABS)).toEqual([
-      ["activity", "store", "announcements", "settings", "custom", "creator"]
+      ["activity", "store", "announcements", "settings", "custom", "creator", "advent"]
     ]);
   });
 
@@ -194,7 +194,7 @@ describe("restoreDockLayoutTabs", () => {
       )
     ).toEqual([
       ["activity"],
-      ["store", "announcements", "settings", "custom", "creator"]
+      ["store", "announcements", "settings", "custom", "creator", "advent"]
     ]);
   });
 });
