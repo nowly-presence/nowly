@@ -1,7 +1,7 @@
 import { contentLocales, contentSlugs, getContentEntries, getContentEntry, readingMinutes, type ContentEntry } from "@/features/content/lib/content-files";
 import { SUPPORTED_LOCALES, type LocaleString } from "@nowly/locales";
 
-export const GUIDE_CATEGORIES = ["start", "troubleshooting", "privacy", "discord", "developers"] as const;
+export const GUIDE_CATEGORIES = ["start", "creator", "troubleshooting", "privacy", "discord", "developers"] as const;
 
 type GuideCategory = (typeof GUIDE_CATEGORIES)[number];
 

@@ -1176,6 +1176,7 @@
       "setup": "Installation and use",
       "privacy": "Privacy and safety",
       "compare": "Comparison and limits",
+      "creator": "Presence creator (beta)",
       "develop": "Development"
     },
     "items": [
@@ -1265,9 +1266,89 @@
         "answer": "It is not recommended. Several applications can try to update your Discord activity at the same time, causing unexpected changes or making the activity disappear. Disable other Rich Presence tools while testing Nowly."
       },
       {
+        "category": "creator",
+        "question": "What is the presence creator?",
+        "answer": "It is a tool built into the Nowly extension, currently in beta, for making a presence without code. You add the images, name, and website, choose what Discord shows on each page, test the result, and send it for review."
+      },
+      {
+        "category": "creator",
+        "question": "Do I need to know how to code to use it?",
+        "answer": "No. You follow guided steps and click the elements you want to show on the page, such as a title or a channel name. Nowly then builds the presence for you."
+      },
+      {
+        "category": "creator",
+        "question": "What does the “Beta” label mean?",
+        "answer": "The presence creator is still being refined, so you may run into limitations or bugs, and the way it works may change. For example, a published presence cannot currently be updated from the creator."
+      },
+      {
+        "category": "creator",
+        "question": "Where can I find the creator?",
+        "answer": "Open the Create tab of the Nowly extension in Chrome, a Chromium-based browser, or Firefox on a computer. You can also start from a library search with no results, using the Create the presence button. If the tab is missing, check the Navigation section in Settings."
+      },
+      {
+        "category": "creator",
+        "question": "Can I create a presence for any website?",
+        "answer": "Not always. The creator cannot select content inside an embedded frame, and media progress only reads the first video or audio player of the main page. You also cannot reuse the name of a presence already in the library, and every submission is reviewed before publication."
+      },
+      {
+        "category": "creator",
+        "question": "What can I show on Discord?",
+        "answer": "For each type of page, you can set one or two lines of text, the activity type, a large image, up to two buttons, and either the time spent or the media progress. Texts can include elements read on the page, and conditions can change the status depending on what the page shows."
+      },
+      {
+        "category": "creator",
+        "question": "Which images do I need to prepare?",
+        "answer": "You need a banner (1920 × 1080 JPG), a logo with its background (300 × 300 PNG), and an icon with a transparent background (128 × 128 PNG). Nowly resizes your PNG, JPEG, WebP, or SVG files, up to 12 MB each, to these formats. The banner must be royalty-free or provided by the service, and you must be allowed to use it."
+      },
+      {
+        "category": "creator",
+        "question": "Can I test my presence before sending it?",
+        "answer": "Yes. The live test in the page editor reads the current tab and previews the status, and it warns you if the address does not match or an element is not found. You can also use Show on my Discord during the test if Nowly Desktop is connected and sharing is not paused."
+      },
+      {
+        "category": "creator",
+        "question": "What does the creator read on the page?",
+        "answer": "When you select, highlight, or test, it reads the elements you chose, including the tab title or link preview information if you add them, and the player state. An example value of each element is saved in the draft, synced with your account when draft sync is on, and sent with the presence. Do not select personal content such as a name, an email address, or private messages."
+      },
+      {
+        "category": "creator",
+        "question": "Do I need a Nowly account?",
+        "answer": "Not to create and edit drafts. To send a presence for review, you need to sign in to a Nowly account with Discord and allow publishing on account.nowly.me."
+      },
+      {
+        "category": "creator",
+        "question": "Are my drafts saved and synced?",
+        "answer": "Drafts are saved automatically in your browser. Once publishing is allowed on your account, up to 20 drafts can sync between your devices, and the latest change wins. You can also export a draft as a file and import it elsewhere."
+      },
+      {
+        "category": "creator",
+        "question": "In which languages is my presence published?",
+        "answer": "With automatic translation, you write in one language and Nowly translates the texts into all 11 site languages before publication. If you translate it yourself, it is published in the languages you wrote, and English is required."
+      },
+      {
+        "category": "creator",
+        "question": "How does the review work?",
+        "answer": "The Nowly team reviews your submission, and you can follow its status in the extension. The team can approve it, request changes, or decline it. An approved presence is then added to the public presences repository and appears in the library once publication is complete."
+      },
+      {
+        "category": "creator",
+        "question": "What if my presence is declined or changes are requested?",
+        "answer": "Read the reviewer comments in the review step of the extension or on the page of your creations on account.nowly.me. Update your draft, then choose Send again. The button stays disabled until something has changed."
+      },
+      {
+        "category": "creator",
+        "question": "Can I edit a presence that is already published?",
+        "answer": "Not from the creator for now: you cannot send an update for a published presence. If something needs to be fixed, contact us on the Nowly Discord server."
+      },
+      {
+        "category": "creator",
+        "question": "Who is credited as the author?",
+        "answer": "The Nowly account that sends the presence is shown as its author, with its name and Discord account. There is no author field to fill in."
+      },
+      {
         "category": "develop",
         "question": "Can I create a new presence for Nowly?",
-        "answer": "Yes. Presences are JavaScript integrations dedicated to a platform. The SDK, CLI, and documentation explain how to create, test, validate, and propose a new presence. The project code and contribution workflow are available on GitHub."
+        "answer": "Yes, there are two ways. Without code, use the presence creator (beta) in the Create tab of the extension: you pick on the page what Discord should show, then send the presence for review. With code, the SDK, CLI, and documentation explain how to create, test, validate, and propose a presence on GitHub."
       },
       {
         "category": "develop",
@@ -1309,6 +1390,7 @@
     "description": "Step-by-step help to set up Nowly, fix a status that won't show, choose what your friends see, and build your own presence.",
     "categories": {
       "start": "Getting started",
+      "creator": "Presence creator (beta)",
       "troubleshooting": "Troubleshooting",
       "privacy": "Privacy and control",
       "discord": "Discord Rich Presence",

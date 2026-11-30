@@ -3,9 +3,11 @@ title: İlk Nowly varlığını oluştur
 description: Boş bir klasörden çalışan bir Discord etkinliğine kadar gereken araçlar, varlık dosyaları, ilk betik, yerel deneme ve yayımlama süreci.
 category: developers
 order: 1
-updated: 2026-10-09
+updated: 2026-11-28
 related: what-is-discord-rich-presence, allow-user-scripts, nowly-vs-premid
 ---
+
+> **Kod yazmıyor musun?** Uzantıdaki varlık oluşturucu (beta) ile [kod yazmadan Discord varlığı oluşturabilirsin](/guides/create-presence-without-code).
 
 Nowly kitaplığındaki her platform, biri onun için bir varlık yazdığı için oradadır. Kullandığın bir site eksikse sen de ekleyebilirsin. Varlık, ilk sürümünde genellikle yüz satırdan kısa olan küçük bir TypeScript projesidir. Nowly CLI proje iskeletini, derlemeyi ve yerel denemeyi halleder. Bu rehber seni sıfırdan Discord durumunu güncelleyen bir varlığa kadar götürür. Tam başvuru kaynağı [Nowly belgelerinde](https://docs.nowly.me/) bulunur.
 

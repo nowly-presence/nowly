@@ -3,9 +3,11 @@ title: Stwórz swoją pierwszą obecność Nowly
 description: Od pustego folderu do działającej aktywności na Discordzie — potrzebne narzędzia, pliki obecności, pierwszy skrypt, lokalne testowanie i publikacja.
 category: developers
 order: 1
-updated: 2026-10-09
+updated: 2026-11-28
 related: what-is-discord-rich-presence, allow-user-scripts, nowly-vs-premid
 ---
+
+> **Nie programujesz?** W kreatorze obecności (beta) w rozszerzeniu możesz [utworzyć obecność na Discordzie bez programowania](/guides/create-presence-without-code).
 
 Każda platforma w bibliotece Nowly ma swoją obecność, bo ktoś ją napisał. Jeśli brakuje używanej przez Ciebie strony, możesz dodać ją samodzielnie. Obecność to niewielki projekt w TypeScripcie; pierwsza wersja zwykle mieści się w stu liniach, a narzędzie CLI Nowly zajmuje się utworzeniem struktury projektu, kompilacją i lokalnym testowaniem. Ten poradnik przeprowadzi Cię od zera do obecności aktualizującej Twój status na Discordzie. Pełną dokumentację znajdziesz w [dokumentacji Nowly](https://docs.nowly.me/).
 

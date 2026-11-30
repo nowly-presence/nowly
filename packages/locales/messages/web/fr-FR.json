@@ -1176,6 +1176,7 @@
       "setup": "Installation et utilisation",
       "privacy": "Confidentialité et sécurité",
       "compare": "Comparaison et limites",
+      "creator": "Créateur de présence (bêta)",
       "develop": "Développement"
     },
     "items": [
@@ -1265,9 +1266,89 @@
         "answer": "Ce n’est pas recommandé. Plusieurs applications peuvent essayer de modifier votre activité Discord en même temps et provoquer des changements inattendus ou faire disparaître le statut. Désactivez les autres outils de statut Discord pendant vos tests avec Nowly."
       },
       {
+        "category": "creator",
+        "question": "Qu’est-ce que le créateur de présence ?",
+        "answer": "C’est un outil intégré à l’extension Nowly, actuellement en bêta, pour créer une présence sans code. Vous ajoutez les images, le nom et le site, choisissez ce que Discord affiche sur chaque page, testez le résultat et l’envoyez en validation."
+      },
+      {
+        "category": "creator",
+        "question": "Faut-il savoir coder pour l’utiliser ?",
+        "answer": "Non. Vous suivez des étapes guidées et cliquez sur les éléments de la page à afficher, comme un titre ou un nom de chaîne. Nowly construit ensuite la présence pour vous."
+      },
+      {
+        "category": "creator",
+        "question": "Que signifie la mention « Bêta » ?",
+        "answer": "Le créateur de présence est encore en cours de mise au point : vous pouvez rencontrer des limites ou des bugs, et son fonctionnement peut changer. Par exemple, une présence publiée ne peut pas être mise à jour depuis le créateur pour le moment."
+      },
+      {
+        "category": "creator",
+        "question": "Où trouver le créateur ?",
+        "answer": "Ouvrez l’onglet Créer de l’extension Nowly dans Chrome, un navigateur basé sur Chromium ou Firefox sur ordinateur. Vous pouvez aussi partir d’une recherche sans résultat dans la bibliothèque, avec le bouton Créer la présence. Si l’onglet n’apparaît pas, vérifiez la section Navigation des réglages."
+      },
+      {
+        "category": "creator",
+        "question": "Puis-je créer une présence pour n’importe quel site ?",
+        "answer": "Pas toujours. Le créateur ne peut pas sélectionner un contenu situé dans un cadre intégré, et la progression du média ne lit que le premier lecteur vidéo ou audio de la page principale. Vous ne pouvez pas non plus reprendre le nom d’une présence déjà dans la bibliothèque, et chaque envoi est relu avant publication."
+      },
+      {
+        "category": "creator",
+        "question": "Que puis-je afficher sur Discord ?",
+        "answer": "Pour chaque type de page, vous pouvez définir une ou deux lignes de texte, le type d’activité, une grande image, jusqu’à deux boutons, ainsi que le temps passé ou la progression du média. Les textes peuvent reprendre des éléments lus sur la page, et des conditions peuvent adapter le statut à ce que la page affiche."
+      },
+      {
+        "category": "creator",
+        "question": "Quelles images faut-il préparer ?",
+        "answer": "Il faut une bannière (JPG 1920 × 1080), un logo avec son fond (PNG 300 × 300) et une icône à fond transparent (PNG 128 × 128). Nowly redimensionne à ces formats vos fichiers PNG, JPEG, WebP ou SVG, de 12 Mo maximum chacun. La bannière doit être libre de droits ou fournie par le service, et vous devez avoir le droit de l’utiliser."
+      },
+      {
+        "category": "creator",
+        "question": "Puis-je tester ma présence avant de l’envoyer ?",
+        "answer": "Oui. Le test en direct de l’éditeur de page lit l’onglet actif et affiche un aperçu du statut ; il signale une adresse qui ne correspond pas ou un élément introuvable. Pendant le test, vous pouvez aussi utiliser Afficher sur mon Discord si Nowly Desktop est connecté et que le partage n’est pas en pause."
+      },
+      {
+        "category": "creator",
+        "question": "Que lit le créateur sur la page ?",
+        "answer": "Lorsque vous sélectionnez, mettez en évidence ou testez, il lit les éléments que vous avez choisis, y compris le titre de l’onglet ou les informations d’aperçu de lien si vous les ajoutez, ainsi que l’état du lecteur. Une valeur d’exemple de chaque élément est enregistrée dans le brouillon, synchronisée avec votre compte si la synchronisation des brouillons est active, et envoyée avec la présence. Ne sélectionnez pas de contenu personnel, comme un nom, une adresse e-mail ou des messages privés."
+      },
+      {
+        "category": "creator",
+        "question": "Faut-il un compte Nowly ?",
+        "answer": "Pas pour créer et modifier des brouillons. Pour envoyer une présence en validation, vous devez vous connecter à un compte Nowly avec Discord et autoriser la publication sur account.nowly.me."
+      },
+      {
+        "category": "creator",
+        "question": "Mes brouillons sont-ils sauvegardés et synchronisés ?",
+        "answer": "Les brouillons sont enregistrés automatiquement dans votre navigateur. Lorsque la publication est autorisée sur votre compte, jusqu’à 20 brouillons peuvent être synchronisés entre vos appareils, et la dernière modification l’emporte. Vous pouvez aussi exporter un brouillon dans un fichier et l’importer ailleurs."
+      },
+      {
+        "category": "creator",
+        "question": "Dans quelles langues ma présence est-elle publiée ?",
+        "answer": "Avec la traduction automatique, vous écrivez dans une seule langue et Nowly traduit les textes dans les 11 langues du site avant la publication. Si vous traduisez vous-même, la présence est publiée dans les langues que vous avez rédigées, et l’anglais est obligatoire."
+      },
+      {
+        "category": "creator",
+        "question": "Comment se déroule la relecture ?",
+        "answer": "L’équipe Nowly relit votre envoi, et vous suivez son statut dans l’extension. Elle peut l’approuver, demander des modifications ou le refuser. Une présence approuvée est ensuite ajoutée au dépôt public des présences, puis apparaît dans la bibliothèque une fois la publication terminée."
+      },
+      {
+        "category": "creator",
+        "question": "Que faire si ma présence est refusée ou si des modifications sont demandées ?",
+        "answer": "Lisez les commentaires de relecture dans l’étape de vérification de l’extension ou sur la page de vos créations sur account.nowly.me. Corrigez votre brouillon, puis choisissez Renvoyer. Le bouton reste désactivé tant que rien n’a changé."
+      },
+      {
+        "category": "creator",
+        "question": "Puis-je modifier une présence déjà publiée ?",
+        "answer": "Pas depuis le créateur pour le moment : vous ne pouvez pas envoyer de mise à jour d’une présence publiée. Si quelque chose doit être corrigé, contactez-nous sur le serveur Discord de Nowly."
+      },
+      {
+        "category": "creator",
+        "question": "Qui est crédité comme auteur ?",
+        "answer": "Le compte Nowly qui envoie la présence est affiché comme son auteur, avec son nom et son compte Discord. Il n’y a aucun champ auteur à remplir."
+      },
+      {
         "category": "develop",
         "question": "Puis-je créer une nouvelle présence pour Nowly ?",
-        "answer": "Oui. Les présences sont des intégrations JavaScript dédiées à une plateforme. Le SDK, la CLI et la documentation expliquent comment créer, tester, valider et proposer une nouvelle présence. Le code du projet et le processus de contribution sont disponibles sur GitHub."
+        "answer": "Oui, de deux façons. Sans code, utilisez le créateur de présence (bêta) dans l’onglet Créer de l’extension : vous choisissez sur la page ce que Discord doit afficher, puis vous envoyez la présence en validation. Avec du code, le SDK, la CLI et la documentation expliquent comment créer, tester, valider et proposer une présence sur GitHub."
       },
       {
         "category": "develop",
@@ -1309,6 +1390,7 @@
     "description": "De l'aide pas à pas pour installer Nowly, réparer un statut qui ne s'affiche pas, choisir ce que vos amis voient et créer votre propre présence.",
     "categories": {
       "start": "Bien démarrer",
+      "creator": "Créateur de présence (bêta)",
       "troubleshooting": "Dépannage",
       "privacy": "Vie privée et contrôle",
       "discord": "Discord Rich Presence",

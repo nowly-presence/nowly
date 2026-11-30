@@ -3,9 +3,11 @@ title: 첫 Nowly 프레즌스 만들기
 description: 빈 폴더에서 Discord 활동을 표시하는 프레즌스까지, 필요한 도구와 파일, 첫 스크립트, 로컬 테스트, 게시 방법을 안내합니다.
 category: developers
 order: 1
-updated: 2026-10-09
+updated: 2026-11-28
 related: what-is-discord-rich-presence, allow-user-scripts, nowly-vs-premid
 ---
+
+> **코딩을 하지 않나요?** 확장 프로그램의 프레즌스 크리에이터(베타)로 [코딩 없이 Discord 프레즌스를 만들 수 있습니다](/guides/create-presence-without-code).
 
 Nowly 라이브러리의 모든 플랫폼에는 누군가 작성한 프레즌스가 있습니다. 사용하는 웹사이트가 목록에 없다면 직접 추가할 수 있습니다. 프레즌스는 작은 TypeScript 프로젝트이며, 처음 만드는 버전은 보통 100줄도 안 됩니다. Nowly CLI가 기본 구조 생성, 빌드, 로컬 테스트를 처리합니다. 이 가이드는 아무것도 없는 상태에서 시작해 Discord 상태를 업데이트하는 프레즌스를 만드는 과정을 안내합니다. 전체 API 설명은 [Nowly 문서](https://docs.nowly.me/)에서 볼 수 있습니다.
 

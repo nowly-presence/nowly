@@ -1176,6 +1176,7 @@
       "setup": "Konfiguracja",
       "privacy": "Prywatność",
       "compare": "Porównanie",
+      "creator": "Kreator obecności (beta)",
       "develop": "Tworzenie"
     },
     "items": [
@@ -1265,9 +1266,89 @@
         "answer": "Nie jest to zalecane. Kilka aplikacji może jednocześnie zmieniać Twoją aktywność na Discordzie, powodując zmiany lub zniknięcie statusu. Wyłącz inne narzędzia podczas testowania Nowly."
       },
       {
+        "category": "creator",
+        "question": "Czym jest kreator obecności?",
+        "answer": "To narzędzie wbudowane w rozszerzenie Nowly, obecnie w wersji beta, do tworzenia obecności bez kodu. Dodajesz obrazy, nazwę i stronę, wybierasz, co Discord pokazuje na każdej podstronie, testujesz wynik i wysyłasz go do weryfikacji."
+      },
+      {
+        "category": "creator",
+        "question": "Czy muszę umieć programować, żeby z niego korzystać?",
+        "answer": "Nie. Przechodzisz przez kolejne kroki i klikasz elementy strony, które chcesz pokazać, na przykład tytuł lub nazwę kanału. Nowly sam zbuduje z nich obecność."
+      },
+      {
+        "category": "creator",
+        "question": "Co oznacza etykieta „Beta”?",
+        "answer": "Kreator obecności jest wciąż dopracowywany, więc możesz natrafić na ograniczenia lub błędy, a sposób jego działania może się zmienić. Na przykład obecnie nie można zaktualizować opublikowanej obecności z poziomu kreatora."
+      },
+      {
+        "category": "creator",
+        "question": "Gdzie znajdę kreator?",
+        "answer": "Otwórz zakładkę „Twórz” w rozszerzeniu Nowly w Chrome, przeglądarce opartej na Chromium lub w Firefoksie na komputerze. Możesz też zacząć od wyszukiwania w bibliotece bez wyników, przyciskiem „Utwórz obecność”. Jeśli nie widzisz zakładki, sprawdź sekcję „Nawigacja” w ustawieniach."
+      },
+      {
+        "category": "creator",
+        "question": "Czy mogę stworzyć obecność dla dowolnej strony?",
+        "answer": "Nie zawsze. Kreator nie może wybrać treści znajdujących się w osadzonej ramce, a postęp mediów odczytuje tylko pierwszy odtwarzacz wideo lub audio na stronie głównej. Nie możesz też użyć nazwy obecności, która jest już w bibliotece, a każde zgłoszenie jest weryfikowane przed publikacją."
+      },
+      {
+        "category": "creator",
+        "question": "Co mogę pokazać na Discordzie?",
+        "answer": "Dla każdego rodzaju strony możesz ustawić jeden lub dwa wiersze tekstu, typ aktywności, duży obraz, maksymalnie dwa przyciski oraz czas na stronie lub postęp mediów. Teksty mogą zawierać elementy odczytane ze strony, a warunki pozwalają zmieniać status zależnie od jej zawartości."
+      },
+      {
+        "category": "creator",
+        "question": "Jakie obrazy muszę przygotować?",
+        "answer": "Potrzebujesz banera (JPG 1920 × 1080), logo z tłem (PNG 300 × 300) i ikony z przezroczystym tłem (PNG 128 × 128). Nowly dopasuje do tych formatów Twoje pliki PNG, JPEG, WebP lub SVG, maksymalnie 12 MB każdy. Baner musi być wolny od opłat licencyjnych lub udostępniony przez serwis, a Ty musisz mieć prawo go użyć."
+      },
+      {
+        "category": "creator",
+        "question": "Czy mogę przetestować obecność przed wysłaniem?",
+        "answer": "Tak. Test na żywo w edytorze strony odczytuje bieżącą kartę, pokazuje podgląd statusu i ostrzega, gdy adres nie pasuje lub nie można znaleźć elementu. Podczas testu możesz też użyć opcji „Pokaż na moim Discordzie”, jeśli Nowly Desktop jest połączony, a udostępnianie nie jest wstrzymane."
+      },
+      {
+        "category": "creator",
+        "question": "Co kreator odczytuje ze strony?",
+        "answer": "Gdy wybierasz, podświetlasz lub testujesz, odczytuje wskazane przez Ciebie elementy, w tym tytuł karty lub informacje z podglądu linku, jeśli je dodasz, a także stan odtwarzacza. Przykładowa wartość każdego elementu jest zapisywana w szkicu, synchronizowana z kontem przy włączonej synchronizacji szkiców i wysyłana razem z obecnością. Nie wybieraj treści osobistych, takich jak imię i nazwisko, adres e-mail lub prywatne wiadomości."
+      },
+      {
+        "category": "creator",
+        "question": "Czy potrzebuję konta Nowly?",
+        "answer": "Nie, aby tworzyć i edytować szkice. Aby wysłać obecność do weryfikacji, musisz zalogować się na konto Nowly przez Discord i zezwolić na publikowanie na account.nowly.me."
+      },
+      {
+        "category": "creator",
+        "question": "Czy moje szkice są zapisywane i synchronizowane?",
+        "answer": "Szkice zapisują się automatycznie w przeglądarce. Gdy na koncie dozwolone jest publikowanie, między urządzeniami można synchronizować do 20 szkiców, a pierwszeństwo ma ostatnia zmiana. Możesz też wyeksportować szkic do pliku i zaimportować go w innym miejscu."
+      },
+      {
+        "category": "creator",
+        "question": "W jakich językach publikowana jest moja obecność?",
+        "answer": "Przy tłumaczeniu automatycznym piszesz w jednym języku, a Nowly przed publikacją tłumaczy teksty na wszystkie 11 języków strony. Jeśli tłumaczysz samodzielnie, obecność ukaże się w uzupełnionych przez Ciebie językach, a angielski jest wymagany."
+      },
+      {
+        "category": "creator",
+        "question": "Jak przebiega weryfikacja?",
+        "answer": "Zespół Nowly sprawdza Twoje zgłoszenie, a jego status śledzisz w rozszerzeniu. Zespół może je zatwierdzić, poprosić o zmiany lub je odrzucić. Zatwierdzona obecność trafia następnie do publicznego repozytorium obecności i pojawia się w bibliotece po zakończeniu publikacji."
+      },
+      {
+        "category": "creator",
+        "question": "Co zrobić, gdy obecność zostanie odrzucona lub pojawi się prośba o zmiany?",
+        "answer": "Przeczytaj komentarze z weryfikacji w kroku sprawdzania w rozszerzeniu lub na stronie swoich projektów na account.nowly.me. Popraw szkic, a potem wybierz „Wyślij ponownie”. Przycisk pozostaje nieaktywny, dopóki nic się nie zmieni."
+      },
+      {
+        "category": "creator",
+        "question": "Czy mogę zmienić już opublikowaną obecność?",
+        "answer": "Na razie nie z poziomu kreatora: nie można wysłać aktualizacji opublikowanej obecności. Jeśli coś wymaga poprawy, napisz do nas na serwerze Discord Nowly."
+      },
+      {
+        "category": "creator",
+        "question": "Kto jest podany jako autor?",
+        "answer": "Konto Nowly, które wysyła obecność, jest pokazywane jako jej autor wraz z nazwą i kontem Discord. Nie ma pola autora do wypełnienia."
+      },
+      {
         "category": "develop",
         "question": "Czy mogę stworzyć nową obecność dla Nowly?",
-        "answer": "Tak. Obecności to integracje JavaScript dla konkretnych platform. SDK, CLI i dokumentacja wyjaśniają, jak je tworzyć, testować, sprawdzać i proponować. Kod oraz zasady współpracy są na GitHubie."
+        "answer": "Tak, na dwa sposoby. Bez kodu skorzystaj z kreatora obecności (beta) w zakładce „Twórz” w rozszerzeniu: wybierasz na stronie, co ma pokazywać Discord, i wysyłasz obecność do weryfikacji. Jeśli wolisz kod, SDK, CLI i dokumentacja wyjaśniają, jak stworzyć, przetestować, sprawdzić i zaproponować obecność na GitHubie."
       },
       {
         "category": "develop",
@@ -1309,6 +1390,7 @@
     "description": "Pomoc krok po kroku: konfiguracja Nowly, naprawa statusu, który się nie pokazuje, wybór tego, co widzą znajomi, i tworzenie własnej integracji.",
     "categories": {
       "start": "Pierwsze kroki",
+      "creator": "Kreator obecności (beta)",
       "troubleshooting": "Rozwiązywanie problemów",
       "privacy": "Prywatność i kontrola",
       "discord": "Discord Rich Presence",

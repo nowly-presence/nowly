@@ -1176,6 +1176,7 @@
       "setup": "Configuración",
       "privacy": "Privacidad",
       "compare": "Comparar",
+      "creator": "Creador de presencias (beta)",
       "develop": "Desarrollar"
     },
     "items": [
@@ -1265,9 +1266,89 @@
         "answer": "No es recomendable: varias aplicaciones pueden modificar tu actividad en Discord a la vez y hacer que el estado cambie o desaparezca. Desactiva las otras herramientas mientras pruebas Nowly."
       },
       {
+        "category": "creator",
+        "question": "¿Qué es el creador de presencias?",
+        "answer": "Es una herramienta integrada en la extensión Nowly, actualmente en beta, para crear una presencia sin código. Añades las imágenes, el nombre y el sitio web, eliges qué muestra Discord en cada página, pruebas el resultado y lo envías a revisión."
+      },
+      {
+        "category": "creator",
+        "question": "¿Hace falta saber programar para usarlo?",
+        "answer": "No. Sigues unos pasos guiados y haces clic en los elementos de la página que quieres mostrar, como un título o el nombre de un canal. Después, Nowly construye la presencia por ti."
+      },
+      {
+        "category": "creator",
+        "question": "¿Qué significa la etiqueta «Beta»?",
+        "answer": "El creador de presencias todavía se está perfeccionando, así que puedes encontrar limitaciones o errores y su funcionamiento puede cambiar. Por ejemplo, por ahora no se puede actualizar desde el creador una presencia publicada."
+      },
+      {
+        "category": "creator",
+        "question": "¿Dónde encuentro el creador?",
+        "answer": "Abre la pestaña Crear de la extensión Nowly en Chrome, un navegador basado en Chromium o Firefox en un ordenador. También puedes empezar desde una búsqueda sin resultados en la biblioteca, con el botón Crear la presencia. Si no ves la pestaña, revisa la sección Navegación de los ajustes."
+      },
+      {
+        "category": "creator",
+        "question": "¿Puedo crear una presencia para cualquier sitio web?",
+        "answer": "No siempre. El creador no puede seleccionar contenido situado dentro de un marco incrustado, y el progreso del medio solo lee el primer reproductor de vídeo o audio de la página principal. Tampoco puedes usar el nombre de una presencia que ya esté en la biblioteca, y cada envío se revisa antes de publicarse."
+      },
+      {
+        "category": "creator",
+        "question": "¿Qué puedo mostrar en Discord?",
+        "answer": "Para cada tipo de página puedes definir una o dos líneas de texto, el tipo de actividad, una imagen grande, hasta dos botones y el tiempo en la página o el progreso del medio. Los textos pueden incluir elementos leídos en la página, y las condiciones permiten cambiar el estado según lo que muestre."
+      },
+      {
+        "category": "creator",
+        "question": "¿Qué imágenes tengo que preparar?",
+        "answer": "Necesitas un banner (JPG de 1920 × 1080), un logo con su fondo (PNG de 300 × 300) y un icono con fondo transparente (PNG de 128 × 128). Nowly adapta a esos formatos tus archivos PNG, JPEG, WebP o SVG, de 12 MB como máximo cada uno. El banner debe ser libre de derechos o proporcionado por el servicio, y debes tener permiso para usarlo."
+      },
+      {
+        "category": "creator",
+        "question": "¿Puedo probar mi presencia antes de enviarla?",
+        "answer": "Sí. La prueba en directo del editor de página lee la pestaña actual, muestra una vista previa del estado y avisa si la dirección no coincide o no se encuentra un elemento. Durante la prueba también puedes usar Mostrar en mi Discord si Nowly Desktop está conectado y la actividad compartida no está en pausa."
+      },
+      {
+        "category": "creator",
+        "question": "¿Qué lee el creador en la página?",
+        "answer": "Cuando seleccionas, resaltas o pruebas, lee los elementos que has elegido, incluidos el título de la pestaña o la información de la vista previa del enlace si los añades, además del estado del reproductor. Un valor de ejemplo de cada elemento se guarda en el borrador, se sincroniza con tu cuenta si la sincronización de borradores está activa y se envía con la presencia. No selecciones contenido personal, como un nombre, una dirección de correo o mensajes privados."
+      },
+      {
+        "category": "creator",
+        "question": "¿Necesito una cuenta de Nowly?",
+        "answer": "No para crear y editar borradores. Para enviar una presencia a revisión, debes iniciar sesión con Discord en una cuenta de Nowly y permitir la publicación en account.nowly.me."
+      },
+      {
+        "category": "creator",
+        "question": "¿Se guardan y sincronizan mis borradores?",
+        "answer": "Los borradores se guardan automáticamente en tu navegador. Cuando la publicación está permitida en tu cuenta, se pueden sincronizar hasta 20 borradores entre tus dispositivos y prevalece el último cambio. También puedes exportar un borrador como archivo e importarlo en otro sitio."
+      },
+      {
+        "category": "creator",
+        "question": "¿En qué idiomas se publica mi presencia?",
+        "answer": "Con la traducción automática, escribes en un solo idioma y Nowly traduce los textos a los 11 idiomas del sitio antes de publicarla. Si la traduces tú, se publica en los idiomas que hayas escrito y el inglés es obligatorio."
+      },
+      {
+        "category": "creator",
+        "question": "¿Cómo funciona la revisión?",
+        "answer": "El equipo de Nowly revisa tu envío y puedes seguir su estado en la extensión. El equipo puede aprobarlo, solicitar cambios o rechazarlo. Una presencia aprobada se añade después al repositorio público de presencias y aparece en la biblioteca cuando termina la publicación."
+      },
+      {
+        "category": "creator",
+        "question": "¿Qué hago si rechazan mi presencia o solicitan cambios?",
+        "answer": "Lee los comentarios de la revisión en el paso de revisión de la extensión o en la página de tus creaciones en account.nowly.me. Corrige el borrador y elige Volver a enviar. El botón sigue desactivado mientras no haya ningún cambio."
+      },
+      {
+        "category": "creator",
+        "question": "¿Puedo modificar una presencia ya publicada?",
+        "answer": "Por ahora no desde el creador: no puedes enviar una actualización de una presencia publicada. Si hay que corregir algo, contáctanos en el servidor de Discord de Nowly."
+      },
+      {
+        "category": "creator",
+        "question": "¿Quién figura como autor?",
+        "answer": "La cuenta de Nowly que envía la presencia aparece como su autora, con su nombre y su cuenta de Discord. No hay ningún campo de autor que rellenar."
+      },
+      {
         "category": "develop",
         "question": "¿Puedo crear una presencia para Nowly?",
-        "answer": "Sí. Las presencias son integraciones JavaScript para cada plataforma. El SDK, la CLI y la documentación explican cómo crearlas, probarlas, validarlas y proponerlas. El proyecto acepta contribuciones en GitHub."
+        "answer": "Sí, de dos formas. Sin código, usa el creador de presencias (beta) en la pestaña Crear de la extensión: eliges en la página lo que Discord debe mostrar y envías la presencia a revisión. Con código, el SDK, la CLI y la documentación explican cómo crear, probar, validar y proponer una presencia en GitHub."
       },
       {
         "category": "develop",
@@ -1309,6 +1390,7 @@
     "description": "Ayuda paso a paso para configurar Nowly, arreglar un estado que no aparece, elegir lo que ven tus amigos y crear tu propia presencia.",
     "categories": {
       "start": "Primeros pasos",
+      "creator": "Creador de presencias (beta)",
       "troubleshooting": "Solución de problemas",
       "privacy": "Privacidad y control",
       "discord": "Discord Rich Presence",

@@ -3,9 +3,11 @@ title: 初めてのNowlyプレゼンスを作る
 description: 空のフォルダーからDiscordにアクティビティを表示するまで、必要なツール、プレゼンスのファイル、最初のスクリプト、ローカルでのテスト、公開方法を説明します。
 category: developers
 order: 1
-updated: 2026-10-09
+updated: 2026-11-28
 related: what-is-discord-rich-presence, allow-user-scripts, nowly-vs-premid
 ---
+
+> **コードを書かない方へ:** 拡張機能のプレゼンス作成機能 (ベータ) を使えば、[コードを書かずに Discord プレゼンスを作れます](/guides/create-presence-without-code)。
 
 Nowlyライブラリの各プラットフォームは、誰かがプレゼンスを作ったことで使えるようになりました。使いたいサイトがまだないなら、自分で追加できます。プレゼンスは小さなTypeScriptプロジェクトで、最初のバージョンなら通常100行未満です。Nowly CLIがひな形の作成、ビルド、ローカルでのテストを支援します。このガイドでは何もない状態から、Discordのステータスを更新するプレゼンスを作ります。完全なリファレンスは[Nowlyのドキュメント](https://docs.nowly.me/)をご覧ください。
 

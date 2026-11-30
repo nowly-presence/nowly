@@ -3,9 +3,11 @@ title: Cipta presence Nowly pertama anda
 description: Daripada folder kosong kepada aktiviti Discord yang berfungsi: alat yang diperlukan, fail presence, skrip pertama, ujian setempat dan cara menerbitkannya.
 category: developers
 order: 1
-updated: 2026-10-09
+updated: 2026-11-28
 related: what-is-discord-rich-presence, allow-user-scripts, nowly-vs-premid
 ---
+
+> **Anda tidak mengekod?** Anda boleh [mencipta kehadiran Discord tanpa mengekod](/guides/create-presence-without-code) dengan pencipta kehadiran (beta) dalam sambungan.
 
 Setiap platform dalam pustaka Nowly wujud kerana seseorang menulis presence untuknya. Jika laman web yang anda gunakan belum ada, anda boleh menambahnya sendiri. Presence ialah projek TypeScript kecil, biasanya kurang daripada seratus baris untuk versi pertama, manakala CLI Nowly mengurus penjanaan rangka projek, pembinaan dan ujian setempat. Panduan ini membawa anda daripada permulaan hingga menghasilkan presence yang mengemas kini status Discord anda. Rujukan lengkap ada dalam [dokumentasi Nowly](https://docs.nowly.me/).
 

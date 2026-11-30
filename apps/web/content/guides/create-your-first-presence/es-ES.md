@@ -3,9 +3,11 @@ title: Crea tu primera presencia de Nowly
 description: De una carpeta vacía a una actividad de Discord funcional: las herramientas necesarias, los archivos de una presencia, un primer script, las pruebas locales y cómo publicarla.
 category: developers
 order: 1
-updated: 2026-10-09
+updated: 2026-11-28
 related: what-is-discord-rich-presence, allow-user-scripts, nowly-vs-premid
 ---
+
+> **¿No programas?** Puedes [crear una presencia de Discord sin programar](/guides/create-presence-without-code) con el creador de presencias (beta) de la extensión.
 
 Cada plataforma de la biblioteca de Nowly existe porque alguien escribió una presencia para ella. Si falta un sitio web que utilizas, puedes añadirlo tú. Una presencia es un pequeño proyecto de TypeScript, normalmente de menos de cien líneas en su primera versión, y la CLI de Nowly se encarga de crear la estructura, compilar y probar en local. Esta guía te lleva desde cero hasta una presencia que actualiza tu estado de Discord. Encontrarás la referencia completa en la [documentación de Nowly](https://docs.nowly.me/).
 

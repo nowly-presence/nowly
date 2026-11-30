@@ -1176,6 +1176,7 @@
       "setup": "Configuração",
       "privacy": "Privacidade",
       "compare": "Comparação",
+      "creator": "Criador de presenças (beta)",
       "develop": "Desenvolvimento"
     },
     "items": [
@@ -1265,9 +1266,89 @@
         "answer": "Não é recomendado. Vários aplicativos podem alterar sua atividade no Discord ao mesmo tempo, fazendo o status mudar ou desaparecer. Desative as outras ferramentas ao testar o Nowly."
       },
       {
+        "category": "creator",
+        "question": "O que é o criador de presenças?",
+        "answer": "É uma ferramenta integrada à extensão Nowly, atualmente em beta, para criar uma presença sem código. Você adiciona as imagens, o nome e o site, escolhe o que o Discord mostra em cada página, testa o resultado e envia para revisão."
+      },
+      {
+        "category": "creator",
+        "question": "Preciso saber programar para usar?",
+        "answer": "Não. Você segue etapas guiadas e clica nos elementos da página que quer mostrar, como um título ou o nome de um canal. Depois, o Nowly monta a presença para você."
+      },
+      {
+        "category": "creator",
+        "question": "O que significa o selo “Beta”?",
+        "answer": "O criador de presenças ainda está sendo aprimorado, então você pode encontrar limitações ou erros, e o funcionamento pode mudar. Por exemplo, por enquanto não é possível atualizar pelo criador uma presença já publicada."
+      },
+      {
+        "category": "creator",
+        "question": "Onde encontro o criador?",
+        "answer": "Abra a aba Criar da extensão Nowly no Chrome, em um navegador baseado no Chromium ou no Firefox em um computador. Você também pode começar por uma busca sem resultados na biblioteca, com o botão Criar a presença. Se a aba não aparecer, verifique a seção Navegação nas configurações."
+      },
+      {
+        "category": "creator",
+        "question": "Posso criar uma presença para qualquer site?",
+        "answer": "Nem sempre. O criador não consegue selecionar conteúdo dentro de um quadro incorporado, e o progresso da mídia lê apenas o primeiro player de vídeo ou áudio da página principal. Também não é possível usar o nome de uma presença que já está na biblioteca, e todo envio é revisado antes da publicação."
+      },
+      {
+        "category": "creator",
+        "question": "O que posso mostrar no Discord?",
+        "answer": "Para cada tipo de página, você pode definir uma ou duas linhas de texto, o tipo de atividade, uma imagem grande, até dois botões e o tempo na página ou o progresso da mídia. Os textos podem incluir elementos lidos na página, e condições podem mudar o status conforme o que ela mostra."
+      },
+      {
+        "category": "creator",
+        "question": "Quais imagens preciso preparar?",
+        "answer": "Você precisa de um banner (JPG de 1920 × 1080), um logo com fundo (PNG de 300 × 300) e um ícone com fundo transparente (PNG de 128 × 128). O Nowly ajusta para esses formatos seus arquivos PNG, JPEG, WebP ou SVG, com no máximo 12 MB cada. O banner precisa ser livre de royalties ou fornecido pelo serviço, e você precisa ter permissão para usá-lo."
+      },
+      {
+        "category": "creator",
+        "question": "Posso testar minha presença antes de enviar?",
+        "answer": "Sim. O teste ao vivo no editor de página lê a aba atual, mostra uma prévia do status e avisa se o endereço não corresponder ou se um elemento não for encontrado. Durante o teste, você também pode usar Mostrar no meu Discord se o Nowly Desktop estiver conectado e o compartilhamento não estiver pausado."
+      },
+      {
+        "category": "creator",
+        "question": "O que o criador lê na página?",
+        "answer": "Quando você seleciona, destaca ou testa, ele lê os elementos escolhidos, incluindo o título da aba ou as informações da prévia do link se você os adicionar, além do estado do player. Um valor de exemplo de cada elemento é salvo no rascunho, sincronizado com sua conta se a sincronização de rascunhos estiver ativa e enviado junto com a presença. Não selecione conteúdo pessoal, como um nome, um endereço de e-mail ou mensagens privadas."
+      },
+      {
+        "category": "creator",
+        "question": "Preciso de uma conta Nowly?",
+        "answer": "Não para criar e editar rascunhos. Para enviar uma presença para revisão, você precisa entrar em uma conta Nowly com o Discord e permitir a publicação em account.nowly.me."
+      },
+      {
+        "category": "creator",
+        "question": "Meus rascunhos são salvos e sincronizados?",
+        "answer": "Os rascunhos são salvos automaticamente no navegador. Quando a publicação está permitida na sua conta, até 20 rascunhos podem ser sincronizados entre seus dispositivos, e vale a alteração mais recente. Você também pode exportar um rascunho como arquivo e importá-lo em outro lugar."
+      },
+      {
+        "category": "creator",
+        "question": "Em quais idiomas minha presença é publicada?",
+        "answer": "Com a tradução automática, você escreve em um só idioma e o Nowly traduz os textos para os 11 idiomas do site antes da publicação. Se você mesmo traduzir, ela é publicada nos idiomas que você escreveu, e o inglês é obrigatório."
+      },
+      {
+        "category": "creator",
+        "question": "Como funciona a revisão?",
+        "answer": "A equipe do Nowly revisa seu envio, e você acompanha o status na extensão. A equipe pode aprovar, solicitar alterações ou recusar. Uma presença aprovada é então adicionada ao repositório público de presenças e aparece na biblioteca quando a publicação é concluída."
+      },
+      {
+        "category": "creator",
+        "question": "O que fazer se minha presença for recusada ou se pedirem alterações?",
+        "answer": "Leia os comentários da revisão na etapa de revisão da extensão ou na página das suas criações em account.nowly.me. Ajuste o rascunho e escolha Enviar de novo. O botão continua desativado enquanto nada tiver mudado."
+      },
+      {
+        "category": "creator",
+        "question": "Posso editar uma presença já publicada?",
+        "answer": "Por enquanto, não pelo criador: não é possível enviar uma atualização de uma presença publicada. Se algo precisar de correção, fale com a gente no servidor do Nowly no Discord."
+      },
+      {
+        "category": "creator",
+        "question": "Quem aparece como autor?",
+        "answer": "A conta Nowly que envia a presença aparece como autora, com o nome e a conta do Discord. Não há campo de autor para preencher."
+      },
+      {
         "category": "develop",
         "question": "Posso criar uma presença para o Nowly?",
-        "answer": "Sim. Presenças são integrações JavaScript específicas para cada plataforma. O SDK, a CLI e a documentação explicam como criar, testar, validar e propor uma nova presença. O código e as contribuições estão no GitHub."
+        "answer": "Sim, de duas formas. Sem código, use o criador de presenças (beta) na aba Criar da extensão: você escolhe na página o que o Discord deve mostrar e envia a presença para revisão. Com código, o SDK, a CLI e a documentação explicam como criar, testar, validar e propor uma presença no GitHub."
       },
       {
         "category": "develop",
@@ -1309,6 +1390,7 @@
     "description": "Ajuda passo a passo para configurar o Nowly, resolver um status que não aparece, escolher o que seus amigos veem e criar sua própria presença.",
     "categories": {
       "start": "Primeiros passos",
+      "creator": "Criador de presenças (beta)",
       "troubleshooting": "Solução de problemas",
       "privacy": "Privacidade e controle",
       "discord": "Discord Rich Presence",

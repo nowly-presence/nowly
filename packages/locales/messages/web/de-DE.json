@@ -1176,6 +1176,7 @@
       "setup": "Einrichtung",
       "privacy": "Datenschutz",
       "compare": "Vergleich",
+      "creator": "Präsenz-Ersteller (Beta)",
       "develop": "Entwicklung"
     },
     "items": [
@@ -1265,9 +1266,89 @@
         "answer": "Das ist nicht empfehlenswert: Mehrere Apps können gleichzeitig deine Discord-Aktivität ändern. Dadurch kann sich die Präsenz unerwartet ändern oder verschwinden. Deaktiviere andere Tools, während du Nowly testest."
       },
       {
+        "category": "creator",
+        "question": "Was ist der Präsenz-Ersteller?",
+        "answer": "Er ist ein in die Nowly-Erweiterung integriertes Werkzeug, derzeit in der Beta, mit dem du ohne Code eine Präsenz erstellst. Du fügst Bilder, Namen und Website hinzu, legst fest, was Discord auf jeder Seite anzeigt, testest das Ergebnis und sendest es zur Prüfung."
+      },
+      {
+        "category": "creator",
+        "question": "Muss ich programmieren können, um ihn zu nutzen?",
+        "answer": "Nein. Du folgst geführten Schritten und klickst auf der Seite die Elemente an, die angezeigt werden sollen, etwa einen Titel oder einen Kanalnamen. Nowly baut daraus die Präsenz für dich."
+      },
+      {
+        "category": "creator",
+        "question": "Was bedeutet der Hinweis „Beta“?",
+        "answer": "Der Präsenz-Ersteller wird noch weiter ausgearbeitet. Du kannst daher auf Einschränkungen oder Fehler stoßen, und seine Funktionsweise kann sich ändern. Zum Beispiel lässt sich eine veröffentlichte Präsenz derzeit nicht über den Ersteller aktualisieren."
+      },
+      {
+        "category": "creator",
+        "question": "Wo finde ich den Ersteller?",
+        "answer": "Öffne den Tab „Erstellen“ der Nowly-Erweiterung in Chrome, einem Chromium-basierten Browser oder Firefox auf dem Computer. Du kannst auch bei einer Bibliothekssuche ohne Treffer über die Schaltfläche „Präsenz erstellen“ starten. Fehlt der Tab, prüfe in den Einstellungen den Bereich „Navigation“."
+      },
+      {
+        "category": "creator",
+        "question": "Kann ich für jede beliebige Website eine Präsenz erstellen?",
+        "answer": "Nicht immer. Inhalte in eingebetteten Frames kann der Ersteller nicht auswählen, und der Medienfortschritt liest nur den ersten Video- oder Audioplayer der Hauptseite. Außerdem kannst du nicht den Namen einer Präsenz verwenden, die bereits in der Bibliothek ist, und jede Einreichung wird vor der Veröffentlichung geprüft."
+      },
+      {
+        "category": "creator",
+        "question": "Was kann ich auf Discord anzeigen?",
+        "answer": "Für jede Art von Seite kannst du eine oder zwei Textzeilen, den Aktivitätstyp, ein großes Bild, bis zu zwei Schaltflächen sowie die verbrachte Zeit oder den Medienfortschritt festlegen. Die Texte können auf der Seite gelesene Elemente enthalten, und Bedingungen können den Status an den Seiteninhalt anpassen."
+      },
+      {
+        "category": "creator",
+        "question": "Welche Bilder muss ich vorbereiten?",
+        "answer": "Du brauchst ein Banner (JPG, 1920 × 1080), ein Logo mit Hintergrund (PNG, 300 × 300) und ein Symbol mit transparentem Hintergrund (PNG, 128 × 128). Nowly bringt deine PNG-, JPEG-, WebP- oder SVG-Dateien mit jeweils höchstens 12 MB auf diese Formate. Das Banner muss lizenzfrei sein oder vom Dienst bereitgestellt werden, und du musst es verwenden dürfen."
+      },
+      {
+        "category": "creator",
+        "question": "Kann ich meine Präsenz vor dem Senden testen?",
+        "answer": "Ja. Der Live-Test im Seiteneditor liest den aktuellen Tab, zeigt eine Vorschau des Status und warnt, wenn die Adresse nicht passt oder ein Element nicht gefunden wird. Während des Tests kannst du auch „Auf meinem Discord zeigen“ nutzen, wenn Nowly Desktop verbunden und das Teilen nicht pausiert ist."
+      },
+      {
+        "category": "creator",
+        "question": "Was liest der Ersteller auf der Seite?",
+        "answer": "Wenn du etwas auswählst, hervorhebst oder testest, liest er die von dir gewählten Elemente, auch den Tab-Titel oder Infos der Linkvorschau, falls du sie hinzufügst, sowie den Zustand des Players. Von jedem Element wird ein Beispielwert im Entwurf gespeichert, bei aktiver Entwurfssynchronisierung mit deinem Konto abgeglichen und mit der Präsenz gesendet. Wähle keine persönlichen Inhalte wie Namen, E-Mail-Adressen oder private Nachrichten aus."
+      },
+      {
+        "category": "creator",
+        "question": "Brauche ich ein Nowly-Konto?",
+        "answer": "Nicht, um Entwürfe zu erstellen und zu bearbeiten. Um eine Präsenz zur Prüfung zu senden, musst du dich mit Discord bei einem Nowly-Konto anmelden und auf account.nowly.me das Veröffentlichen erlauben."
+      },
+      {
+        "category": "creator",
+        "question": "Werden meine Entwürfe gespeichert und synchronisiert?",
+        "answer": "Entwürfe werden automatisch in deinem Browser gespeichert. Ist das Veröffentlichen für dein Konto erlaubt, können bis zu 20 Entwürfe zwischen deinen Geräten synchronisiert werden, wobei die letzte Änderung gilt. Du kannst einen Entwurf auch als Datei exportieren und anderswo importieren."
+      },
+      {
+        "category": "creator",
+        "question": "In welchen Sprachen wird meine Präsenz veröffentlicht?",
+        "answer": "Mit automatischer Übersetzung schreibst du in einer Sprache, und Nowly übersetzt die Texte vor der Veröffentlichung in alle 11 Sprachen der Website. Übersetzt du selbst, erscheint die Präsenz in den Sprachen, die du ausgefüllt hast, wobei Englisch Pflicht ist."
+      },
+      {
+        "category": "creator",
+        "question": "Wie läuft die Prüfung ab?",
+        "answer": "Das Nowly-Team prüft deine Einreichung, und du verfolgst den Status in der Erweiterung. Das Team kann sie genehmigen, Änderungen anfragen oder sie ablehnen. Eine genehmigte Präsenz wird anschließend in das öffentliche Präsenz-Repository aufgenommen und erscheint nach Abschluss der Veröffentlichung in der Bibliothek."
+      },
+      {
+        "category": "creator",
+        "question": "Was tun, wenn meine Präsenz abgelehnt wird oder Änderungen angefragt werden?",
+        "answer": "Lies die Kommentare der Prüfung im Prüfschritt der Erweiterung oder auf der Seite deiner Kreationen auf account.nowly.me. Überarbeite deinen Entwurf und wähle dann „Erneut senden“. Die Schaltfläche bleibt deaktiviert, solange sich nichts geändert hat."
+      },
+      {
+        "category": "creator",
+        "question": "Kann ich eine bereits veröffentlichte Präsenz ändern?",
+        "answer": "Derzeit nicht über den Ersteller: Du kannst kein Update für eine veröffentlichte Präsenz senden. Muss etwas korrigiert werden, melde dich auf dem Nowly-Discord-Server."
+      },
+      {
+        "category": "creator",
+        "question": "Wer wird als Autor genannt?",
+        "answer": "Das Nowly-Konto, das die Präsenz sendet, wird mit seinem Namen und Discord-Konto als Autor angezeigt. Ein Autorenfeld musst du nicht ausfüllen."
+      },
+      {
         "category": "develop",
         "question": "Kann ich eine eigene Präsenz für Nowly erstellen?",
-        "answer": "Ja. Präsenzen sind JavaScript-Integrationen für bestimmte Plattformen. SDK, CLI und Dokumentation zeigen, wie du sie erstellst, testest, validierst und vorschlägst. Der Code und die Beitragsregeln stehen auf GitHub."
+        "answer": "Ja, auf zwei Wegen. Ohne Code nutzt du den Präsenz-Ersteller (Beta) im Tab „Erstellen“ der Erweiterung: Du wählst auf der Seite aus, was Discord anzeigen soll, und sendest die Präsenz zur Prüfung. Mit Code zeigen SDK, CLI und Dokumentation, wie du eine Präsenz erstellst, testest, validierst und auf GitHub vorschlägst."
       },
       {
         "category": "develop",
@@ -1309,6 +1390,7 @@
     "description": "Schritt für Schritt: Nowly einrichten, einen fehlenden Status reparieren, festlegen, was deine Freunde sehen, und eine eigene Presence bauen.",
     "categories": {
       "start": "Erste Schritte",
+      "creator": "Präsenz-Ersteller (Beta)",
       "troubleshooting": "Fehlerbehebung",
       "privacy": "Privatsphäre und Kontrolle",
       "discord": "Discord Rich Presence",

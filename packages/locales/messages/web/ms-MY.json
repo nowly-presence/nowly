@@ -1176,6 +1176,7 @@
       "setup": "Persediaan",
       "privacy": "Privasi",
       "compare": "Perbandingan",
+      "creator": "Pencipta kehadiran (beta)",
       "develop": "Pembangunan"
     },
     "items": [
@@ -1265,9 +1266,89 @@
         "answer": "Tidak digalakkan. Beberapa aplikasi mungkin mengubah aktiviti Discord serentak sehingga status berubah tanpa diduga atau hilang. Matikan alat lain semasa menguji Nowly."
       },
       {
+        "category": "creator",
+        "question": "Apakah itu pencipta kehadiran?",
+        "answer": "Ia ialah alat terbina dalam sambungan Nowly, kini dalam versi beta, untuk mencipta kehadiran tanpa kod. Anda menambah imej, nama dan laman web, memilih apa yang Discord paparkan pada setiap halaman, menguji hasilnya dan menghantarnya untuk semakan."
+      },
+      {
+        "category": "creator",
+        "question": "Perlukah saya pandai mengekod untuk menggunakannya?",
+        "answer": "Tidak. Anda mengikut langkah berpandu dan mengklik elemen pada halaman yang mahu dipaparkan, seperti tajuk atau nama saluran. Nowly kemudian membina kehadiran itu untuk anda."
+      },
+      {
+        "category": "creator",
+        "question": "Apakah maksud label “Beta”?",
+        "answer": "Pencipta kehadiran masih ditambah baik, jadi anda mungkin menemui had atau pepijat dan cara ia berfungsi boleh berubah. Contohnya, kehadiran yang telah diterbitkan tidak boleh dikemas kini daripada pencipta buat masa ini."
+      },
+      {
+        "category": "creator",
+        "question": "Di manakah saya boleh menemui pencipta ini?",
+        "answer": "Buka tab Cipta pada sambungan Nowly dalam Chrome, pelayar berasaskan Chromium atau Firefox pada komputer. Anda juga boleh bermula daripada carian perpustakaan yang tiada hasil melalui butang Cipta kehadiran. Jika tab itu tiada, semak bahagian Navigasi dalam Tetapan."
+      },
+      {
+        "category": "creator",
+        "question": "Bolehkah saya mencipta kehadiran untuk mana-mana laman web?",
+        "answer": "Tidak selalu. Pencipta tidak boleh memilih kandungan di dalam bingkai terbenam, dan kemajuan media hanya membaca pemain video atau audio pertama pada halaman utama. Anda juga tidak boleh menggunakan nama kehadiran yang sudah ada dalam perpustakaan, dan setiap penghantaran disemak sebelum diterbitkan."
+      },
+      {
+        "category": "creator",
+        "question": "Apakah yang boleh saya paparkan di Discord?",
+        "answer": "Bagi setiap jenis halaman, anda boleh menetapkan satu atau dua baris teks, jenis aktiviti, imej besar, sehingga dua butang serta masa dihabiskan atau kemajuan media. Teks boleh memuatkan elemen yang dibaca pada halaman, dan syarat boleh mengubah status mengikut kandungan halaman."
+      },
+      {
+        "category": "creator",
+        "question": "Imej apakah yang perlu saya sediakan?",
+        "answer": "Anda memerlukan sepanduk (JPG 1920 × 1080), logo berserta latarnya (PNG 300 × 300) dan ikon berlatar lut sinar (PNG 128 × 128). Nowly melaraskan fail PNG, JPEG, WebP atau SVG anda, sehingga 12 MB setiap satu, kepada format tersebut. Sepanduk mestilah bebas royalti atau disediakan oleh perkhidmatan itu, dan anda mesti dibenarkan menggunakannya."
+      },
+      {
+        "category": "creator",
+        "question": "Bolehkah saya menguji kehadiran sebelum menghantarnya?",
+        "answer": "Ya. Ujian langsung dalam editor halaman membaca tab semasa dan memaparkan pratonton status, serta memberi amaran jika alamat tidak sepadan atau elemen tidak ditemui. Semasa ujian, anda juga boleh menggunakan Paparkan di Discord saya jika Nowly Desktop disambungkan dan perkongsian tidak dijeda."
+      },
+      {
+        "category": "creator",
+        "question": "Apakah yang dibaca oleh pencipta pada halaman?",
+        "answer": "Apabila anda memilih, menyerlahkan atau menguji, ia membaca elemen yang anda pilih, termasuk tajuk tab atau maklumat pratonton pautan jika anda menambahnya, serta keadaan pemain. Nilai contoh setiap elemen disimpan dalam draf, disegerakkan dengan akaun anda jika penyegerakan draf aktif, dan dihantar bersama kehadiran. Jangan pilih kandungan peribadi seperti nama, alamat e-mel atau mesej peribadi."
+      },
+      {
+        "category": "creator",
+        "question": "Perlukah saya mempunyai akaun Nowly?",
+        "answer": "Tidak untuk mencipta dan menyunting draf. Untuk menghantar kehadiran bagi semakan, anda perlu log masuk ke akaun Nowly dengan Discord dan membenarkan penerbitan di account.nowly.me."
+      },
+      {
+        "category": "creator",
+        "question": "Adakah draf saya disimpan dan disegerakkan?",
+        "answer": "Draf disimpan secara automatik dalam pelayar anda. Apabila penerbitan dibenarkan pada akaun anda, sehingga 20 draf boleh disegerakkan antara peranti, dan perubahan terkini akan diguna pakai. Anda juga boleh mengeksport draf sebagai fail dan mengimportnya di tempat lain."
+      },
+      {
+        "category": "creator",
+        "question": "Dalam bahasa apakah kehadiran saya diterbitkan?",
+        "answer": "Dengan terjemahan automatik, anda menulis dalam satu bahasa dan Nowly menterjemah teks ke dalam kesemua 11 bahasa laman sebelum penerbitan. Jika anda menterjemah sendiri, kehadiran diterbitkan dalam bahasa yang anda tulis, dan bahasa Inggeris diwajibkan."
+      },
+      {
+        "category": "creator",
+        "question": "Bagaimanakah semakan dijalankan?",
+        "answer": "Pasukan Nowly menyemak penghantaran anda, dan anda boleh mengikuti statusnya dalam sambungan. Pasukan boleh meluluskannya, meminta perubahan atau menolaknya. Kehadiran yang diluluskan kemudian ditambah ke repositori kehadiran awam dan muncul dalam perpustakaan setelah penerbitan selesai."
+      },
+      {
+        "category": "creator",
+        "question": "Bagaimana jika kehadiran saya ditolak atau perubahan diminta?",
+        "answer": "Baca ulasan penyemak dalam langkah semakan pada sambungan atau pada halaman ciptaan anda di account.nowly.me. Betulkan draf anda, kemudian pilih Hantar semula. Butang itu kekal dinyahdayakan selagi tiada perubahan."
+      },
+      {
+        "category": "creator",
+        "question": "Bolehkah saya mengubah kehadiran yang sudah diterbitkan?",
+        "answer": "Buat masa ini tidak boleh daripada pencipta: anda tidak boleh menghantar kemas kini untuk kehadiran yang telah diterbitkan. Jika ada yang perlu dibetulkan, hubungi kami di pelayan Discord Nowly."
+      },
+      {
+        "category": "creator",
+        "question": "Siapakah yang dikreditkan sebagai pengarang?",
+        "answer": "Akaun Nowly yang menghantar kehadiran dipaparkan sebagai pengarangnya, berserta nama dan akaun Discord. Tiada medan pengarang yang perlu diisi."
+      },
+      {
         "category": "develop",
         "question": "Bolehkah saya mencipta kehadiran untuk Nowly?",
-        "answer": "Ya. Kehadiran ialah integrasi JavaScript khusus untuk sesuatu platform. SDK, CLI dan dokumentasi menerangkan cara mencipta, menguji, mengesahkan dan mencadangkannya. Kod projek tersedia di GitHub."
+        "answer": "Ya, terdapat dua cara. Tanpa kod, gunakan pencipta kehadiran (beta) dalam tab Cipta pada sambungan: anda memilih pada halaman apa yang perlu dipaparkan oleh Discord, kemudian menghantar kehadiran untuk semakan. Dengan kod, SDK, CLI dan dokumentasi menerangkan cara mencipta, menguji, mengesahkan dan mencadangkan kehadiran di GitHub."
       },
       {
         "category": "develop",
@@ -1309,6 +1390,7 @@
     "description": "Bantuan langkah demi langkah untuk menyediakan Nowly, membaiki status yang tidak muncul, memilih apa yang dilihat rakan anda dan membina presence anda sendiri.",
     "categories": {
       "start": "Bermula",
+      "creator": "Pencipta kehadiran (beta)",
       "troubleshooting": "Penyelesaian masalah",
       "privacy": "Privasi dan kawalan",
       "discord": "Discord Rich Presence",
