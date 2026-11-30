@@ -23,35 +23,34 @@ export const Header = ({ theme }: {
   const paused = state.settings.presencePaused === true;
 
   return (
-    <header
-      data-cosmetic="header"
-      className="sticky top-0 z-20 mx-auto flex h-14 w-full max-w-xl items-center justify-between gap-3 bg-bar px-4 backdrop-blur-md"
-    >
-      <Wordmark theme={theme} />
-      <div className="flex items-center gap-1.5">
-        <button
-          type="button"
-          data-cosmetic="button"
-          onClick={() => push({ name: "connection" })}
-          className="flex h-8 items-center gap-2 rounded-full border border-line bg-surface px-3 text-label-md font-medium text-ink transition-colors hover:border-line-strong"
-        >
-          <span className={cn("size-1.5 rounded-full", dotClass[connection])} />
-          {t(`header.${connection}`)}
-        </button>
-        <button
-          type="button"
-          data-cosmetic="button"
-          onClick={() => void updateSettings({ presencePaused: !paused })}
-          aria-pressed={paused}
-          aria-label={paused ? t("action.resume") : t("header.pause")}
-          title={paused ? t("action.resume") : t("header.pause")}
-          className={cn(
-            "flex size-8 items-center justify-center rounded-full border transition-colors",
-            paused ? "border-ink bg-ink text-canvas" : "border-line bg-surface text-ink hover:border-line-strong"
-          )}
-        >
-          {paused ? <RiPlayFill /> : <RiPauseLine />}
-        </button>
+    <header data-cosmetic="header" className="sticky top-0 z-20 h-14 bg-bar backdrop-blur-md">
+      <div className="mx-auto flex h-full w-full max-w-xl items-center justify-between gap-3 px-4">
+        <Wordmark theme={theme} />
+        <div className="flex items-center gap-1.5">
+          <button
+            type="button"
+            data-cosmetic="button"
+            onClick={() => push({ name: "connection" })}
+            className="flex h-8 items-center gap-2 rounded-full border border-line bg-surface px-3 text-label-md font-medium text-ink transition-colors hover:border-line-strong"
+          >
+            <span className={cn("size-1.5 rounded-full", dotClass[connection])} />
+            {t(`header.${connection}`)}
+          </button>
+          <button
+            type="button"
+            data-cosmetic="button"
+            onClick={() => void updateSettings({ presencePaused: !paused })}
+            aria-pressed={paused}
+            aria-label={paused ? t("action.resume") : t("header.pause")}
+            title={paused ? t("action.resume") : t("header.pause")}
+            className={cn(
+              "flex size-8 items-center justify-center rounded-full border transition-colors",
+              paused ? "border-ink bg-ink text-canvas" : "border-line bg-surface text-ink hover:border-line-strong"
+            )}
+          >
+            {paused ? <RiPlayFill /> : <RiPauseLine />}
+          </button>
+        </div>
       </div>
     </header>
   );

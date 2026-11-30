@@ -27,7 +27,7 @@ export const Layer = ({ active, children, className, tab }: {
         if (activeRef.current && ref.current) saved.current = ref.current.scrollTop;
       }}
       className={cn(
-        "scroll-thin absolute inset-0 overflow-y-auto",
+        "scroll-thin absolute inset-0 overflow-x-hidden overflow-y-auto",
         tab === "settings" && "snap-y snap-mandatory scroll-pt-14",
         active ? "visible z-10" : "invisible z-0",
         className

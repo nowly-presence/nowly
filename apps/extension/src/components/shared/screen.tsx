@@ -27,18 +27,20 @@ export const ScreenTitle = ({ title, badge, subtitle, action, attached }: {
 );
 
 export const BackHeader = ({ title, onBack, backLabel, action }: { title?: string; onBack: () => void; backLabel: string; action?: ReactNode }) => (
-  <header className="sticky top-0 z-20 mx-auto flex h-14 w-full max-w-xl items-center gap-2 bg-bar px-2 backdrop-blur-md">
-    <button
-      type="button"
-      onClick={onBack}
-      aria-label={backLabel}
-      className="flex size-9 items-center justify-center rounded-md text-ink transition-colors hover:bg-hover active:bg-press"
-    >
-      <RiArrowLeftLine className="size-5" />
-    </button>
-    {title && <span className="min-w-0 flex-1 truncate text-label-lg font-medium text-ink">{title}</span>}
-    {!title && <span className="flex-1" />}
-    {action}
+  <header className="sticky top-0 z-20 h-14 bg-bar backdrop-blur-md">
+    <div className="mx-auto flex h-full w-full max-w-xl items-center gap-2 px-2">
+      <button
+        type="button"
+        onClick={onBack}
+        aria-label={backLabel}
+        className="flex size-9 items-center justify-center rounded-md text-ink transition-colors hover:bg-hover active:bg-press"
+      >
+        <RiArrowLeftLine className="size-5" />
+      </button>
+      {title && <span className="min-w-0 flex-1 truncate text-label-lg font-medium text-ink">{title}</span>}
+      {!title && <span className="flex-1" />}
+      {action}
+    </div>
   </header>
 );
 

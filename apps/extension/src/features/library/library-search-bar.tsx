@@ -41,10 +41,11 @@ export const LibrarySearchBar = ({ query, onQueryChange, category, onClearCatego
     <div
       ref={barRef}
       className={cn(
-        "sticky top-14 z-10 -mt-6 flex flex-col gap-3 border border-t-0 py-3 backdrop-blur-md",
-        stuck ? "-mx-4 border-transparent bg-bar px-8" : "rounded-b-lg border-line bg-surface/55 px-4"
+        "sticky top-14 z-10 -mt-6 flex flex-col gap-3 border border-t-0 py-3",
+        stuck ? "-mx-4 border-transparent px-8" : "rounded-b-lg border-line bg-surface/55 px-4 backdrop-blur-md"
       )}
     >
+      {stuck && <div aria-hidden className="absolute -inset-x-[100vw] inset-y-0 -z-10 bg-bar backdrop-blur-md" />}
       <div className="flex items-center gap-2">
         <div className="min-w-0 flex-1">
           <Input
