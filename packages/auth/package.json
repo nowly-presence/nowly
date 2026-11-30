@@ -32,7 +32,7 @@
   },
   "dependencies": {
     "@nowly/database": "workspace:*",
-    "better-auth": "^1.7.27"
+    "better-auth": "^1.7.28"
   },
   "devDependencies": {
     "typescript": "6.0.3"
