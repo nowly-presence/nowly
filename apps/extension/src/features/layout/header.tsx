@@ -31,6 +31,7 @@ export const Header = ({ theme }: {
       <div className="flex items-center gap-1.5">
         <button
           type="button"
+          data-cosmetic="button"
           onClick={() => push({ name: "connection" })}
           className="flex h-8 items-center gap-2 rounded-full border border-line bg-surface px-3 text-label-md font-medium text-ink transition-colors hover:border-line-strong"
         >
@@ -39,6 +40,7 @@ export const Header = ({ theme }: {
         </button>
         <button
           type="button"
+          data-cosmetic="button"
           onClick={() => void updateSettings({ presencePaused: !paused })}
           aria-pressed={paused}
           aria-label={paused ? t("action.resume") : t("header.pause")}
