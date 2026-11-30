@@ -14,8 +14,8 @@ import { NavigationSection } from "@/features/settings/sections/navigation-secti
 export const SettingsView = () => {
   const { t } = useI18n();
   return (
-    <ScreenBody className="[&>section]:snap-start [&>section]:snap-always [&>section]:scroll-mt-2">
-      <div className="flex flex-col gap-6 snap-start snap-always scroll-mt-2">
+    <ScreenBody className="[&>section]:snap-start [&>section]:snap-always [&>section]:scroll-mt-6">
+      <div className="flex flex-col gap-6 snap-start snap-always scroll-mt-6">
         <ScreenTitle title={t("settings.title")} subtitle={t("settings.description")} />
         <DeviceDiscordSection />
         <AccountSection />

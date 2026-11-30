@@ -11,11 +11,7 @@ export const ScreenTitle = ({ title, badge, subtitle, action, attached }: {
 }) => (
   <div
     data-cosmetic="card"
-    className={cn(
-      "flex flex-col gap-1 rounded-lg border bg-surface/55 p-4 backdrop-blur-sm",
-      action || attached ? "border-line" : "border-transparent",
-      attached && "rounded-b-none border-b-0 pb-0"
-    )}
+    className={cn("flex flex-col gap-1 rounded-lg border border-line bg-surface/55 p-4 backdrop-blur-sm", attached && "rounded-b-none border-b-0 pb-0")}
   >
     <h1 className="flex flex-wrap items-center gap-x-2 text-headline-sm font-medium tracking-[-0.3px] text-ink">
       {title}
@@ -47,7 +43,7 @@ export const BackHeader = ({ title, onBack, backLabel, action }: { title?: strin
 export const ScreenBody = ({ children, className, fill }: { children: ReactNode; className?: string; fill?: boolean }) => (
   <div
     className={cn(
-      "mx-auto flex w-full max-w-xl animate-enter flex-col px-4 pt-2",
+      "mx-auto flex w-full max-w-xl animate-enter flex-col px-4 pt-6",
       fill ? "h-[calc(100%-3.5rem)] min-h-144 gap-3 pb-20" : "gap-6 pb-28",
       className
     )}
