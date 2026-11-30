@@ -227,6 +227,9 @@ export const StageFrame = ({ layer, packages, day, visits, equipped }: {
     const onVisibility = () => {
       heardAt = performance.now();
     };
+    const onScroll = () => {
+      refreshedAt = 0;
+    };
     const watch = window.setInterval(() => {
       if (document.visibilityState !== "visible" || performance.now() - heardAt <= SILENCE_MS) return;
 
@@ -250,6 +253,10 @@ export const StageFrame = ({ layer, packages, day, visits, equipped }: {
     });
     document.documentElement.addEventListener("pointerleave", onPointerLeave);
     document.addEventListener("visibilitychange", onVisibility);
+    window.addEventListener("scroll", onScroll, {
+      capture: true,
+      passive: true
+    });
 
     if (frame) frame.src = sandboxUrl();
 
@@ -266,6 +273,7 @@ export const StageFrame = ({ layer, packages, day, visits, equipped }: {
       window.removeEventListener("pointerdown", onPointerDown, { capture: true });
       document.documentElement.removeEventListener("pointerleave", onPointerLeave);
       document.removeEventListener("visibilitychange", onVisibility);
+      window.removeEventListener("scroll", onScroll, { capture: true });
       setZones([]);
     };
   }, [packages, silent]);
