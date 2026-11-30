@@ -45,6 +45,10 @@ Discord Rich Presence manager: the extension runs presence scripts and the nativ
 - No activity data leaves the user's machine.
 - Product events go through `@nowly/telemetry` (closed event schema, sent only with consent). Never add properties carrying page titles, URLs, media metadata, device IDs or activity content.
 
+## Public scope
+
+- Staff-only features (`(staff)` routes, `features/staff` in the apps, `/admin/*` API routes, moderation and test tools such as "Test in my extension") never appear in public text: changelog, store listings, announcements, Discord posts, docs. Describe only what users can do.
+
 ## Vendored skills
 
 Skills listed in `skills-lock.json` are vendored under `.agents/skills/`: never edit them. `nowly-web-page` is a local skill outside the lockfile.
