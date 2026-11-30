@@ -8,6 +8,7 @@ Engine for cosmetic packages. Cosmetics are written and published with the cosme
 - `hooks/cosmetics-provider.tsx` exposes owned items, opened keys, equipped ids and `claim`. Signed in, it syncs the locker on open (receipts are imported first).
 - `cosmetic-styles.tsx` applies each package stylesheet to the real interface and mounts the neon filter (`#cos-neon`) when a sheet uses it.
 - `stage-frame.tsx` mounts one isolated frame per layer (`back`, `front`) inside the app root, under modals. It sends a scene snapshot every frame and turns the returned zones into real buttons whose position and look are pinned with inline `!important`. A frame silent for 5 seconds or navigated a second time is removed; a package whose start never completes three times in a row is skipped until it changes (`lib/cosmetics/crash-guard.ts`). Nothing runs with reduced motion.
+- Frames are pinned to `color-scheme: light`, like the sandbox page. The side panel declares `light dark`: when an iframe's colour scheme differs from its document's, Chromium paints the frame opaque, so `normal` turned the front layer into a white sheet over the whole panel on dark systems.
 - `sandbox/` runs inside the frame: `runtime.ts` is the library (types in `@nowly/shared/cosmetic-library`), `main.ts` the canvas loop; previews (`components/shared/package-preview.tsx`) show the package's `preview.png`, a real capture made by `pnpm cosmetic preview` in the kit. It imports only `shared/` and `lib/`.
 - Seasonal decors are shown only while seasonal themes are on (`useEquippedPackages(seasonal)`).
 

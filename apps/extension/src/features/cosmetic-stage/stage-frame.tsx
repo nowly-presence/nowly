@@ -38,7 +38,7 @@ const FRAME_STYLE = {
   padding: "0",
   opacity: "1",
   display: "block",
-  "color-scheme": "normal",
+  "color-scheme": "light",
   transform: "none",
   filter: "none"
 };
