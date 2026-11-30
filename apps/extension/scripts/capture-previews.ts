@@ -1,39 +1,139 @@
 import { spawn } from "child_process";
-import { existsSync, mkdtempSync, rmSync, writeFileSync } from "fs";
+import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "fs";
 import { tmpdir } from "os";
 import { join } from "path";
 import { createServer } from "vite";
 import { findCosmetics } from "./assemble-cosmetic";
 import { COSMETICS_DIR, ROOT } from "./config";
 import { readCosmeticSource } from "./cosmetic-source";
+import { objectModel, objectPackage, OBJECT_ID, themeModel, THEME_TOKENS, type ThemeTokens } from "./preview-object";
+import { FALLBACK_PALETTE, OUTPUT_WIDTH, showcase, type StagePalette } from "./preview-showcase";
 
 const PREVIEW_PORT = 5199;
 const DEBUG_PORT = 9339;
 const WIDTH = 400;
 const HEIGHT = 720;
+const SCALE = 3;
+const SUBJECT_SPACE = 0.8;
+const SUBJECT_PADDING = 6;
+const MAX_CLIP_SCALE = 4;
+const ALPHA_FLOOR = 16;
 const SETTLE_MS = 6000;
+const STAGE_MS = 600;
 const POLL_MS = 250;
 const CHROME = process.env.CHROME_PATH ?? "C:/Program Files/Google/Chrome/Application/chrome.exe";
 const only = process.argv.slice(2);
 
 type Scene = {
   with?: string[];
-  view?: string;
   settle?: number;
-  act?: "move" | "switch" | "zone";
+  focus?: string;
+  hide?: string;
 };
+
+type Box = {
+  left: number;
+  top: number;
+  right: number;
+  bottom: number;
+};
+
+type Clip = {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+};
+
+type Mode = "model" | "element" | "object" | "theme";
 
 const SCENES: Record<string, Scene> = {
   hats: {
-    with: ["penguin", "cat"]
+    with: ["penguin"]
   },
-  "star-trail": { act: "move" },
-  "spark-switches": {
-    view: "settings",
-    act: "switch"
-  },
-  confetti: { settle: 1600 },
-  pandora: { act: "zone" }
+  dragon: { settle: 24000 },
+  "neon-logo": { focus: "logo" },
+  vinyl: {
+    focus: "artwork",
+    hide: '#root main [data-cosmetic="artwork"] img'
+  }
+};
+
+const ALONE_CSS = "html, body { background: transparent !important; } #root main, #root aside { opacity: 0 !important; }";
+
+const focusCss = ({ focus, hide }: Scene) =>
+  `html, body { background: transparent !important; }
+  #root main *, #root aside, #root aside * { visibility: hidden !important; }
+  #root main [data-cosmetic="${focus}"], #root main [data-cosmetic="${focus}"] * { visibility: visible !important; }
+  ${hide ? `${hide} { visibility: hidden !important; }` : ""}`;
+
+const TOKENS_SCRIPT = `JSON.stringify(["--surface", "--neutral", "--secondary"].map((name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim()))`;
+
+const THEME_TOKENS_SCRIPT = `(() => {
+  const style = getComputedStyle(document.documentElement);
+  const ctx = document.createElement("canvas").getContext("2d");
+  const rgb = (name) => {
+    ctx.fillStyle = style.getPropertyValue(name).trim();
+    ctx.fillRect(0, 0, 1, 1);
+    return [...ctx.getImageData(0, 0, 1, 1).data.slice(0, 3)];
+  };
+  return JSON.stringify(Object.fromEntries(${JSON.stringify(THEME_TOKENS)}.map((name) => [name, rgb(name)])));
+})()`;
+
+const BOXES_SCRIPT = (focus: string | undefined) => `(() => {
+  const boxes = [];
+  for (const frame of document.querySelectorAll("iframe")) {
+    const canvas = frame.contentDocument?.querySelector("canvas");
+    if (!canvas || canvas.width === 0 || canvas.height === 0) continue;
+    const { data, width, height } = canvas.getContext("2d").getImageData(0, 0, canvas.width, canvas.height);
+    let left = width, top = height, right = -1, bottom = -1;
+    for (let y = 0; y < height; y += 2) for (let x = 0; x < width; x += 2) if (data[(y * width + x) * 4 + 3] > ${ALPHA_FLOOR}) {
+      left = Math.min(left, x); right = Math.max(right, x); top = Math.min(top, y); bottom = Math.max(bottom, y);
+    }
+    if (right < 0) continue;
+    const rect = frame.getBoundingClientRect();
+    const ratio = rect.width / width;
+    boxes.push({ left: rect.left + left * ratio, top: rect.top + top * ratio, right: rect.left + (right + 2) * ratio, bottom: rect.top + (bottom + 2) * ratio });
+  }
+  ${focus ? `for (const element of document.querySelectorAll('#root main [data-cosmetic="${focus}"]')) { const r = element.getBoundingClientRect(); if (r.width > 0) boxes.push({ left: r.left, top: r.top, right: r.right, bottom: r.bottom }); }` : ""}
+  return JSON.stringify(boxes);
+})()`;
+
+const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
+
+const modeOf = (slot: unknown, scene: Scene): Mode => {
+  if (slot === "companion") return "model";
+
+  if (scene.focus) return "element";
+
+  return slot === "theme" ? "theme" : "object";
+};
+
+const tightClip = (boxes: Box[]): Clip => {
+  const left = clamp(Math.min(...boxes.map((box) => box.left)) - SUBJECT_PADDING, 0, WIDTH);
+  const top = clamp(Math.min(...boxes.map((box) => box.top)) - SUBJECT_PADDING, 0, HEIGHT);
+  const right = clamp(Math.max(...boxes.map((box) => box.right)) + SUBJECT_PADDING, left + 1, WIDTH);
+  const bottom = clamp(Math.max(...boxes.map((box) => box.bottom)) + SUBJECT_PADDING, top + 1, HEIGHT);
+  return {
+    x: left,
+    y: top,
+    width: right - left,
+    height: bottom - top
+  };
+};
+
+const stringResult = (response: Record<string, unknown>): string | null => {
+  const { result } = response;
+  return typeof result === "object" && result !== null && "value" in result && typeof result.value === "string" ? result.value : null;
+};
+
+const paletteOf = (raw: string | null): StagePalette => {
+  const [surface, neutral, secondary] = raw ? (JSON.parse(raw) as string[]) : [];
+  return {
+    surface: surface || FALLBACK_PALETTE.surface,
+    neutral: neutral || FALLBACK_PALETTE.neutral,
+    secondary: secondary || FALLBACK_PALETTE.secondary
+  };
 };
 
 if (!existsSync(CHROME)) throw new Error(`Chrome not found at ${CHROME}: set CHROME_PATH.`);
@@ -94,8 +194,40 @@ const connect = async (url: string) => {
   };
 };
 
+type Page = Awaited<ReturnType<typeof connect>>;
+
+const evaluate = async (page: Page, expression: string) =>
+  stringResult(
+    await page.send("Runtime.evaluate", {
+      expression,
+      returnByValue: true
+    })
+  );
+
+const open = async (page: Page, packages: string, scene: Scene) => {
+  await page.send("Page.navigate", { url: `http://127.0.0.1:${PREVIEW_PORT}/?packages=${packages}&lang=en&capture=1&view=activity&theme=dark` });
+  await wait(scene.settle ?? SETTLE_MS);
+};
+
+const capture = async (page: Page, clip: Clip, scale: number): Promise<Buffer> => {
+  const { data } = await page.send("Page.captureScreenshot", {
+    format: "png",
+    clip: { ...clip, scale }
+  });
+
+  if (typeof data !== "string") throw new Error("No screenshot");
+
+  return Buffer.from(data, "base64");
+};
+
 process.env.NOWLY_PREVIEW_PORT = String(PREVIEW_PORT);
 process.env.NOWLY_PREVIEW_CHANNEL = "stable";
+
+const objectFile = join(COSMETICS_DIR, "dist", `${OBJECT_ID}.json`);
+
+const stageObject = (model: string) => writeFileSync(objectFile, JSON.stringify(objectPackage(model)));
+
+mkdirSync(join(COSMETICS_DIR, "dist"), { recursive: true });
 
 const server = await createServer({
   configFile: join(ROOT, "scripts", "preview.config.ts"),
@@ -114,69 +246,66 @@ try {
   await page.send("Emulation.setDeviceMetricsOverride", {
     width: WIDTH,
     height: HEIGHT,
-    deviceScaleFactor: 1.5,
+    deviceScaleFactor: SCALE,
     mobile: false
   });
 
   for (const folder of findCosmetics(join(COSMETICS_DIR, "src"))) {
-    const id = String(readCosmeticSource(folder).manifest.id);
+    const { manifest } = readCosmeticSource(folder);
+    const id = String(manifest.id);
 
     if (only.length > 0 ? !only.includes(id) : id.endsWith("-demo")) continue;
 
     const scene = SCENES[id] ?? {};
+    const mode = modeOf(manifest.slot, scene);
     const packages = [...(scene.with ?? []), id].join(",");
-    await page.send("Page.navigate", { url: `http://127.0.0.1:${PREVIEW_PORT}/?packages=${packages}&lang=en&capture=1&view=${scene.view ?? "activity"}` });
-    await wait(scene.settle ?? SETTLE_MS);
 
-    if (scene.act === "move") for (let step = 0; step <= 24; step += 1) {
-      await page.send("Input.dispatchMouseEvent", {
-        type: "mouseMoved",
-        x: 60 + step * 12,
-        y: 300 + Math.sin(step / 3) * 60
-      });
-      await wait(30);
+    if (mode === "object") stageObject(objectModel(id));
+
+    await open(page, mode === "object" ? OBJECT_ID : packages, scene);
+    const palette = paletteOf(await evaluate(page, TOKENS_SCRIPT));
+
+    if (mode === "theme") {
+      const tokens = await evaluate(page, THEME_TOKENS_SCRIPT);
+
+      if (!tokens) throw new Error(`No tokens for ${id}`);
+
+      stageObject(await themeModel(JSON.parse(tokens) as ThemeTokens));
+      await open(page, OBJECT_ID, scene);
     }
 
-    if (scene.act === "switch" || scene.act === "zone") {
-      const selector = scene.act === "switch" ? '[data-cosmetic="switch"]' : "button[style*='important']";
-      const { result } = await page.send("Runtime.evaluate", {
-        expression: `(() => { const element = [...document.querySelectorAll(${JSON.stringify(selector)})].filter((node) => node.getBoundingClientRect().width > 0).at(${scene.act === "zone" ? -1 : 0}); if (!element) return null; const r = element.getBoundingClientRect(); return JSON.stringify({ x: r.left + r.width / 2, y: r.top + r.height / 2 }); })()`,
-        returnByValue: true
-      });
-
-      const value =
-        typeof result === "object" && result !== null && "value" in result && typeof result.value === "string"
-          ? (JSON.parse(result.value) as {
-              x: number;
-              y: number;
-            })
-          : null;
-
-      if (value) {
-        for (const type of ["mousePressed", "mouseReleased"])
-          await page.send("Input.dispatchMouseEvent", {
-            type,
-            x: value.x,
-            y: value.y,
-            button: "left",
-            clickCount: 1
-          });
-
-        await wait(scene.act === "zone" ? 1400 : 250);
+    await page.send("Runtime.evaluate", {
+      expression: `document.head.append(Object.assign(document.createElement("style"), { textContent: ${JSON.stringify(mode === "element" ? focusCss(scene) : ALONE_CSS)} }))`
+    });
+    await page.send("Emulation.setDefaultBackgroundColorOverride", {
+      color: {
+        r: 0,
+        g: 0,
+        b: 0,
+        a: 0
       }
-    }
+    });
+    await wait(STAGE_MS);
 
-    const { data } = await page.send("Page.captureScreenshot", { format: "png" });
+    const raw = await evaluate(page, BOXES_SCRIPT(scene.focus));
 
-    if (typeof data !== "string") throw new Error(`No screenshot for ${id}`);
+    const drawn = raw ? (JSON.parse(raw) as Box[]) : [];
 
-    writeFileSync(join(folder, "preview.png"), Buffer.from(data, "base64"));
-    console.log(`  ✔ ${id}`);
+    if (drawn.length === 0) throw new Error(`Nothing drawn for ${id}`);
+
+    const clip = tightClip(drawn);
+    const scale = mode === "element" ? clamp((OUTPUT_WIDTH * SUBJECT_SPACE) / (clip.width * SCALE), 1, MAX_CLIP_SCALE) : 1;
+    const preview = await showcase(await capture(page, clip, scale), palette, mode !== "element");
+
+    await page.send("Emulation.setDefaultBackgroundColorOverride", {});
+    writeFileSync(join(folder, "preview.png"), preview);
+    console.log(`  ✔ ${id} (${mode})`);
   }
 
   page.close();
 } finally {
   chrome.kill();
+  rmSync(objectFile, { force: true });
   await server.close();
   await wait(POLL_MS * 4);
   rmSync(profile, {
