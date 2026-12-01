@@ -1,0 +1,43 @@
+---
+title: ID do aplicativo do Discord
+description: Mostre uma atividade com aplicativo próprio no Discord, ao mesmo tempo que as outras.
+---
+
+## Como funciona
+
+O Discord mostra uma atividade por aplicativo. Sem ID, a atividade usa o aplicativo do Nowly, então só uma delas aparece por vez. Com ID próprio, ela aparece ao lado das outras, até cinco ao mesmo tempo, e o Discord usa as imagens e configurações desse aplicativo.
+
+<CalloutInfo>
+Várias atividades exigem uma versão recente do Nowly Desktop. Em uma versão antiga, aparece uma única atividade como Nowly.
+</CalloutInfo>
+
+## Obter um ID
+
+1. Abra o [portal de desenvolvedores do Discord](https://discord.com/developers/applications) e entre na sua conta.
+2. Crie um aplicativo com o nome da plataforma.
+3. Nas informações gerais, copie o ID do aplicativo.
+
+<CalloutWarning>
+O ID é público. O Nowly nunca pede o segredo do cliente nem o token de bot: não os compartilhe.
+</CalloutWarning>
+
+## Onde informar
+
+Em uma presence escrita em código, adicione-o ao `metadata.json`:
+
+```json
+{
+  "name": "YouTube",
+  "discordAppId": "123456789012345678"
+}
+```
+
+Na biblioteca oficial, só é aceito um aplicativo da equipe do Nowly. Caso contrário, deixe o campo de fora.
+
+No criador de presences, use o campo opcional da etapa de identidade. A mesma regra vale para uma presence publicada.
+
+Em uma atividade personalizada, use a seção Aplicativo do Discord. O ID fica na atividade e no arquivo exportado, nunca em um compartilhamento público.
+
+## Imagens
+
+Imagens com endereço `https://` funcionam com qualquer aplicativo. Os ícones `play`, `pause` e `search` são fornecidos pelo Nowly.

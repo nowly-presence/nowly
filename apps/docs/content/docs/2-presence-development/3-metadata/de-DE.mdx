@@ -70,6 +70,25 @@ Manche Plattformen erscheinen bereits auf Discord, wenn der Nutzer sein Konto ve
 
 Dies zeigt nur einen Hinweis auf der Bibliotheksseite und in der Erweiterung (Store und Details installierter Presences). Es blockiert die Installation nicht.
 
+## Discord-Anwendung
+
+Standardmäßig nutzen alle Aktivitäten die Discord-Anwendung von Nowly, und Discord zeigt davon nur eine gleichzeitig. Eine Presence mit eigener Anwendung wird gleichzeitig mit den anderen angezeigt.
+
+<TypeTable
+  properties={[
+    { name: "discordAppId", type: "string", description: "Optional. 17 bis 20 Ziffern als Zeichenkette. Ohne sie wird die Anwendung von Nowly genutzt.", required: false }
+  ]}
+/>
+
+```json
+{
+  "name": "YouTube",
+  "discordAppId": "123456789012345678"
+}
+```
+
+[ID der Discord-Anwendung](/presence-development/discord-application)
+
 ## URL-Abgleich
 
 - `url` - Unterstützte Domains oder URL-Muster zum Abgleich von Seiten.

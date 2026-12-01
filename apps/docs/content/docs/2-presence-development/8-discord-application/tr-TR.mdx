@@ -1,0 +1,43 @@
+---
+title: Discord uygulama kimliği
+description: Bir etkinliği kendi Discord uygulamasıyla, diğer etkinliklerinle aynı anda göster.
+---
+
+## Nasıl çalışır
+
+Discord uygulama başına bir etkinlik gösterir. Kimlik yoksa etkinlik Nowly'nin uygulamasını kullanır, bu yüzden bunlardan aynı anda yalnızca biri görünür. Kendi kimliğiyle diğerlerinin yanında, aynı anda en fazla beş etkinlik olacak şekilde görünür ve Discord o uygulamanın görsellerini ve ayarlarını kullanır.
+
+<CalloutInfo>
+Birden fazla etkinlik için güncel bir Nowly Desktop gerekir. Eski sürümde Nowly adı altında tek etkinlik görünür.
+</CalloutInfo>
+
+## Kimlik alma
+
+1. [Discord Developer Portal](https://discord.com/developers/applications) sayfasını aç ve giriş yap.
+2. Bir uygulama oluştur ve ona platformun adını ver.
+3. Genel bilgilerden uygulama kimliğini kopyala.
+
+<CalloutWarning>
+Kimlik herkese açıktır. Nowly asla istemci gizli anahtarı veya bot belirteci istemez: bunları paylaşma.
+</CalloutWarning>
+
+## Nereye yazılır
+
+Kodla yazılan bir presence için `metadata.json` dosyasına ekle:
+
+```json
+{
+  "name": "YouTube",
+  "discordAppId": "123456789012345678"
+}
+```
+
+Resmi kitaplıkta yalnızca Nowly ekibine ait bir uygulama kabul edilir. Aksi halde alanı ekleme.
+
+Presence oluşturucuda kimlik adımındaki isteğe bağlı alanı kullan. Yayınlanan bir presence için de aynı kural geçerlidir.
+
+Özel bir etkinlikte Discord uygulaması bölümünü kullan. Kimlik etkinliğinde ve dışa aktarılan dosyada kalır, herkese açık paylaşımda asla yer almaz.
+
+## Görseller
+
+`https://` adresiyle verilen görseller her uygulamada çalışır. `play`, `pause` ve `search` simgelerini Nowly sağlar.

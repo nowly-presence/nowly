@@ -70,6 +70,25 @@ Bazı platformlar, kullanıcı hesabını bağladığında Discord'da zaten gör
 
 Bu yalnızca kitaplık sayfasında ve uzantıda (mağaza ve kurulu presence ayrıntılarında) bir bilgi notu gösterir. Kurulumu engellemez.
 
+## Discord uygulaması
+
+Varsayılan olarak tüm etkinlikler Nowly'nin Discord uygulamasını kullanır ve Discord bunlardan aynı anda yalnızca birini gösterir. Kendi uygulaması olan bir presence diğerleriyle aynı anda gösterilir.
+
+<TypeTable
+  properties={[
+    { name: "discordAppId", type: "string", description: "İsteğe bağlı. Metin olarak yazılan 17 ile 20 arası rakam. Yoksa Nowly'nin uygulaması kullanılır.", required: false }
+  ]}
+/>
+
+```json
+{
+  "name": "YouTube",
+  "discordAppId": "123456789012345678"
+}
+```
+
+[Discord uygulama kimliği](/presence-development/discord-application)
+
 ## URL Eşleştirme
 
 - `url` - Sayfa eşleştirme için desteklenen alan adları veya URL kalıpları.

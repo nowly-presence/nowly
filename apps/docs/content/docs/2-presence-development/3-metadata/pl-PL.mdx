@@ -70,6 +70,25 @@ Niektóre platformy już pojawiają się na Discordzie, gdy użytkownik połącz
 
 To wyświetla jedynie informacyjną notatkę na stronie biblioteki i w rozszerzeniu (sklep i szczegóły zainstalowanej obecności). Nie blokuje instalacji.
 
+## Aplikacja Discord
+
+Domyślnie wszystkie aktywności używają aplikacji Discord Nowly, a Discord pokazuje tylko jedną z nich naraz. Presence z własną aplikacją wyświetla się jednocześnie z pozostałymi.
+
+<TypeTable
+  properties={[
+    { name: "discordAppId", type: "string", description: "Opcjonalne. Od 17 do 20 cyfr zapisanych jako tekst. Bez niego używana jest aplikacja Nowly.", required: false }
+  ]}
+/>
+
+```json
+{
+  "name": "YouTube",
+  "discordAppId": "123456789012345678"
+}
+```
+
+[ID aplikacji Discord](/presence-development/discord-application)
+
 ## Dopasowywanie URL
 
 - `url` - Obsługiwane domeny lub wzorce URL do dopasowywania stron.

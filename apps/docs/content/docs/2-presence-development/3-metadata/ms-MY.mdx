@@ -70,6 +70,25 @@ Sesetengah platform sudah muncul di Discord apabila pengguna memautkan akaun mer
 
 Ini hanya memaparkan nota maklumat pada halaman pustaka dan dalam sambungan (butiran kedai dan presence yang dipasang). Ia tidak menyekat pemasangan.
 
+## Aplikasi Discord
+
+Secara lalai, semua aktiviti menggunakan aplikasi Discord Nowly, dan Discord hanya memaparkan satu daripadanya pada satu masa. Presence dengan aplikasi sendiri dipaparkan serentak dengan yang lain.
+
+<TypeTable
+  properties={[
+    { name: "discordAppId", type: "string", description: "Pilihan. 17 hingga 20 digit sebagai rentetan. Tanpanya, aplikasi Nowly digunakan.", required: false }
+  ]}
+/>
+
+```json
+{
+  "name": "YouTube",
+  "discordAppId": "123456789012345678"
+}
+```
+
+[ID aplikasi Discord](/presence-development/discord-application)
+
 ## Pemadanan URL
 
 - `url` - Domain atau corak URL disokong untuk memadankan halaman.

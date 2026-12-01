@@ -70,6 +70,25 @@ GitHubのユーザー名(`github`キー)はアバターの解決に使用され�
 
 これはライブラリページと拡張機能(ストアおよびインストール済みプレゼンスの詳細)に情報メモを表示するだけです。インストールをブロックすることはありません。
 
+## Discord アプリケーション
+
+通常、すべてのアクティビティは Nowly の Discord アプリケーションを使い、Discord はそのうち一度に1つだけを表示します。独自のアプリケーションを持つプレゼンスは、他と同時に表示されます。
+
+<TypeTable
+  properties={[
+    { name: "discordAppId", type: "string", description: "任意です。17〜20桁の数字を文字列で指定します。指定しない場合は Nowly のアプリケーションを使います。", required: false }
+  ]}
+/>
+
+```json
+{
+  "name": "YouTube",
+  "discordAppId": "123456789012345678"
+}
+```
+
+[Discord アプリケーション ID](/presence-development/discord-application)
+
 ## URLマッチング
 
 - `url` - ページ判定に使用する対応ドメインまたはURLパターン。

@@ -70,6 +70,25 @@ GitHub 사용자 이름(`github` 키)은 아바타를 해석하는 데 사용됩
 
 이는 라이브러리 페이지와 확장 프로그램(스토어 및 설치된 프레즌스 상세정보)에 안내 문구를 표시할 뿐, 설치를 막지는 않습니다.
 
+## Discord 애플리케이션
+
+기본적으로 모든 활동은 Nowly의 Discord 애플리케이션을 사용하며, Discord는 그중 한 번에 하나만 표시합니다. 자체 애플리케이션이 있는 프레즌스는 다른 활동과 동시에 표시됩니다.
+
+<TypeTable
+  properties={[
+    { name: "discordAppId", type: "string", description: "선택 사항입니다. 문자열로 쓴 17~20자리 숫자입니다. 없으면 Nowly 애플리케이션을 사용합니다.", required: false }
+  ]}
+/>
+
+```json
+{
+  "name": "YouTube",
+  "discordAppId": "123456789012345678"
+}
+```
+
+[Discord 애플리케이션 ID](/presence-development/discord-application)
+
 ## URL 매칭
 
 - `url` - 페이지 매칭에 사용되는 지원 도메인 또는 URL 패턴.

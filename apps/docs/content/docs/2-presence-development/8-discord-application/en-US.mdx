@@ -1,0 +1,43 @@
+---
+title: Discord application ID
+description: Show an activity under its own Discord application, at the same time as your other activities.
+---
+
+## How it works
+
+Discord shows one activity per application. Without an ID, an activity uses Nowly's application, so only one of those shows at a time. With its own ID, it shows next to the others, up to five at once, and Discord uses the application's images and settings.
+
+<CalloutInfo>
+Several activities need a recent Nowly Desktop. With an older version, a single activity shows under Nowly.
+</CalloutInfo>
+
+## Get an ID
+
+1. Open the [Discord Developer Portal](https://discord.com/developers/applications) and sign in.
+2. Create an application and give it the name of the platform.
+3. In its general information, copy the application ID.
+
+<CalloutWarning>
+The ID is public. Nowly never asks for a client secret or a bot token: never share them.
+</CalloutWarning>
+
+## Where to put it
+
+In a presence written in code, add it to `metadata.json`:
+
+```json
+{
+  "name": "YouTube",
+  "discordAppId": "123456789012345678"
+}
+```
+
+In the official library, only an application owned by the Nowly team is accepted. Leave the field out otherwise.
+
+In the presence creator, use the optional field of the identity step. The same rule applies to a published presence.
+
+In a custom activity, use the Discord application section. The ID stays in your activity and its exported file, never in a public share.
+
+## Images
+
+Images given as `https://` addresses work with any application. The `play`, `pause` and `search` icons are provided by Nowly.
