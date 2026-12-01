@@ -1,3 +1,4 @@
+import { broadcastActivities } from "@/shared/broadcast";
 import { useState } from "react";
 import { RiDeleteBinLine, RiExternalLinkLine, RiFlagLine } from "@remixicon/react";
 import { LiveCard } from "@/components/shared/live-activity-card";
@@ -72,7 +73,7 @@ export const PresenceDetailView = ({ slug }: {
     );
   }
 
-  const live = state.activity?.slug === slug ? state.activity : null;
+  const live = broadcastActivities(state.activity).find((activity) => activity.slug === slug) ?? null;
 
   const uninstall = () =>
     void actions.uninstall(slug, view.name).then(() => {

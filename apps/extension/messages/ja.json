@@ -1237,5 +1237,7 @@
   "gift.title": "あなたへのギフト",
   "gift.open": "開ける",
   "gift.hint": "開けて中身を確かめましょう。ずっとあなたのものです。",
-  "locker.loading": "ダウンロード中"
+  "locker.loading": "ダウンロード中",
+  "settings.multiActivity": "複数のアクティビティを同時に表示",
+  "settings.multiActivityHint": "独自の Discord アプリケーションを持つプレゼンスは、バックグラウンドのタブのものも含めて同時に表示されます。"
 }

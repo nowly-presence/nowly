@@ -1237,5 +1237,7 @@
   "gift.title": "Prezent dla Ciebie",
   "gift.open": "Otwórz",
   "gift.hint": "Otwórz go, aby zobaczyć, co jest w środku. Zostaje Twój na zawsze.",
-  "locker.loading": "Pobieranie"
+  "locker.loading": "Pobieranie",
+  "settings.multiActivity": "Kilka aktywności naraz",
+  "settings.multiActivityHint": "Presence z własną aplikacją Discord wyświetlają się razem, także te z kart w tle."
 }

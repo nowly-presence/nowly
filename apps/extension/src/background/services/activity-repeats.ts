@@ -1,10 +1,10 @@
-import type { PresencePayload } from "@/shared/types";
+import type { NativeActivity, PresencePayload } from "@/shared/types";
 
 const REFRESH_MS = 15_000;
 const TIMESTAMP_TOLERANCE_SECONDS = 2;
 
-export type SentActivity = {
-  presence: PresencePayload;
+export type SentActivities = {
+  activities: NativeActivity[];
   sentAt: number;
 };
 
@@ -18,9 +18,14 @@ const withoutTimes = (presence: PresencePayload): string =>
     endTime: undefined
   });
 
-export const isRepeatedActivity = (last: SentActivity | null, presence: PresencePayload, now: number): boolean =>
+const sameActivity = (a: NativeActivity, b: NativeActivity): boolean =>
+  a.appId === b.appId &&
+  sameTime(a.presence.startTime, b.presence.startTime) &&
+  sameTime(a.presence.endTime, b.presence.endTime) &&
+  withoutTimes(a.presence) === withoutTimes(b.presence);
+
+export const isRepeatedActivity = (last: SentActivities | null, activities: NativeActivity[], now: number): boolean =>
   last !== null &&
   now - last.sentAt < REFRESH_MS &&
-  sameTime(last.presence.startTime, presence.startTime) &&
-  sameTime(last.presence.endTime, presence.endTime) &&
-  withoutTimes(last.presence) === withoutTimes(presence);
+  last.activities.length === activities.length &&
+  last.activities.every((activity, index) => sameActivity(activity, activities[index]));

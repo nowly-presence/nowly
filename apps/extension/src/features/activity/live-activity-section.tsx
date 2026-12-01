@@ -77,6 +77,28 @@ export const LiveActivitySection = ({ hasPresences }: LiveActivitySectionProps) 
       ) : needsAttention ? (
         <IdleCard connection={connection} paused={paused} onResume={resume} />
       ) : null}
+      {!paused &&
+        activity?.others?.map((other) => {
+          const stored = presences[other.slug];
+
+          return stored ? (
+            <LiveCard
+              key={other.slug}
+              slug={other.slug}
+              presence={other.presence}
+              presenceName={stored.metadata.name}
+              t={t}
+              compact
+              status="live"
+              onOpen={() =>
+                push({
+                  name: "presence",
+                  slug: other.slug
+                })
+              }
+            />
+          ) : null;
+        })}
     </Section>
   );
 };

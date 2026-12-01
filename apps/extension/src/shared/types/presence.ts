@@ -48,6 +48,7 @@ export type PresenceMetadata = {
   iframe?: boolean;
   iFrameRegExp?: string;
   discordNative?: boolean;
+  discordAppId?: string;
   imageProxy?: {
     hostSuffixes: string[];
     headers?: Record<string, string>;
@@ -90,10 +91,15 @@ export type StoredPresence = {
 
 export type InstalledPresences = Record<string, StoredPresence>;
 
-export type CurrentActivity = {
+export type BroadcastActivity = {
   slug: string;
   presence: PresencePayload;
   updatedAt: number;
+  appId?: string;
+};
+
+export type CurrentActivity = BroadcastActivity & {
+  others?: BroadcastActivity[];
 };
 
 export type PresenceDebug = {
@@ -131,6 +137,7 @@ export type PresenceCatalogItem = {
   addedAt: string | null;
   lastUpdated: string | null;
   discordNative?: boolean;
+  discordAppId?: string;
 };
 
 export type TabActivity = {

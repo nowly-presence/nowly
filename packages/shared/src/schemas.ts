@@ -121,7 +121,8 @@ const syncSettingsSchema = z.object({
   presenceLanguage: syncLocaleSchema.optional(),
   presenceLanguages: z.record(slugSchema, syncLocaleSchema).optional(),
   activitySelectionMode: z.enum(["focused", "priority"]).optional(),
-  activityPriorityOrder: z.array(slugSchema).max(SYNC_LIST_MAX).optional()
+  activityPriorityOrder: z.array(slugSchema).max(SYNC_LIST_MAX).optional(),
+  multiActivity: z.boolean().optional()
 });
 
 const syncPresenceEntrySchema = z.object({

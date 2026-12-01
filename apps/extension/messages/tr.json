@@ -1237,5 +1237,7 @@
   "gift.title": "Sana bir hediye",
   "gift.open": "Aç",
   "gift.hint": "İçinde ne olduğunu görmek için aç. Sonsuza dek senin olur.",
-  "locker.loading": "İndiriliyor"
+  "locker.loading": "İndiriliyor",
+  "settings.multiActivity": "Aynı anda birden fazla etkinlik",
+  "settings.multiActivityHint": "Kendi Discord uygulaması olan presence'lar, arka plandaki sekmelerdekiler dahil, birlikte gösterilir."
 }

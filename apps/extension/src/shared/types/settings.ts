@@ -32,4 +32,5 @@ export type ExtensionSettings = {
   adventTab?: boolean;
   preserveSiteTimer?: boolean;
   showCustomActivitiesInActivity?: boolean;
+  multiActivity?: boolean;
 };

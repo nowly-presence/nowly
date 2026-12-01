@@ -1237,5 +1237,7 @@
   "gift.title": "Ένα δώρο για σένα",
   "gift.open": "Άνοιγμα",
   "gift.hint": "Άνοιξέ το για να δεις τι έχει μέσα. Μένει δικό σου για πάντα.",
-  "locker.loading": "Λήψη"
+  "locker.loading": "Λήψη",
+  "settings.multiActivity": "Πολλές δραστηριότητες ταυτόχρονα",
+  "settings.multiActivityHint": "Τα presence με δική τους εφαρμογή Discord εμφανίζονται μαζί, ακόμη και από καρτέλες στο παρασκήνιο."
 }

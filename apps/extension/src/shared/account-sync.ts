@@ -20,7 +20,8 @@ export const SYNCED_SETTINGS_KEYS = [
   "activitySelectionMode",
   "activityPriorityOrder",
   "preserveSiteTimer",
-  "showCustomActivitiesInActivity"
+  "showCustomActivitiesInActivity",
+  "multiActivity"
 ] as const satisfies readonly (keyof ExtensionSettings)[];
 
 export type SyncedSettings = Pick<ExtensionSettings, (typeof SYNCED_SETTINGS_KEYS)[number]>;

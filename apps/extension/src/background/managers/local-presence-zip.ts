@@ -74,7 +74,8 @@ const normalizeLocalMetadata = (raw: unknown, slug: string): PresenceMetadata | 
     ...(data.longDescription && typeof data.longDescription === "object" ? { longDescription: data.longDescription as Record<string, string> } : {}),
     ...(data.features && typeof data.features === "object" ? { features: data.features as Record<string, string[]> } : {}),
     ...(data.locales && typeof data.locales === "object" ? { locales: data.locales as Record<string, Record<string, string>> } : {}),
-    ...(data.discordNative === true ? { discordNative: true } : {})
+    ...(data.discordNative === true ? { discordNative: true } : {}),
+    ...(typeof data.discordAppId === "string" ? { discordAppId: data.discordAppId } : {})
   };
 };
 

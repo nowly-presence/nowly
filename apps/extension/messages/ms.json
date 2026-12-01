@@ -1237,5 +1237,7 @@
   "gift.title": "Hadiah untuk anda",
   "gift.open": "Buka",
   "gift.hint": "Buka untuk melihat isinya. Ia kekal milik anda selamanya.",
-  "locker.loading": "Memuat turun"
+  "locker.loading": "Memuat turun",
+  "settings.multiActivity": "Beberapa aktiviti serentak",
+  "settings.multiActivityHint": "Presence yang mempunyai aplikasi Discord sendiri dipaparkan bersama, termasuk daripada tab di latar belakang."
 }

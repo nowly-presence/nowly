@@ -68,6 +68,13 @@ export const SharingSection = () => {
           </FieldRow>
         )}
         <SwitchRow
+          title={t("settings.multiActivity")}
+          description={t("settings.multiActivityHint")}
+          checked={settings.multiActivity !== false}
+          label={t("settings.multiActivity")}
+          onChange={(checked) => void updateSettings({ multiActivity: checked })}
+        />
+        <SwitchRow
           title={t("settings.preserveSiteTimer")}
           description={t("settings.preserveSiteTimerHint")}
           checked={settings.preserveSiteTimer === true}

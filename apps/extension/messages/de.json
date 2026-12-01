@@ -1237,5 +1237,7 @@
   "gift.title": "Ein Geschenk für dich",
   "gift.open": "Öffnen",
   "gift.hint": "Öffne es, um zu sehen, was drin ist. Es gehört dir für immer.",
-  "locker.loading": "Wird geladen"
+  "locker.loading": "Wird geladen",
+  "settings.multiActivity": "Mehrere Aktivitäten gleichzeitig",
+  "settings.multiActivityHint": "Presences mit eigener Discord-Anwendung werden gemeinsam angezeigt, auch die aus Tabs im Hintergrund."
 }

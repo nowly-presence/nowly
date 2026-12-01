@@ -1237,5 +1237,7 @@
   "gift.title": "Um presente para você",
   "gift.open": "Abrir",
   "gift.hint": "Abra para descobrir o que tem dentro. Ele fica com você para sempre.",
-  "locker.loading": "Baixando"
+  "locker.loading": "Baixando",
+  "settings.multiActivity": "Várias atividades ao mesmo tempo",
+  "settings.multiActivityHint": "As presences com aplicativo próprio no Discord aparecem juntas, inclusive as de abas em segundo plano."
 }

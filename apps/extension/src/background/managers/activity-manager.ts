@@ -1,7 +1,12 @@
 import { categoryOf } from "@nowly/telemetry";
 import { trackProduct } from "@/background/telemetry";
-import { addActiveSlugToState, clearActiveSlugsFromState, clearTabPresences, getActiveSlugsSnapshot, getFocusedPresenceHistory, getFocusedTabId, getTabPresence, getTabPresencesSnapshot, hasActiveSession, isTabMuted, notifyBroadcastStateChanged, recordFocusedPresence, removeActiveSession, removeActiveSessions, removeActiveSlugFromState, removeActiveSlugsFromState, removeTabPresence, removeTabPresencesBySlug, setActiveSessionStartedAt, setTabMuted, upsertTabPresence } from "@/background/services/background-context";
+import { addActiveSlugToState, clearActiveSlugsFromState, clearTabPresences, getActiveSlugsSnapshot, getTabPresence, getTabPresencesSnapshot, hasActiveSession, isTabMuted, notifyBroadcastStateChanged, removeActiveSession, removeActiveSessions, removeActiveSlugFromState, removeActiveSlugsFromState, removeTabPresence, removeTabPresencesBySlug, setActiveSessionStartedAt, setTabMuted, upsertTabPresence } from "@/background/services/background-context";
 import { sendActiveHeartbeat } from "@/background/services/active-heartbeat";
+import { appIdOf, broadcastMessage, pickBroadcastEntry, pickCompanions } from "@/background/managers/broadcast-selection";
+import { supportsMultiActivity } from "@/background/services/host-capabilities";
+import type { TabPresenceEntry } from "@/background/services/tab-presence";
+import { broadcastActivities, broadcastSlugs } from "@/shared/broadcast";
+import { discordAppIdOf } from "@nowly/shared/discord-app";
 import { mapPresenceData, postNative } from "@/background/services/native";
 import { applySiteTimer } from "@/background/services/site-timers";
 import { verifyPresenceRelease } from "@/background/services/release-security";
@@ -12,7 +17,7 @@ import { recordUsageDay } from "@/background/storage/support.store";
 import { legalDocumentsPending } from "@/background/services/legal-documents";
 import { CDN_BASE_URL } from "@/shared/constants";
 import { customActivityIdOf } from "@/shared/custom-activity";
-import type { ExtensionSettings, PresenceData, StoredPresence } from "@/shared/types";
+import type { BroadcastActivity, ExtensionSettings, PresenceData, StoredPresence } from "@/shared/types";
 
 const clampText = (value: string | undefined, maxLength: number): string | undefined => {
   if (!value) return undefined;
@@ -65,6 +70,8 @@ const normalizeImage = (value: string | undefined): string | undefined => {
 
   return undefined;
 };
+
+export { pickBroadcastEntry };
 
 export const normalizeActivity = (activity: PresenceData, fallbackName: string): PresenceData => {
   const allowedTypes = new Set([0, 1, 2, 3, 5]);
@@ -123,37 +130,34 @@ export const shouldHoldDiscord = async (presence: StoredPresence): Promise<boole
   return false;
 };
 
-export const pickBroadcastEntry = async (settings: ExtensionSettings) => {
-  const entries = await getTabPresencesSnapshot();
+const toBroadcast = async (entry: TabPresenceEntry, settings: ExtensionSettings): Promise<BroadcastActivity> => ({
+  slug: entry.slug,
+  presence: await applySiteTimer(entry, settings.preserveSiteTimer === true),
+  updatedAt: entry.updatedAt,
+  appId: appIdOf(entry)
+});
 
-  if (entries.length === 0) return null;
-
-  const focusedTabId = getFocusedTabId();
-
-  if (entries.some((entry) => entry.tabId === focusedTabId) && focusedTabId != null) await recordFocusedPresence(focusedTabId);
-
-  let candidates = entries;
-
-  if (settings.activitySelectionMode === "priority") {
-    const order = settings.activityPriorityOrder ?? [];
-    const [top] = [...entries].sort((a, b) => {
-      const ai = order.indexOf(a.slug);
-      const bi = order.indexOf(b.slug);
-      return (ai === -1 ? Infinity : ai) - (bi === -1 ? Infinity : bi);
-    });
-    candidates = entries.filter((entry) => entry.slug === top.slug);
-  }
-
-  const history = await getFocusedPresenceHistory();
-
-  const lastFocused = history.map((tabId) => candidates.find((entry) => entry.tabId === tabId)).find((entry) => entry !== undefined);
-  return lastFocused ?? candidates.reduce((latest, entry) => (entry.updatedAt > latest.updatedAt ? entry : latest));
+const clearBroadcast = async (): Promise<void> => {
+  postNative({ type: "CLEAR_ACTIVITY" });
+  await setCurrentActivity(null);
 };
+
+const recordCustomUse = (): void =>
+  void trackProduct(
+    {
+      name: "presence_used",
+      source: "extension",
+      data: {
+        category: "other",
+        origin: "custom"
+      }
+    },
+    { daily: "use:custom:other" }
+  );
 
 export const broadcastActiveTab = async (): Promise<void> => {
   if (await legalDocumentsPending()) {
-    postNative({ type: "CLEAR_ACTIVITY" });
-    await setCurrentActivity(null);
+    await clearBroadcast();
     notifyBroadcastStateChanged();
     return;
   }
@@ -162,56 +166,52 @@ export const broadcastActiveTab = async (): Promise<void> => {
 
   const custom = await getEffectiveCustomPresence();
 
-  if (custom) {
-    const submitted = postNative(settings.presencePaused ? { type: "CLEAR_ACTIVITY" } : { type: "SET_ACTIVITY", presence: custom.presence });
-    if (submitted && !settings.presencePaused) void trackProduct(
-      {
-        name: "presence_used",
-        source: "extension",
-        data: {
-          category: "other",
-          origin: "custom"
-        }
-      },
-      { daily: "use:custom:other" }
-    );
+  if (custom && settings.presencePaused) {
+    postNative({ type: "CLEAR_ACTIVITY" });
     await setCurrentActivity({
       slug: custom.slug,
       presence: custom.presence,
-      updatedAt: Date.now()
+      updatedAt: Date.now(),
+      appId: custom.appId
     });
     notifyBroadcastStateChanged();
     return;
   }
 
-  const entry = await pickBroadcastEntry(settings);
+  const entry = custom ? null : await pickBroadcastEntry(settings);
+  const primary: BroadcastActivity | null = custom
+    ? { slug: custom.slug, presence: custom.presence, updatedAt: Date.now(), appId: custom.appId }
+    : entry
+      ? await toBroadcast(entry, settings)
+      : null;
 
-  if (!entry) {
-    postNative({ type: "CLEAR_ACTIVITY" });
-    await setCurrentActivity(null);
-  } else {
-    const presence = await applySiteTimer(entry, settings.preserveSiteTimer === true);
-
-    const submitted = postNative({
-      type: "SET_ACTIVITY",
-      presence
-    });
-    if (submitted) await recordProductUse(entry.slug);
-    await setCurrentActivity({
-      slug: entry.slug,
-      presence,
-      updatedAt: entry.updatedAt
-    });
-    void recordUsageDay().catch(() => {});
+  if (!primary) {
+    await clearBroadcast();
+    notifyBroadcastStateChanged();
+    return;
   }
+
+  const multiActivityHost = supportsMultiActivity();
+  const companions = multiActivityHost && settings.multiActivity !== false ? await pickCompanions(settings, appIdOf(primary)) : [];
+  const others = await Promise.all(companions.map((companion) => toBroadcast(companion, settings)));
+
+  const submitted = postNative(broadcastMessage(primary, others, multiActivityHost));
+
+  if (submitted) {
+    if (custom) recordCustomUse();
+
+    for (const activity of custom ? others : [primary, ...others]) await recordProductUse(activity.slug);
+  }
+
+  await setCurrentActivity(others.length ? { ...primary, others } : primary);
+  if (!custom || others.length) void recordUsageDay().catch(() => {});
 
   notifyBroadcastStateChanged();
 };
 
 export const resumeStoredActivityIfAllowed = async (): Promise<void> => {
   if (await legalDocumentsPending()) {
-    postNative({ type: "CLEAR_ACTIVITY" });
-    await setCurrentActivity(null);
+    await clearBroadcast();
     return;
   }
 
@@ -226,23 +226,31 @@ export const resumeStoredActivityIfAllowed = async (): Promise<void> => {
     return;
   }
 
-  if (customActivityIdOf(current.slug)) {
+  const stored = broadcastActivities(current);
+
+  if (stored.some((activity) => customActivityIdOf(activity.slug))) {
     await broadcastActiveTab();
     return;
   }
 
-  const stored = presences[current.slug];
+  const allowed: BroadcastActivity[] = [];
 
-  if (!stored || (await shouldHoldDiscord(stored))) {
+  for (const activity of stored) {
+    const presence = presences[activity.slug];
+    if (presence && !(await shouldHoldDiscord(presence))) allowed.push(activity);
+  }
+
+  const [primary, ...others] = allowed;
+
+  if (!primary) {
     postNative({ type: "CLEAR_ACTIVITY" });
     return;
   }
 
-  const submitted = postNative({
-    type: "SET_ACTIVITY",
-    presence: current.presence
-  });
-  if (submitted) await recordProductUse(current.slug);
+  const multiActivityHost = supportsMultiActivity();
+  const submitted = postNative(broadcastMessage(primary, multiActivityHost && settings.multiActivity !== false ? others : [], multiActivityHost));
+
+  if (submitted) for (const activity of allowed) await recordProductUse(activity.slug);
 };
 
 const recordProductUse = async (slug: string): Promise<void> => {
@@ -309,7 +317,7 @@ export const handleActivityUpdate = async (slug: string, activity: PresenceData,
   };
   if (!stored.enabled) {
     const current = await getCurrentActivity();
-    if (current?.slug === slug) await handleClearActivity(slug);
+    if (broadcastSlugs(current).includes(slug)) await handleClearActivity(slug);
     return {
       ok: false
     };
@@ -344,6 +352,19 @@ export const handleActivityUpdate = async (slug: string, activity: PresenceData,
     };
   }
 
+  const appId = discordAppIdOf(stored.release.metadata.discordAppId);
+
+  if (!appId) {
+    await setDebug({
+      stage: "discord-app",
+      message: `[${slug}] invalid discordAppId in the release metadata`,
+      updatedAt: Date.now()
+    });
+    return {
+      ok: false
+    };
+  }
+
   const appName = activity.appName ?? stored.release.metadata.name;
   const normalizedActivity = normalizeActivity(activity, appName);
   const presence = mapPresenceData(normalizedActivity);
@@ -351,7 +372,8 @@ export const handleActivityUpdate = async (slug: string, activity: PresenceData,
   await upsertTabPresence(resolvedTabId, {
     slug,
     presence,
-    updatedAt: Date.now()
+    updatedAt: Date.now(),
+    appId
   });
   await addActiveSlug(slug);
   await broadcastActiveTab();

@@ -1237,5 +1237,7 @@
   "gift.title": "A gift for you",
   "gift.open": "Open",
   "gift.hint": "Open it to find out what is inside. It stays yours forever.",
-  "locker.loading": "Downloading"
+  "locker.loading": "Downloading",
+  "settings.multiActivity": "Several activities at once",
+  "settings.multiActivityHint": "Presences that have their own Discord application show together, including those from background tabs."
 }
