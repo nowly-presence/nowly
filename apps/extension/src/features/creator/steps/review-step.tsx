@@ -10,6 +10,7 @@ import { DraftHero } from "@/features/creator/review/draft-preview";
 import { GeneratedFiles } from "@/features/creator/review/generated-files";
 import { SubmitPanel } from "@/features/creator/review/submit-panel";
 import type { DraftUpdate } from "@/features/creator/use-draft-editor";
+import { LocalRunPanel } from "@/features/creator/review/local-run-panel";
 
 type ReviewStepProps = {
   draft: CreatorDraft;
@@ -56,7 +57,11 @@ export const ReviewStep = ({ draft, update, issues, onGoTo }: ReviewStepProps) =
         </Group>
       </Section>
 
-      <SubmitPanel draft={draft} update={update} blocked={issues.length > 0} />
+      <LocalRunPanel draft={draft} blocked={issues.length > 0} />
+
+      <Section title={t("creator.local.publish")}>
+        <SubmitPanel draft={draft} update={update} blocked={issues.length > 0} />
+      </Section>
 
       <GeneratedFiles draft={draft} blocked={issues.length > 0} />
     </div>

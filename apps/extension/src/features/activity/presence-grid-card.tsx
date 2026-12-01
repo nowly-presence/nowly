@@ -39,6 +39,7 @@ export const PresenceGridCard = ({ slug, stored, status, line, hasUpdate, onOpen
         <span className="flex min-w-0 items-center gap-2">
           <span className="truncate text-label-lg font-medium">{stored.metadata.name}</span>
           {hasUpdate && <Badge tone="primary">{t("badge.update")}</Badge>}
+          {stored.source === "creator" && <Badge tone="outline">{t("creator.local.badge")}</Badge>}
         </span>
         <PresenceStatusLabel status={status} line={line} className="truncate text-label-md" />
       </div>

@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from "react";
 import { RiPauseFill } from "@remixicon/react";
-import { assetUrl } from "@/shared/presence-assets";
+import { useAssetUrl } from "@/hooks/use-asset-url";
 import type { PresencePayload } from "@/shared/types";
 import { cn } from "@/ui/cn";
 import { formatClock, toMs } from "@/lib/format";
@@ -34,11 +34,8 @@ const headerKey = (type: number | undefined) =>
 
 const typeKey = (type: number | undefined) => (type === 2 ? "activity.type.listening" : type === 3 ? "activity.type.watching" : "activity.type.competing");
 
-const imageSrc = (value: string | undefined, slug: string, fallback?: string): string =>
-  value && value.startsWith("https://") ? value : (fallback ?? assetUrl(slug, "logo"));
-
 const ActivityImage = ({ src, small, slug, name, size, fallback }: {
-  src: string;
+  src?: string;
   fallback?: string;
   small?: string;
   slug: string;
@@ -46,6 +43,8 @@ const ActivityImage = ({ src, small, slug, name, size, fallback }: {
   size: number;
 }) => {
   const [failed, setFailed] = useState(false);
+  const logo = useAssetUrl(slug, "logo");
+  const fallbackSrc = fallback ?? logo;
 
   if (slug.startsWith("__")) return <PresenceIcon slug={slug} name={name} size={size} rounded="rounded-md" color="#4a5560" />;
 
@@ -58,7 +57,7 @@ const ActivityImage = ({ src, small, slug, name, size, fallback }: {
       }}
     >
       <img
-        src={failed ? (fallback ?? assetUrl(slug, "logo")) : src}
+        src={failed ? fallbackSrc : (src ?? fallbackSrc)}
         onError={() => setFailed(true)}
         alt=""
         draggable={false}
@@ -160,7 +159,7 @@ export const LiveCard =
             >
               {artwork ?? (
                 <ActivityImage
-                  src={imageSrc(presence.largeImage, slug, fallbackImage)}
+                  src={presence.largeImage?.startsWith("https://") ? presence.largeImage : undefined}
                   fallback={fallbackImage}
                   small={small}
                   slug={slug}

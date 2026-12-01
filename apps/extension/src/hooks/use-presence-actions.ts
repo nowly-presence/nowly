@@ -29,7 +29,7 @@ export const usePresenceActions = () => {
   const [updatingAll, setUpdatingAll] = useState(false);
   const batchInFlight = useRef(false);
   const availableUpdates = Object.entries(state.presences).filter(
-    ([slug, stored]) => stored.source !== "local" && stored.source !== "bundle" && Boolean(state.updates[slug])
+    ([slug, stored]) => stored.source !== "local" && stored.source !== "bundle" && stored.source !== "creator" && Boolean(state.updates[slug])
   );
 
   const install = useCallback((slug: string, name: string) =>
@@ -73,6 +73,7 @@ export const usePresenceActions = () => {
             !stored ||
             stored.source === "local" ||
             stored.source === "bundle" ||
+            stored.source === "creator" ||
             !updates[slug] ||
             stored.release.version === updates[slug]
           ) return;

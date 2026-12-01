@@ -7,6 +7,7 @@ import { STORAGE_KEYS } from "@/background/storage/keys";
 import { isSyncableSettingValue, isSyncedPresence, isSyncPresenceEntry, projectFeatureReveals, projectPresences, projectPresenceSettings, projectSettings, SYNCED_SETTINGS_KEYS, syncEqual, type ExtensionSyncKey, type SyncValues } from "@/shared/account-sync";
 import { FEATURE_REVEALS_KEY, loadFeatureReveals } from "@/shared/feature-reveal";
 import type { ExtensionSettings, SyncPresenceEntry } from "@/shared/types";
+import { isCreatorSlug } from "@/shared/creator/creator-presence";
 
 const LANGUAGE_SETTINGS: ReadonlyArray<keyof ExtensionSettings> = ["presenceLanguage", "presenceLanguages"];
 
@@ -31,11 +32,21 @@ const applySettings = async (value: unknown): Promise<void> => {
   const target = isObject(value) ? value : {};
   const current = await getSettings();
 
+  const synced = projectSettings(current);
   const partial: Record<string, unknown> = {};
 
   for (const key of SYNCED_SETTINGS_KEYS) {
-    if (!syncEqual(current[key], target[key])) partial[key] = target[key];
+    if (!syncEqual(synced[key], target[key])) partial[key] = target[key];
   }
+
+  if ("presenceLanguages" in partial) partial.presenceLanguages = {
+    ...(isObject(partial.presenceLanguages) ? partial.presenceLanguages : {}),
+    ...Object.fromEntries(Object.entries(current.presenceLanguages ?? {}).filter(([slug]) => isCreatorSlug(slug)))
+  };
+  if (Array.isArray(partial.activityPriorityOrder)) partial.activityPriorityOrder = [
+    ...partial.activityPriorityOrder,
+    ...(current.activityPriorityOrder ?? []).filter(isCreatorSlug)
+  ];
 
   if (Object.keys(partial).length === 0) return;
 
@@ -116,6 +127,12 @@ const applyPresenceSettings = async (value: unknown): Promise<void> => {
 
   for (const slug of new Set([...Object.keys(current), ...Object.keys(target)])) {
     const local = isObject(current[slug]) ? current[slug] : {};
+
+    if (isCreatorSlug(slug)) {
+      next[slug] = local;
+      continue;
+    }
+
     const remote = isObject(target[slug]) ? target[slug] : {};
     const kept = Object.fromEntries(Object.entries(local).filter(([, entry]) => !isSyncableSettingValue(entry)));
     const merged = { ...kept, ...remote };

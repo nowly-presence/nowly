@@ -37,6 +37,7 @@ export const PresenceListRow = ({ slug, stored, status, line, hasUpdate, onOpen,
         <span className="flex items-center gap-2">
           <span className="truncate">{stored.metadata.name}</span>
           {hasUpdate && <Badge tone="primary">{t("badge.update")}</Badge>}
+          {stored.source === "creator" && <Badge tone="outline">{t("creator.local.badge")}</Badge>}
         </span>
       }
       description={<PresenceStatusLabel status={status} line={line} />}

@@ -140,6 +140,16 @@ export type RouterMessageMap = {
     };
     response: AdminResult<CreatorSubmission>;
   };
+  ADMIN_TEST_SUBMISSION: {
+    payload: {
+      id: string;
+    };
+    response: {
+      ok: boolean;
+      error?: string;
+      slug?: string;
+    };
+  };
   ADMIN_PUBLISH: {
     payload: {
       id: string;
@@ -614,6 +624,16 @@ export type RouterMessageMap = {
     };
     response: {
       ok: boolean;
+    };
+  };
+  CREATOR_ACTIVATE_LOCAL: {
+    payload: {
+      draftId: string;
+    };
+    response: {
+      ok: boolean;
+      error?: string;
+      imagesPending?: boolean;
     };
   };
   CREATOR_TEST_ACTIVITY: {
