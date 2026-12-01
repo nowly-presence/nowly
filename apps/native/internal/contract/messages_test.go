@@ -17,7 +17,7 @@ func TestPongUpdateFields(t *testing.T) {
 	response.Latest = "1.5.0"
 	response.Update = true
 
-	assertWireResponse(t, response, `{"type":"PONG","connected":true,"status":"connected","version":"1.4.8","latestVersion":"1.5.0","updateAvailable":true}`)
+	assertWireResponse(t, response, `{"type":"PONG","connected":true,"status":"connected","version":"1.4.8","latestVersion":"1.5.0","updateAvailable":true,"multiActivity":true}`)
 }
 
 func assertWireResponse(t *testing.T, response NativeResponse, expectedJSON string) {

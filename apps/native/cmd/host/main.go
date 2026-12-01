@@ -6,6 +6,8 @@ import (
 	"fmt"
 	"io"
 	"os"
+	"sort"
+	"strings"
 
 	"nowly.client/native/internal/contract"
 	"nowly.client/native/internal/discord"
@@ -59,7 +61,7 @@ func main() {
 	installManifests(logger)
 
 	protocol := nativeprotocol.NewProtocol(os.Stdin, os.Stdout)
-	client := discord.NewClient(contract.DiscordClientID, logger.Printf)
+	client := discord.NewManager(contract.DiscordClientID, logger.Printf)
 	defer client.Close()
 
 	updates := update.NewChecker(contract.HostVersion, logger)
@@ -125,14 +127,17 @@ func main() {
 			}
 			lastLoggedClear = false
 
-			activity := discord.ActivityFromPresence(*message.Presence)
-			if err := client.SetActivity(activity); err != nil {
-				logger.Printf("native -> ERROR %v", err)
-				denied.observe(err)
-				_ = protocol.Write(discordErrorResponse(err))
-				continue
+			entry := contract.ActivityEntry{AppID: contract.DiscordClientID, Presence: *message.Presence}
+			_ = protocol.Write(applyActivities(client, []contract.ActivityEntry{entry}, logger, denied))
+
+		case contract.MessageSetActivities:
+			logKey := activitiesLogKey(message.Activities)
+			if logKey != lastActivityLogKey {
+				logger.Printf("native <- SET_ACTIVITIES %s", logKey)
+				lastActivityLogKey = logKey
 			}
-			_ = protocol.Write(contract.OK())
+			lastLoggedClear = false
+			_ = protocol.Write(applyActivities(client, message.Activities, logger, denied))
 
 		case contract.MessageClearActivity:
 			if !lastLoggedClear {
@@ -141,7 +146,7 @@ func main() {
 			lastActivityLogKey = ""
 			lastLoggedClear = true
 
-			if err := client.ClearActivity(); err != nil {
+			if err := client.Clear(); err != nil {
 				logger.Printf("native -> ERROR %v", err)
 				denied.observe(err)
 				_ = protocol.Write(discordErrorResponse(err))
@@ -154,6 +159,51 @@ func main() {
 			_ = protocol.Write(contract.Error("unknown message type"))
 		}
 	}
+}
+
+type activityManager interface {
+	Apply([]discord.Entry) map[string]error
+}
+
+func applyActivities(manager activityManager, activities []contract.ActivityEntry, logger *logging.Logger, denied *accessDeniedNotifier) contract.NativeResponse {
+	entries := make([]discord.Entry, len(activities))
+	for i, activity := range activities {
+		entries[i] = discord.Entry{AppID: activity.AppID, Activity: discord.ActivityFromPresence(activity.Presence)}
+	}
+
+	failures := manager.Apply(entries)
+	if len(failures) == 0 {
+		return contract.OK()
+	}
+
+	failed := make([]string, 0, len(failures))
+	for id := range failures {
+		failed = append(failed, id)
+	}
+	sort.Strings(failed)
+
+	var code contract.ErrorCode
+	messages := make([]string, len(failed))
+	for i, id := range failed {
+		logger.Printf("native -> ERROR app=%q %v", id, failures[id])
+		denied.observe(failures[id])
+		if found := discordErrorCode(failures[id]); found != "" {
+			code = found
+		}
+		messages[i] = failures[id].Error()
+	}
+
+	response := contract.ErrorWithCode(code, strings.Join(messages, "; "))
+	response.FailedAppIDs = failed
+	return response
+}
+
+func activitiesLogKey(activities []contract.ActivityEntry) string {
+	keys := make([]string, len(activities))
+	for i, activity := range activities {
+		keys[i] = fmt.Sprintf("app=%q %s", activity.AppID, activityLogKey(activity.Presence))
+	}
+	return fmt.Sprintf("count=%d %s", len(activities), strings.Join(keys, " | "))
 }
 
 func activityLogKey(p contract.PresencePayload) string {

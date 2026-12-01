@@ -14,6 +14,7 @@ const (
 	MessagePing          MessageType = "PING"
 	MessageSetActivity   MessageType = "SET_ACTIVITY"
 	MessageClearActivity MessageType = "CLEAR_ACTIVITY"
+	MessageSetActivities MessageType = "SET_ACTIVITIES"
 )
 
 type ErrorCode string
@@ -32,8 +33,15 @@ const (
 )
 
 type NativeMessage struct {
-	Type     MessageType      `json:"type"`
-	Presence *PresencePayload `json:"presence,omitempty"`
+	Type       MessageType      `json:"type"`
+	Presence   *PresencePayload `json:"presence,omitempty"`
+	Activities []ActivityEntry  `json:"activities,omitempty"`
+}
+
+// ActivityEntry is one activity of SET_ACTIVITIES, shown under its application.
+type ActivityEntry struct {
+	AppID    string          `json:"appId"`
+	Presence PresencePayload `json:"presence"`
 }
 
 type PresenceButton struct {
@@ -69,6 +77,9 @@ type NativeResponse struct {
 	Profile   *DiscordProfile `json:"profile,omitempty"`
 	Code      ErrorCode       `json:"code,omitempty"`
 	Error     string          `json:"error,omitempty"`
+	// MultiActivity tells the extension that SET_ACTIVITIES is understood.
+	MultiActivity bool     `json:"multiActivity,omitempty"`
+	FailedAppIDs  []string `json:"failedAppIds,omitempty"`
 }
 
 type DiscordProfile struct {
@@ -79,11 +90,11 @@ type DiscordProfile struct {
 }
 
 func Pong(connected bool, discordConnected bool, status string, profile *DiscordProfile) NativeResponse {
-	return NativeResponse{Type: ResponsePong, Connected: connected, Discord: discordConnected, Status: status, Version: HostVersion, Profile: profile}
+	return NativeResponse{Type: ResponsePong, Connected: connected, Discord: discordConnected, Status: status, Version: HostVersion, Profile: profile, MultiActivity: true}
 }
 
 func Connected() NativeResponse {
-	return NativeResponse{Type: ResponseConnected, Version: HostVersion}
+	return NativeResponse{Type: ResponseConnected, Version: HostVersion, MultiActivity: true}
 }
 
 func OK() NativeResponse {
