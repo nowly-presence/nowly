@@ -282,7 +282,9 @@ export const buildPreviewActivity = (draft: CreatorDraft, page: CreatorPage, ext
   const result = actions.reduce((state, action) => applyAction(state, action, context), base);
 
   const timestamps =
-    result.timestamps === "media" ? mediaTimestamps(extraction.media, options.nowMs) : { startTimestamp: Math.floor(options.startedAtMs / SECOND_MS) };
+    result.timestamps === "media" && extraction.media
+      ? mediaTimestamps(extraction.media, options.nowMs)
+      : { startTimestamp: Math.floor(options.startedAtMs / SECOND_MS) };
   const buttons = result.buttons.flatMap((button) =>
     !button.hidden && button.label && button.url
       ? [
