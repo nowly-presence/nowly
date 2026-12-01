@@ -12,6 +12,8 @@ export const creatorSlug = (draftId: string): string => `${SLUG_PREFIX}${draftId
 
 export const isCreatorSlug = (slug: string): boolean => CREATOR_SLUG.test(slug);
 
+export const creatorDraftId = (slug: string): string => slug.slice(SLUG_PREFIX.length);
+
 export const isCreatorPresence = (
   presence: StoredPresence
 ): presence is StoredPresence & {
