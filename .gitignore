@@ -49,3 +49,4 @@ apps/extension/artifacts/
 
 # Coverage reports
 coverage/
+.claude/launch.json
