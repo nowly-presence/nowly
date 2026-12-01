@@ -1260,5 +1260,15 @@
   "creator.submit.errorCodeChanged": "El código de esta presencia se modificó fuera del creador. Ahora solo se puede editar en el código.",
   "creator.submit.errorPending": "Otra actualización de esta presencia ya está en revisión.",
   "creator.submit.keepsAuthor": "{name} sigue figurando como autor.",
-  "admin.review.otherAuthor": "Propuesta por una cuenta distinta de la del autor, {name}."
+  "admin.review.otherAuthor": "Propuesta por una cuenta distinta de la del autor, {name}.",
+  "settings.multiActivity": "Varias actividades a la vez",
+  "settings.multiActivityHint": "Las presencias con su propia aplicación de Discord se muestran juntas, incluidas las de pestañas en segundo plano.",
+  "discordApp.section": "Aplicación de Discord",
+  "discordApp.label": "ID de aplicación de Discord",
+  "discordApp.hint": "Opcional. Con su propia aplicación, la actividad se muestra al mismo tiempo que las demás.",
+  "discordApp.placeholder": "De 17 a 20 dígitos",
+  "discordApp.docs": "Cómo obtener un ID",
+  "creator.issue.discordAppIdInvalid": "El ID de aplicación de Discord debe tener de 17 a 20 dígitos",
+  "detail.multiActivity": "Varias actividades",
+  "detail.multiActivityHint": "Puede mostrarse al mismo tiempo que tus otras actividades."
 }

@@ -1260,5 +1260,15 @@
   "creator.submit.errorCodeChanged": "이 프레즌스의 코드가 크리에이터 밖에서 변경되었습니다. 이제 코드에서만 수정할 수 있습니다.",
   "creator.submit.errorPending": "이 프레즌스의 다른 업데이트가 이미 검토 중입니다.",
   "creator.submit.keepsAuthor": "작성자는 계속 {name}(으)로 표시됩니다.",
-  "admin.review.otherAuthor": "작성자({name})가 아닌 다른 계정에서 제안했습니다."
+  "admin.review.otherAuthor": "작성자({name})가 아닌 다른 계정에서 제안했습니다.",
+  "settings.multiActivity": "여러 활동 동시에 표시",
+  "settings.multiActivityHint": "자체 Discord 애플리케이션이 있는 프레즌스는 백그라운드 탭의 것까지 함께 표시됩니다.",
+  "discordApp.section": "Discord 애플리케이션",
+  "discordApp.label": "Discord 애플리케이션 ID",
+  "discordApp.hint": "선택 사항입니다. 자체 애플리케이션을 사용하면 다른 활동과 함께 표시됩니다.",
+  "discordApp.placeholder": "17~20자리 숫자",
+  "discordApp.docs": "ID를 받는 방법",
+  "creator.issue.discordAppIdInvalid": "Discord 애플리케이션 ID는 17~20자리 숫자여야 합니다",
+  "detail.multiActivity": "동시 표시 지원",
+  "detail.multiActivityHint": "다른 활동과 동시에 표시할 수 있습니다."
 }

@@ -70,6 +70,25 @@ Some platforms already appear on Discord when the user links their account (Spot
 
 This only shows an info note on the library page and in the extension (store and installed presence details). It does not block install.
 
+## Discord application
+
+By default every activity uses Nowly's Discord application, and Discord shows only one of them at a time. A presence with its own application shows at the same time as the others.
+
+<TypeTable
+  properties={[
+    { name: "discordAppId", type: "string", description: "Optional. 17 to 20 digits, written as a string. Nowly's application is used without it.", required: false }
+  ]}
+/>
+
+```json
+{
+  "name": "YouTube",
+  "discordAppId": "123456789012345678"
+}
+```
+
+[Discord application ID](/presence-development/discord-application)
+
 ## URL Matching
 
 - `url` - Supported domains or URL patterns for matching pages.

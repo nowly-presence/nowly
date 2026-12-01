@@ -1,3 +1,4 @@
+import { broadcastSlugs } from "@/shared/broadcast";
 import { RiAddLine, RiApps2AddLine, RiFunctionLine, RiListCheck } from "@remixicon/react";
 import { useExtensionState } from "@/hooks/extension-state-provider";
 import { useI18n } from "@/hooks/i18n-provider";
@@ -31,7 +32,7 @@ export const InstalledPresencesSection = ({ presences, detectedSlugs, now }: Ins
 
   const describe = (slug: string, stored: StoredPresence) => {
     const status = presenceStatus(slug, stored, state.settings, {
-      liveSlug: state.activity?.slug,
+      liveSlugs: broadcastSlugs(state.activity),
       detectedSlugs,
       now
     });

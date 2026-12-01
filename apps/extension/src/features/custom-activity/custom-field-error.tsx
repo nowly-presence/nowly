@@ -7,7 +7,8 @@ const ERROR_KEYS: Record<CustomActivityError, MessageKey> = {
   tooLong: "custom.error.tooLong",
   httpsOnly: "custom.error.httpsOnly",
   invalidUrl: "custom.error.invalidUrl",
-  outOfRange: "custom.error.outOfRange"
+  outOfRange: "custom.error.outOfRange",
+  invalidAppId: "creator.issue.discordAppIdInvalid"
 };
 
 export const FieldError = ({ error }: {

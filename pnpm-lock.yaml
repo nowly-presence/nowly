@@ -549,6 +549,9 @@ importers:
       '@nowly/locales':
         specifier: workspace:*
         version: link:../locales
+      '@nowly/shared':
+        specifier: workspace:*
+        version: link:../shared
       zod:
         specifier: ^4.6.7
         version: 4.6.7

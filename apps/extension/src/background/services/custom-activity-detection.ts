@@ -1,3 +1,4 @@
+import { discordAppIdOf } from "@nowly/shared/discord-app";
 import { getCustomActivities } from "@/background/storage/custom-activities.store";
 import { buildCustomPresence, customActivitySlug } from "@/shared/custom-activity";
 import { CUSTOM_ACTIVITY_DETECTION_DISMISSED_KEY, CUSTOM_ACTIVITY_DETECTION_KEY, detectionHost, matchesDetectionUrl } from "@/shared/custom-activity-detection";
@@ -13,6 +14,7 @@ export type EffectiveCustomActivity = {
 export type EffectiveCustomPresence = {
   slug: string;
   presence: PresencePayload;
+  appId: string;
   host: string | null;
 };
 
@@ -172,9 +174,12 @@ export const getEffectiveCustomActivity = async (): Promise<EffectiveCustomActiv
 export const getEffectiveCustomPresence = async (): Promise<EffectiveCustomPresence | null> => {
   const active = await getEffectiveCustomActivity();
 
-  if (!active) return null;
+  const appId = active ? discordAppIdOf(active.activity.discordAppId) : null;
+
+  if (!active || !appId) return null;
 
   return {
+    appId,
     slug: customActivitySlug(active.activity.id),
     presence: buildCustomPresence(active.activity, active.activatedAt),
     host: active.host

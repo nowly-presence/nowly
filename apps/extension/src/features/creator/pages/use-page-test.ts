@@ -54,7 +54,8 @@ export const usePageTest = (draft: CreatorDraft, page: CreatorPage, locale: Long
     if (!discord) return;
 
     const result = await sendMessage("CREATOR_TEST_ACTIVITY", {
-      activity: preview.hidden ? null : { ...preview.activity, largeImageKey: preview.largeImage, smallImageKey: preview.smallImage }
+      activity: preview.hidden ? null : { ...preview.activity, largeImageKey: preview.largeImage, smallImageKey: preview.smallImage },
+      discordAppId: draft.discordAppId
     });
     setDiscordError(result.ok ? null : (result.error ?? null));
   }, [draft, page, locale, discord]);

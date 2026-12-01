@@ -1260,5 +1260,15 @@
   "creator.submit.errorCodeChanged": "このプレゼンスのコードはクリエイター以外で変更されました。今後はコードでのみ編集できます。",
   "creator.submit.errorPending": "このプレゼンスの別の更新がすでに審査中です。",
   "creator.submit.keepsAuthor": "作者は引き続き{name}として表示されます。",
-  "admin.review.otherAuthor": "作者（{name}）とは別のアカウントからの提案です。"
+  "admin.review.otherAuthor": "作者（{name}）とは別のアカウントからの提案です。",
+  "settings.multiActivity": "複数のアクティビティを同時に表示",
+  "settings.multiActivityHint": "独自の Discord アプリケーションを持つプレゼンスは、バックグラウンドのタブのものも含めて同時に表示されます。",
+  "discordApp.section": "Discord アプリケーション",
+  "discordApp.label": "Discord アプリケーション ID",
+  "discordApp.hint": "任意です。独自のアプリケーションを使うと、他のアクティビティと同時に表示されます。",
+  "discordApp.placeholder": "17〜20桁の数字",
+  "discordApp.docs": "ID の取得方法",
+  "creator.issue.discordAppIdInvalid": "Discord アプリケーション ID は17〜20桁の数字にしてください",
+  "detail.multiActivity": "同時表示対応",
+  "detail.multiActivityHint": "他のアクティビティと同時に表示できます。"
 }

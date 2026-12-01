@@ -1260,5 +1260,15 @@
   "creator.submit.errorCodeChanged": "Der Code dieser Presence wurde außerhalb des Creators geändert. Sie kann jetzt nur noch im Code bearbeitet werden.",
   "creator.submit.errorPending": "Eine andere Aktualisierung dieser Presence wird bereits geprüft.",
   "creator.submit.keepsAuthor": "{name} wird weiterhin als Autor genannt.",
-  "admin.review.otherAuthor": "Von einem anderen Konto als dem des Autors ({name}) vorgeschlagen."
+  "admin.review.otherAuthor": "Von einem anderen Konto als dem des Autors ({name}) vorgeschlagen.",
+  "settings.multiActivity": "Mehrere Aktivitäten gleichzeitig",
+  "settings.multiActivityHint": "Presences mit eigener Discord-Anwendung werden gemeinsam angezeigt, auch die aus Tabs im Hintergrund.",
+  "discordApp.section": "Discord-Anwendung",
+  "discordApp.label": "ID der Discord-Anwendung",
+  "discordApp.hint": "Optional. Mit eigener Anwendung wird die Aktivität gleichzeitig mit den anderen angezeigt.",
+  "discordApp.placeholder": "17 bis 20 Ziffern",
+  "discordApp.docs": "So bekommst du eine ID",
+  "creator.issue.discordAppIdInvalid": "Die ID der Discord-Anwendung muss aus 17 bis 20 Ziffern bestehen",
+  "detail.multiActivity": "Mehrere Aktivitäten",
+  "detail.multiActivityHint": "Kann gleichzeitig mit deinen anderen Aktivitäten angezeigt werden."
 }

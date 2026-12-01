@@ -1260,5 +1260,15 @@
   "creator.submit.errorCodeChanged": "The code of this presence changed outside the creator. It can now only be edited in the code.",
   "creator.submit.errorPending": "Another update of this presence is already under review.",
   "creator.submit.keepsAuthor": "{name} stays credited as the author.",
-  "admin.review.otherAuthor": "Proposed by an account other than the author, {name}."
+  "admin.review.otherAuthor": "Proposed by an account other than the author, {name}.",
+  "settings.multiActivity": "Several activities at once",
+  "settings.multiActivityHint": "Presences that have their own Discord application show together, including those from background tabs.",
+  "discordApp.section": "Discord application",
+  "discordApp.label": "Discord application ID",
+  "discordApp.hint": "Optional. With its own application, the activity shows at the same time as your others.",
+  "discordApp.placeholder": "17 to 20 digits",
+  "discordApp.docs": "How to get an ID",
+  "creator.issue.discordAppIdInvalid": "The Discord application ID must be 17 to 20 digits",
+  "detail.multiActivity": "Several activities",
+  "detail.multiActivityHint": "Can show at the same time as your other activities."
 }

@@ -368,6 +368,8 @@
     "report-notify-no": "いいえ、自分で確認する",
     "report-identity-named": "自分の名前で",
     "discord-native-title": "すでにDiscordに対応",
+    "multi-activity-title": "同時表示対応",
+    "multi-activity-description": "他のアクティビティと同時に表示できます。",
     "discord-native-description": "アカウントを連携すると、Discordは{name}を表示します。Nowlyはその連携なしで同じことを行います。",
     "like": "いいね",
     "unlike": "いいね解除",

@@ -1,0 +1,43 @@
+---
+title: ID aplikasi Discord
+description: Paparkan aktiviti di bawah aplikasi Discord sendiri, serentak dengan aktiviti lain.
+---
+
+## Cara ia berfungsi
+
+Discord memaparkan satu aktiviti bagi setiap aplikasi. Tanpa ID, aktiviti menggunakan aplikasi Nowly, jadi hanya satu daripadanya dipaparkan pada satu masa. Dengan ID sendiri, ia dipaparkan bersama yang lain, sehingga lima serentak, dan Discord menggunakan imej serta tetapan aplikasi itu.
+
+<CalloutInfo>
+Beberapa aktiviti memerlukan Nowly Desktop terkini. Dengan versi lama, satu aktiviti sahaja dipaparkan sebagai Nowly.
+</CalloutInfo>
+
+## Mendapatkan ID
+
+1. Buka [Discord Developer Portal](https://discord.com/developers/applications) dan log masuk.
+2. Cipta aplikasi dan namakannya mengikut platform.
+3. Dalam maklumat am, salin ID aplikasi.
+
+<CalloutWarning>
+ID bersifat awam. Nowly tidak pernah meminta rahsia klien atau token bot: jangan kongsikannya.
+</CalloutWarning>
+
+## Di mana meletakkannya
+
+Bagi presence yang ditulis dalam kod, tambahkannya pada `metadata.json`:
+
+```json
+{
+  "name": "YouTube",
+  "discordAppId": "123456789012345678"
+}
+```
+
+Dalam pustaka rasmi, hanya aplikasi milik pasukan Nowly diterima. Jika tidak, tinggalkan medan itu.
+
+Dalam pencipta presence, gunakan medan pilihan pada langkah identiti. Peraturan yang sama terpakai untuk presence yang diterbitkan.
+
+Dalam aktiviti tersuai, gunakan bahagian Aplikasi Discord. ID kekal dalam aktiviti dan fail yang dieksport, tidak dalam perkongsian awam.
+
+## Imej
+
+Imej dengan alamat `https://` berfungsi dengan mana-mana aplikasi. Ikon `play`, `pause` dan `search` disediakan oleh Nowly.

@@ -1,0 +1,43 @@
+---
+title: ID der Discord-Anwendung
+description: Eine Aktivität unter eigener Discord-Anwendung anzeigen, gleichzeitig mit deinen anderen Aktivitäten.
+---
+
+## So funktioniert es
+
+Discord zeigt pro Anwendung eine Aktivität. Ohne ID nutzt eine Aktivität die Anwendung von Nowly, daher wird nur eine davon gleichzeitig angezeigt. Mit eigener ID erscheint sie neben den anderen, bis zu fünf gleichzeitig, und Discord verwendet die Bilder und Einstellungen dieser Anwendung.
+
+<CalloutInfo>
+Mehrere Aktivitäten brauchen ein aktuelles Nowly Desktop. Mit einer älteren Version wird eine einzige Aktivität unter Nowly angezeigt.
+</CalloutInfo>
+
+## Eine ID bekommen
+
+1. Öffne das [Discord Developer Portal](https://discord.com/developers/applications) und melde dich an.
+2. Erstelle eine Anwendung und gib ihr den Namen der Plattform.
+3. Kopiere in den allgemeinen Informationen die ID der Anwendung.
+
+<CalloutWarning>
+Die ID ist öffentlich. Nowly fragt nie nach einem Client Secret oder Bot-Token: Gib sie niemals weiter.
+</CalloutWarning>
+
+## Wo sie eingetragen wird
+
+Bei einer im Code geschriebenen Presence trägst du sie in `metadata.json` ein:
+
+```json
+{
+  "name": "YouTube",
+  "discordAppId": "123456789012345678"
+}
+```
+
+In der offiziellen Bibliothek wird nur eine Anwendung des Nowly-Teams akzeptiert. Andernfalls lass das Feld weg.
+
+Im Presence Creator nutzt du das optionale Feld im Schritt Identität. Für eine veröffentlichte Presence gilt dieselbe Regel.
+
+Bei einer eigenen Aktivität nutzt du den Abschnitt Discord-Anwendung. Die ID bleibt in deiner Aktivität und ihrer exportierten Datei, nie in einer öffentlichen Freigabe.
+
+## Bilder
+
+Bilder mit `https://`-Adresse funktionieren mit jeder Anwendung. Die Symbole `play`, `pause` und `search` stellt Nowly bereit.

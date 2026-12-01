@@ -1,3 +1,4 @@
+import { isDiscordAppId } from "@nowly/shared/discord-app";
 import type { LocaleString as LongLocale } from "@nowly/locales";
 import { imageVariableOf, isUrlTemplate, linkVariableOf, matchPaths, missingVariables } from "./creator-activity";
 import { conditionActionValid, conditionTexts, conditionValueValid, conditionVariable } from "./creator-conditions";
@@ -17,6 +18,7 @@ export type CreatorIssueCode =
   | "nameMissing"
   | "nameInvalid"
   | "nameTaken"
+  | "discordAppIdInvalid"
   | "domainMissing"
   | "domainInvalid"
   | "colorInvalid"
@@ -90,6 +92,10 @@ const identityIssues = (draft: CreatorDraft, takenSlugs: ReadonlySet<string>): C
   else if (draft.baseRevision === undefined && takenSlugs.has(presenceSlug(name))) issues.push({
     step: "identity",
     code: "nameTaken"
+  });
+  if (draft.discordAppId && !isDiscordAppId(draft.discordAppId)) issues.push({
+    step: "identity",
+    code: "discordAppIdInvalid"
   });
   if (draft.domains.length === 0) issues.push({
     step: "identity",

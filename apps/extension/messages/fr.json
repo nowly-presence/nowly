@@ -1260,5 +1260,15 @@
   "creator.submit.errorCodeChanged": "Le code de cette présence a été modifié hors du créateur. Elle ne peut plus être modifiée que par le code.",
   "creator.submit.errorPending": "Une autre mise à jour de cette présence est déjà en cours de relecture.",
   "creator.submit.keepsAuthor": "{name} reste crédité comme auteur.",
-  "admin.review.otherAuthor": "Proposée par un autre compte que l'auteur, {name}."
+  "admin.review.otherAuthor": "Proposée par un autre compte que l'auteur, {name}.",
+  "settings.multiActivity": "Plusieurs activités à la fois",
+  "settings.multiActivityHint": "Les présences qui ont leur propre application Discord s'affichent ensemble, y compris celles des onglets en arrière-plan.",
+  "discordApp.section": "Application Discord",
+  "discordApp.label": "ID d'application Discord",
+  "discordApp.hint": "Facultatif. Avec sa propre application, l'activité s'affiche en même temps que les autres.",
+  "discordApp.placeholder": "17 à 20 chiffres",
+  "discordApp.docs": "Comment obtenir un ID",
+  "creator.issue.discordAppIdInvalid": "L'ID d'application Discord doit contenir de 17 à 20 chiffres",
+  "detail.multiActivity": "Multi-activités",
+  "detail.multiActivityHint": "Peut s'afficher en même temps que vos autres activités."
 }

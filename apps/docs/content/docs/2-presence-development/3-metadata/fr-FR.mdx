@@ -70,6 +70,25 @@ Certaines plateformes apparaissent déjà sur Discord si l'utilisateur lie son c
 
 Cela affiche seulement une note d'information sur la page bibliothèque et dans l'extension (boutique et détail d'une présence installée). Cela n'empêche pas l'installation.
 
+## Application Discord
+
+Par défaut, toutes les activités utilisent l'application Discord de Nowly, et Discord n'en affiche qu'une à la fois. Une présence avec sa propre application s'affiche en même temps que les autres.
+
+<TypeTable
+  properties={[
+    { name: "discordAppId", type: "string", description: "Facultatif. De 17 à 20 chiffres, écrits comme une chaîne. Sans lui, l'application de Nowly est utilisée.", required: false }
+  ]}
+/>
+
+```json
+{
+  "name": "YouTube",
+  "discordAppId": "123456789012345678"
+}
+```
+
+[ID d'application Discord](/presence-development/discord-application)
+
 ## Correspondance d'URL
 
 - `url` - Domaines ou motifs d'URL pris en charge pour la correspondance des pages.

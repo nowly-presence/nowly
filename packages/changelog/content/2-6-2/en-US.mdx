@@ -1,8 +1,16 @@
 ---
 title: 2.6.2
-description: Run the presences you create on your device right away. Sending them for review is now optional. Propose updates to presences made with the creator, even when someone else wrote them.
+description: Show several activities on Discord at once, use the presences you create right away and update those made with the creator.
 stores: [chrome, firefox]
 ---
+
+## Several activities at once
+
+- A presence with its own Discord application now shows on Discord at the same time as your other activities, five at most. The others keep sharing Nowly's application, one at a time.
+- This is on by default and includes tabs in the background. Turn off Several activities at once in Settings to keep a single activity.
+- Presences that can show together are marked Several activities in the extension and in the Library.
+- A custom activity with its own Discord application shows next to your presences. Without one, it takes the place of those that use Nowly's application.
+- Several activities need the latest desktop app. With an older one, a single activity shows.
 
 ## Presence creator
 
@@ -13,9 +21,15 @@ stores: [chrome, firefox]
 - Anyone with creator access can now update a presence made with the creator: choose Edit on its page in the extension, change what you need and send it for review.
 - An update keeps the name of the presence and its original author.
 - A presence whose code was changed outside the creator can no longer be edited there.
+- The identity step and the custom activity editor have a new optional field for a Discord application ID, with a link to the documentation.
+
+## Desktop app
+
+- The desktop app shows one activity per Discord application.
 
 ## Fixes
 
 - Fixed the creator preview showing no time in player mode on a page without a player: it now shows the time spent on the page, like the published presence.
 - Fixed an empty second line in the creator preview when a translation was missing: the text in your writing language is shown instead.
 - Fixed updates of a published presence that could not be sent from the creator. When an update is refused, the creator now says why.
+- Fixed the search icon missing from activities on Discord.

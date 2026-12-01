@@ -44,6 +44,7 @@ export type PresenceView = {
   addedAt: string | null;
   lastUpdated: string | null;
   discordNative?: boolean;
+  discordAppId?: string;
 };
 
 export const fromMetadata = (metadata: PresenceMetadata, locale: Locale, dates: PresencePublicationDates): PresenceView => ({
@@ -61,6 +62,7 @@ export const fromMetadata = (metadata: PresenceMetadata, locale: Locale, dates: 
   settings: metadata.settings,
   locales: metadata.locales,
   discordNative: metadata.discordNative,
+  discordAppId: metadata.discordAppId,
   ...dates
 });
 
@@ -83,5 +85,6 @@ export const fromCatalog = (item: PresenceCatalogItem, locale: Locale): Presence
   likes: item.likes,
   addedAt: item.addedAt,
   lastUpdated: item.lastUpdated,
-  discordNative: item.discordNative
+  discordNative: item.discordNative,
+  discordAppId: item.discordAppId
 });

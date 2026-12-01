@@ -368,6 +368,8 @@
     "report-notify-no": "아니요, 직접 확인할게요",
     "report-identity-named": "내 이름으로",
     "discord-native-title": "이미 Discord에서 지원됨",
+    "multi-activity-title": "동시 표시 지원",
+    "multi-activity-description": "다른 활동과 동시에 표시할 수 있습니다.",
     "discord-native-description": "계정을 연동하면 Discord가 {name}을(를) 표시합니다. Nowly는 그 연동 없이도 동일하게 작동합니다.",
     "like": "좋아요",
     "unlike": "좋아요 취소",

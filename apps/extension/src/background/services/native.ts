@@ -1,13 +1,16 @@
-import { isRepeatedActivity, type SentActivity } from "@/background/services/activity-repeats";
+import { isRepeatedActivity, type SentActivities } from "@/background/services/activity-repeats";
+import { setMultiActivitySupport } from "@/background/services/host-capabilities";
+import { withSharedIcons } from "@/shared/shared-icons";
+import { NOWLY_DISCORD_APP_ID } from "@nowly/shared/discord-app";
 import { getDiscordIpcIssue, setDiscordIpcIssue } from "@/background/storage/discord-ipc-issue.store";
 import { setNativeProfile, setNativeSeenConnectedOnce } from "@/background/storage/onboarding.store";
 import { getHostUpdateVersion, refreshHostUpdate } from "@/background/services/host-updates";
 import { NATIVE_HOST } from "@/shared/constants";
 import { discordIpcIssueCode, markDiscordIpcIssuePrompted, NO_DISCORD_IPC_ISSUE, trackDiscordIpcIssue, type DiscordIpcIssue } from "@/shared/discord-ipc-prompt";
-import type { NativeMessage, NativeResponse, NativeStatus, PresenceData, PresencePayload } from "@/shared/types";
+import type { NativeActivity, NativeMessage, NativeResponse, NativeStatus, PresenceData, PresencePayload } from "@/shared/types";
 
 let nativePort: chrome.runtime.Port | null = null;
-let lastActivity: SentActivity | null = null;
+let lastActivity: SentActivities | null = null;
 let connected = false;
 let status = "not connected";
 let connecting = false;
@@ -113,6 +116,7 @@ const retireNativePort = (nextStatus: string): chrome.runtime.Port | null => {
   discordConnected = false;
   version = undefined;
   latestVersion = undefined;
+  setMultiActivitySupport(false);
   status = nextStatus;
   settleStatusWaiters();
   return previous;
@@ -184,6 +188,7 @@ export const connectNative = (options: {
       connected = true;
       status = "connected";
       version = message.version ?? version;
+      setMultiActivitySupport(message.multiActivity === true);
     }
 
     if (message.type === "PONG") {
@@ -192,6 +197,7 @@ export const connectNative = (options: {
       status = message.status;
       version = message.version ?? version;
       latestVersion = message.updateAvailable ? message.latestVersion : undefined;
+      setMultiActivitySupport(message.multiActivity === true);
 
       discordConnected = Boolean(message.discordConnected);
       if (discordConnected) void setNativeSeenConnectedOnce(true);
@@ -220,19 +226,48 @@ export const connectNative = (options: {
   postNative({ type: "PING" });
 };
 
-export const postNative = (message: NativeMessage): boolean => {
+const withIcons = (message: NativeMessage): NativeMessage => {
+  if (message.type === "SET_ACTIVITY") return {
+    ...message,
+    presence: withSharedIcons(message.presence, NOWLY_DISCORD_APP_ID)
+  };
+  if (message.type === "SET_ACTIVITIES") return {
+    ...message,
+    activities: message.activities.map(({ appId, presence }) => ({
+      appId,
+      presence: withSharedIcons(presence, appId)
+    }))
+  };
+
+  return message;
+};
+
+const activitiesOf = (message: NativeMessage): NativeActivity[] | null => {
+  if (message.type === "SET_ACTIVITY") return [
+    {
+      appId: NOWLY_DISCORD_APP_ID,
+      presence: message.presence
+    }
+  ];
+
+  return message.type === "SET_ACTIVITIES" ? message.activities : null;
+};
+
+export const postNative = (request: NativeMessage): boolean => {
   connectNative();
 
   if (!nativePort) return false;
 
   const now = Date.now();
+  const message = withIcons(request);
+  const activities = activitiesOf(message);
 
-  if (message.type === "SET_ACTIVITY" && isRepeatedActivity(lastActivity, message.presence, now)) return true;
+  if (activities && isRepeatedActivity(lastActivity, activities, now)) return true;
 
   try {
     nativePort.postMessage(message);
-    if (message.type === "SET_ACTIVITY") lastActivity = {
-      presence: message.presence,
+    if (activities) lastActivity = {
+      activities,
       sentAt: now
     };
     if (message.type === "CLEAR_ACTIVITY") lastActivity = null;

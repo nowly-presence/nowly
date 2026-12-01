@@ -1,3 +1,4 @@
+import { isDiscordAppId } from "@nowly/shared/discord-app";
 import "server-only";
 import { isLibraryCategory, type LibraryPresence, type LocalizedCopy, type LocalizedList, type PresencePerson } from "@/lib/library-catalog";
 import { PRESENCES_REPOSITORY_URL } from "@/lib/constants";
@@ -189,6 +190,7 @@ export const getPresenceCatalog = cache(async (): Promise<LibraryPresence[]> => 
         lastUpdated?: unknown;
         totalInstalls?: unknown;
         discordNative?: unknown;
+        discordAppId?: unknown;
         aliases?: unknown;
       };
 
@@ -218,6 +220,7 @@ export const getPresenceCatalog = cache(async (): Promise<LibraryPresence[]> => 
             version: typeof item.version === "string" && item.version.trim() ? item.version.trim() : null,
             lastUpdated: typeof item.lastUpdated === "string" && !Number.isNaN(Date.parse(item.lastUpdated)) ? item.lastUpdated : null,
             discordNative: item.discordNative === true,
+            multiActivity: isDiscordAppId(item.discordAppId),
             locales: writtenLocales(item.description)
           },
           totalInstalls: typeof item.totalInstalls === "number" ? item.totalInstalls : 0

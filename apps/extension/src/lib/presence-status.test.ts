@@ -38,7 +38,7 @@ const stored = (overrides: Partial<StoredPresence> = {}): StoredPresence => ({
 });
 
 const context = {
-  liveSlug: null,
+  liveSlugs: [],
   detectedSlugs: new Set<string>(),
   now: new Date(2026, 8, 28, 12, 0).getTime()
 };
@@ -100,7 +100,7 @@ describe("presenceStatus", () => {
     expect(
       presenceStatus("youtube", stored(), settings, {
         ...context,
-        liveSlug: "youtube"
+        liveSlugs: ["youtube"]
       }).kind
     ).toBe("live");
     expect(

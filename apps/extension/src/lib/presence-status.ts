@@ -33,7 +33,7 @@ export const isOutsideSchedule = (schedule: PresenceSchedule | undefined, now = 
 };
 
 export const presenceStatus = (slug: string, stored: StoredPresence, settings: ExtensionSettings, context: {
-  liveSlug?: string | null;
+  liveSlugs?: readonly string[];
   detectedSlugs: Set<string>;
   now?: number;
 }): PresenceStatus => {
@@ -54,7 +54,7 @@ export const presenceStatus = (slug: string, stored: StoredPresence, settings: E
       kind: "schedule"
     };
   }
-  if (context.liveSlug === slug) return {
+  if (context.liveSlugs?.includes(slug)) return {
     kind: "live"
   };
   if (context.detectedSlugs.has(slug)) return {

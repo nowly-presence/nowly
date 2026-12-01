@@ -37,6 +37,7 @@ export const ReviewSectionCard = ({ section, definition, assets }: {
         </span>
       </Row>
       <Row label={t("f-author")}>{definition.author.name}</Row>
+      {definition.discordAppId ? <Row label={t("f-discord-app")}>{definition.discordAppId}</Row> : null}
     </dl>
   );
 

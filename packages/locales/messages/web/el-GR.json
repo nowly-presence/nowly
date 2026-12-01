@@ -368,6 +368,8 @@
     "report-notify-no": "Όχι, θα ελέγξω μόνος μου",
     "report-identity-named": "Με το όνομά μου",
     "discord-native-title": "Ήδη στο Discord",
+    "multi-activity-title": "Πολλές δραστηριότητες",
+    "multi-activity-description": "Μπορεί να εμφανίζεται ταυτόχρονα με τις άλλες δραστηριότητές σου.",
     "discord-native-description": "Το Discord εμφανίζει το {name} αν συνδέσεις τον λογαριασμό σου. Το Nowly κάνει το ίδιο χωρίς αυτή τη σύνδεση.",
     "like": "Μου αρέσει",
     "unlike": "Δεν μου αρέσει πια",

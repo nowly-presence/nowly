@@ -16,12 +16,20 @@ Nowly Host bridges the Chromium extension with Discord Rich Presence.
 | Type | Direction | Payload |
 |------|-----------|---------|
 | `PING` | Extension → Host | - |
-| `PONG` | Host → Extension | `connected`, `status`, `discordConnected`, `profile` |
+| `PONG` | Host → Extension | `connected`, `status`, `discordConnected`, `profile`, `multiActivity` |
 | `CONNECTED` | Host → Extension | - |
 | `SET_ACTIVITY` | Extension → Host | `PresencePayload` |
 | `CLEAR_ACTIVITY` | Extension → Host | - |
+| `SET_ACTIVITIES` | Extension → Host | `activities`: `{ appId, presence }` list |
 | `OK` | Host → Extension | - |
 | `ERROR` | Host → Extension | `error` string |
+
+`SET_ACTIVITIES` is the whole list to show: Discord displays one activity per
+application, so the host keeps one connection per `appId` (17 to 20 digits, five
+at most), and clears and closes the ones no longer listed. A failing application
+is reported in `failedAppIds` without affecting the others. Hosts that accept it
+answer `multiActivity: true` in `CONNECTED` and `PONG`. `SET_ACTIVITY` is the
+same with the Nowly application alone.
 
 When Discord's local IPC endpoint is blocked by a permission mismatch, the
 host includes `code: "DISCORD_IPC_ACCESS_DENIED"` in the `PONG` or `ERROR`

@@ -1260,5 +1260,15 @@
   "creator.submit.errorCodeChanged": "Bu presence kodu oluşturucu dışında değiştirildi. Artık yalnızca kod üzerinden düzenlenebilir.",
   "creator.submit.errorPending": "Bu presence için başka bir güncelleme zaten inceleniyor.",
   "creator.submit.keepsAuthor": "{name} yazar olarak görünmeye devam eder.",
-  "admin.review.otherAuthor": "Yazar {name} dışındaki bir hesap tarafından önerildi."
+  "admin.review.otherAuthor": "Yazar {name} dışındaki bir hesap tarafından önerildi.",
+  "settings.multiActivity": "Aynı anda birden fazla etkinlik",
+  "settings.multiActivityHint": "Kendi Discord uygulaması olan presence'lar, arka plandaki sekmelerdekiler dahil, birlikte gösterilir.",
+  "discordApp.section": "Discord uygulaması",
+  "discordApp.label": "Discord uygulama kimliği",
+  "discordApp.hint": "İsteğe bağlı. Kendi uygulamasıyla etkinlik diğerleriyle aynı anda gösterilir.",
+  "discordApp.placeholder": "17 ile 20 arası rakam",
+  "discordApp.docs": "Kimlik nasıl alınır",
+  "creator.issue.discordAppIdInvalid": "Discord uygulama kimliği 17 ile 20 arası rakamdan oluşmalıdır",
+  "detail.multiActivity": "Çoklu etkinlik",
+  "detail.multiActivityHint": "Diğer etkinliklerinle aynı anda gösterilebilir."
 }

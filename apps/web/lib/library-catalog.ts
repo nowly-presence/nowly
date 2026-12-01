@@ -33,6 +33,7 @@ export type LibraryPresence = {
   version: string | null;
   lastUpdated: string | null;
   discordNative: boolean;
+  multiActivity: boolean;
   locales: LocaleString[];
 };
 

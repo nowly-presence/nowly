@@ -35,6 +35,7 @@ const hasDraftShape = (value: Dict): boolean =>
   typeof value.baseLocale === "string" &&
   typeof value.translationMode === "string" &&
   typeof value.browsingFallback === "boolean" &&
+  (value.discordAppId === undefined || typeof value.discordAppId === "string") &&
   CREATOR_STEPS.some((step) => step === value.step) &&
   isStringArray(value.domains) &&
   isStringArray(value.locales) &&

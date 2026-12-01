@@ -1260,5 +1260,15 @@
   "creator.submit.errorCodeChanged": "Kod presence ini telah diubah di luar pencipta. Kini ia hanya boleh disunting melalui kod.",
   "creator.submit.errorPending": "Satu lagi kemas kini presence ini sedang disemak.",
   "creator.submit.keepsAuthor": "{name} kekal dikreditkan sebagai pengarang.",
-  "admin.review.otherAuthor": "Dicadangkan oleh akaun selain pengarang, {name}."
+  "admin.review.otherAuthor": "Dicadangkan oleh akaun selain pengarang, {name}.",
+  "settings.multiActivity": "Beberapa aktiviti serentak",
+  "settings.multiActivityHint": "Presence yang mempunyai aplikasi Discord sendiri dipaparkan bersama, termasuk daripada tab di latar belakang.",
+  "discordApp.section": "Aplikasi Discord",
+  "discordApp.label": "ID aplikasi Discord",
+  "discordApp.hint": "Pilihan. Dengan aplikasi sendiri, aktiviti dipaparkan serentak dengan aktiviti lain.",
+  "discordApp.placeholder": "17 hingga 20 digit",
+  "discordApp.docs": "Cara mendapatkan ID",
+  "creator.issue.discordAppIdInvalid": "ID aplikasi Discord mesti 17 hingga 20 digit",
+  "detail.multiActivity": "Berbilang aktiviti",
+  "detail.multiActivityHint": "Boleh dipaparkan serentak dengan aktiviti anda yang lain."
 }

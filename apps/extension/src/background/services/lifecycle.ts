@@ -13,6 +13,7 @@ import { registerContextMenu } from "@/background/services/context-menu";
 import { syncDeviceState, syncUninstallUrl } from "@/background/services/device-sync";
 import { resolveFocusedTab } from "@/background/services/focused-tab";
 import { connectNative, onNativeResponse } from "@/background/services/native";
+import { onMultiActivitySupport } from "@/background/services/host-capabilities";
 import { getPresences, setDebug } from "@/background/storage/presences.store";
 import { IS_CANARY } from "@/shared/brand";
 import { WEB_BASE_URL } from "@/shared/constants";
@@ -77,6 +78,7 @@ export const hasHeartbeatLogChanged = (previous: HeartbeatLogState | undefined, 
 let lastHeartbeatLogState: HeartbeatLogState | undefined;
 
 const registerNativeResponseHandler = (): void => {
+  onMultiActivitySupport(() => void broadcastActiveTab().catch(() => {}));
   onNativeResponse((message) => {
     if (message.type === "ERROR") {
       addRuntimeLog("error", "native", "native error", {

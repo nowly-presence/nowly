@@ -6,6 +6,7 @@
  */
 export * from "./aliases";
 export * from "./constants";
+export * from "./discord-app";
 export * from "./format";
 export * from "./json";
 export * from "./roles";

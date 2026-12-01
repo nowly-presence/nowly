@@ -55,6 +55,7 @@ export type CustomActivity = {
   timestamp: CustomTimestamp;
   buttons: CustomActivityButton[];
   detectionUrl: string;
+  discordAppId?: string;
   createdAt: number;
   updatedAt: number;
 };

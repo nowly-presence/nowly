@@ -1,3 +1,4 @@
+import { broadcastSlugs } from "@/shared/broadcast";
 import type { ReactNode } from "react";
 import { RiArrowUpCircleLine } from "@remixicon/react";
 import { useExtensionState } from "@/hooks/extension-state-provider";
@@ -48,7 +49,7 @@ export const PresencePrimaryActions = ({ view, stored, footer }: {
   }
 
   const status = presenceStatus(view.slug, stored, state.settings, {
-    liveSlug: state.activity?.slug,
+    liveSlugs: broadcastSlugs(state.activity),
     detectedSlugs: new Set(state.tab.activities.map((entry) => entry.slug))
   });
 

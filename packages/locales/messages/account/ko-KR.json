@@ -359,6 +359,7 @@
     "f-name": "이름",
     "f-category": "카테고리",
     "f-color": "색상",
+    "f-discord-app": "Discord 애플리케이션 ID",
     "f-author": "작성자",
     "f-description": "설명",
     "f-long": "상세 설명",

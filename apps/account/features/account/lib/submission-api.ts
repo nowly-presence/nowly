@@ -42,6 +42,7 @@ export type SubmissionDefinition = {
   longDescription: LocalizedText;
   features: LocalizedText[];
   pages: SubmissionPage[];
+  discordAppId?: string;
   author: {
     name: string;
     github?: string;

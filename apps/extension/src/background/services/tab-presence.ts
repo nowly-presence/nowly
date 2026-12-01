@@ -5,6 +5,7 @@ export type TabPresenceEntry = {
   presence: PresencePayload;
   updatedAt: number;
   mediaPlayback?: boolean;
+  appId?: string;
 };
 
 const sameContent = (left: PresencePayload, right: PresencePayload): boolean => {

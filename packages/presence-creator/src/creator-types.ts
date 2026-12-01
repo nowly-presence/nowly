@@ -199,6 +199,7 @@ export type CreatorDraft = {
   features: LocalizedText[];
   pages: CreatorPage[];
   browsingFallback: boolean;
+  discordAppId?: string;
   author: CreatorAuthor;
   submission?: CreatorSubmission;
   sentSignature?: string;

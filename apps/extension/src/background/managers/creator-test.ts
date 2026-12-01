@@ -1,3 +1,5 @@
+import { supportsMultiActivity } from "@/background/services/host-capabilities";
+import { isDiscordAppId } from "@nowly/shared/discord-app";
 import { broadcastActiveTab, normalizeActivity } from "@/background/managers/activity-manager";
 import { mapPresenceData, postNative } from "@/background/services/native";
 import { getSettings } from "@/background/storage/settings.store";
@@ -10,7 +12,7 @@ export type CreatorTestResult = {
   error?: "PAUSED" | "NO_HOST";
 };
 
-export const publishCreatorTest = async (activity: PresenceData): Promise<CreatorTestResult> => {
+export const publishCreatorTest = async (activity: PresenceData, discordAppId?: string): Promise<CreatorTestResult> => {
   const settings = await getSettings();
 
   if (settings.presencePaused) return {
@@ -20,12 +22,9 @@ export const publishCreatorTest = async (activity: PresenceData): Promise<Creato
 
   const presence = mapPresenceData(normalizeActivity(activity, activity.name ?? "Nowly"));
 
-  if (
-    !postNative({
-      type: "SET_ACTIVITY",
-      presence
-    })
-  ) return {
+  const appId = supportsMultiActivity() && isDiscordAppId(discordAppId) ? discordAppId : null;
+
+  if (!postNative(appId ? { type: "SET_ACTIVITIES", activities: [{ appId, presence }] } : { type: "SET_ACTIVITY", presence })) return {
     ok: false,
     error: "NO_HOST"
   };

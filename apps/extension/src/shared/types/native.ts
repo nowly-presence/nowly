@@ -29,11 +29,19 @@ export type PresencePayload = {
   }[];
 };
 
+export type NativeActivity = {
+  appId: string;
+  presence: PresencePayload;
+};
+
 export type NativeMessage = {
   type: "PING";
 } | {
   type: "SET_ACTIVITY";
   presence: PresencePayload;
+} | {
+  type: "SET_ACTIVITIES";
+  activities: NativeActivity[];
 } | {
   type: "CLEAR_ACTIVITY";
 };
@@ -48,15 +56,18 @@ export type NativeResponse = {
   discordConnected?: boolean;
   code?: NativeErrorCode;
   profile?: DiscordProfileSnapshot | null;
+  multiActivity?: boolean;
 } | {
   type: "CONNECTED";
   version?: string;
+  multiActivity?: boolean;
 } | {
   type: "OK";
 } | {
   type: "ERROR";
   error: string;
   code?: NativeErrorCode;
+  failedAppIds?: string[];
 };
 
 export const isNativeErrorCode = (message: NativeResponse, code: NativeErrorCode): boolean => "code" in message && message.code === code;

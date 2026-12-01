@@ -1,3 +1,4 @@
+import { discordAppIdOf } from "@nowly/shared/discord-app";
 import { ACTIVITY_ICON_COLORS, ACTIVITY_ICON_KEYS, activityIconPath, isActivityIconKey } from "@nowly/shared/activity-icons";
 import type { CustomActivity, CustomActivityDraft, CustomActivityIcon, CustomActivityType, CustomImage, CustomImageMime, PresencePayload } from "@/shared/types";
 import { BRAND_ICON_PNG } from "@/shared/brand";
@@ -67,7 +68,7 @@ export const emptyCustomActivityDraft = (random: () => number = Math.random): Cu
   detectionUrl: ""
 });
 
-export type CustomActivityError = "required" | "tooShort" | "tooLong" | "httpsOnly" | "invalidUrl" | "outOfRange";
+export type CustomActivityError = "required" | "tooShort" | "tooLong" | "httpsOnly" | "invalidUrl" | "outOfRange" | "invalidAppId";
 
 export type CustomActivityField =
   | "name"
@@ -78,6 +79,7 @@ export type CustomActivityField =
   | "largeImage"
   | "smallImage"
   | "detectionUrl"
+  | "discordAppId"
   | "countdown"
   | `button${number}Label`
   | `button${number}Url`;
@@ -148,6 +150,7 @@ export const validateCustomActivity = (draft: CustomActivityDraft): CustomActivi
       imageError(draft.smallImage)
     ],
     ["detectionUrl", draft.detectionUrl.trim() && !parseDetectionUrl(draft.detectionUrl) ? "invalidUrl" : undefined],
+    ["discordAppId", discordAppIdOf(draft.discordAppId?.trim()) ? undefined : "invalidAppId"],
     [
       "countdown",
       draft.timestamp.mode === "countdown" &&

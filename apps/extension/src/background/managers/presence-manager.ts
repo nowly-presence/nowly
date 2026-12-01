@@ -11,6 +11,7 @@ import { getActiveDeviceId, syncDeviceState } from "@/background/services/device
 import { verifyPresenceRelease } from "@/background/services/release-security";
 import { getDeviceToken } from "@/background/storage/device.store";
 import { getCurrentActivity, getPresences, mutatePresences } from "@/background/storage/presences.store";
+import { broadcastSlugs } from "@/shared/broadcast";
 import { BUNDLED_PRESENCES } from "@/generated/bundled-presences";
 import type { BundledPresence } from "@/generated/bundled-presences";
 import { IS_CANARY } from "@/shared/brand";
@@ -426,7 +427,7 @@ export const togglePresence = async ({ slug, enabled }: {
 
   await removeActiveSlug(slug, "disabled");
   const current = await getCurrentActivity();
-  if (current?.slug === slug || !(await hasActiveSlugs())) await handleClearActivity(slug);
+  if (broadcastSlugs(current).includes(slug) || !(await hasActiveSlugs())) await handleClearActivity(slug);
   addRuntimeLog("info", "presence", "presence disabled", { slug });
   await deleteActivePresence(deviceId, slug);
   return toggled.result;
@@ -488,7 +489,7 @@ export const bulkTogglePresences = async (slugs: string[], enabled: boolean): Pr
     const targetSlugs = targets.map(({ slug }) => slug);
     await removeActiveSlugs(targetSlugs, "disabled");
     const current = await getCurrentActivity();
-    if (!current || targetSlugs.includes(current.slug) || !(await hasActiveSlugs())) await handleClearActivity();
+    if (!current || broadcastSlugs(current).some((slug) => targetSlugs.includes(slug)) || !(await hasActiveSlugs())) await handleClearActivity();
   }
 
   return {
