@@ -1,4 +1,5 @@
 import type { PresencePayload } from "@/shared/types/native";
+import type { CreatorDraft } from "@nowly/presence-creator/creator-types";
 
 export type PresenceData = {
   name?: string;
@@ -75,6 +76,14 @@ export type PresenceSchedule = {
   start?: string;
   end?: string;
   days: number[];
+};
+
+export type CreatorRunData = {
+  draftId: string;
+  updatedAt: number;
+  draft: CreatorDraft;
+  logoUrl?: string;
+  iconUrl?: string;
 };
 
 export type StoredPresence = {
