@@ -55,7 +55,14 @@ const buildSidepanel = () =>
     logLevel: "warn"
   });
 
-const buildScript = (name: string, entry: string) =>
+const buildScript = (
+  name: string,
+  entry: string,
+  library: {
+    name?: string;
+    exports?: "named";
+  } = {}
+) =>
   build({
     root: ROOT,
     define,
@@ -66,8 +73,11 @@ const buildScript = (name: string, entry: string) =>
       lib: {
         entry,
         formats: ["iife"] as const,
-        name: `__nowly_${name.replace("/", "_")}`,
+        name: library.name ?? `__nowly_${name.replace("/", "_")}`,
         fileName: () => `${name}.js`
+      },
+      rollupOptions: {
+        output: { exports: library.exports }
       },
       watch: watch ? {} : null
     },
@@ -122,7 +132,11 @@ const run = async (): Promise<void> => {
     buildSidepanel(),
     buildSandbox(),
     buildScript("background", join(ROOT, "src", "entrypoints", "background", "index.ts")),
-    buildScript("content", join(ROOT, "src", "entrypoints", "content", "index.ts"))
+    buildScript("content", join(ROOT, "src", "entrypoints", "content", "index.ts")),
+    buildScript("creator-runtime", join(ROOT, "src", "entrypoints", "creator-runtime", "index.ts"), {
+      name: "__PRESENCE__",
+      exports: "named"
+    })
   ]);
 
   console.log(

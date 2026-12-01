@@ -1,15 +1,21 @@
 ---
 title: 2.6.2
-description: Propose updates to presences made with the creator, even when someone else wrote them.
+description: Run the presences you create on your device right away. Sending them for review is now optional. Propose updates to presences made with the creator, even when someone else wrote them.
 stores: [chrome, firefox]
 ---
 
 ## Presence creator
 
+- You can now use a presence you created on your device without waiting for a review: open the last step of the creator and turn it on under Use on this device. No account is needed.
+- It follows your draft: every valid change applies on its own after you reload the site tab. While the draft has something to fix, the last valid version keeps running.
+- Sending your presence for review is optional, and only needed to publish it in the library.
+- A local presence appears with your other presences, marked Local, with its settings and schedule. It stays on this device. Only its logo and icon are uploaded to Nowly storage, so Discord can show them.
 - Anyone with creator access can now update a presence made with the creator: choose Edit on its page in the extension, change what you need and send it for review.
 - An update keeps the name of the presence and its original author.
 - A presence whose code was changed outside the creator can no longer be edited there.
 
 ## Fixes
 
+- Fixed the creator preview showing no time in player mode on a page without a player: it now shows the time spent on the page, like the published presence.
+- Fixed an empty second line in the creator preview when a translation was missing: the text in your writing language is shown instead.
 - Fixed updates of a published presence that could not be sent from the creator. When an update is refused, the creator now says why.

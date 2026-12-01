@@ -1,7 +1,7 @@
 import { handleNowlySession, handleResolveSyncChoice, handleSignOutAccount, handleStartAccountConnect, handleStopAccountSync, handleSyncAccount } from "@/background/router/handlers/account.handlers";
 import { handleClearActivityMessage, handleDebug, handleActivityUpdateMessage, handleSetPresencePause } from "@/background/router/handlers/activity.handlers";
 import { handleGetAnalyticsConsent, handleSetAnalyticsConsent, handleRecordExtensionActive, handleGetRuntimeLogs, handleClearRuntimeLogs } from "@/background/router/handlers/privacy.handlers";
-import { handleCreatorExtract, handleCreatorFetchSubmissions, handleCreatorGetAccount, handleCreatorHighlight, handleCreatorLoadPublished, handleCreatorPickCancel, handleCreatorPickStart, handleCreatorProbePublished, handleCreatorSubmit, handleCreatorSyncDrafts, handleCreatorTestActivity } from "@/background/router/handlers/creator.handlers";
+import { handleCreatorExtract, handleCreatorFetchSubmissions, handleCreatorGetAccount, handleCreatorHighlight, handleCreatorLoadPublished, handleCreatorPickCancel, handleCreatorPickStart, handleCreatorProbePublished, handleCreatorSubmit, handleCreatorSyncDrafts, handleCreatorTestActivity, handleCreatorActivateLocal, handleTestSubmission } from "@/background/router/handlers/creator.handlers";
 import { handleGetDiagnostic } from "@/background/router/handlers/diagnostics.handlers";
 import { handleGetUserScriptsStatus } from "@/background/router/handlers/native.handlers";
 import { handleBulkToggle, handleBulkUninstall, handleClearSnooze, handleFetchCatalog, handleGetInstallQueue, handleGetPresenceEngagement, handleGetPresences, handleInstall, handleInstallFromApi, handleInstallLocalZip, handleSetPresenceLike, handleSetPresenceSettings, handleSetSchedule, handleSnooze, handleToggle, handleUninstall, handleUpdate } from "@/background/router/handlers/presences.handlers";
@@ -41,6 +41,7 @@ export const buildHandlerRegistry = (): HandlerRegistry => ({
   SUBMISSION_GET_DETAIL: ({ id }) => fetchSubmissionDetail(id),
   ADMIN_REVIEW: (payload) => sendReview(payload),
   ADMIN_PUBLISH: ({ id, revision }) => publishSubmission(id, revision),
+  ADMIN_TEST_SUBMISSION: handleTestSubmission,
   ADMIN_RETRY_PULL_REQUEST: ({ id }) => retryPullRequest(id),
   ADMIN_CREATE_ANNOUNCEMENT: ({ announcement }) => createAnnouncement(announcement),
   COSMETIC_OFFER_STATES: ({ keys }) => fetchOfferStates(keys),
@@ -113,6 +114,7 @@ export const buildHandlerRegistry = (): HandlerRegistry => ({
   CREATOR_EXTRACT: handleCreatorExtract,
   CREATOR_HIGHLIGHT: handleCreatorHighlight,
   CREATOR_TEST_ACTIVITY: handleCreatorTestActivity,
+  CREATOR_ACTIVATE_LOCAL: handleCreatorActivateLocal,
   CREATOR_GET_ACCOUNT: handleCreatorGetAccount,
   CREATOR_SUBMIT: handleCreatorSubmit,
   CREATOR_PROBE_PUBLISHED: handleCreatorProbePublished,

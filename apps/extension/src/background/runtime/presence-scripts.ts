@@ -10,7 +10,11 @@ import { getSettings } from "@/background/storage/settings.store";
 import { CDN_BASE_URL } from "@/shared/constants";
 import { loadLocale, type Locale } from "@/shared/locales";
 import { configuredPresenceLocale } from "@/shared/presence-language";
+import { isCreatorPresence } from "@/shared/creator/creator-presence";
+import type { CreatorRunData } from "@/shared/types/presence";
 import type { ExtensionSettings, InstalledPresences, PresenceMetadata, StoredPresence } from "@/shared/types";
+
+const CREATOR_RUNTIME_FILE = "creator-runtime.js";
 
 export const unregisterPresenceScript = async (slug: string): Promise<void> => {
   for (const id of [
@@ -45,6 +49,22 @@ export const getPresenceRuntime = async (slug: string, metadata: PresenceMetadat
   return createPresenceRuntime(slug, metadata.name, bundle, presenceSettings, strings, getEffectiveApiUrl(), CDN_BASE_URL, options);
 };
 
+const creatorBundle = async (slug: string, metadata: PresenceMetadata, creator: CreatorRunData): Promise<string> => {
+  const [settings, uiLocale] = await Promise.all([
+    getSettings(),
+    loadLocale()
+  ]);
+
+  const locales = metadata.locales;
+  const configured = locales ? configuredPresenceLocale(settings, slug, locales, uiLocale) : creator.draft.baseLocale;
+  const locale = locales?.[configured] ? configured : creator.draft.baseLocale;
+  const runtime = await fetch(chrome.runtime.getURL(CREATOR_RUNTIME_FILE));
+
+  if (!runtime.ok) throw new Error("CREATOR_RUNTIME_MISSING");
+
+  return `const __CREATOR_DATA__ = ${JSON.stringify({ ...creator, locale })};\n${await runtime.text()}`;
+};
+
 export const registerPresenceScript = async (slug: string, presence: StoredPresence): Promise<{
   ok: boolean;
   error?: string;
@@ -54,9 +74,13 @@ export const registerPresenceScript = async (slug: string, presence: StoredPrese
     error: "PRESENCE_RELEASE_NOT_SIGNED"
   };
 
-  const verified = await verifyPresenceRelease(presence.release, slug);
+  const creator = isCreatorPresence(presence) ? presence.creator : undefined;
 
-  if (!verified.ok) return verified;
+  if (!creator) {
+    const verified = await verifyPresenceRelease(presence.release, slug);
+
+    if (!verified.ok) return verified;
+  }
 
   const metadata = presence.release.metadata;
   const matches = toMatchPatterns(metadata.url);
@@ -65,12 +89,12 @@ export const registerPresenceScript = async (slug: string, presence: StoredPrese
     ok: false,
     error: "PRESENCE_NO_VALID_URL_PATTERNS"
   };
-  if (!presence.release.bundle?.trim()) return {
+  if (!creator && !presence.release.bundle?.trim()) return {
     ok: false,
     error: "PRESENCE_NO_BUNDLE"
   };
 
-  const iframeEnabled = metadata.iframe === true;
+  const iframeEnabled = !creator && metadata.iframe === true;
   const iframeRegExp = metadata.iFrameRegExp;
   const iframeBundle = presence.release.iframeBundle;
 
@@ -99,7 +123,8 @@ export const registerPresenceScript = async (slug: string, presence: StoredPrese
     });
     await unregisterPresenceScript(slug);
 
-    const mainCode = await getPresenceRuntime(slug, metadata, presence.release.bundle, { iframeRegExp: iframeRegExp ?? "" });
+    const bundle = creator ? await creatorBundle(slug, metadata, creator) : presence.release.bundle;
+    const mainCode = await getPresenceRuntime(slug, metadata, bundle, { iframeRegExp: iframeRegExp ?? "" });
     await presenceInjector.register({
       id: userScriptId(slug),
       matches,

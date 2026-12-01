@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { assetUrl, type PresenceAssetType } from "@/shared/presence-assets";
+import { useAssetUrl } from "@/hooks/use-asset-url";
+import type { PresenceAssetType } from "@/shared/presence-assets";
 import { cn } from "@/ui/cn";
 
 type PresenceIconProps = {
@@ -14,12 +15,13 @@ type PresenceIconProps = {
 
 export const PresenceIcon = ({ slug, name, color, size = 36, asset = "logo", className, rounded = "rounded-sm" }: PresenceIconProps) => {
   const [failed, setFailed] = useState(() => slug.startsWith("__"));
+  const src = useAssetUrl(slug, asset);
   const style = {
     width: size,
     height: size
   };
 
-  if (failed) {
+  if (failed || !src) {
     return (
       <span
         style={{
@@ -37,7 +39,7 @@ export const PresenceIcon = ({ slug, name, color, size = 36, asset = "logo", cla
 
   return (
     <img
-      src={assetUrl(slug, asset)}
+      src={src}
       alt=""
       style={style}
       loading="lazy"

@@ -103,6 +103,7 @@ export const createMockAdminHandlers = (account: { signedIn: () => boolean }): M
       status: "changes_requested",
       updatedAt: Date.now()
     }),
+  ADMIN_TEST_SUBMISSION: () => ({ ok: true }),
   ADMIN_PUBLISH: () =>
     ok({
       id: PREVIEW_SUBMISSION_ID,

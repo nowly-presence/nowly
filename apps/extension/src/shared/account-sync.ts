@@ -1,6 +1,7 @@
 import { canonicalJson, type SyncDocumentKey } from "@nowly/shared";
 import { FEATURE_REVEALS_KEY, isFeatureRevealsState, type FeatureRevealsState } from "@/shared/feature-reveal";
 import type { ExtensionSettings, InstalledPresences, PresenceSchedule, SyncPresenceEntry } from "@/shared/types";
+import { isCreatorSlug } from "@/shared/creator/creator-presence";
 
 export const EXTENSION_SYNC_KEYS = ["settings", "presences", "presenceSettings", "featureReveals"] as const satisfies readonly SyncDocumentKey[];
 
@@ -45,7 +46,8 @@ const isPlainObject = (value: unknown): value is Record<string, unknown> => type
 
 export const syncEqual = (left: unknown, right: unknown): boolean => canonicalJson(left ?? null) === canonicalJson(right ?? null);
 
-export const isSyncedPresence = (presence: InstalledPresences[string]): boolean => presence.source !== "local" && presence.source !== "bundle";
+export const isSyncedPresence = (presence: InstalledPresences[string]): boolean =>
+  presence.source !== "local" && presence.source !== "bundle" && presence.source !== "creator";
 
 export const projectSettings = (settings: ExtensionSettings): Partial<SyncedSettings> => {
   const projected: Record<string, unknown> = {};
@@ -53,6 +55,11 @@ export const projectSettings = (settings: ExtensionSettings): Partial<SyncedSett
   for (const key of SYNCED_SETTINGS_KEYS) {
     if (settings[key] !== undefined) projected[key] = settings[key];
   }
+
+  if (settings.presenceLanguages) projected.presenceLanguages = Object.fromEntries(
+    Object.entries(settings.presenceLanguages).filter(([slug]) => !isCreatorSlug(slug))
+  );
+  if (settings.activityPriorityOrder) projected.activityPriorityOrder = settings.activityPriorityOrder.filter((slug) => !isCreatorSlug(slug));
 
   return projected as Partial<SyncedSettings>;
 };
@@ -84,7 +91,7 @@ export const projectPresenceSettings = (settings: Record<string, Record<string, 
   const projected: Record<string, Record<string, unknown>> = {};
 
   for (const [slug, values] of Object.entries(settings)) {
-    if (!isPlainObject(values)) continue;
+    if (!isPlainObject(values) || isCreatorSlug(slug)) continue;
 
     const kept = Object.fromEntries(Object.entries(values).filter(([, value]) => isSyncableSettingValue(value)));
     if (Object.keys(kept).length > 0) projected[slug] = kept;

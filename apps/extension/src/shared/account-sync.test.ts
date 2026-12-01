@@ -354,3 +354,34 @@ describe("helpers", () => {
     ).toBe(true);
   });
 });
+describe("creator presences", () => {
+  it("never leaves the device", () => {
+    const presences: InstalledPresences = { "local-0a1b2c3d": stored({ source: "creator" }) };
+
+    expect(projectPresences(presences)).toEqual([]);
+    expect(
+      projectPresenceSettings({
+        "local-0a1b2c3d": { showButtons: false },
+        "local-news": { showButtons: false }
+      })
+    ).toEqual({
+      "local-news": { showButtons: false }
+    });
+    expect(
+      projectSettings({
+        presenceDisplayMode: "grid",
+        suggestPresences: false,
+        presenceLanguages: {
+          "local-0a1b2c3d": "fr-FR",
+          youtube: "fr-FR"
+        },
+        activityPriorityOrder: ["local-0a1b2c3d", "youtube"]
+      })
+    ).toEqual({
+      presenceDisplayMode: "grid",
+      suggestPresences: false,
+      presenceLanguages: { youtube: "fr-FR" },
+      activityPriorityOrder: ["youtube"]
+    });
+  });
+});
