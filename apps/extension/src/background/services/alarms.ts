@@ -9,6 +9,7 @@ import { checkReportUpdates, REPORT_UPDATES_ALARM, REPORT_UPDATES_PERIOD_MINUTES
 import { postNative } from "@/background/services/native";
 import { refreshAnnouncements } from "@/background/services/announcements";
 import { ANNOUNCEMENTS_ALARM } from "@/shared/announcements";
+import { refreshCreatorImages } from "@/background/managers/creator-presence";
 
 const CUSTOM_IMAGES_ALARM = "custom-images-keepalive";
 const CUSTOM_IMAGES_PERIOD_MINUTES = 6 * 60;
@@ -42,6 +43,7 @@ export const registerAlarmHandlers = (): void => {
 
     if (alarm.name === INSTALL_QUEUE_ALARM) void drainInstallQueue();
     if (alarm.name === CUSTOM_IMAGES_ALARM) void syncActiveCustomImages();
+    if (alarm.name === CUSTOM_IMAGES_ALARM) void refreshCreatorImages().catch(() => {});
     if (alarm.name === ACCOUNT_SYNC_ALARM) void runAccountSync("full");
     if (alarm.name === ACCOUNT_SYNC_ALARM) void syncCreatorDrafts();
   });

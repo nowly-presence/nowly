@@ -616,6 +616,16 @@ export type RouterMessageMap = {
       ok: boolean;
     };
   };
+  CREATOR_ACTIVATE_LOCAL: {
+    payload: {
+      draftId: string;
+    };
+    response: {
+      ok: boolean;
+      error?: string;
+      imagesPending?: boolean;
+    };
+  };
   CREATOR_TEST_ACTIVITY: {
     payload: {
       activity: PresenceData | null;

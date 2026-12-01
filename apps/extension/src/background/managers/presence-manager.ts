@@ -18,7 +18,7 @@ import { normalizeCatalog } from "@/shared/presence-catalog";
 import type { InstalledPresences, PresenceCatalogItem, PresenceRelease, StoredPresence } from "@/shared/types";
 import { isCreatorSlug } from "@/shared/creator/creator-presence";
 
-const broadcastPresencesChanged = (): void => {
+export const broadcastPresencesChanged = (): void => {
   chrome.runtime
     .sendMessage({
       source: "PRESENCES_BACKGROUND",

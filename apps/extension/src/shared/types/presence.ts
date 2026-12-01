@@ -83,7 +83,9 @@ export type CreatorRunData = {
   updatedAt: number;
   draft: CreatorDraft;
   logoUrl?: string;
+  logoHash?: string;
   iconUrl?: string;
+  iconHash?: string;
 };
 
 export type StoredPresence = {

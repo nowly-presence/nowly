@@ -4,6 +4,7 @@ import type { Handler } from "@/background/router/router";
 import { fetchSubmissions, getCreatorAccount, submitPresence } from "@/background/services/creator-api";
 import { resolveFocusedTab } from "@/background/services/focused-tab";
 import type { CreatorExtraction, CreatorPick } from "@nowly/presence-creator/creator-types";
+import { activateCreatorPresence } from "@/background/managers/creator-presence";
 
 const isHttpTab = (
   tab: chrome.tabs.Tab | undefined
@@ -16,6 +17,12 @@ const isPick = (value: unknown): value is CreatorPick => Boolean(value) && typeo
 
 const isExtraction = (value: unknown): value is CreatorExtraction =>
   Boolean(value) && typeof value === "object" && Array.isArray((value as CreatorExtraction).values);
+
+export const handleCreatorActivateLocal: Handler<"CREATOR_ACTIVATE_LOCAL"> = ({ draftId }) =>
+  activateCreatorPresence(draftId).catch((error) => ({
+    ok: false,
+    error: error instanceof Error ? error.message : "CREATOR_ACTIVATION_FAILED"
+  }));
 
 export const handleCreatorPickStart: Handler<"CREATOR_PICK_START"> = async ({ labels }) => {
   const tab = await resolveFocusedTab();
