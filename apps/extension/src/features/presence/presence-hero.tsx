@@ -6,6 +6,7 @@ import type { PresenceView } from "@/lib/presence-view";
 import { Badge } from "@/ui/badge";
 import { DotSeparator } from "@/ui/dot-separator";
 import { AuthorLink } from "@/features/presence/author-link";
+import { isDiscordAppId } from "@nowly/shared/discord-app";
 
 export const PresenceHero = ({ view, version }: {
   view: PresenceView;
@@ -39,6 +40,11 @@ export const PresenceHero = ({ view, version }: {
           </>
         )}
         {view.discordNative && <Badge tone="outline">{t("detail.discordNative")}</Badge>}
+        {isDiscordAppId(view.discordAppId) && (
+          <span title={t("detail.multiActivityHint")}>
+            <Badge tone="outline">{t("detail.multiActivity")}</Badge>
+          </span>
+        )}
       </div>
     </div>
   );

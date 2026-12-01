@@ -1245,5 +1245,7 @@
   "discordApp.hint": "Pilihan. Dengan aplikasi sendiri, aktiviti dipaparkan serentak dengan aktiviti lain.",
   "discordApp.placeholder": "17 hingga 20 digit",
   "discordApp.docs": "Cara mendapatkan ID",
-  "creator.issue.discordAppIdInvalid": "ID aplikasi Discord mesti 17 hingga 20 digit"
+  "creator.issue.discordAppIdInvalid": "ID aplikasi Discord mesti 17 hingga 20 digit",
+  "detail.multiActivity": "Berbilang aktiviti",
+  "detail.multiActivityHint": "Boleh dipaparkan serentak dengan aktiviti anda yang lain."
 }

@@ -1245,5 +1245,7 @@
   "discordApp.hint": "Facultatif. Avec sa propre application, l'activité s'affiche en même temps que les autres.",
   "discordApp.placeholder": "17 à 20 chiffres",
   "discordApp.docs": "Comment obtenir un ID",
-  "creator.issue.discordAppIdInvalid": "L'ID d'application Discord doit contenir de 17 à 20 chiffres"
+  "creator.issue.discordAppIdInvalid": "L'ID d'application Discord doit contenir de 17 à 20 chiffres",
+  "detail.multiActivity": "Multi-activités",
+  "detail.multiActivityHint": "Peut s'afficher en même temps que vos autres activités."
 }

@@ -1245,5 +1245,7 @@
   "discordApp.hint": "任意です。独自のアプリケーションを使うと、他のアクティビティと同時に表示されます。",
   "discordApp.placeholder": "17〜20桁の数字",
   "discordApp.docs": "ID の取得方法",
-  "creator.issue.discordAppIdInvalid": "Discord アプリケーション ID は17〜20桁の数字にしてください"
+  "creator.issue.discordAppIdInvalid": "Discord アプリケーション ID は17〜20桁の数字にしてください",
+  "detail.multiActivity": "同時表示対応",
+  "detail.multiActivityHint": "他のアクティビティと同時に表示できます。"
 }

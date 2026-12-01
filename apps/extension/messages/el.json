@@ -1245,5 +1245,7 @@
   "discordApp.hint": "Προαιρετικό. Με δική της εφαρμογή, η δραστηριότητα εμφανίζεται ταυτόχρονα με τις υπόλοιπες.",
   "discordApp.placeholder": "17 έως 20 ψηφία",
   "discordApp.docs": "Πώς να αποκτήσεις ID",
-  "creator.issue.discordAppIdInvalid": "Το ID εφαρμογής Discord πρέπει να έχει 17 έως 20 ψηφία"
+  "creator.issue.discordAppIdInvalid": "Το ID εφαρμογής Discord πρέπει να έχει 17 έως 20 ψηφία",
+  "detail.multiActivity": "Πολλές δραστηριότητες",
+  "detail.multiActivityHint": "Μπορεί να εμφανίζεται ταυτόχρονα με τις άλλες δραστηριότητές σου."
 }

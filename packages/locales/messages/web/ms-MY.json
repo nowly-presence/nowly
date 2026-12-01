@@ -368,6 +368,8 @@
     "report-notify-no": "Tidak, saya akan semak sendiri",
     "report-identity-named": "Dengan nama saya",
     "discord-native-title": "Sudah ada di Discord",
+    "multi-activity-title": "Berbilang aktiviti",
+    "multi-activity-description": "Boleh dipaparkan serentak dengan aktiviti anda yang lain.",
     "discord-native-description": "Discord memaparkan {name} jika anda menghubungkan akaun anda. Nowly melakukan perkara yang sama tanpa penghubungan itu.",
     "like": "Suka",
     "unlike": "Nyahsuka",

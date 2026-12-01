@@ -13,7 +13,7 @@ import { Alert, AlertDescription, AlertTitle, Card, CardContent, CardTitle } fro
 import { FALLBACK_LOCALE, getValidLocale } from "@nowly/locales";
 import { localizedDescription, localizedFeatures, localizedLongDescription, relatedPresences, type LibraryPresence } from "@/lib/library-catalog";
 import type { PresenceStats, PresenceVersionNote } from "@/lib/presence-api";
-import { RiArrowLeftLine, RiCheckboxCircleLine, RiInformationLine, RiTranslate2 } from "@nowly/ui/icons";
+import { RiArrowLeftLine, RiCheckboxCircleLine, RiInformationLine, RiStackLine, RiTranslate2 } from "@nowly/ui/icons";
 import { getTranslations } from "next-intl/server";
 
 type PresenceViewProps = {
@@ -69,6 +69,13 @@ export const PresenceView = async ({ presence, catalog, locale, versions, stats,
                     <RiInformationLine className="text-accent" />
                     <AlertTitle>{t("discord-native-title")}</AlertTitle>
                     <AlertDescription>{t("discord-native-description", { name: presence.name })}</AlertDescription>
+                  </Alert>
+                ) : null}
+                {presence.multiActivity ? (
+                  <Alert className="mt-6 rounded-[16px] border-accent/20 bg-accent/8 px-4 py-3.5">
+                    <RiStackLine className="text-accent" />
+                    <AlertTitle>{t("multi-activity-title")}</AlertTitle>
+                    <AlertDescription>{t("multi-activity-description")}</AlertDescription>
                   </Alert>
                 ) : null}
                 <PresenceActions slug={presence.slug} name={presence.name} version={presence.version} />

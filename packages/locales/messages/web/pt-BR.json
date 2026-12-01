@@ -368,6 +368,8 @@
     "report-notify-no": "Não, eu mesmo vou conferir",
     "report-identity-named": "Com meu nome",
     "discord-native-title": "Já no Discord",
+    "multi-activity-title": "Várias atividades",
+    "multi-activity-description": "Pode aparecer ao mesmo tempo que suas outras atividades.",
     "discord-native-description": "O Discord mostra {name} se você vincular sua conta. O Nowly faz o mesmo sem essa vinculação.",
     "like": "Curtir",
     "unlike": "Descurtir",

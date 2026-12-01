@@ -1245,5 +1245,7 @@
   "discordApp.hint": "Opcjonalne. Z własną aplikacją aktywność wyświetla się jednocześnie z pozostałymi.",
   "discordApp.placeholder": "Od 17 do 20 cyfr",
   "discordApp.docs": "Jak zdobyć ID",
-  "creator.issue.discordAppIdInvalid": "ID aplikacji Discord musi mieć od 17 do 20 cyfr"
+  "creator.issue.discordAppIdInvalid": "ID aplikacji Discord musi mieć od 17 do 20 cyfr",
+  "detail.multiActivity": "Wiele aktywności",
+  "detail.multiActivityHint": "Może wyświetlać się jednocześnie z innymi aktywnościami."
 }

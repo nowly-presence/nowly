@@ -368,6 +368,8 @@
     "report-notify-no": "Hayır, kendim bakarım",
     "report-identity-named": "Adımla",
     "discord-native-title": "Zaten Discord'da",
+    "multi-activity-title": "Çoklu etkinlik",
+    "multi-activity-description": "Diğer etkinliklerinle aynı anda gösterilebilir.",
     "discord-native-description": "Hesabını bağlarsan Discord {name}'i gösterir. Nowly bunu o bağlantı olmadan da yapar.",
     "like": "Beğen",
     "unlike": "Beğenmekten vazgeç",

@@ -368,6 +368,8 @@
     "report-notify-no": "No, I will check myself",
     "report-identity-named": "With my name",
     "discord-native-title": "Already on Discord",
+    "multi-activity-title": "Several activities",
+    "multi-activity-description": "Can show at the same time as your other activities.",
     "discord-native-description": "Discord shows {name} if you link your account. Nowly does the same without that link.",
     "like": "Like",
     "unlike": "Unlike",

@@ -1245,5 +1245,7 @@
   "discordApp.hint": "İsteğe bağlı. Kendi uygulamasıyla etkinlik diğerleriyle aynı anda gösterilir.",
   "discordApp.placeholder": "17 ile 20 arası rakam",
   "discordApp.docs": "Kimlik nasıl alınır",
-  "creator.issue.discordAppIdInvalid": "Discord uygulama kimliği 17 ile 20 arası rakamdan oluşmalıdır"
+  "creator.issue.discordAppIdInvalid": "Discord uygulama kimliği 17 ile 20 arası rakamdan oluşmalıdır",
+  "detail.multiActivity": "Çoklu etkinlik",
+  "detail.multiActivityHint": "Diğer etkinliklerinle aynı anda gösterilebilir."
 }

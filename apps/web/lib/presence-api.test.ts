@@ -57,6 +57,7 @@ describe("getPresenceCatalog", () => {
       author: { name: "Nowly" },
       locales: ["fr-FR"],
       discordNative: false,
+      multiActivity: false,
       version: null,
       lastUpdated: null
     });
