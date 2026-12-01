@@ -2,13 +2,16 @@ import { getDb } from "@/db/client";
 import { githubInstallationClient, hasGithubApp } from "@/shared/github-app";
 import { hasTranslator } from "@/shared/translation";
 import { user } from "@nowly/database/schema/auth";
-import { presenceSubmission, presenceSubmissionEvent, presenceSubmissionRevision } from "@nowly/database/schema/creator";
+import { creatorPresence, presenceSubmission, presenceSubmissionEvent, presenceSubmissionRevision } from "@nowly/database/schema/creator";
 import { buildTextFiles, normalizeDraft, parseCreatorDefinition, presenceFolder, validateDraft } from "@nowly/presence-creator";
 import { and, asc, eq, isNull, lt, or } from "drizzle-orm";
 import { randomUUID } from "node:crypto";
 import { z } from "zod";
 import { commitOnBase, deletedEntry, fileExists, listFolderFiles, createPullRequest, findReusablePullRequest, pullRequestBody, pushBranch, refreshPullRequest, textEntry, uploadBlob } from "./nolo-repository";
 import { CREATOR_IMAGE_KINDS, IMAGE_SPECS } from "./submission-images";
+import { accountDiscordId } from "./submission-account";
+import { assertCodeUnchanged } from "./submission-code-check";
+import { SubmissionError } from "./submission-errors";
 import { readCreatorImage } from "./submission-storage";
 import { translateDefinition } from "./submission-translation";
 
@@ -55,8 +58,7 @@ const recordEvent = async (submissionId: string, revision: number, type: string,
   });
 };
 
-const markCollision = async (row: typeof presenceSubmission.$inferSelect, folder: string): Promise<PullRequestOutcome> => {
-  const note = `A presence named "${folder.split("/").at(-1)}" already exists in the repository. Pick another name.`;
+const sendBack = async (row: typeof presenceSubmission.$inferSelect, note: string, event: string, folder: string): Promise<PullRequestOutcome> => {
   await getDb()
     .update(presenceSubmission)
     .set({
@@ -67,8 +69,39 @@ const markCollision = async (row: typeof presenceSubmission.$inferSelect, folder
       updatedAt: new Date()
     })
     .where(eq(presenceSubmission.id, row.id));
-  await recordEvent(row.id, row.revision, "pr.collision", "changes_requested", { folder });
+  await recordEvent(row.id, row.revision, event, "changes_requested", { folder });
   return "collision";
+};
+
+const markCollision = (row: typeof presenceSubmission.$inferSelect, folder: string) =>
+  sendBack(row, `A presence named "${folder.split("/").at(-1)}" already exists in the repository. Pick another name.`, "pr.collision", folder);
+
+const codeChangeSinceBase = async (slug: string): Promise<string | null> => {
+  const [published] = await getDb()
+    .select({
+      publishedCommit: creatorPresence.publishedCommit,
+      definition: creatorPresence.definition
+    })
+    .from(creatorPresence)
+    .where(eq(creatorPresence.slug, slug))
+    .limit(1);
+
+  const name = parseCreatorDefinition(published?.definition ?? null)?.name;
+
+  if (!published || !name) return "This presence is no longer published by the creator.";
+
+  try {
+    await assertCodeUnchanged({
+      name,
+      publishedCommit: published.publishedCommit
+    });
+    return null;
+  } catch (error) {
+    if (!(error instanceof SubmissionError)) throw error;
+    if (error.code === "CODE_CHANGED") return error.detail;
+
+    throw new Error(error.detail);
+  }
 };
 
 const buildPullRequest = async (row: typeof presenceSubmission.$inferSelect): Promise<PullRequestOutcome> => {
@@ -111,6 +144,10 @@ const buildPullRequest = async (row: typeof presenceSubmission.$inferSelect): Pr
     .limit(1);
 
   const folder = presenceFolder(draft.name);
+  const changed = row.kind === "update" ? await codeChangeSinceBase(row.slug) : null;
+
+  if (changed) return sendBack(row, changed, "pr.code_changed", folder);
+
   const github = await githubInstallationClient();
 
   if (row.kind === "create" && (await fileExists(github, `${folder}/metadata.json`))) return markCollision(row, folder);
@@ -129,15 +166,19 @@ const buildPullRequest = async (row: typeof presenceSubmission.$inferSelect): Pr
   const reusable = await findReusablePullRequest(github, branch);
   await pushBranch(github, branch, commitSha);
 
+  const submitter = {
+    name: author?.name ?? draft.author.name,
+    discordId: await accountDiscordId(row.authorId, author?.discordId ?? null)
+  };
+  const proposedByOther = row.kind === "update" && Boolean(draft.author.discord) && draft.author.discord !== submitter.discordId;
+
   const content = {
     title: message,
     body: pullRequestBody({
       submissionId: row.id,
       definition: draft,
-      author: {
-        name: author?.name ?? draft.author.name,
-        discordId: author?.discordId ?? null
-      }
+      author: proposedByOther ? { name: draft.author.name, discordId: draft.author.discord ?? null } : submitter,
+      proposer: proposedByOther ? submitter : undefined
     })
   };
 

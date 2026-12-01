@@ -3,10 +3,13 @@ import { recordAdminAction, type AuditActor } from "@/features/admin/audit.servi
 import type { Transaction } from "@nowly/database/client";
 import { creatorPresence, presenceSubmission, presenceSubmissionEvent, presenceSubmissionReview, presenceSubmissionRevision } from "@nowly/database/schema/creator";
 import { canPublishSubmission, verdictTarget, type ReviewVerdict } from "@nowly/presence-creator/creator-submission-policy";
-import { and, eq } from "drizzle-orm";
+import { and, desc, eq } from "drizzle-orm";
 import { randomUUID } from "node:crypto";
+import { z } from "zod";
 import { SubmissionError } from "./submission-errors";
 import { toSummary, type SubmissionSummary } from "./submission-summary";
+
+const GeneratedCommitSchema = z.object({ commit: z.string() });
 
 export type FieldComment = {
   field: string;
@@ -162,8 +165,18 @@ export const markSubmissionPublished = async (input: { slug: string; commit: str
 
     const [current] = await tx.select({ revision: creatorPresence.revision }).from(creatorPresence).where(eq(creatorPresence.slug, row.slug)).for("update");
 
+    const [opened] = await tx
+      .select({ details: presenceSubmissionEvent.details })
+      .from(presenceSubmissionEvent)
+      .where(and(eq(presenceSubmissionEvent.submissionId, row.id), eq(presenceSubmissionEvent.type, "pr.opened")))
+      .orderBy(desc(presenceSubmissionEvent.createdAt))
+      .limit(1);
+
+    const generated = GeneratedCommitSchema.safeParse(opened?.details);
+
     const now = new Date();
     const values = {
+      publishedCommit: generated.success ? generated.data.commit : input.commit,
       definition: revision.definition,
       revision: (current?.revision ?? 0) + 1,
       submissionId: row.id,

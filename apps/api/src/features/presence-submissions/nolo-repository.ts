@@ -22,7 +22,8 @@ const CommitSchema = z.object({ tree: ShaSchema });
 const ContentListSchema = z.array(
   z.object({
     path: z.string(),
-    type: z.string()
+    type: z.string(),
+    sha: z.string().optional()
   })
 );
 const PullSchema = z.object({
@@ -45,7 +46,9 @@ const repoPath = (path: string): string => `/repos/${serverEnv.NOLO_REPOSITORY}$
 
 const encodePath = (path: string): string => path.split("/").map(encodeURIComponent).join("/");
 
-const onBase = (path: string): string => repoPath(`/contents/${encodePath(path)}?ref=${encodeURIComponent(serverEnv.NOLO_BASE_BRANCH)}`);
+const atRef = (path: string, ref: string): string => repoPath(`/contents/${encodePath(path)}?ref=${encodeURIComponent(ref)}`);
+
+const onBase = (path: string): string => atRef(path, serverEnv.NOLO_BASE_BRANCH);
 
 const plain = (value: string): string => `\`${value.replace(/[`\r\n]/g, " ").trim()}\``;
 
@@ -56,6 +59,13 @@ const notFoundAs =
 
     throw error;
   };
+
+export type Contributor = {
+  name: string;
+  discordId: string | null;
+};
+
+const credit = ({ name, discordId }: Contributor): string => (discordId ? `${plain(name)} ([Discord](https://discord.com/users/${discordId}))` : plain(name));
 
 export const textEntry = (path: string, content: string): TreeEntry => ({
   path,
@@ -80,6 +90,12 @@ export const listFolderFiles = (github: GithubClient, path: string): Promise<str
         .filter((item) => item.type === "file")
         .map((item) => item.path),
     notFoundAs<string[]>([])
+  );
+
+export const folderTreeSha = (github: GithubClient, folder: string, ref: string): Promise<string | null> =>
+  github("GET", atRef(folder.slice(0, folder.lastIndexOf("/")), ref)).then(
+    (body) => ContentListSchema.parse(body).find((item) => item.type === "dir" && item.path === folder)?.sha ?? null,
+    notFoundAs(null)
   );
 
 export const uploadBlob = async (github: GithubClient, path: string, bytes: Buffer): Promise<TreeEntry> => {
@@ -175,17 +191,15 @@ export const createPullRequest = async (github: GithubClient, input: {
 export const pullRequestBody = (input: {
   submissionId: string;
   definition: CreatorDefinition;
-  author: {
-    name: string;
-    discordId: string | null;
-  };
+  author: Contributor;
+  proposer?: Contributor;
 }): string => {
-  const { definition, author } = input;
-  const credit = author.discordId ? `${plain(author.name)} ([Discord](https://discord.com/users/${author.discordId}))` : plain(author.name);
+  const { definition, author, proposer } = input;
   return [
     `Presence sent from the Nowly creator: ${serverEnv.ACCOUNT_URL.replace(/\/$/, "")}/creations/${input.submissionId}`,
     "",
-    `Author: ${credit}`,
+    `Author: ${credit(author)}`,
+    ...(proposer ? [`Proposed by: ${credit(proposer)}`] : []),
     `Domains: ${definition.domains.map(plain).join(", ")}`,
     `Pages: ${definition.pages.map((page) => plain(page.name)).join(", ")}`,
     "",

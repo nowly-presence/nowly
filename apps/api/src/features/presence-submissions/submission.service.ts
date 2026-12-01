@@ -1,4 +1,3 @@
-import { linkedDiscordId } from "@/features/account/discord-link.service";
 import { getDb } from "@/db/client";
 import type { Executor } from "@nowly/database/client";
 import { user } from "@nowly/database/schema/auth";
@@ -9,6 +8,8 @@ import { isEditableSubmissionStatus, OPEN_STATUSES } from "@nowly/presence-creat
 import { and, desc, eq, inArray, sql } from "drizzle-orm";
 import { randomBytes, randomUUID } from "node:crypto";
 import { hasObjectStorage } from "@/shared/object-storage";
+import { accountDiscordId } from "./submission-account";
+import { assertCodeUnchanged } from "./submission-code-check";
 import { SubmissionError } from "./submission-errors";
 import { checkCreatorImages, type CreatorImage, type CreatorImageKind } from "./submission-images";
 import { removeCreatorImages, storedKeys, storeCreatorImages } from "./submission-storage";
@@ -60,10 +61,37 @@ const assertEditable = (status: string | undefined): void => {
   );
 };
 
+const publishedPresence = async (slug: string, baseRevision: number | undefined) => {
+  const db = getDb();
+  const [row] = await db.select().from(creatorPresence).where(eq(creatorPresence.slug, slug)).limit(1);
+
+  if (!row) {
+    const [catalogEntry] = await db.select({ slug: presence.slug }).from(presence).where(eq(presence.slug, slug)).limit(1);
+
+    if (catalogEntry) throw new SubmissionError("NOT_CREATOR_PRESENCE", "This presence was not made with the creator and cannot be edited here.");
+    if (baseRevision !== undefined) throw new SubmissionError("STALE_REVISION", "This presence is no longer published.");
+
+    return null;
+  }
+
+  if (baseRevision === undefined) throw new SubmissionError("NAME_TAKEN", "A presence with this name already exists. Edit it from the library instead.");
+  if (baseRevision !== row.revision) throw new SubmissionError(
+    "STALE_REVISION",
+    "This presence changed since you started. Open it again to edit the latest version."
+  );
+
+  const definition = parseCreatorDefinition(row.definition);
+
+  if (!definition) throw new SubmissionError("NOT_CREATOR_PRESENCE", "The published definition cannot be edited anymore.");
+
+  return { ...row, definition };
+};
+
 export const submitPresence = async (input: {
   userId: string;
   definition: unknown;
   translate: boolean;
+  baseRevision?: number;
   assets: Record<CreatorImageKind, string>;
 }): Promise<SubmissionSummary> => {
   const db = getDb();
@@ -76,7 +104,7 @@ export const submitPresence = async (input: {
     .where(eq(user.id, input.userId))
     .limit(1);
 
-  const discordId = author ? (author.discordId ?? (await linkedDiscordId(input.userId))) : null;
+  const discordId = author ? await accountDiscordId(input.userId, author.discordId) : null;
 
   if (!author || !discordId) throw new SubmissionError("CREATOR_REQUIRED", "Link a Discord account to publish presences.");
 
@@ -84,19 +112,17 @@ export const submitPresence = async (input: {
 
   if (!parsed) throw new SubmissionError("INVALID_DEFINITION", "The presence definition is invalid.");
 
+  const slug = presenceSlug(parsed.name);
+  const base = await publishedPresence(slug, input.baseRevision);
+
   const definition: CreatorDefinition = {
     ...parsed,
-    author: {
+    name: base?.definition.name ?? parsed.name,
+    author: base?.definition.author ?? {
       name: author.name,
       discord: discordId
     }
   };
-  const slug = presenceSlug(definition.name);
-  const [base] = await db.select().from(creatorPresence).where(eq(creatorPresence.slug, slug)).limit(1);
-
-  const [catalogEntry] = base ? [] : await db.select({ slug: presence.slug }).from(presence).where(eq(presence.slug, slug)).limit(1);
-
-  if (catalogEntry) throw new SubmissionError("NOT_CREATOR_PRESENCE", "This presence was not made with the creator and cannot be edited here.");
 
   const images = await verifiedImages(input.assets);
 
@@ -130,6 +156,11 @@ export const submitPresence = async (input: {
 
   if (!hasObjectStorage()) throw new SubmissionError("STORAGE_UNAVAILABLE", "Image storage is not configured.");
 
+  if (base) await assertCodeUnchanged({
+    name: base.definition.name,
+    publishedCommit: base.publishedCommit
+  });
+
   const id = current?.id ?? randomBytes(SUBMISSION_ID_BYTES).toString("hex");
   const revision = (current?.revision ?? 0) + 1;
   const assets = await storeCreatorImages(id, revision, images);
@@ -145,6 +176,10 @@ export const submitPresence = async (input: {
       assertEditable(existing?.status);
       await assertNoOtherPending(tx, slug, input.userId, definition.id);
 
+      const [latest] = await tx.select({ revision: creatorPresence.revision }).from(creatorPresence).where(eq(creatorPresence.slug, slug));
+
+      if (latest?.revision !== base?.revision) throw new SubmissionError("STALE_REVISION", "This presence was published while it was being sent.");
+
       const [previous] = existing
         ? await tx
             .select({ definition: presenceSubmissionRevision.definition })
@@ -153,7 +188,7 @@ export const submitPresence = async (input: {
             .orderBy(desc(presenceSubmissionRevision.number))
             .limit(1)
         : [];
-      const before = parseCreatorDefinition(previous?.definition ?? base?.definition ?? null);
+      const before = previous ? parseCreatorDefinition(previous.definition) : (base?.definition ?? null);
 
       const [row] = existing
         ? await tx
@@ -163,6 +198,8 @@ export const submitPresence = async (input: {
               revision,
               slug,
               translate: input.translate,
+              kind: base ? "update" : "create",
+              baseRevision: base?.revision ?? null,
               note: null,
               updatedAt: now
             })

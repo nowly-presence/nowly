@@ -1,5 +1,5 @@
 import { user } from "@nowly/database/schema/auth";
-import { presenceSubmission, presenceSubmissionEvent, presenceSubmissionRevision } from "@nowly/database/schema/creator";
+import { creatorPresence, presenceSubmission, presenceSubmissionEvent, presenceSubmissionRevision } from "@nowly/database/schema/creator";
 import { creatorDefinition, presenceSlug } from "@nowly/presence-creator";
 import { sampleCreatorDraft } from "@nowly/presence-creator/creator-fixtures";
 import { eq } from "drizzle-orm";
@@ -66,6 +66,7 @@ type Call = {
 const github = {
   calls: [] as Call[],
   existing: new Set<string>(),
+  folderTrees: new Map<string, string>(),
   branches: new Set<string>(),
   openPulls: new Map<string, number>(),
   closedPulls: new Map<
@@ -102,6 +103,16 @@ const fakeGithub = async (input: string | URL | Request, init?: RequestInit): Pr
   if (path.startsWith("/app/installations/")) return json(201, { token: "installation-token" });
   if (method === "GET" && path.startsWith(`${repo}/contents/`)) {
     const file = path.slice(`${repo}/contents/`.length);
+    const tree = github.folderTrees.get(url.searchParams.get("ref") ?? "");
+
+    if (tree && file === folder.slice(0, folder.lastIndexOf("/"))) return json(200, [
+      {
+        path: folder,
+        type: "dir",
+        sha: tree
+      }
+    ]);
+
     const children = [...github.existing].filter((item) => item.startsWith(`${file}/`));
 
     if (github.existing.has(file)) return json(200, {
@@ -250,6 +261,7 @@ beforeEach(async () => {
   Object.assign(github, {
     calls: [],
     existing: new Set(),
+    folderTrees: new Map(),
     branches: new Set(),
     openPulls: new Map(),
     closedPulls: new Map(),
@@ -425,8 +437,42 @@ describe("Nolo pull request job", { timeout: 15_000 }, () => {
     expect(callsTo("POST", "/pulls")).toHaveLength(1);
   });
 
-  it("removes locales dropped from an update of a creator presence", async () => {
+  const asUpdate = async (baseTree = "tree-a") => {
     await database.db.update(presenceSubmission).set({ kind: "update" }).where(eq(presenceSubmission.id, SUBMISSION));
+    await database.db.insert(creatorPresence).values({
+      slug,
+      definition: SAMPLE,
+      publishedCommit: "abc1234"
+    });
+    github.folderTrees.set("abc1234", "tree-a");
+    github.folderTrees.set("stable", baseTree);
+  };
+
+  it("sends an update back when the code changed since the publication", async () => {
+    await asUpdate("tree-b");
+
+    expect((await runJob()).collision).toBe(1);
+    expect(callsTo("POST", "/git/trees")).toEqual([]);
+    expect(await stored()).toMatchObject({
+      status: "changes_requested",
+      prClaimedAt: null
+    });
+    expect((await database.db.select().from(presenceSubmissionEvent)).map((event) => event.type)).toEqual(["pr.code_changed"]);
+  });
+
+  it("credits the original author and names the account proposing the update", async () => {
+    await asUpdate();
+    await database.db.update(user).set({ discordId: "9999" }).where(eq(user.id, AUTHOR));
+
+    expect((await runJob()).opened).toBe(1);
+
+    const body = String(callsTo("POST", "/pulls")[0].body?.body);
+    expect(body).toContain("Author: `author-1` ([Discord](https://discord.com/users/1234))");
+    expect(body).toContain("Proposed by: `author-1` ([Discord](https://discord.com/users/9999))");
+  });
+
+  it("removes locales dropped from an update of a creator presence", async () => {
+    await asUpdate();
     github.existing.add(`${folder}/metadata.json`);
     github.existing.add(`${folder}/locales/de-DE.json`);
     expect((await runJob()).opened).toBe(1);
