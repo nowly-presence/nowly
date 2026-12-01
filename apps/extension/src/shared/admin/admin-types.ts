@@ -77,6 +77,7 @@ export type SubmissionDetail = {
   status: SubmissionStatus;
   revision: number;
   author: SubmissionPerson | null;
+  originalAuthor?: string;
   definition: CreatorDefinition | null;
   assets: Partial<Record<"logo" | "icon" | "thumbnail", string>>;
   note?: string;
@@ -190,6 +191,7 @@ export const parseSubmissionDetail = (body: unknown): SubmissionDetail | null =>
     status: body.status,
     revision: typeof body.revision === "number" ? body.revision : 1,
     author: person(body.author),
+    originalAuthor: text(body.originalAuthor),
     definition: parseCreatorDefinition(body.definition),
     assets: parseAssets(body.assets),
     note: text(body.note),

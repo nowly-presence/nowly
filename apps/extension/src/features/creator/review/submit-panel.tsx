@@ -4,10 +4,8 @@ import { useI18n, type MessageKey } from "@/hooks/i18n-provider";
 import { sendMessage } from "@/lib/messages";
 import { openUrl } from "@/shared/browser-links";
 import { buildTextFiles, creatorDefinition } from "@nowly/presence-creator/creator-export";
-import { presenceSlug } from "@nowly/presence-creator/creator-draft";
 import { authorFromAccount, canEditSubmission, sameAuthor, type CreatorSubmitError } from "@nowly/presence-creator/creator-submission";
 import type { CreatorDraft, CreatorSubmission, SubmissionStatus } from "@nowly/presence-creator/creator-types";
-import { useCreatorPresenceProbe } from "@/hooks/use-creator-presence-probe";
 import { useStaffAccess } from "@/hooks/use-staff-access";
 import { useSubmissionDetail } from "@/hooks/use-submission-detail";
 import { canPublishSubmission } from "@nowly/presence-creator/creator-submission-policy";
@@ -17,7 +15,7 @@ import { Card } from "@/ui/card";
 import { creatorSignature } from "@/shared/creator/creator-signature";
 import { SubmissionFeedback } from "@/features/creator/review/submission-feedback";
 import { AccountConnectButton } from "@/components/shared/account-connect-button";
-import { useCreatorAccount } from "@/features/creator/use-creator-account";
+import { useCreatorAccount } from "@/hooks/use-creator-account";
 import type { DraftUpdate } from "@/features/creator/use-draft-editor";
 
 const PENDING_STATUSES: readonly SubmissionStatus[] = ["submitted", "approved", "in_progress"];
@@ -27,7 +25,11 @@ const SUBMIT_ERROR_KEYS: Record<CreatorSubmitError, MessageKey> = {
   CREATOR_REQUIRED: "creator.submit.errorUnauthorized",
   UNAVAILABLE: "creator.submit.errorUnavailable",
   INVALID: "creator.submit.errorInvalid",
-  NETWORK: "creator.submit.errorNetwork"
+  NETWORK: "creator.submit.errorNetwork",
+  NAME_TAKEN: "creator.issue.nameTaken",
+  STALE_REVISION: "creator.submit.errorOutdated",
+  CODE_CHANGED: "creator.submit.errorCodeChanged",
+  SUBMISSION_PENDING: "creator.submit.errorPending"
 };
 
 export const SubmitPanel = ({ draft, update, blocked }: {
@@ -41,8 +43,8 @@ export const SubmitPanel = ({ draft, update, blocked }: {
   const [error, setError] = useState<string | null>(null);
   const submission = draft.submission;
   const staff = useStaffAccess();
-  const published = useCreatorPresenceProbe(presenceSlug(draft.name), staff.can("review"));
-  const publishing = published && staff.can("publish");
+  const isUpdate = draft.baseRevision !== undefined;
+  const publishing = isUpdate && staff.can("publish");
   const thread = useSubmissionDetail(submission?.id ?? null);
 
   const ready = Boolean(account?.creator);
@@ -51,11 +53,11 @@ export const SubmitPanel = ({ draft, update, blocked }: {
   const unchanged = Boolean(submission) && draft.sentSignature === signature;
 
   useEffect(() => {
-    if (!account?.creator) return;
+    if (!account?.creator || isUpdate) return;
 
     const author = authorFromAccount(account);
     update((current) => (sameAuthor(current.author, author) ? current : { ...current, author }));
-  }, [account, update]);
+  }, [account, isUpdate, update]);
 
   const latestDetail = thread.detail;
   const reloadThread = thread.reload;
@@ -125,6 +127,7 @@ export const SubmitPanel = ({ draft, update, blocked }: {
     const result = await sendMessage("CREATOR_SUBMIT", {
       definition: creatorDefinition(draft),
       translate: draft.translationMode === "auto",
+      baseRevision: draft.baseRevision,
       files: buildTextFiles(draft),
       assets: {
         logo,
@@ -162,7 +165,7 @@ export const SubmitPanel = ({ draft, update, blocked }: {
 
   const sendLabel: MessageKey = publishing
     ? "creator.submit.publish"
-    : published
+    : isUpdate
       ? "creator.submit.propose"
       : submission
         ? "creator.submit.resend"
@@ -222,6 +225,7 @@ export const SubmitPanel = ({ draft, update, blocked }: {
               ? t("creator.submit.autoTranslate")
               : t("creator.submit.manualTranslate")}
           </p>
+          {isUpdate && <p className="text-label-sm text-muted">{t("creator.submit.keepsAuthor", { name: draft.author.name })}</p>}
           {error && <p className="text-label-md text-danger">{error}</p>}
           {unchanged && !blocked && <p className="text-label-md text-muted">{t("creator.submit.unchanged")}</p>}
           <Button icon={<RiSendPlaneLine className="size-4" />} loading={sending} disabled={blocked || unchanged} onClick={() => void submit()}>

@@ -1237,5 +1237,11 @@
   "gift.title": "あなたへのギフト",
   "gift.open": "開ける",
   "gift.hint": "開けて中身を確かめましょう。ずっとあなたのものです。",
-  "locker.loading": "ダウンロード中"
+  "locker.loading": "ダウンロード中",
+  "creator.identity.nameLocked": "公開済みのプレゼンスの名前は変更できません。",
+  "creator.submit.errorOutdated": "編集を始めた後にこのプレゼンスが変更されました。ライブラリからもう一度開いて、最新版を編集してください。",
+  "creator.submit.errorCodeChanged": "このプレゼンスのコードはクリエイター以外で変更されました。今後はコードでのみ編集できます。",
+  "creator.submit.errorPending": "このプレゼンスの別の更新がすでに審査中です。",
+  "creator.submit.keepsAuthor": "作者は引き続き{name}として表示されます。",
+  "admin.review.otherAuthor": "作者（{name}）とは別のアカウントからの提案です。"
 }

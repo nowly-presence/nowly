@@ -3,8 +3,8 @@ import { RiDeleteBinLine, RiEyeOffLine, RiMagicLine } from "@remixicon/react";
 import { PresenceDeleteSheet } from "@/components/shared/presence-delete-sheet";
 import { useI18n } from "@/hooks/i18n-provider";
 import { useNav } from "@/hooks/navigation-provider";
+import { useCreatorAccount } from "@/hooks/use-creator-account";
 import { useCreatorPresenceProbe } from "@/hooks/use-creator-presence-probe";
-import { useOwnCreatorDraft } from "@/hooks/use-own-creator-draft";
 import { usePresenceModeration } from "@/hooks/use-presence-moderation";
 import { useStaffAccess } from "@/hooks/use-staff-access";
 import { Button } from "@/ui/button";
@@ -21,9 +21,8 @@ export const PresenceModerationActions = ({ slug, name }: {
   const moderation = usePresenceModeration(pop);
   const [confirming, setConfirming] = useState(false);
 
-  const ownDraftId = useOwnCreatorDraft(slug);
-  const staffEditable = useCreatorPresenceProbe(slug, staff.can("review"));
-  const editable = Boolean(ownDraftId) || staffEditable;
+  const { account } = useCreatorAccount();
+  const editable = useCreatorPresenceProbe(slug, Boolean(account?.creator) || staff.can("review"));
   const admin = staff.can("publish");
 
   if (!admin && !editable) return null;
@@ -41,7 +40,12 @@ export const PresenceModerationActions = ({ slug, name }: {
                 size="sm"
                 variant="secondary"
                 icon={<RiMagicLine className="size-4" />}
-                onClick={() => push(ownDraftId ? { name: "creator", draftId: ownDraftId } : { name: "creator", presenceSlug: slug })}
+                onClick={() =>
+                  push({
+                    name: "creator",
+                    presenceSlug: slug
+                  })
+                }
               >
                 {t("action.edit")}
               </Button>

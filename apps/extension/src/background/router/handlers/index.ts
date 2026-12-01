@@ -1,7 +1,7 @@
 import { handleNowlySession, handleResolveSyncChoice, handleSignOutAccount, handleStartAccountConnect, handleStopAccountSync, handleSyncAccount } from "@/background/router/handlers/account.handlers";
 import { handleClearActivityMessage, handleDebug, handleActivityUpdateMessage, handleSetPresencePause } from "@/background/router/handlers/activity.handlers";
 import { handleGetAnalyticsConsent, handleSetAnalyticsConsent, handleRecordExtensionActive, handleGetRuntimeLogs, handleClearRuntimeLogs } from "@/background/router/handlers/privacy.handlers";
-import { handleCreatorExtract, handleCreatorFetchSubmissions, handleCreatorGetAccount, handleCreatorHighlight, handleCreatorPickCancel, handleCreatorPickStart, handleCreatorSubmit, handleCreatorSyncDrafts, handleCreatorTestActivity } from "@/background/router/handlers/creator.handlers";
+import { handleCreatorExtract, handleCreatorFetchSubmissions, handleCreatorGetAccount, handleCreatorHighlight, handleCreatorLoadPublished, handleCreatorPickCancel, handleCreatorPickStart, handleCreatorProbePublished, handleCreatorSubmit, handleCreatorSyncDrafts, handleCreatorTestActivity } from "@/background/router/handlers/creator.handlers";
 import { handleGetDiagnostic } from "@/background/router/handlers/diagnostics.handlers";
 import { handleGetUserScriptsStatus } from "@/background/router/handlers/native.handlers";
 import { handleBulkToggle, handleBulkUninstall, handleClearSnooze, handleFetchCatalog, handleGetInstallQueue, handleGetPresenceEngagement, handleGetPresences, handleInstall, handleInstallFromApi, handleInstallLocalZip, handleSetPresenceLike, handleSetPresenceSettings, handleSetSchedule, handleSnooze, handleToggle, handleUninstall, handleUpdate } from "@/background/router/handlers/presences.handlers";
@@ -15,7 +15,7 @@ import { handleRefreshAnnouncements, handleMarkAnnouncement } from "@/background
 import { handleAcceptLegalDocuments, handleCheckLegalDocuments, handleGetLegalState } from "@/background/router/handlers/legal.handlers";
 import { applyPublication, publicationStatus } from "@/background/services/activity-publications";
 import { getOwnedPublication, publishActivity } from "@/background/services/activity-publication-publisher";
-import { createAnnouncement, deletePresence, fetchHiddenPresences, fetchReviewQueue, fetchSubmissionDetail, getStaffAccess, loadCreatorPresenceDraft, probeCreatorPresence, publishSubmission, retryPullRequest, sendReview, setPresenceHidden } from "@/background/services/admin-api";
+import { createAnnouncement, deletePresence, fetchHiddenPresences, fetchReviewQueue, fetchSubmissionDetail, getStaffAccess, publishSubmission, retryPullRequest, sendReview, setPresenceHidden } from "@/background/services/admin-api";
 import { getCustomActivityDeletionPlan } from "@/background/services/custom-activity-deletion-plan";
 import { claimCosmetic, fetchOfferStates, refreshCurrentOffers, syncCosmeticLocker } from "@/background/services/cosmetics";
 
@@ -43,8 +43,6 @@ export const buildHandlerRegistry = (): HandlerRegistry => ({
   ADMIN_PUBLISH: ({ id, revision }) => publishSubmission(id, revision),
   ADMIN_RETRY_PULL_REQUEST: ({ id }) => retryPullRequest(id),
   ADMIN_CREATE_ANNOUNCEMENT: ({ announcement }) => createAnnouncement(announcement),
-  ADMIN_PROBE_CREATOR_PRESENCE: ({ slug }) => probeCreatorPresence(slug),
-  ADMIN_LOAD_CREATOR_PRESENCE: ({ slug }) => loadCreatorPresenceDraft(slug),
   COSMETIC_OFFER_STATES: ({ keys }) => fetchOfferStates(keys),
   COSMETIC_CLAIM: ({ key }) => claimCosmetic(key),
   COSMETIC_CURRENT: () => refreshCurrentOffers(),
@@ -117,6 +115,8 @@ export const buildHandlerRegistry = (): HandlerRegistry => ({
   CREATOR_TEST_ACTIVITY: handleCreatorTestActivity,
   CREATOR_GET_ACCOUNT: handleCreatorGetAccount,
   CREATOR_SUBMIT: handleCreatorSubmit,
+  CREATOR_PROBE_PUBLISHED: handleCreatorProbePublished,
+  CREATOR_LOAD_PUBLISHED: handleCreatorLoadPublished,
   CREATOR_FETCH_SUBMISSIONS: handleCreatorFetchSubmissions,
   CREATOR_SYNC_DRAFTS: handleCreatorSyncDrafts,
   DELETE_DEVICE_DATA: handleDeleteDeviceData,

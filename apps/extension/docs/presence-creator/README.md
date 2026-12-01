@@ -158,7 +158,7 @@ Body (`CreatorSubmissionPayload`):
 
 Processing:
 
-1. `normalizeDraft(definition)`, then overwrite `definition.author` with the account's author (section 14). Never trust the author that was sent.
+1. `normalizeDraft(definition)`, then overwrite `definition.author` with the account's author (section 14), or with the published author and name for an update (`baseRevision`, rules in the API folder's `AGENTS.md`). Never trust the author that was sent.
 2. `validateDraft(definition, existingSlugs)` and the extra server rules (section 7). Any issue: 422.
 3. Check and store the images (section 8).
 4. Regenerate the files (section 3) and store them with the submission (useful for the moderator preview).
@@ -171,7 +171,7 @@ Responses:
 | 201 | `{ "id": "…", "status": "submitted", "updatedAt": "…" }` (+ optional `prUrl`, `note`) | Stores the submission in the draft, shows the timeline. |
 | 401 / 403 | `{ "error": "UNAUTHORIZED" }` or `{ "error": "CREATOR_REQUIRED" }` | Offers "Allow publishing" again. |
 | 404 | (missing route) | "Sending isn't available yet". |
-| 409 | `{ "message": "…" }` | A submission for this id is already under review (not handled yet: the extension shows it as unavailable; plan to treat it like 422). |
+| 409 | `{ "error": "…" }` | `NAME_TAKEN`, `STALE_REVISION`, `CODE_CHANGED` and `SUBMISSION_PENDING` show their own message; any other code shows "Sending isn't available yet". |
 | 422 | `{ "message": "Readable text" }` | Shows `message` as is. Write it in plain English or localise it from `Accept-Language`. |
 | 5xx | any | "Sending isn't available yet". |
 

@@ -42,6 +42,11 @@ export const AdminSubmissionSummary = ({ detail, onComment }: {
           <Badge tone="outline">{t(detail.kind === "update" ? "admin.kindUpdate" : "admin.kindCreate")}</Badge>
           <Badge tone="outline">{t("submissionReview.revision", { number: detail.revision })}</Badge>
         </div>
+        {detail.originalAuthor && (
+          <p role="alert" className="text-label-md text-danger">
+            {t("admin.review.otherAuthor", { name: detail.originalAuthor })}
+          </p>
+        )}
         {definition && (
           <dl className="flex flex-col gap-2 text-label-md">
             <div>

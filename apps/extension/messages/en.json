@@ -1237,5 +1237,11 @@
   "gift.title": "A gift for you",
   "gift.open": "Open",
   "gift.hint": "Open it to find out what is inside. It stays yours forever.",
-  "locker.loading": "Downloading"
+  "locker.loading": "Downloading",
+  "creator.identity.nameLocked": "The name of a published presence cannot change.",
+  "creator.submit.errorOutdated": "This presence changed since you started. Open it again from the library to edit the latest version.",
+  "creator.submit.errorCodeChanged": "The code of this presence changed outside the creator. It can now only be edited in the code.",
+  "creator.submit.errorPending": "Another update of this presence is already under review.",
+  "creator.submit.keepsAuthor": "{name} stays credited as the author.",
+  "admin.review.otherAuthor": "Proposed by an account other than the author, {name}."
 }

@@ -1,5 +1,6 @@
 import type { LocaleString as LongLocale } from "@nowly/locales";
-import type { CreatorButton, CreatorDraft, CreatorLink, CreatorPage, CreatorSource, CreatorVariable, LocalizedText } from "./creator-types";
+import type { CreatorDefinition } from "./creator-schema";
+import type { CreatorAssets, CreatorButton, CreatorDraft, CreatorLink, CreatorPage, CreatorSource, CreatorVariable, LocalizedText } from "./creator-types";
 
 export const CREATOR_DEFAULT_COLOR = "#0891b2";
 const IDENTIFIER_MAX_LENGTH = 32;
@@ -102,6 +103,20 @@ export const normalizeDraft = (draft: CreatorDraft): CreatorDraft => ({
   features: draft.features.slice(0, FEATURES_MAX),
   pages: draft.pages.map(normalizePage)
 });
+
+export const updateDraft = (definition: CreatorDefinition, baseRevision: number, assets: CreatorAssets, now = Date.now()): CreatorDraft =>
+  normalizeDraft({
+    ...definition,
+    id: creatorId(),
+    createdAt: now,
+    updatedAt: now,
+    step: "review",
+    assets,
+    baseRevision
+  });
+
+export const findUpdateDraft = (drafts: CreatorDraft[], slug: string, revision: number): CreatorDraft | undefined =>
+  drafts.find((draft) => draft.baseRevision === revision && draft.submission?.status !== "published" && presenceSlug(draft.name) === slug);
 
 export const toIdentifier = (value: string): string => {
   const words = value

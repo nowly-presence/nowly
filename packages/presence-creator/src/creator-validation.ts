@@ -87,7 +87,7 @@ const identityIssues = (draft: CreatorDraft, takenSlugs: ReadonlySet<string>): C
       step: "identity",
       code: "nameInvalid"
     });
-  else if (takenSlugs.has(presenceSlug(name))) issues.push({
+  else if (draft.baseRevision === undefined && takenSlugs.has(presenceSlug(name))) issues.push({
     step: "identity",
     code: "nameTaken"
   });

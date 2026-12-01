@@ -1237,5 +1237,11 @@
   "gift.title": "Sana bir hediye",
   "gift.open": "Aç",
   "gift.hint": "İçinde ne olduğunu görmek için aç. Sonsuza dek senin olur.",
-  "locker.loading": "İndiriliyor"
+  "locker.loading": "İndiriliyor",
+  "creator.identity.nameLocked": "Yayınlanmış bir presence adı değiştirilemez.",
+  "creator.submit.errorOutdated": "Bu presence sen başladıktan sonra değişti. En son sürümü düzenlemek için kitaplıktan yeniden aç.",
+  "creator.submit.errorCodeChanged": "Bu presence kodu oluşturucu dışında değiştirildi. Artık yalnızca kod üzerinden düzenlenebilir.",
+  "creator.submit.errorPending": "Bu presence için başka bir güncelleme zaten inceleniyor.",
+  "creator.submit.keepsAuthor": "{name} yazar olarak görünmeye devam eder.",
+  "admin.review.otherAuthor": "Yazar {name} dışındaki bir hesap tarafından önerildi."
 }

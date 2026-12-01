@@ -11,9 +11,9 @@ import type { PublishResult, OwnedPublicationResult } from "@/background/service
 import type { CustomActivityDeletionPlan } from "@/background/services/custom-activity-deletion-plan";
 import type { CreatorTestResult } from "@/background/managers/creator-test";
 import type { AdminResult, AnnouncementDraft, FieldComment, HiddenPresence, QueueItem, ReviewVerdict, StaffAccess, SubmissionDetail } from "@/shared/admin/admin-types";
-import type { CreatorDraft, CreatorExtraction, CreatorPick, CreatorSubmission, CreatorVariable } from "@nowly/presence-creator/creator-types";
+import type { CreatorExtraction, CreatorPick, CreatorSubmission, CreatorVariable } from "@nowly/presence-creator/creator-types";
 import type { ReportMessage, ReportResult, ReportStatus, ReportSummary, StaffReportCounts, StaffReportDetail, StaffReportFilter, StaffReportSummary } from "@/shared/reports";
-import type { CreatorAccount, CreatorSubmissionPayload, CreatorSubmitResult } from "@nowly/presence-creator/creator-submission";
+import type { CreatorAccount, CreatorSubmissionPayload, CreatorSubmitResult, PublishedPresenceResult } from "@nowly/presence-creator/creator-submission";
 
 export type DiagnosticSnapshot = {
   extensionInstalled: boolean;
@@ -158,18 +158,6 @@ export type RouterMessageMap = {
       announcement: AnnouncementDraft;
     };
     response: AdminResult<true>;
-  };
-  ADMIN_PROBE_CREATOR_PRESENCE: {
-    payload: {
-      slug: string;
-    };
-    response: AdminResult<number>;
-  };
-  ADMIN_LOAD_CREATOR_PRESENCE: {
-    payload: {
-      slug: string;
-    };
-    response: AdminResult<CreatorDraft>;
   };
   GET_OWN_ACTIVITY_PUBLICATION: {
     payload: {
@@ -629,6 +617,18 @@ export type RouterMessageMap = {
   CREATOR_SUBMIT: {
     payload: CreatorSubmissionPayload;
     response: CreatorSubmitResult;
+  };
+  CREATOR_PROBE_PUBLISHED: {
+    payload: {
+      slug: string;
+    };
+    response: number | null;
+  };
+  CREATOR_LOAD_PUBLISHED: {
+    payload: {
+      slug: string;
+    };
+    response: PublishedPresenceResult;
   };
   CREATOR_FETCH_SUBMISSIONS: {
     payload: {

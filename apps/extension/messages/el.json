@@ -1237,5 +1237,11 @@
   "gift.title": "Ένα δώρο για σένα",
   "gift.open": "Άνοιγμα",
   "gift.hint": "Άνοιξέ το για να δεις τι έχει μέσα. Μένει δικό σου για πάντα.",
-  "locker.loading": "Λήψη"
+  "locker.loading": "Λήψη",
+  "creator.identity.nameLocked": "Το όνομα ενός δημοσιευμένου presence δεν μπορεί να αλλάξει.",
+  "creator.submit.errorOutdated": "Αυτό το presence άλλαξε από τότε που ξεκίνησες. Άνοιξέ το ξανά από τη βιβλιοθήκη για να επεξεργαστείς την τελευταία έκδοση.",
+  "creator.submit.errorCodeChanged": "Ο κώδικας αυτού του presence άλλαξε εκτός του δημιουργού. Πλέον μπορεί να επεξεργαστεί μόνο μέσω του κώδικα.",
+  "creator.submit.errorPending": "Μια άλλη ενημέρωση αυτού του presence βρίσκεται ήδη υπό έλεγχο.",
+  "creator.submit.keepsAuthor": "Ως δημιουργός εξακολουθεί να αναφέρεται: {name}.",
+  "admin.review.otherAuthor": "Προτάθηκε από λογαριασμό διαφορετικό από του δημιουργού, {name}."
 }
