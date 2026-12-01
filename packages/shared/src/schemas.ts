@@ -2,6 +2,7 @@ import { z } from "zod";
 import { PRESENCE_REPORT_MAX_LENGTH, SLUG_MAX_LENGTH } from "./constants";
 import { parsePublicLink, PUBLIC_BIO_MAX_LENGTH, PUBLIC_LINKS_MAX } from "./public-profile";
 import { EXTENSION_TOKEN_SCOPES, type SyncDocumentKey } from "./sync";
+import { DISCORD_APP_ID_PATTERN } from "./discord-app";
 
 /**
  * Runtime validation schemas for API request bodies.
@@ -48,6 +49,29 @@ export const presencePutBodySchema = z.object({
   author: z.string().trim().max(120).optional(),
   authorGithub: z.string().trim().max(120).optional(),
   pr: z.string().trim().max(200).optional()
+});
+
+export const discordAppIdSchema = z.string().regex(DISCORD_APP_ID_PATTERN, "must be a Discord application ID (17 to 20 digits)");
+
+const presenceSyncEntrySchema = z.looseObject({
+  slug: z.string().min(1),
+  type: z.enum(["new", "modified"]),
+  name: z.string().min(1),
+  version: z.string().optional(),
+  changelog: z.string().optional(),
+  bundle: z.string().optional(),
+  changedFiles: z.array(z.string()).optional(),
+  metadata: z.looseObject({ discordAppId: discordAppIdSchema.optional() }).optional()
+});
+
+/** POST /presences/sync (publication secret). Unknown fields are kept: the publisher adds metadata over time. */
+export const presenceSyncBodySchema = z.looseObject({
+  presences: z.array(presenceSyncEntrySchema).optional(),
+  archivedSlugs: z.array(z.string()).optional(),
+  catalogSlugs: z.array(z.string()).optional(),
+  pr: z.string().optional(),
+  prTitle: z.string().optional(),
+  changes: z.string().optional()
 });
 
 /** POST /presences/:slug/report */

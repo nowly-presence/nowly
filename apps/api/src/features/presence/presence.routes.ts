@@ -5,12 +5,12 @@ import { MINUTE_MS, rateLimit } from "@/middleware/rate-limit";
 import { deviceRateLimitKey } from "@/shared/rate-limit";
 import { jsonBody } from "@/shared/request-body";
 import { buildLocaleObject } from "@nowly/locales";
-import { presenceActiveBodySchema, presenceLikeBodySchema, presenceLikeQuerySchema, presencePutBodySchema, presenceReportBodySchema } from "@nowly/shared/schemas";
+import { presenceActiveBodySchema, presenceLikeBodySchema, presenceLikeQuerySchema, presencePutBodySchema, presenceReportBodySchema, presenceSyncBodySchema } from "@nowly/shared/schemas";
 import { Hono, type Context } from "hono";
 import { clearActiveDevice, clearActiveDevicesForDevice, getGlobalPresenceStats, getLikeCount, getPresenceListData, getPresenceMeta, getPresenceStats, getVersionHistory, hasLikedPresence, likePresence, markActiveDevice, savePresenceRelease, unlikePresence } from "./presence.repository";
 import { buildRelease } from "./presence.service";
 import { presenceDisplayName, sanitizeReportMessage, submitPresenceReport } from "./presence-report";
-import { PresenceAliasConflictError, processPresenceSync, type PresenceSyncBody } from "./presence.sync";
+import { describeSyncIssues, PresenceAliasConflictError, processPresenceSync, type PresenceSyncBody } from "./presence.sync";
 
 const STATS_CACHE = "public, max-age=5, stale-while-revalidate=10";
 const REPORT_WINDOW_MS = 10 * MINUTE_MS;
@@ -34,7 +34,17 @@ export const presenceRoutes = new Hono()
     try {
       const body = await jsonBody(c);
 
-      const { results, archived } = await processPresenceSync(body as PresenceSyncBody);
+      const parsed = presenceSyncBodySchema.safeParse(body);
+
+      if (!parsed.success) return c.json(
+        {
+          error: "INVALID_REQUEST_BODY",
+          issues: describeSyncIssues(body, parsed.error.issues)
+        },
+        400
+      );
+
+      const { results, archived } = await processPresenceSync(parsed.data as PresenceSyncBody);
       return c.json({
         ok: true,
         results,

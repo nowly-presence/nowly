@@ -58,6 +58,19 @@ export class PresenceAliasConflictError extends Error {
   }
 }
 
+export const describeSyncIssues = (body: unknown, issues: ReadonlyArray<{
+  path: PropertyKey[];
+  message: string;
+}>): string[] => {
+  const entries = (body as PresenceSyncBody | undefined)?.presences;
+
+  return issues.map((issue) => {
+    const [field, index] = issue.path;
+    const slug = field === "presences" && typeof index === "number" ? entries?.[index]?.slug : undefined;
+    return `${slug ?? "request"}: ${issue.path.map(String).join(".") || "body"}: ${issue.message}`;
+  });
+};
+
 const normalizeSlug = (slug: string): string => slug.trim().toLowerCase();
 
 /**
