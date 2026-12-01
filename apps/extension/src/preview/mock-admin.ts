@@ -113,18 +113,23 @@ export const createMockAdminHandlers = (account: { signedIn: () => boolean }): M
     }),
   ADMIN_RETRY_PULL_REQUEST: () => ok(true),
   ADMIN_CREATE_ANNOUNCEMENT: () => ok(true),
-  ADMIN_PROBE_CREATOR_PRESENCE: () => ok(1),
-  ADMIN_LOAD_CREATOR_PRESENCE: () => {
+  CREATOR_PROBE_PUBLISHED: () => 1,
+  CREATOR_LOAD_PUBLISHED: () => {
     const draft = sampleCreatorDraft();
-    return ok({
-      ...draft,
-      step: "review",
-      assets: {
-        ...draft.assets,
-        thumbnail: PREVIEW_IMAGE,
-        logo: PREVIEW_IMAGE,
-        icon: PREVIEW_IMAGE
+    return {
+      ok: true,
+      revision: 1,
+      draft: {
+        ...draft,
+        step: "review",
+        baseRevision: 1,
+        assets: {
+          ...draft.assets,
+          thumbnail: PREVIEW_IMAGE,
+          logo: PREVIEW_IMAGE,
+          icon: PREVIEW_IMAGE
+        }
       }
-    });
+    };
   }
 });

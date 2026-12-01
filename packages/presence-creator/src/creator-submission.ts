@@ -1,4 +1,5 @@
 import type { CreatorTextFile } from "./creator-export";
+import type { CreatorDefinition } from "./creator-schema";
 import { isEditableSubmissionStatus } from "./creator-submission-policy";
 import type { CreatorAuthor, CreatorDraft, CreatorSubmission, SubmissionStatus } from "./creator-types";
 
@@ -15,8 +16,9 @@ export type CreatorAccount = {
 };
 
 export type CreatorSubmissionPayload = {
-  definition: Omit<CreatorDraft, "assets" | "submission" | "sentSignature">;
+  definition: CreatorDefinition;
   translate: boolean;
+  baseRevision?: number;
   files: CreatorTextFile[];
   assets: {
     logo: string;
@@ -26,7 +28,22 @@ export type CreatorSubmissionPayload = {
   };
 };
 
-export type CreatorSubmitError = "UNAUTHORIZED" | "CREATOR_REQUIRED" | "UNAVAILABLE" | "INVALID" | "NETWORK";
+export const SUBMISSION_REFUSALS = ["NAME_TAKEN", "STALE_REVISION", "CODE_CHANGED", "SUBMISSION_PENDING"] as const;
+
+export type SubmissionRefusal = (typeof SUBMISSION_REFUSALS)[number];
+
+export type CreatorSubmitError = "UNAUTHORIZED" | "CREATOR_REQUIRED" | "UNAVAILABLE" | "INVALID" | "NETWORK" | SubmissionRefusal;
+
+export type PublishedPresenceError = "UNAUTHORIZED" | "NOT_FOUND" | "CODE_CHANGED" | "UNAVAILABLE" | "NETWORK";
+
+export type PublishedPresenceResult = {
+  ok: true;
+  revision: number;
+  draft: CreatorDraft;
+} | {
+  ok: false;
+  error: PublishedPresenceError;
+};
 
 export type CreatorSubmitResult = {
   ok: true;

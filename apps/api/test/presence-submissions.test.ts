@@ -2,13 +2,14 @@ import { adminAuditEvent } from "@nowly/database/schema/admin";
 import { user } from "@nowly/database/schema/auth";
 import { creatorPresence, presenceSubmission, presenceSubmissionEvent, presenceSubmissionRevision } from "@nowly/database/schema/creator";
 import { presence } from "@nowly/database/schema/presence";
-import { creatorDefinition, presenceSlug } from "@nowly/presence-creator";
+import { creatorDefinition, presenceFolder, presenceSlug } from "@nowly/presence-creator";
 import { sampleCreatorDraft } from "@nowly/presence-creator/creator-fixtures";
 import { eq } from "drizzle-orm";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { creatorImages } from "./creator-images.fixture";
 import { createTestDatabase, seedExtensionToken, seedUser, type TestDatabase } from "./database";
 import { inject, mount } from "./http";
+import { fakeNoloFolders } from "./nolo-folders.fixture";
 
 const mockSession = vi.hoisted(() => ({ userId: null as string | null }));
 
@@ -145,7 +146,10 @@ beforeEach(async () => {
     })}`
   };
 });
-afterEach(() => vi.unstubAllEnvs());
+afterEach(() => {
+  vi.unstubAllEnvs();
+  vi.unstubAllGlobals();
+});
 afterAll(() => database.close());
 
 describe("submitting a presence", () => {
@@ -461,7 +465,7 @@ describe("submission images", () => {
 });
 
 describe("creator presences", () => {
-  it("serves a published definition to staff only", async () => {
+  it("serves a published definition to reviewers and creators only", async () => {
     await database.db.insert(creatorPresence).values({
       slug,
       definition: definition(),
@@ -695,6 +699,11 @@ describe("publication webhook and creator presences", () => {
       ).json().error
     ).toBe("NOT_PUBLISHING");
 
+    const repository = fakeNoloFolders();
+    repository.install();
+
+    for (const ref of ["abc1234", "stable"]) repository.set(ref, presenceFolder(SAMPLE.name), "tree-a");
+
     const base = definition({ id: "upd8te01" });
     const update = await submit(
       {
@@ -707,7 +716,8 @@ describe("publication webhook and creator presences", () => {
         definition: {
           ...base,
           color: "#112233"
-        }
+        },
+        baseRevision: 1
       }
     );
     expect(update.statusCode).toBe(201);

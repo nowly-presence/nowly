@@ -1254,5 +1254,11 @@
   "gift.title": "Um presente para você",
   "gift.open": "Abrir",
   "gift.hint": "Abra para descobrir o que tem dentro. Ele fica com você para sempre.",
-  "locker.loading": "Baixando"
+  "locker.loading": "Baixando",
+  "creator.identity.nameLocked": "O nome de uma presence publicada não pode mudar.",
+  "creator.submit.errorOutdated": "Essa presence mudou desde que você começou. Abra-a de novo pela biblioteca para editar a versão mais recente.",
+  "creator.submit.errorCodeChanged": "O código dessa presence foi alterado fora do criador. Agora ela só pode ser editada pelo código.",
+  "creator.submit.errorPending": "Outra atualização dessa presence já está em análise.",
+  "creator.submit.keepsAuthor": "{name} continua creditado como autor.",
+  "admin.review.otherAuthor": "Proposta por uma conta diferente da do autor, {name}."
 }

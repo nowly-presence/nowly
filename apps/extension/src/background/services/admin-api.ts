@@ -1,10 +1,8 @@
 import { getEffectiveApiUrl } from "@/background/services/api-state";
-import { assetUrl } from "@/shared/presence-assets";
 import { getAccount, updateAccountUser } from "@/background/storage/account.store";
-import { parseHiddenPresences, parsePublishedCreatorPresence, parseQueue, parseStaffCapabilities, parseSubmissionDetail, type AdminError, type AdminResult, type AnnouncementDraft, type FieldComment, type HiddenPresence, type QueueItem, type ReviewVerdict, type StaffAccess, type SubmissionDetail } from "@/shared/admin/admin-types";
+import { parseHiddenPresences, parseQueue, parseStaffCapabilities, parseSubmissionDetail, type AdminError, type AdminResult, type AnnouncementDraft, type FieldComment, type HiddenPresence, type QueueItem, type ReviewVerdict, type StaffAccess, type SubmissionDetail } from "@/shared/admin/admin-types";
 import { parseSubmission } from "@nowly/presence-creator/creator-submission";
-import { normalizeDraft } from "@nowly/presence-creator/creator-draft";
-import type { CreatorDraft, CreatorSubmission } from "@nowly/presence-creator/creator-types";
+import type { CreatorSubmission } from "@nowly/presence-creator/creator-types";
 import type { StoredAccount } from "@/shared/types";
 
 const HTTP_UNAUTHORIZED = 401;
@@ -13,8 +11,6 @@ const HTTP_NOT_FOUND = 404;
 const HTTP_CONFLICT = 409;
 const HTTP_BAD_REQUEST = 400;
 const HTTP_UNPROCESSABLE = 422;
-const BASE64_CHUNK = 0x8000;
-const IMAGE_KINDS = ["thumbnail", "logo", "icon"] as const;
 
 type Method = "GET" | "POST" | "PUT" | "DELETE";
 
@@ -122,61 +118,3 @@ export const deletePresence = (slug: string): Promise<AdminResult<true>> =>
 
 export const createAnnouncement = (input: AnnouncementDraft): Promise<AdminResult<true>> =>
   withAccount((account) => call(account, "POST", "/announcements", accept, input));
-
-const toBase64 = (bytes: Uint8Array): string => {
-  let binary = "";
-
-  for (let index = 0; index < bytes.length; index += BASE64_CHUNK) binary += String.fromCharCode(...bytes.subarray(index, index + BASE64_CHUNK));
-
-  return btoa(binary);
-};
-
-const fetchImage = async (slug: string, kind: (typeof IMAGE_KINDS)[number]): Promise<string | undefined> => {
-  try {
-    const response = await fetch(assetUrl(slug, kind), { cache: "no-store" });
-
-    if (!response.ok) return undefined;
-
-    const type = response.headers.get("Content-Type")?.split(";")[0] || (kind === "thumbnail" ? "image/jpeg" : "image/png");
-    return `data:${type};base64,${toBase64(new Uint8Array(await response.arrayBuffer()))}`;
-  } catch {
-    return undefined;
-  }
-};
-
-export const probeCreatorPresence = (slug: string): Promise<AdminResult<number>> =>
-  withAccount((account) =>
-    call(account, "GET", `/creator-presences/${encodeURIComponent(slug)}`, (body) => parsePublishedCreatorPresence(body)?.revision ?? null)
-  );
-
-export const loadCreatorPresenceDraft = (slug: string): Promise<AdminResult<CreatorDraft>> =>
-  withAccount(async (account) => {
-    const published = await call(account, "GET", `/creator-presences/${encodeURIComponent(slug)}`, parsePublishedCreatorPresence);
-
-    if (!published.ok) return published;
-
-    const [thumbnail, logo, icon] = await Promise.all(IMAGE_KINDS.map((kind) => fetchImage(slug, kind)));
-
-    if (!thumbnail || !logo || !icon) return {
-      ok: false,
-      error: "UNAVAILABLE"
-    };
-
-    const now = Date.now();
-    return {
-      ok: true,
-      data: normalizeDraft({
-        ...published.data.definition,
-        createdAt: now,
-        updatedAt: now,
-        step: "review",
-        assets: {
-          thumbnail,
-          logo,
-          icon,
-          iconTransparent: true,
-          thumbnailRightsConfirmed: true
-        }
-      })
-    };
-  });

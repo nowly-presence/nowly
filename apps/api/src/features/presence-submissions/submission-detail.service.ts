@@ -4,6 +4,7 @@ import { creatorPresence, presenceSubmission, presenceSubmissionEvent, presenceS
 import { asc, count, desc, eq, inArray } from "drizzle-orm";
 import { buildTextFiles, normalizeDraft, parseCreatorDefinition } from "@nowly/presence-creator";
 import { QUEUE_FILTERS, queueStatuses, type QueueFilter } from "@nowly/presence-creator/creator-submission-policy";
+import { accountDiscordId } from "./submission-account";
 import { toSummary } from "./submission-summary";
 import { assetUrls, removeCreatorImages, storedKeys } from "./submission-storage";
 
@@ -69,6 +70,17 @@ const latestNames = async (ids: string[]): Promise<Map<string, string>> => {
 
 const person = (id: string | null, byId: Map<string, string>) => (id ? { id, name: byId.get(id) ?? null } : null);
 
+const originalAuthor = async (kind: string, definition: unknown, submitterId: string): Promise<string | null> => {
+  const parsed = kind === "update" ? parseCreatorDefinition(definition) : null;
+
+  if (!parsed?.author.discord) return null;
+
+  const [submitter] = await getDb().select({ discordId: user.discordId }).from(user).where(eq(user.id, submitterId)).limit(1);
+
+  const discordId = await accountDiscordId(submitterId, submitter?.discordId ?? null);
+  return parsed.author.discord === discordId ? null : parsed.author.name;
+};
+
 export const getSubmissionAuthorId = async (id: string): Promise<string | null> => {
   const [row] = await getDb().select({ authorId: presenceSubmission.authorId }).from(presenceSubmission).where(eq(presenceSubmission.id, id)).limit(1);
   return row?.authorId ?? null;
@@ -103,6 +115,7 @@ export const getSubmissionDetail = async (id: string) => {
     translate: row.translate,
     name: definitionName(latest?.definition) ?? row.slug,
     author: person(row.authorId, byId),
+    originalAuthor: await originalAuthor(row.kind, latest?.definition, row.authorId),
     createdAt: row.createdAt.toISOString(),
     definition: latest?.definition ?? null,
     files: currentFiles(latest?.definition, latest?.files ?? []),
@@ -221,10 +234,16 @@ export const getCreatorPresence = async (slug: string) => {
   if (!row) return null;
 
   return {
-    slug: row.slug,
-    revision: row.revision,
-    definition: row.definition,
-    publishedAt: row.publishedAt.toISOString(),
-    updatedAt: row.updatedAt.toISOString()
+    presence: {
+      slug: row.slug,
+      revision: row.revision,
+      definition: row.definition,
+      publishedAt: row.publishedAt.toISOString(),
+      updatedAt: row.updatedAt.toISOString()
+    },
+    code: {
+      name: definitionName(row.definition) ?? row.slug,
+      publishedCommit: row.publishedCommit
+    }
   };
 };

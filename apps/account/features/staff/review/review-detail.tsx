@@ -108,6 +108,11 @@ export const ReviewDetail = ({ id }: {
               }
             >
               {detail.note ? <p className="whitespace-pre-wrap border-l-2 border-foreground/15 pl-3 text-sm text-muted-foreground">{detail.note}</p> : null}
+              {detail.originalAuthor ? (
+                <p role="alert" className="text-sm text-destructive">
+                  {t("other-author", { name: detail.originalAuthor })}
+                </p>
+              ) : null}
               {detail.pullRequest.error ? (
                 <p className="text-sm text-destructive">
                   {sub("pull-request-error")} <span className="break-words font-mono text-xs">{detail.pullRequest.error}</span>

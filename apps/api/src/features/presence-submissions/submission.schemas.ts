@@ -3,6 +3,7 @@ import { z } from "zod";
 
 export const SUBMISSION_BODY_LIMIT = 8 * 1024 * 1024;
 export const SUBMISSIONS_PER_HOUR = 5;
+export const PUBLISHED_DRAFTS_PER_HOUR = 30;
 export const FIELD_COMMENTS_MAX = 50;
 const IDS_MAX = 50;
 const ID_PATTERN = /^[a-f0-9]{24}$/;
@@ -12,6 +13,7 @@ const COMMIT_PATTERN = /^[a-f0-9]{7,40}$/;
 export const SubmitBodySchema = z.object({
   definition: z.unknown(),
   translate: z.boolean().default(false),
+  baseRevision: z.number().int().positive().optional(),
   assets: z.object({
     thumbnail: z.string(),
     logo: z.string(),

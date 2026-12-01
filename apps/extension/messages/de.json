@@ -1254,5 +1254,11 @@
   "gift.title": "Ein Geschenk für dich",
   "gift.open": "Öffnen",
   "gift.hint": "Öffne es, um zu sehen, was drin ist. Es gehört dir für immer.",
-  "locker.loading": "Wird geladen"
+  "locker.loading": "Wird geladen",
+  "creator.identity.nameLocked": "Der Name einer veröffentlichten Presence kann nicht geändert werden.",
+  "creator.submit.errorOutdated": "Diese Presence wurde geändert, seit du begonnen hast. Öffne sie erneut in der Bibliothek, um die neueste Version zu bearbeiten.",
+  "creator.submit.errorCodeChanged": "Der Code dieser Presence wurde außerhalb des Creators geändert. Sie kann jetzt nur noch im Code bearbeitet werden.",
+  "creator.submit.errorPending": "Eine andere Aktualisierung dieser Presence wird bereits geprüft.",
+  "creator.submit.keepsAuthor": "{name} wird weiterhin als Autor genannt.",
+  "admin.review.otherAuthor": "Von einem anderen Konto als dem des Autors ({name}) vorgeschlagen."
 }

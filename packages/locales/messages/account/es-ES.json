@@ -232,6 +232,7 @@
     "peek-empty": "Selecciona una tarjeta para verla.",
     "peek-changes": "Qué ha cambiado",
     "peek-no-changes": "Sin cambios registrados.",
+    "other-author": "Propuesta por una cuenta distinta de la del autor, {name}.",
     "peek-more": "{count} más",
     "peek-checks": "Comprobaciones rápidas",
     "check-pr": "Pull request",

@@ -2,6 +2,7 @@ import { syncCreatorDrafts } from "@/background/services/creator-drafts-sync";
 import { publishCreatorTest, stopCreatorTest } from "@/background/managers/creator-test";
 import type { Handler } from "@/background/router/router";
 import { fetchSubmissions, getCreatorAccount, submitPresence } from "@/background/services/creator-api";
+import { loadPublishedPresence, probePublishedPresence } from "@/background/services/creator-published";
 import { resolveFocusedTab } from "@/background/services/focused-tab";
 import type { CreatorExtraction, CreatorPick } from "@nowly/presence-creator/creator-types";
 import { activateCreatorPresence, activateSubmissionTest } from "@/background/managers/creator-presence";
@@ -106,6 +107,10 @@ export const handleCreatorTestActivity: Handler<"CREATOR_TEST_ACTIVITY"> = ({ ac
 export const handleCreatorGetAccount: Handler<"CREATOR_GET_ACCOUNT"> = () => getCreatorAccount();
 
 export const handleCreatorSubmit: Handler<"CREATOR_SUBMIT"> = (payload) => submitPresence(payload);
+
+export const handleCreatorProbePublished: Handler<"CREATOR_PROBE_PUBLISHED"> = ({ slug }) => probePublishedPresence(slug);
+
+export const handleCreatorLoadPublished: Handler<"CREATOR_LOAD_PUBLISHED"> = ({ slug }) => loadPublishedPresence(slug);
 
 export const handleCreatorFetchSubmissions: Handler<"CREATOR_FETCH_SUBMISSIONS"> = ({ ids }) => fetchSubmissions(ids);
 

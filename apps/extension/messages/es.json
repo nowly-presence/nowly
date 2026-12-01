@@ -1254,5 +1254,11 @@
   "gift.title": "Un regalo para ti",
   "gift.open": "Abrir",
   "gift.hint": "Ábrelo para descubrir qué contiene. Será tuyo para siempre.",
-  "locker.loading": "Descargando"
+  "locker.loading": "Descargando",
+  "creator.identity.nameLocked": "El nombre de una presencia publicada no se puede cambiar.",
+  "creator.submit.errorOutdated": "Esta presencia ha cambiado desde que empezaste. Vuelve a abrirla desde la biblioteca para editar la última versión.",
+  "creator.submit.errorCodeChanged": "El código de esta presencia se modificó fuera del creador. Ahora solo se puede editar en el código.",
+  "creator.submit.errorPending": "Otra actualización de esta presencia ya está en revisión.",
+  "creator.submit.keepsAuthor": "{name} sigue figurando como autor.",
+  "admin.review.otherAuthor": "Propuesta por una cuenta distinta de la del autor, {name}."
 }

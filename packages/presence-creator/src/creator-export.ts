@@ -1,6 +1,7 @@
 import { generatePresenceSource, generateSettingsSource } from "./creator-codegen";
 import { presenceFolder } from "./creator-draft";
 import { buildLocaleFiles, buildMetadata } from "./creator-files";
+import type { CreatorDefinition } from "./creator-schema";
 import type { CreatorDraft } from "./creator-types";
 
 export type CreatorTextFile = {
@@ -10,8 +11,8 @@ export type CreatorTextFile = {
 
 export const json = (value: unknown): string => `${JSON.stringify(value, null, 2)}\n`;
 
-export const creatorDefinition = (draft: CreatorDraft): Omit<CreatorDraft, "assets" | "submission" | "sentSignature"> => {
-  const { assets: _assets, submission: _submission, sentSignature: _signature, ...definition } = draft;
+export const creatorDefinition = (draft: CreatorDraft): CreatorDefinition => {
+  const { assets: _assets, submission: _submission, sentSignature: _signature, baseRevision: _base, ...definition } = draft;
   return definition;
 };
 

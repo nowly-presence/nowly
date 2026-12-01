@@ -232,6 +232,7 @@
     "peek-empty": "Önizlemek için bir kart seçin.",
     "peek-changes": "Ne değişti",
     "peek-no-changes": "Kayıtlı değişiklik yok.",
+    "other-author": "Yazar {name} dışındaki bir hesap tarafından önerildi.",
     "peek-more": "{count} tane daha",
     "peek-checks": "Hızlı kontroller",
     "check-pr": "Pull request",

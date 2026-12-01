@@ -232,6 +232,7 @@
     "peek-empty": "Επιλέξτε κάρτα για προεπισκόπηση.",
     "peek-changes": "Τι άλλαξε",
     "peek-no-changes": "Δεν καταγράφηκαν αλλαγές.",
+    "other-author": "Προτάθηκε από λογαριασμό διαφορετικό από του δημιουργού, {name}.",
     "peek-more": "{count} ακόμη",
     "peek-checks": "Γρήγοροι έλεγχοι",
     "check-pr": "Pull request",

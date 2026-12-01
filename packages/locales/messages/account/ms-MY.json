@@ -232,6 +232,7 @@
     "peek-empty": "Pilih kad untuk pratonton.",
     "peek-changes": "Apa yang berubah",
     "peek-no-changes": "Tiada perubahan direkodkan.",
+    "other-author": "Dicadangkan oleh akaun selain pengarang, {name}.",
     "peek-more": "{count} lagi",
     "peek-checks": "Semakan pantas",
     "check-pr": "Pull request",
