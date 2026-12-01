@@ -134,6 +134,11 @@ export const PeekPanel = ({ item, onChanged }: {
       {!detail && !failed ? <p className="text-sm text-muted-foreground">{t("loading")}</p> : null}
       {detail ? (
         <>
+          {detail.originalAuthor ? (
+            <p role="alert" className="text-sm text-destructive">
+              {t("other-author", { name: detail.originalAuthor })}
+            </p>
+          ) : null}
           <div className="flex flex-col gap-2">
             <h3 className="text-xs font-medium text-muted-foreground">{t("peek-changes")}</h3>
             {!latest || latest.changes.length === 0 ? <p className="text-sm text-muted-foreground">{t("peek-no-changes")}</p> : null}
