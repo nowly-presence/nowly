@@ -13,6 +13,7 @@ const ISSUE_KEYS: Record<CreatorIssueCode, MessageKey> = {
   nameMissing: "creator.issue.nameMissing",
   nameInvalid: "creator.issue.nameInvalid",
   nameTaken: "creator.issue.nameTaken",
+  discordAppIdInvalid: "creator.issue.discordAppIdInvalid",
   domainMissing: "creator.issue.domainMissing",
   domainInvalid: "creator.issue.domainInvalid",
   colorInvalid: "creator.issue.colorInvalid",

@@ -48,6 +48,12 @@ export const AdminSubmissionSummary = ({ detail, onComment }: {
               <dt className="text-muted">{t("submissionReview.field.domains")}</dt>
               <dd>{definition.domains.join(", ")}</dd>
             </div>
+            {definition.discordAppId && (
+              <div>
+                <dt className="text-muted">{t("discordApp.label")}</dt>
+                <dd>{definition.discordAppId}</dd>
+              </div>
+            )}
             <div>
               <dt className="text-muted">{t("submissionReview.field.description")}</dt>
               <dd>{textIn(definition.description, definition.baseLocale)}</dd>

@@ -48,6 +48,7 @@ const normalizeDraft = (draft: CustomActivityDraft): CustomActivityDraft => ({
   largeText: draft.largeText.trim(),
   smallText: draft.smallText.trim(),
   detectionUrl: draft.detectionUrl.trim(),
+  discordAppId: draft.discordAppId?.trim() || undefined,
   largeImage: draft.largeImage.kind === "url" ? { kind: "url", url: draft.largeImage.url.trim() } : draft.largeImage,
   smallImage: draft.smallImage.kind === "url" ? { kind: "url", url: draft.smallImage.url.trim() } : draft.smallImage,
   buttons: draft.buttons.slice(0, CUSTOM_BUTTONS_MAX).map((button) => ({

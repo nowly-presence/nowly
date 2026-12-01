@@ -1,4 +1,5 @@
 import { SUPPORTED_LOCALES } from "@nowly/locales";
+import { DISCORD_APP_ID_PATTERN } from "@nowly/shared/discord-app";
 import { z } from "zod";
 import { CONDITION_ACTIONS_MAX, CONDITION_VALUE_MAX_LENGTH, CONDITIONS_PER_PAGE_MAX } from "./creator-conditions";
 import { BUTTONS_MAX, EXTRA_PATHS_MAX, FEATURE_MAX_LENGTH, FEATURES_MAX, PRESENCE_NAME_MAX_LENGTH } from "./creator-draft";
@@ -206,6 +207,7 @@ export const creatorDefinitionSchema = z.object({
   features: z.array(localized(FEATURE_MAX_LENGTH)).max(FEATURES_MAX),
   pages: z.array(pageSchema).min(1).max(PAGES_MAX),
   browsingFallback: z.boolean(),
+  discordAppId: z.string().regex(DISCORD_APP_ID_PATTERN).optional(),
   author: z.object({
     name: plainText(AUTHOR_NAME_MAX_LENGTH),
     github: z.string().max(64).optional(),

@@ -9,7 +9,7 @@ export const portableActivity = (activity: CustomActivity, images: Record<string
     if (image.kind === "upload" && !images[image.hash]) throw new Error("MISSING_IMAGE");
   }
 
-  const { detectionUrl: _private, ...portable } = buildActivityFile(activity, images).activity;
+  const { detectionUrl: _private, discordAppId: _local, ...portable } = buildActivityFile(activity, images).activity;
   return portableActivitySchema.parse(portable);
 };
 

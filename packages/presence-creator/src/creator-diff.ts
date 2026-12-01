@@ -18,7 +18,8 @@ const TOP_LEVEL_FIELDS = [
   "description",
   "longDescription",
   "features",
-  "browsingFallback"
+  "browsingFallback",
+  "discordAppId"
 ] as const;
 
 const PAGE_FIELDS = ["name", "match", "activityType", "variables", "details", "state", "largeImage", "timestamps", "buttons", "conditions"] as const;

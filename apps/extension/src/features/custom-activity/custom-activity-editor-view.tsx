@@ -4,6 +4,7 @@ import { BackHeader, ScreenBody } from "@/components/shared/screen";
 import { CustomActivityButtonsSection } from "@/features/custom-activity/custom-activity-buttons-section";
 import { CustomActivityDeleteSheet } from "@/features/custom-activity/custom-activity-delete-sheet";
 import { CustomActivityDetectionSection } from "@/features/custom-activity/custom-activity-detection-section";
+import { CustomActivityDiscordSection } from "@/features/custom-activity/custom-activity-discord-section";
 import { CustomActivityImagesSection } from "@/features/custom-activity/custom-activity-images-section";
 import { CustomActivityPublication } from "@/features/custom-activity/custom-activity-publication";
 import { draftFromTemplate, isCustomActivityTemplateId } from "@/features/custom-activity/custom-activity-templates";
@@ -136,6 +137,7 @@ export const CustomActivityEditorView = ({ id, template }: {
           <CustomActivityTimeSection draft={draft} patch={patch} errors={visibleErrors} />
           <CustomActivityDetectionSection draft={draft} patch={patch} errors={visibleErrors} detectedHost={detectedHost} />
           <CustomActivityButtonsSection draft={draft} patch={patch} errors={visibleErrors} />
+          <CustomActivityDiscordSection draft={draft} patch={patch} errors={visibleErrors} />
         </fieldset>
 
         <div className="flex flex-col gap-2">

@@ -619,6 +619,7 @@ export type RouterMessageMap = {
   CREATOR_TEST_ACTIVITY: {
     payload: {
       activity: PresenceData | null;
+      discordAppId?: string;
     };
     response: CreatorTestResult;
   };

@@ -1239,5 +1239,11 @@
   "gift.hint": "Otwórz go, aby zobaczyć, co jest w środku. Zostaje Twój na zawsze.",
   "locker.loading": "Pobieranie",
   "settings.multiActivity": "Kilka aktywności naraz",
-  "settings.multiActivityHint": "Presence z własną aplikacją Discord wyświetlają się razem, także te z kart w tle."
+  "settings.multiActivityHint": "Presence z własną aplikacją Discord wyświetlają się razem, także te z kart w tle.",
+  "discordApp.section": "Aplikacja Discord",
+  "discordApp.label": "ID aplikacji Discord",
+  "discordApp.hint": "Opcjonalne. Z własną aplikacją aktywność wyświetla się jednocześnie z pozostałymi.",
+  "discordApp.placeholder": "Od 17 do 20 cyfr",
+  "discordApp.docs": "Jak zdobyć ID",
+  "creator.issue.discordAppIdInvalid": "ID aplikacji Discord musi mieć od 17 do 20 cyfr"
 }

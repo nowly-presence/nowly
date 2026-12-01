@@ -1239,5 +1239,11 @@
   "gift.hint": "Άνοιξέ το για να δεις τι έχει μέσα. Μένει δικό σου για πάντα.",
   "locker.loading": "Λήψη",
   "settings.multiActivity": "Πολλές δραστηριότητες ταυτόχρονα",
-  "settings.multiActivityHint": "Τα presence με δική τους εφαρμογή Discord εμφανίζονται μαζί, ακόμη και από καρτέλες στο παρασκήνιο."
+  "settings.multiActivityHint": "Τα presence με δική τους εφαρμογή Discord εμφανίζονται μαζί, ακόμη και από καρτέλες στο παρασκήνιο.",
+  "discordApp.section": "Εφαρμογή Discord",
+  "discordApp.label": "ID εφαρμογής Discord",
+  "discordApp.hint": "Προαιρετικό. Με δική της εφαρμογή, η δραστηριότητα εμφανίζεται ταυτόχρονα με τις υπόλοιπες.",
+  "discordApp.placeholder": "17 έως 20 ψηφία",
+  "discordApp.docs": "Πώς να αποκτήσεις ID",
+  "creator.issue.discordAppIdInvalid": "Το ID εφαρμογής Discord πρέπει να έχει 17 έως 20 ψηφία"
 }

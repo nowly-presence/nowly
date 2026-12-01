@@ -1239,5 +1239,11 @@
   "gift.hint": "Öffne es, um zu sehen, was drin ist. Es gehört dir für immer.",
   "locker.loading": "Wird geladen",
   "settings.multiActivity": "Mehrere Aktivitäten gleichzeitig",
-  "settings.multiActivityHint": "Presences mit eigener Discord-Anwendung werden gemeinsam angezeigt, auch die aus Tabs im Hintergrund."
+  "settings.multiActivityHint": "Presences mit eigener Discord-Anwendung werden gemeinsam angezeigt, auch die aus Tabs im Hintergrund.",
+  "discordApp.section": "Discord-Anwendung",
+  "discordApp.label": "ID der Discord-Anwendung",
+  "discordApp.hint": "Optional. Mit eigener Anwendung wird die Aktivität gleichzeitig mit den anderen angezeigt.",
+  "discordApp.placeholder": "17 bis 20 Ziffern",
+  "discordApp.docs": "So bekommst du eine ID",
+  "creator.issue.discordAppIdInvalid": "Die ID der Discord-Anwendung muss aus 17 bis 20 Ziffern bestehen"
 }

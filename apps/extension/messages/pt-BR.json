@@ -1239,5 +1239,11 @@
   "gift.hint": "Abra para descobrir o que tem dentro. Ele fica com você para sempre.",
   "locker.loading": "Baixando",
   "settings.multiActivity": "Várias atividades ao mesmo tempo",
-  "settings.multiActivityHint": "As presences com aplicativo próprio no Discord aparecem juntas, inclusive as de abas em segundo plano."
+  "settings.multiActivityHint": "As presences com aplicativo próprio no Discord aparecem juntas, inclusive as de abas em segundo plano.",
+  "discordApp.section": "Aplicativo do Discord",
+  "discordApp.label": "ID do aplicativo do Discord",
+  "discordApp.hint": "Opcional. Com aplicativo próprio, a atividade aparece ao mesmo tempo que as outras.",
+  "discordApp.placeholder": "De 17 a 20 dígitos",
+  "discordApp.docs": "Como obter um ID",
+  "creator.issue.discordAppIdInvalid": "O ID do aplicativo do Discord precisa ter de 17 a 20 dígitos"
 }

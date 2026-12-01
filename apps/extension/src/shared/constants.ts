@@ -8,6 +8,7 @@ export const API_BASE_URL = extensionEnv.VITE_API_BASE_URL ?? "https://api.nowly
 export const CDN_BASE_URL = extensionEnv.VITE_CDN_BASE_URL ?? "https://cdn.nowly.me";
 export const DOCS_BASE_URL = "https://docs.nowly.me";
 export const TROUBLESHOOTING_DOCS_PATH = "/getting-started/troubleshooting";
+export const DISCORD_APP_DOCS_PATH = "/presence-development/discord-application";
 export const DISCORD_INVITE_URL = "https://discord.gg/MnZap7czgB";
 export const GITHUB_URL = "https://github.com/nowly-presence";
 export const KOFI_URL = "https://ko-fi.com/nowly";

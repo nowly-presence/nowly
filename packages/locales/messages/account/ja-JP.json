@@ -358,6 +358,7 @@
     "f-name": "名前",
     "f-category": "カテゴリ",
     "f-color": "色",
+    "f-discord-app": "Discord アプリケーション ID",
     "f-author": "作者",
     "f-description": "説明",
     "f-long": "詳細説明",

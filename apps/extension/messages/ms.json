@@ -1239,5 +1239,11 @@
   "gift.hint": "Buka untuk melihat isinya. Ia kekal milik anda selamanya.",
   "locker.loading": "Memuat turun",
   "settings.multiActivity": "Beberapa aktiviti serentak",
-  "settings.multiActivityHint": "Presence yang mempunyai aplikasi Discord sendiri dipaparkan bersama, termasuk daripada tab di latar belakang."
+  "settings.multiActivityHint": "Presence yang mempunyai aplikasi Discord sendiri dipaparkan bersama, termasuk daripada tab di latar belakang.",
+  "discordApp.section": "Aplikasi Discord",
+  "discordApp.label": "ID aplikasi Discord",
+  "discordApp.hint": "Pilihan. Dengan aplikasi sendiri, aktiviti dipaparkan serentak dengan aktiviti lain.",
+  "discordApp.placeholder": "17 hingga 20 digit",
+  "discordApp.docs": "Cara mendapatkan ID",
+  "creator.issue.discordAppIdInvalid": "ID aplikasi Discord mesti 17 hingga 20 digit"
 }

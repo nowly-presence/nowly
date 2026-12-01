@@ -43,6 +43,7 @@ export type SharedActivityFile = {
       url: string;
     }[];
     detectionUrl?: string;
+    discordAppId?: string;
   };
 };
 
@@ -113,7 +114,8 @@ export const buildActivityFile = (activity: CustomActivity, imageData: Record<st
       label: button.label,
       url: button.url
     })),
-    ...(activity.detectionUrl ? { detectionUrl: activity.detectionUrl } : {})
+    ...(activity.detectionUrl ? { detectionUrl: activity.detectionUrl } : {}),
+    ...(activity.discordAppId ? { discordAppId: activity.discordAppId } : {})
   }
 });
 
@@ -211,6 +213,7 @@ const parseActivity = (value: unknown): ParsedActivityFile | null => {
   const buttons = parseButtons(value.buttons);
 
   if (!large.ok || !small.ok || !timestamp || !buttons) return null;
+  if (value.discordAppId !== undefined && typeof value.discordAppId !== "string") return null;
 
   const draft: CustomActivityDraft = {
     name: asString(value.name),
@@ -223,7 +226,8 @@ const parseActivity = (value: unknown): ParsedActivityFile | null => {
     smallText: asString(value.smallText),
     timestamp,
     buttons,
-    detectionUrl: asString(value.detectionUrl)
+    detectionUrl: asString(value.detectionUrl),
+    ...(value.discordAppId ? { discordAppId: asString(value.discordAppId) } : {})
   };
 
   if (hasCustomActivityErrors(validateCustomActivity(draft))) return null;

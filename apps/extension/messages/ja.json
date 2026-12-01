@@ -1239,5 +1239,11 @@
   "gift.hint": "開けて中身を確かめましょう。ずっとあなたのものです。",
   "locker.loading": "ダウンロード中",
   "settings.multiActivity": "複数のアクティビティを同時に表示",
-  "settings.multiActivityHint": "独自の Discord アプリケーションを持つプレゼンスは、バックグラウンドのタブのものも含めて同時に表示されます。"
+  "settings.multiActivityHint": "独自の Discord アプリケーションを持つプレゼンスは、バックグラウンドのタブのものも含めて同時に表示されます。",
+  "discordApp.section": "Discord アプリケーション",
+  "discordApp.label": "Discord アプリケーション ID",
+  "discordApp.hint": "任意です。独自のアプリケーションを使うと、他のアクティビティと同時に表示されます。",
+  "discordApp.placeholder": "17〜20桁の数字",
+  "discordApp.docs": "ID の取得方法",
+  "creator.issue.discordAppIdInvalid": "Discord アプリケーション ID は17〜20桁の数字にしてください"
 }

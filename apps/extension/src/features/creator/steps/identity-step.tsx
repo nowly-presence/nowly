@@ -1,3 +1,4 @@
+import { DiscordAppField } from "@/components/shared/discord-app-field";
 import { useState } from "react";
 import { RiAddLine, RiCloseLine, RiGlobalLine } from "@remixicon/react";
 import { useExtensionState } from "@/hooks/extension-state-provider";
@@ -127,6 +128,8 @@ export const IdentityStep = ({ draft, update }: {
           }))}
         />
       </Field>
+
+      <DiscordAppField value={draft.discordAppId} onChange={(discordAppId) => update({ discordAppId })} />
     </div>
   );
 };

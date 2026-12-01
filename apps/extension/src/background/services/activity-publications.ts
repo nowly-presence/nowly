@@ -100,6 +100,7 @@ export const applyPublication = async (input: PublicationApply): Promise<Publica
         ...parsed.draft,
         id: existing?.id ?? crypto.randomUUID(),
         detectionUrl: "",
+        discordAppId: existing?.discordAppId,
         createdAt: existing?.createdAt ?? now,
         updatedAt: Math.max(now, (existing?.updatedAt ?? 0) + 1),
         provenance

@@ -358,6 +358,7 @@
     "f-name": "Nom",
     "f-category": "Catégorie",
     "f-color": "Couleur",
+    "f-discord-app": "ID d'application Discord",
     "f-author": "Auteur",
     "f-description": "Description",
     "f-long": "Description longue",

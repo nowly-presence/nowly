@@ -132,6 +132,7 @@ export const buildMetadata = (draft: CreatorDraft): Record<string, unknown> => {
     url: draft.domains,
     color: draft.color.toLowerCase(),
     category: draft.category,
+    ...(draft.discordAppId ? { discordAppId: draft.discordAppId } : {}),
     description: localized(draft, draft.description),
     ...(Object.keys(longDescription).length > 0 ? { longDescription } : {}),
     ...(Object.keys(features).length > 0 ? { features } : {})
