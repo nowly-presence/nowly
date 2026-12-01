@@ -154,7 +154,13 @@ type PreviewState = {
   }[];
 };
 
+export type CreatorImageAssets = {
+  logo?: string;
+  icon?: string;
+};
+
 type ActionContext = {
+  assets: CreatorImageAssets;
   page: CreatorPage;
   values: Record<string, string | undefined>;
   read: (text: LocalizedText) => string;
@@ -168,7 +174,7 @@ const overrideImage = (context: ActionContext, image: CreatorImage | CreatorSmal
     return httpsOnly(variable ? context.values[variable.name] : undefined) ?? fallback;
   }
 
-  return undefined;
+  return image.kind === "icon" ? context.assets.icon : context.assets.logo;
 };
 
 const overrideLink = (context: ActionContext, link: CreatorLink, fallback: string | undefined): string | undefined => {
@@ -252,13 +258,16 @@ export const buildPreviewActivity = (draft: CreatorDraft, page: CreatorPage, ext
   nowMs: number;
   startedAtMs: number;
   pageUrl: string;
+  assets?: CreatorImageAssets;
 }): CreatorPreview => {
   const values = valuesByName(page, extraction);
   const read = (text: LocalizedText) => fillTemplate(textIn(text, locale) || textIn(text, draft.baseLocale), values);
   const missing = page.variables.filter((variable) => !values[variable.name]).map((variable) => variable.name);
 
   const actions = firedActions(page, values);
+  const assets = options.assets ?? {};
   const context: ActionContext = {
+    assets,
     page,
     values,
     read,
@@ -268,7 +277,7 @@ export const buildPreviewActivity = (draft: CreatorDraft, page: CreatorPage, ext
   const base: PreviewState = {
     details: read(page.details),
     state: read(page.state),
-    largeImage: previewImage(page, values),
+    largeImage: previewImage(page, values) ?? assets.logo,
     largeImageText: draft.name,
     type: page.activityType,
     timestamps: page.timestamps,
