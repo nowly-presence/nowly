@@ -1,4 +1,5 @@
 import type { PresencePayload } from "@/shared/types/native";
+import type { CreatorDraft } from "@nowly/presence-creator/creator-types";
 
 export type PresenceData = {
   name?: string;
@@ -78,6 +79,17 @@ export type PresenceSchedule = {
   days: number[];
 };
 
+export type CreatorRunData = {
+  draftId: string;
+  submissionId?: string;
+  updatedAt: number;
+  draft: CreatorDraft;
+  logoUrl?: string;
+  logoHash?: string;
+  iconUrl?: string;
+  iconHash?: string;
+};
+
 export type StoredPresence = {
   metadata: PresenceMetadata;
   release: PresenceRelease;
@@ -86,7 +98,8 @@ export type StoredPresence = {
   updatedAt?: number;
   snoozeUntil?: number;
   schedule?: PresenceSchedule;
-  source?: "store" | "bundle" | "local";
+  source?: "store" | "bundle" | "local" | "creator";
+  creator?: CreatorRunData;
 };
 
 export type InstalledPresences = Record<string, StoredPresence>;

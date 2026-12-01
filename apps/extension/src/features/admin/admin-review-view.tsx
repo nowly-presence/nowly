@@ -10,6 +10,7 @@ import { Skeleton } from "@/ui/skeleton";
 import { adminErrorKey } from "@/lib/admin-error";
 import { AdminPublishPanel } from "@/features/admin/admin-publish-panel";
 import { AdminReviewForm, type CommentTarget } from "@/features/admin/admin-review-form";
+import { AdminTestPanel } from "@/features/admin/admin-test-panel";
 import { AdminSubmissionSummary } from "@/features/admin/admin-submission-summary";
 
 export const AdminReviewView = ({ id }: {
@@ -39,6 +40,7 @@ export const AdminReviewView = ({ id }: {
                 })
               }
             />
+            {staff.can("review") && <AdminTestPanel detail={detail} />}
             <Section title={t("submissionReview.thread")}>
               <ReviewThread reviews={detail.reviews} />
             </Section>

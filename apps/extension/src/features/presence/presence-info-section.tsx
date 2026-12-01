@@ -17,7 +17,7 @@ export const PresenceInfoSection = ({ view, stored }: {
 }) => {
   const { t, locale } = useI18n();
   const hosts = [...new Set(view.urls.map(hostnameOf))];
-  const version = stored?.release?.version ?? view.version;
+  const version = stored?.source === "creator" ? null : (stored?.release?.version ?? view.version);
   const published = formatDate(view.addedAt, locale);
   const lastUpdated = wasUpdatedAfterPublication(view) ? formatDate(view.lastUpdated, locale) : null;
 

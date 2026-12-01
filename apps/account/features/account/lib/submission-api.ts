@@ -120,6 +120,7 @@ export type SubmissionDetail = SubmissionListItem & {
   baseRevision: number | null;
   translate: boolean;
   author: SubmissionPerson;
+  originalAuthor?: string | null;
   createdAt: string;
   definition: SubmissionDefinition | null;
   files: SubmissionFile[];

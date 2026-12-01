@@ -18,6 +18,8 @@ import { createMockCreatorHandlers } from "@/preview/mock-creator";
 import { createMockAdminHandlers } from "@/preview/mock-admin";
 import { createMockReportHandlers } from "@/preview/mock-reports";
 import type { MockHandlers } from "@/preview/mock-handlers";
+import { buildCreatorPresence, creatorSlug } from "@/shared/creator/creator-presence";
+import { loadDrafts } from "@/shared/creator/creator-storage";
 
 type MockRouterContext = {
   local: MockStorageArea;
@@ -312,6 +314,21 @@ export const createMockRouter = ({ local, session, catalog, installedSlugs, tabA
       await updatePresence(slug, (presences) => (presences[slug] = toStoredPresence(item)));
       return {
         ok: true
+      };
+    },
+    CREATOR_ACTIVATE_LOCAL: async ({ draftId }) => {
+      const draft = (await loadDrafts())[draftId];
+
+      if (!draft) return {
+        ok: false,
+        error: "DRAFT_NOT_FOUND"
+      };
+
+      const slug = creatorSlug(draftId);
+      await updatePresence(slug, (presences) => (presences[slug] = buildCreatorPresence(draft, {}, presences[slug])));
+      return {
+        ok: true,
+        imagesPending: true
       };
     },
     UNINSTALL_PRESENCE: async ({ slug }) => {

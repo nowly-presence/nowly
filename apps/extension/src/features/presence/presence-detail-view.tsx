@@ -1,6 +1,6 @@
 import { broadcastActivities } from "@/shared/broadcast";
 import { useState } from "react";
-import { RiDeleteBinLine, RiExternalLinkLine, RiFlagLine } from "@remixicon/react";
+import { RiDeleteBinLine, RiEditLine, RiExternalLinkLine, RiFlagLine } from "@remixicon/react";
 import { LiveCard } from "@/components/shared/live-activity-card";
 import { BackHeader, ScreenBody } from "@/components/shared/screen";
 import { useExtensionState } from "@/hooks/extension-state-provider";
@@ -33,7 +33,7 @@ export const PresenceDetailView = ({ slug }: {
 }) => {
   const { state, refresh } = useExtensionState();
   const { t } = useI18n();
-  const { pop } = useNav();
+  const { pop, push } = useNav();
   const actions = usePresenceActions();
   const { stored, view } = usePresenceDetails(slug);
   const engagement = usePresenceEngagement(slug, {
@@ -74,6 +74,9 @@ export const PresenceDetailView = ({ slug }: {
   }
 
   const live = broadcastActivities(state.activity).find((activity) => activity.slug === slug) ?? null;
+  const creator = stored?.source === "creator" ? stored.creator : undefined;
+  const draftId = creator && !creator.submissionId ? creator.draftId : undefined;
+  const local = Boolean(creator);
 
   const uninstall = () =>
     void actions.uninstall(slug, view.name).then(() => {
@@ -86,16 +89,18 @@ export const PresenceDetailView = ({ slug }: {
       <BackHeader
         onBack={pop}
         backLabel={t("action.back")}
-        action={<PresenceLikeButton liked={engagement.liked} likes={engagement.likes} onToggle={() => void engagement.toggleLike()} />}
+        action={local ? undefined : <PresenceLikeButton liked={engagement.liked} likes={engagement.likes} onToggle={() => void engagement.toggleLike()} />}
       />
 
       <ScreenBody className="gap-6 pt-0">
-        <PresenceHero view={view} version={stored?.release?.version ?? view.version} />
+        <PresenceHero view={view} version={local ? null : (stored?.release?.version ?? view.version)} local={local} />
         <PresencePrimaryActions
           view={view}
           stored={stored}
           footer={
-            stored ? <PresenceStats bare activeUsers={engagement.activeUsers} totalInstalls={engagement.totalInstalls} likes={engagement.likes} /> : undefined
+            stored && !local ? (
+              <PresenceStats bare activeUsers={engagement.activeUsers} totalInstalls={engagement.totalInstalls} likes={engagement.likes} />
+            ) : undefined
           }
         />
         {!stored && <PresenceStats activeUsers={engagement.activeUsers} totalInstalls={engagement.totalInstalls} likes={engagement.likes} />}
@@ -108,7 +113,22 @@ export const PresenceDetailView = ({ slug }: {
 
         <PresenceAboutSection view={view} />
 
-        <PresenceModerationActions slug={view.slug} name={view.name} />
+        {draftId && (
+          <Button
+            variant="secondary"
+            className="w-full"
+            icon={<RiEditLine />}
+            onClick={() =>
+              push({
+                name: "creator",
+                draftId
+              })
+            }
+          >
+            {t("creator.local.edit")}
+          </Button>
+        )}
+        {!local && <PresenceModerationActions slug={view.slug} name={view.name} />}
 
         {stored && (
           <>
@@ -126,14 +146,16 @@ export const PresenceDetailView = ({ slug }: {
               {t("detail.uninstall")}
             </Button>
           )}
-          <div className="grid grid-cols-2 gap-2">
-            <Button variant="muted" icon={<RiExternalLinkLine />} onClick={() => openUrl(siteUrl(`/library/${slug}`))}>
-              {t("detail.viewOnWeb")}
-            </Button>
-            <Button variant="muted" icon={<RiFlagLine />} onClick={() => setReportOpen(true)}>
-              {t("detail.report")}
-            </Button>
-          </div>
+          {!local && (
+            <div className="grid grid-cols-2 gap-2">
+              <Button variant="muted" icon={<RiExternalLinkLine />} onClick={() => openUrl(siteUrl(`/library/${slug}`))}>
+                {t("detail.viewOnWeb")}
+              </Button>
+              <Button variant="muted" icon={<RiFlagLine />} onClick={() => setReportOpen(true)}>
+                {t("detail.report")}
+              </Button>
+            </div>
+          )}
         </div>
       </ScreenBody>
 

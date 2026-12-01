@@ -4,15 +4,22 @@ Creator submissions, their revisions, reviews and history. Contract with the ext
 
 ## Model
 
-- `creator_presences`: the published declarative definition of a creator presence (`revision` increments on each publication). Only these presences can be edited in the creator; a catalog presence without one answers `409 NOT_CREATOR_PRESENCE`.
+- `creator_presences`: the published declarative definition of a creator presence (`revision` increments on each publication). Only these presences can be edited in the creator; a catalog presence without one answers `409 NOT_CREATOR_PRESENCE`. `published_commit` is the commit the Nolo job generated for the published revision (the merge commit when none was recorded).
 - `presence_submissions`: one per author and draft id (`definition.id`), `kind` is `create` or `update` (with `baseRevision`, the creator presence revision it started from).
 - `presence_submission_revisions`: every send or resend is a new numbered revision with the definition, the server-generated files and `changes` (`diffDefinitions` from `@nowly/presence-creator`, field by field and per page name).
 - `presence_submission_reviews`: `approve`, `comment`, `request_changes` or `reject`, tied to the revision reviewed, with an optional message and field comments (`{ field, page?, message }`).
 - `presence_submission_events`: the history shown to authors and reviewers (`submitted`, `resubmitted`, `review.<verdict>`, `publish` with `withoutReview`, `published`, `pr.closed`).
 
+## Updates
+
+- Any account with the `creator` token scope can propose an update of a creator presence. `GET /creator-presences/:slug` (database only, used to show the edit button) and `GET /creator-presences/:slug/draft` (used to open the creator, rate limited) are open to those accounts and to reviewers.
+- An update sends `baseRevision`. Without it a published name answers `409 NAME_TAKEN`; a revision other than the published one answers `409 STALE_REVISION`.
+- The published name and author are kept whatever the client sends. The detail view returns `originalAuthor` when the proposing account is someone else, and the pull request names both.
+- The creator never overwrites code changed by hand (`submission-code-check.ts`): the presence folder at `published_commit` must be the one on `NOLO_BASE_BRANCH`, otherwise `409 CODE_CHANGED`. It is checked when the draft base is loaded, on submit and in the pull request job (which sends the submission back with a `pr.code_changed` event). Without the GitHub app or when GitHub fails, the answer is `503 REPOSITORY_UNAVAILABLE` and the job retries.
+
 ## Rules
 
-- The server rebuilds everything: `parseCreatorDefinition` (strict schema, unknown fields dropped), author overwritten from the account, files regenerated with `buildTextFiles`. Never store or publish what the client sent as files.
+- The server rebuilds everything: `parseCreatorDefinition` (strict schema, unknown fields dropped), author overwritten from the account (from the published definition for an update), files regenerated with `buildTextFiles`. Never store or publish what the client sent as files.
 - Images (`submission-images.ts`) are data URLs in `assets`, with `thumbnailRightsConfirmed: true`. The server checks the real bytes (magic number and `sharp` metadata, never the declared type), the exact size (thumbnail 1920x1080 JPEG, logo 300x300 PNG, icon 128x128 PNG with at least one transparent edge pixel) and 4 MiB per image, then re-encodes them, which drops metadata. Failures answer `422 INVALID_IMAGE`; a missing R2 configuration answers `503 STORAGE_UNAVAILABLE` before anything is written.
 - Images are stored on R2 at `creator/<submission id>/<revision>/<attempt id>/<file>` (`submission-storage.ts`, immutable cache) before the transaction, and the full keys go in `presence_submission_revisions.assets`. Each upload attempt owns its keys so a failed upload or transaction can clean up without affecting a competing attempt. The detail view exposes them as public URLs. Account deletion erases the files of every authored revision before the rows cascade.
 - Statuses follow `@nowly/presence-creator/creator-submission-policy`. Authors can resend only in `changes_requested` or `rejected`. Every review or publish names the revision it acts on (`409 STALE_REVISION` otherwise) and runs in a transaction that locks the submission row.

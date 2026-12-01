@@ -1,13 +1,14 @@
 import { signOutLocally } from "@/background/services/account-sync";
 import { getEffectiveApiUrl } from "@/background/services/api-state";
 import { getAccount } from "@/background/storage/account.store";
-import { parseSubmission, type CreatorAccount, type CreatorSubmissionPayload, type CreatorSubmitResult } from "@nowly/presence-creator/creator-submission";
+import { parseSubmission, SUBMISSION_REFUSALS, type CreatorAccount, type CreatorSubmissionPayload, type CreatorSubmitResult } from "@nowly/presence-creator/creator-submission";
 import type { CreatorSubmission } from "@nowly/presence-creator/creator-types";
 import type { StoredAccount } from "@/shared/types";
 
 const HTTP_UNAUTHORIZED = 401;
 const HTTP_FORBIDDEN = 403;
 const HTTP_NOT_FOUND = 404;
+const HTTP_CONFLICT = 409;
 const HTTP_UNPROCESSABLE = 422;
 
 const isCreatorAccount = (account: StoredAccount | null): account is StoredAccount => Boolean(account?.scopes.includes("creator") && account.user.discordId);
@@ -31,6 +32,11 @@ const errorMessage = (body: unknown): string | undefined =>
         }
       ).message
     : undefined;
+
+const refusal = (body: unknown) => {
+  const code = body && typeof body === "object" && "error" in body ? body.error : null;
+  return SUBMISSION_REFUSALS.find((value) => value === code);
+};
 
 export const submitPresence = async (payload: CreatorSubmissionPayload): Promise<CreatorSubmitResult> => {
   const account = await getAccount();
@@ -78,6 +84,13 @@ export const submitPresence = async (payload: CreatorSubmissionPayload): Promise
       ok: false,
       error: "INVALID",
       message: errorMessage(body)
+    };
+
+    const refused = response.status === HTTP_CONFLICT ? refusal(body) : undefined;
+
+    if (refused) return {
+      ok: false,
+      error: refused
     };
 
     const submission = response.ok ? parseSubmission(body) : null;

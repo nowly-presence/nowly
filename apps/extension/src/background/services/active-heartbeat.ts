@@ -1,8 +1,11 @@
 import { addRuntimeLog } from "@/background/runtime-logs";
 import { getEffectiveApiUrl } from "@/background/services/api-state";
 import { getActiveDeviceId, syncDeviceState } from "@/background/services/device-sync";
+import { isCreatorSlug } from "@/shared/creator/creator-presence";
 
-export const sendActiveHeartbeat = async (slugs: string[]): Promise<void> => {
+export const sendActiveHeartbeat = async (activeSlugs: string[]): Promise<void> => {
+  const slugs = activeSlugs.filter((slug) => !isCreatorSlug(slug));
+
   if (slugs.length === 0) return;
 
   const deviceId = await getActiveDeviceId();

@@ -18,6 +18,7 @@ import { legalDocumentsPending } from "@/background/services/legal-documents";
 import { CDN_BASE_URL } from "@/shared/constants";
 import { customActivityIdOf } from "@/shared/custom-activity";
 import type { BroadcastActivity, ExtensionSettings, PresenceData, StoredPresence } from "@/shared/types";
+import { isCreatorPresence } from "@/shared/creator/creator-presence";
 
 const clampText = (value: string | undefined, maxLength: number): string | undefined => {
   if (!value) return undefined;
@@ -259,7 +260,7 @@ const recordProductUse = async (slug: string): Promise<void> => {
   if (!stored) return;
 
   const category = categoryOf(stored.metadata.category);
-  const origin = stored.source === "bundle" || stored.source === "local" ? stored.source : "store";
+  const origin = stored.source === "bundle" ? "bundle" : stored.source === "local" || stored.source === "creator" ? "local" : "store";
   void trackProduct(
     {
       name: "presence_used",
@@ -339,7 +340,9 @@ export const handleActivityUpdate = async (slug: string, activity: PresenceData,
     };
   }
 
-  const verified = await verifyPresenceRelease(stored.release, slug);
+  const verified: Awaited<ReturnType<typeof verifyPresenceRelease>> = isCreatorPresence(stored)
+    ? { ok: true }
+    : await verifyPresenceRelease(stored.release, slug);
 
   if (!verified.ok) {
     await setDebug({

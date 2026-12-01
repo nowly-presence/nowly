@@ -8,6 +8,7 @@ import { visiblePresences } from "@/background/runtime/user-scripts";
 import { trackProduct } from "@/background/telemetry";
 import { WEB_BASE_URL } from "@/shared/constants";
 import { IS_CANARY } from "@/shared/brand";
+import { isCreatorPresence, isCreatorSlug } from "@/shared/creator/creator-presence";
 
 const toError = (
   error: unknown,
@@ -20,7 +21,13 @@ const toError = (
   error: error instanceof Error ? error.message : fallback
 });
 
-export const handleGetPresences: Handler<"GET_PRESENCES"> = async () => visiblePresences(await getPresences());
+export const handleGetPresences: Handler<"GET_PRESENCES"> = async (_payload, sender) => {
+  const presences = visiblePresences(await getPresences());
+
+  if (!sender.tab?.url?.startsWith("http")) return presences;
+
+  return Object.fromEntries(Object.entries(presences).filter(([slug]) => !isCreatorSlug(slug)));
+};
 
 export const handleToggle: Handler<"TOGGLE_PRESENCE"> = (payload) => togglePresence(payload);
 
@@ -85,7 +92,7 @@ export const handleSetPresenceSettings: Handler<"SET_PRESENCE_SETTINGS"> = async
 
   const stored = presences[slug];
 
-  if (stored?.enabled && stored.release?.bundle) {
+  if (stored?.enabled && (stored.release?.bundle || isCreatorPresence(stored))) {
     void registerPresenceScript(slug, stored);
     const [tab] = await chrome.tabs.query({
       active: true,

@@ -232,6 +232,7 @@
     "peek-empty": "カードを選ぶとプレビューします。",
     "peek-changes": "変更点",
     "peek-no-changes": "変更は記録されていません。",
+    "other-author": "作者（{name}）とは別のアカウントからの提案です。",
     "peek-more": "他{count}件",
     "peek-checks": "クイックチェック",
     "check-pr": "プルリクエスト",

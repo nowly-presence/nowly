@@ -21,6 +21,7 @@ import { LOCALE_PREFERENCE_KEY } from "@/shared/locales";
 import { isFirefoxMobile } from "@/shared/platform";
 import type { InstalledPresences } from "@/shared/types";
 import { checkLegalDocuments } from "@/background/services/legal-documents";
+import { followCreatorDrafts, registerCreatorPresenceFollow } from "@/background/managers/creator-presence";
 
 type ChromeWithSidePanel = typeof chrome & {
   sidePanel?: {
@@ -163,6 +164,7 @@ const runBootBackground = async (options: {
   void refreshAnnouncements().catch(() => {});
   await syncUninstallUrl();
   await installBundledPresences();
+  await followCreatorDrafts().catch(() => {});
   const presences = await getPresences();
   await syncDeviceState();
   void drainInstallQueue();
@@ -213,6 +215,8 @@ export const registerLifecycleHandlers = (): void => {
   chrome.storage.onChanged.addListener((changes, area) => {
     if (area === "local" && LOCALE_PREFERENCE_KEY in changes) void refreshPresenceLanguage();
   });
+
+  registerCreatorPresenceFollow();
 
   chrome.tabs.onRemoved.addListener(handleRemovedTab);
 

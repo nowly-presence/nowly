@@ -1,6 +1,6 @@
 ---
 title: 2.6.2
-description: Pokazuj na Discordzie kilka aktywności jednocześnie, każdą pod własną aplikacją Discord.
+description: Pokazuj na Discordzie kilka aktywności naraz, od razu używaj własnych presence i aktualizuj te stworzone w kreatorze.
 stores: [chrome, firefox]
 ---
 
@@ -14,6 +14,13 @@ stores: [chrome, firefox]
 
 ## Kreator presence
 
+- Stworzonej przez siebie presence możesz teraz używać na swoim urządzeniu bez czekania na weryfikację: otwórz ostatni krok kreatora i włącz ją w sekcji Używaj na tym urządzeniu. Konto nie jest potrzebne.
+- Presence podąża za szkicem: każda poprawna zmiana jest stosowana automatycznie po odświeżeniu karty witryny. Dopóki w szkicu jest coś do poprawienia, działa ostatnia poprawna wersja.
+- Wysłanie do weryfikacji jest opcjonalne i potrzebne tylko do opublikowania presence w bibliotece.
+- Lokalna presence pojawia się obok pozostałych, oznaczona jako Lokalna, wraz z ustawieniami i harmonogramem. Zostaje na tym urządzeniu. Do pamięci Nowly są przesyłane tylko jej logo i ikona, aby Discord mógł je wyświetlić.
+- Każda osoba z dostępem do kreatora może teraz zaktualizować stworzone w nim presence: wybierz Edytuj na jego stronie w rozszerzeniu, zmień, co trzeba, i wyślij do weryfikacji.
+- Aktualizacja zachowuje nazwę presence i pierwotne autorstwo.
+- Presence, którego kod zmieniono poza kreatorem, nie można już w nim edytować.
 - Krok tożsamości i edytor własnych aktywności mają nowe opcjonalne pole na ID aplikacji Discord wraz z linkiem do dokumentacji.
 
 ## Aplikacja na komputer
@@ -22,4 +29,7 @@ stores: [chrome, firefox]
 
 ## Poprawki
 
+- Naprawiono podgląd w kreatorze, który w trybie odtwarzacza nie pokazywał czasu na stronie bez odtwarzacza: teraz pokazuje czas spędzony na stronie, jak opublikowana presence.
+- Naprawiono pustą drugą linię w podglądzie przy brakującym tłumaczeniu: wyświetlany jest tekst w języku, w którym piszesz.
+- Naprawiono brak możliwości wysłania z kreatora aktualizacji opublikowanego presence. Gdy aktualizacja zostaje odrzucona, kreator podaje teraz powód.
 - Naprawiono brak ikony wyszukiwania w aktywnościach na Discordzie.

@@ -9,6 +9,7 @@ export const creatorPresence = pgTable(
     revision: integer("revision").default(1).notNull(),
     submissionId: text("submission_id"),
     updatedById: text("updated_by_id"),
+    publishedCommit: text("published_commit"),
     publishedAt: timestamp("published_at", {
       withTimezone: true,
       precision: 6

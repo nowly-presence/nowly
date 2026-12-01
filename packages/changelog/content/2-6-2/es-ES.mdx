@@ -1,6 +1,6 @@
 ---
 title: 2.6.2
-description: Muestra varias actividades en Discord al mismo tiempo, cada una con su propia aplicación de Discord.
+description: Muestra varias actividades en Discord a la vez, usa enseguida las presencias que creas y actualiza las hechas con el creador.
 stores: [chrome, firefox]
 ---
 
@@ -14,6 +14,13 @@ stores: [chrome, firefox]
 
 ## Creador de presencias
 
+- Ahora puedes usar en tu dispositivo una presencia que hayas creado sin esperar una revisión: abre el último paso del creador y actívala en Usar en este dispositivo. No necesitas cuenta.
+- Sigue tu borrador: cada cambio válido se aplica solo después de recargar la pestaña del sitio. Mientras el borrador tenga algo que corregir, sigue funcionando la última versión válida.
+- Enviar la presencia a revisión es opcional y solo hace falta para publicarla en la biblioteca.
+- Una presencia local aparece junto a las demás, marcada como Local, con sus ajustes y su horario. Se queda en este dispositivo. Solo su logotipo y su icono se suben al almacenamiento de Nowly para que Discord pueda mostrarlos.
+- Cualquier persona con acceso al creador puede actualizar una presencia hecha con él: elige Editar en su página de la extensión, cambia lo necesario y envíala a revisión.
+- Una actualización conserva el nombre de la presencia y su autoría original.
+- Una presencia cuyo código se modificó fuera del creador ya no se puede editar en él.
 - El paso de identidad y el editor de actividades personalizadas tienen un nuevo campo opcional para un ID de aplicación de Discord, con un enlace a la documentación.
 
 ## Aplicación de escritorio
@@ -22,4 +29,7 @@ stores: [chrome, firefox]
 
 ## Correcciones
 
+- Corregida la vista previa del creador, que no mostraba ningún tiempo en modo reproductor en una página sin reproductor: ahora muestra el tiempo en la página, como la presencia publicada.
+- Corregida la segunda línea vacía en la vista previa cuando faltaba una traducción: se muestra el texto en tu idioma de redacción.
+- Corregidas las actualizaciones de una presencia publicada que no se podían enviar desde el creador. Cuando se rechaza una actualización, el creador ahora explica el motivo.
 - Corregido el icono de búsqueda que faltaba en las actividades en Discord.

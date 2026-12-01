@@ -8,9 +8,10 @@ import { DotSeparator } from "@/ui/dot-separator";
 import { AuthorLink } from "@/features/presence/author-link";
 import { isDiscordAppId } from "@nowly/shared/discord-app";
 
-export const PresenceHero = ({ view, version }: {
+export const PresenceHero = ({ view, version, local }: {
   view: PresenceView;
   version?: string | null;
+  local?: boolean;
 }) => {
   const { t } = useI18n();
   return (
@@ -39,6 +40,7 @@ export const PresenceHero = ({ view, version }: {
             <span>v{version}</span>
           </>
         )}
+        {local && <Badge tone="outline">{t("creator.local.badge")}</Badge>}
         {view.discordNative && <Badge tone="outline">{t("detail.discordNative")}</Badge>}
         {isDiscordAppId(view.discordAppId) && (
           <span title={t("detail.multiActivityHint")}>

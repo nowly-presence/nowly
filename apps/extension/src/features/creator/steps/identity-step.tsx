@@ -41,9 +41,10 @@ export const IdentityStep = ({ draft, update }: {
 
   return (
     <div className="flex flex-col gap-6">
-      <Field label={t("creator.identity.name")} hint={t("creator.identity.nameHint")}>
+      <Field label={t("creator.identity.name")} hint={t(draft.baseRevision === undefined ? "creator.identity.nameHint" : "creator.identity.nameLocked")}>
         <Input
           value={draft.name}
+          disabled={draft.baseRevision !== undefined}
           onChange={(event) => update({ name: event.target.value })}
           placeholder={t("creator.identity.namePlaceholder")}
           maxLength={40}

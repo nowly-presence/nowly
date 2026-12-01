@@ -1,6 +1,6 @@
 ---
 title: 2.6.2
-description: Mostre várias atividades no Discord ao mesmo tempo, cada uma com seu próprio aplicativo do Discord.
+description: Mostre várias atividades no Discord ao mesmo tempo, use na hora as presenças que você cria e atualize as feitas com o criador.
 stores: [chrome, firefox]
 ---
 
@@ -14,6 +14,13 @@ stores: [chrome, firefox]
 
 ## Criador de presenças
 
+- Agora você pode usar no seu dispositivo uma presença criada por você sem esperar pela análise: abra a última etapa do criador e ative-a em Usar neste dispositivo. Não é preciso ter conta.
+- Ela acompanha o seu rascunho: cada alteração válida é aplicada sozinha depois que você recarrega a aba do site. Enquanto o rascunho tiver algo a corrigir, a última versão válida continua ativa.
+- Enviar para análise é opcional e só é necessário para publicar a presença na biblioteca.
+- Uma presença local aparece junto com as outras, marcada como Local, com suas configurações e horários. Ela fica neste dispositivo. Apenas o logotipo e o ícone são enviados ao armazenamento da Nowly para que o Discord possa exibi-los.
+- Qualquer pessoa com acesso ao criador agora pode atualizar uma presença feita com ele: escolha Editar na página dela na extensão, mude o que precisar e envie para análise.
+- Uma atualização mantém o nome da presença e a autoria original.
+- Uma presença cujo código foi alterado fora do criador não pode mais ser editada nele.
 - A etapa de identidade e o editor de atividades personalizadas ganharam um campo opcional para o ID de um aplicativo do Discord, com link para a documentação.
 
 ## Aplicativo para computador
@@ -22,4 +29,7 @@ stores: [chrome, firefox]
 
 ## Correções
 
+- Corrigida a prévia do criador, que não mostrava nenhum tempo no modo player em uma página sem player: agora mostra o tempo na página, como a presença publicada.
+- Corrigida a segunda linha vazia na prévia quando faltava uma tradução: o texto no idioma de escrita é exibido.
+- Corrigidas as atualizações de uma presença publicada que não podiam ser enviadas pelo criador. Quando uma atualização é recusada, o criador agora explica o motivo.
 - Corrigido o ícone de busca que não aparecia nas atividades no Discord.

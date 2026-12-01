@@ -203,6 +203,7 @@ export type CreatorDraft = {
   author: CreatorAuthor;
   submission?: CreatorSubmission;
   sentSignature?: string;
+  baseRevision?: number;
 };
 
 export type CreatorExtractedValue = {

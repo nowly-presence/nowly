@@ -232,6 +232,7 @@
     "peek-empty": "Sélectionnez une carte pour l'aperçu.",
     "peek-changes": "Ce qui a changé",
     "peek-no-changes": "Aucun changement enregistré.",
+    "other-author": "Proposée par un autre compte que l'auteur, {name}.",
     "peek-more": "{count} de plus",
     "peek-checks": "Vérifications rapides",
     "check-pr": "Pull request",

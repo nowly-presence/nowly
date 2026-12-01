@@ -215,7 +215,7 @@ export const creatorDefinitionSchema = z.object({
   })
 });
 
-export type CreatorDefinition = Omit<CreatorDraft, "assets" | "submission" | "sentSignature">;
+export type CreatorDefinition = Omit<CreatorDraft, "assets" | "submission" | "sentSignature" | "baseRevision">;
 
 const isRecord = (value: unknown): value is Record<string, unknown> => Boolean(value) && typeof value === "object" && !Array.isArray(value);
 

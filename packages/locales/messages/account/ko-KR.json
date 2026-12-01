@@ -232,6 +232,7 @@
     "peek-empty": "카드를 선택하면 미리 봅니다.",
     "peek-changes": "변경 사항",
     "peek-no-changes": "기록된 변경이 없습니다.",
+    "other-author": "작성자({name})가 아닌 다른 계정에서 제안했습니다.",
     "peek-more": "{count}개 더",
     "peek-checks": "빠른 점검",
     "check-pr": "풀 리퀘스트",

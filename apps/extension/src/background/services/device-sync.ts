@@ -7,6 +7,7 @@ import { getPresences } from "@/background/storage/presences.store";
 import { createSerialQueue } from "@/background/storage/serial-queue";
 import { LOCALE_LONG_MAP, loadLocale } from "@/shared/locales";
 import { WEB_BASE_URL } from "@/shared/constants";
+import { isCreatorSlug } from "@/shared/creator/creator-presence";
 
 const DEVICE_SYNC_TIMEOUT_MS = 10_000;
 const serializeDeviceSync = createSerialQueue();
@@ -60,7 +61,7 @@ export const syncDeviceState = (removedPresences: SyncPresence[] = []): Promise<
         installed: true
       })),
       ...removedPresences.filter(({ slug }) => !Object.hasOwn(presences, slug))
-    ];
+    ].filter(({ slug }) => !isCreatorSlug(slug));
 
     addRuntimeLog("info", "api", "POST /devices/sync", { presenceCount: syncedPresences.length });
 

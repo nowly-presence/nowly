@@ -17,8 +17,9 @@ import type { BundledPresence } from "@/generated/bundled-presences";
 import { IS_CANARY } from "@/shared/brand";
 import { normalizeCatalog } from "@/shared/presence-catalog";
 import type { InstalledPresences, PresenceCatalogItem, PresenceRelease, StoredPresence } from "@/shared/types";
+import { isCreatorSlug } from "@/shared/creator/creator-presence";
 
-const broadcastPresencesChanged = (): void => {
+export const broadcastPresencesChanged = (): void => {
   chrome.runtime
     .sendMessage({
       source: "PRESENCES_BACKGROUND",
@@ -37,6 +38,11 @@ const installRelease = async (presence: PresenceInstall, source: ProductEvent["s
   ok: boolean;
   error?: string;
 }> => {
+  if (presence.source === "creator") return {
+    ok: false,
+    error: "PRESENCE_SOURCE_INVALID"
+  };
+
   const verified = await verifyPresenceRelease(presence.release, presence.slug);
 
   if (!verified.ok) {
@@ -127,6 +133,8 @@ const attemptDeleteActivePresence = async (deviceId: string, slug: string): Prom
 };
 
 const deleteActivePresence = async (deviceId: string, slug: string): Promise<void> => {
+  if (isCreatorSlug(slug)) return;
+
   for (const attempt of [1, 2]) {
     try {
       const ok = await attemptDeleteActivePresence(deviceId, slug);
@@ -518,7 +526,8 @@ export const checkUpdates = async (): Promise<Record<string, string>> => {
   const presences = await getPresences();
 
   const updates: Record<string, string> = {};
-  const slugs = Object.keys(presences);
+  const slugs = Object.keys(presences).filter((slug) => !isCreatorSlug(slug));
+
   const results = await Promise.allSettled(
     slugs.map((slug) =>
       fetch(`${getEffectiveApiUrl()}/presences/${slug}`).then(async (response) => {
@@ -680,6 +689,13 @@ export type PresenceEngagement = {
 };
 
 export const fetchPresenceEngagement = async (slug: string): Promise<PresenceEngagement> => {
+  if (isCreatorSlug(slug)) return {
+    liked: false,
+    likeCount: 0,
+    totalInstalls: 0,
+    activeUsers: 0
+  };
+
   const deviceId = await getActiveDeviceId();
 
   const [likeRes, statsRes] = await Promise.all([
@@ -712,6 +728,11 @@ export const setPresenceLike = async (slug: string, liked: boolean): Promise<{
   ok: boolean;
   count: number;
 }> => {
+  if (isCreatorSlug(slug)) return {
+    ok: false,
+    count: 0
+  };
+
   const deviceId = await getActiveDeviceId();
 
   const token = await getDeviceToken();
