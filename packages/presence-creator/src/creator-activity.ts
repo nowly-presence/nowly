@@ -254,7 +254,7 @@ export const buildPreviewActivity = (draft: CreatorDraft, page: CreatorPage, ext
   pageUrl: string;
 }): CreatorPreview => {
   const values = valuesByName(page, extraction);
-  const read = (text: LocalizedText) => fillTemplate(textIn(text, locale), values);
+  const read = (text: LocalizedText) => fillTemplate(textIn(text, locale) || textIn(text, draft.baseLocale), values);
   const missing = page.variables.filter((variable) => !values[variable.name]).map((variable) => variable.name);
 
   const actions = firedActions(page, values);
