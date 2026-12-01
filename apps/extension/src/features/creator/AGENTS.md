@@ -51,3 +51,12 @@ Lets someone who does not code build a presence from the side panel: visuals, id
 ## Draft synchronisation
 
 Drafts follow the account across devices (token scope `creator`). The background service `background/services/creator-drafts-sync.ts` merges `chrome.storage.local["creatorDrafts"]` with `/me/creator-drafts` by `updatedAt` (last writer wins, plan in `shared/creator/creator-draft-sync-plan.ts`). Local deletions are kept as tombstones (`creatorDraftTombstones`) until the server confirms them. Submission statuses are refreshed from `/me/presence-submissions` after each merge without touching `updatedAt`. Triggers: opening the creator (`CREATOR_SYNC_DRAFTS`), debounced local changes and the account sync alarm. The server keeps at most 20 live drafts of about 3 MB per account.
+
+## Running a draft locally
+
+- The review step offers "Use on this device" before publication, which stays optional. `CREATOR_ACTIVATE_LOCAL` (`background/managers/creator-presence.ts`) builds a presence with `source: "creator"` and slug `local-<draft id>` (`shared/creator/creator-presence.ts`).
+- Nothing generated or stored is executed: the registered script is the packaged `creator-runtime.js` (`entrypoints/creator-runtime`) preceded by the `__CREATOR_DATA__` JSON. Signature verification is skipped only on that branch, and `installPresence` rejects the `creator` source.
+- The activity comes from `resolveCreatorActivity` (`packages/presence-creator/src/creator-runtime.ts`): change it together with `creator-codegen.ts` so the local run matches the published presence.
+- The presence follows every saved valid change of its draft, keeps the last valid version otherwise, and is uninstalled with the draft. Open tabs need a reload.
+- Logo and icon go through the custom assets upload (Discord refuses data URLs), kept alive with the custom images alarm.
+- A creator slug never reaches Nowly or a web page: device sync, account sync, heartbeat, update checks, likes and `GET_INSTALLED` filter it with `isCreatorSlug`.
