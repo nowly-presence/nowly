@@ -94,7 +94,8 @@ export type StoredPresence = {
   updatedAt?: number;
   snoozeUntil?: number;
   schedule?: PresenceSchedule;
-  source?: "store" | "bundle" | "local";
+  source?: "store" | "bundle" | "local" | "creator";
+  creator?: CreatorRunData;
 };
 
 export type InstalledPresences = Record<string, StoredPresence>;
