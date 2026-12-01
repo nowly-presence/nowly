@@ -73,8 +73,9 @@ export const PresenceDetailView = ({ slug }: {
   }
 
   const live = state.activity?.slug === slug ? state.activity : null;
-  const draftId = stored?.source === "creator" ? stored.creator?.draftId : undefined;
-  const local = Boolean(draftId);
+  const creator = stored?.source === "creator" ? stored.creator : undefined;
+  const draftId = creator && !creator.submissionId ? creator.draftId : undefined;
+  const local = Boolean(creator);
 
   const uninstall = () =>
     void actions.uninstall(slug, view.name).then(() => {

@@ -4,7 +4,7 @@ import type { Handler } from "@/background/router/router";
 import { fetchSubmissions, getCreatorAccount, submitPresence } from "@/background/services/creator-api";
 import { resolveFocusedTab } from "@/background/services/focused-tab";
 import type { CreatorExtraction, CreatorPick } from "@nowly/presence-creator/creator-types";
-import { activateCreatorPresence } from "@/background/managers/creator-presence";
+import { activateCreatorPresence, activateSubmissionTest } from "@/background/managers/creator-presence";
 
 const isHttpTab = (
   tab: chrome.tabs.Tab | undefined
@@ -20,6 +20,12 @@ const isExtraction = (value: unknown): value is CreatorExtraction =>
 
 export const handleCreatorActivateLocal: Handler<"CREATOR_ACTIVATE_LOCAL"> = ({ draftId }) =>
   activateCreatorPresence(draftId).catch((error) => ({
+    ok: false,
+    error: error instanceof Error ? error.message : "CREATOR_ACTIVATION_FAILED"
+  }));
+
+export const handleTestSubmission: Handler<"ADMIN_TEST_SUBMISSION"> = ({ id }) =>
+  activateSubmissionTest(id).catch((error) => ({
     ok: false,
     error: error instanceof Error ? error.message : "CREATOR_ACTIVATION_FAILED"
   }));

@@ -140,6 +140,16 @@ export type RouterMessageMap = {
     };
     response: AdminResult<CreatorSubmission>;
   };
+  ADMIN_TEST_SUBMISSION: {
+    payload: {
+      id: string;
+    };
+    response: {
+      ok: boolean;
+      error?: string;
+      slug?: string;
+    };
+  };
   ADMIN_PUBLISH: {
     payload: {
       id: string;

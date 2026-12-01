@@ -80,6 +80,7 @@ export type PresenceSchedule = {
 
 export type CreatorRunData = {
   draftId: string;
+  submissionId?: string;
   updatedAt: number;
   draft: CreatorDraft;
   logoUrl?: string;

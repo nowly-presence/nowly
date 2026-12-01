@@ -60,3 +60,4 @@ Drafts follow the account across devices (token scope `creator`). The background
 - The presence follows every saved valid change of its draft, keeps the last valid version otherwise, and is uninstalled with the draft. Open tabs need a reload.
 - Logo and icon go through the custom assets upload (Discord refuses data URLs), kept alive with the custom images alarm.
 - A creator slug never reaches Nowly or a web page: device sync, account sync, heartbeat, update checks, likes and `GET_INSTALLED` filter it with `isCreatorSlug`.
+- Staff review (`features/admin/admin-test-panel.tsx`, `ADMIN_TEST_SUBMISSION`) runs a submission the same way: the background fetches its detail, uses the hosted logo and icon, stores `creator.submissionId` and creates no draft. The draft follow and the image refresh skip it; staff stop it from the review screen or the presence page.
