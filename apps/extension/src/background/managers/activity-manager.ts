@@ -30,8 +30,8 @@ const clampText = (value: string | undefined, maxLength: number): string | undef
   return trimmed.length > maxLength ? trimmed.slice(0, maxLength) : trimmed;
 };
 
-const normalizeAssetText = (value: string | undefined): string | undefined => {
-  const normalized = clampText(value, 128);
+const normalizeText = (value: string | undefined, maxLength: number): string | undefined => {
+  const normalized = clampText(value, maxLength);
   return normalized && normalized.length >= 2 ? normalized : undefined;
 };
 
@@ -76,18 +76,20 @@ export { pickBroadcastEntry };
 
 export const normalizeActivity = (activity: PresenceData, fallbackName: string): PresenceData => {
   const allowedTypes = new Set([0, 1, 2, 3, 5]);
+  const details = normalizeText(activity.details, 128);
+  const state = normalizeText(activity.state, 128);
   return {
     name: clampText(activity.name, 128) ?? fallbackName,
-    details: clampText(activity.details, 128),
-    state: clampText(activity.state, 128),
-    detailsUrl: normalizeTextUrl(activity.detailsUrl, activity.details),
-    stateUrl: normalizeTextUrl(activity.stateUrl, activity.state),
+    details,
+    state,
+    detailsUrl: normalizeTextUrl(activity.detailsUrl, details),
+    stateUrl: normalizeTextUrl(activity.stateUrl, state),
     startTimestamp: normalizeTimestamp(activity.startTimestamp),
     endTimestamp: normalizeTimestamp(activity.endTimestamp),
     largeImageKey: normalizeImage(activity.largeImageKey),
-    largeImageText: normalizeAssetText(activity.largeImageText),
+    largeImageText: normalizeText(activity.largeImageText, 128),
     smallImageKey: normalizeImage(activity.smallImageKey),
-    smallImageText: normalizeAssetText(activity.smallImageText),
+    smallImageText: normalizeText(activity.smallImageText, 128),
     type: allowedTypes.has(activity.type ?? 0) ? activity.type : 0,
     statusDisplayType:
       activity.statusDisplayType === 0 || activity.statusDisplayType === 1 || activity.statusDisplayType === 2 ? activity.statusDisplayType : undefined,

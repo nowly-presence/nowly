@@ -34,6 +34,28 @@ describe("status display type", () => {
   });
 });
 
+describe("normalizeActivity", () => {
+  it("drops details and state shorter than 2 characters after trimming", async () => {
+    installChromeMock();
+    const { normalizeActivity } = await import("@/background/managers/activity-manager");
+
+    const activity = normalizeActivity(
+      {
+        details: " : ",
+        state: ":",
+        detailsUrl: "https://example.com/details",
+        stateUrl: "https://example.com/state"
+      },
+      "Cineflix"
+    );
+
+    expect(activity.details).toBeUndefined();
+    expect(activity.state).toBeUndefined();
+    expect(activity.detailsUrl).toBeUndefined();
+    expect(activity.stateUrl).toBeUndefined();
+  });
+});
+
 const presence = (slug: string, updatedAt: number) => ({
   slug,
   presence: { name: slug },

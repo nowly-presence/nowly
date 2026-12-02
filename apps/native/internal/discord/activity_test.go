@@ -78,3 +78,19 @@ func TestActivityFromPresenceTrimsValidAssetText(t *testing.T) {
 		t.Fatalf("expected trimmed asset text: %+v", activity.Assets)
 	}
 }
+
+func TestActivityFromPresenceSkipsShortText(t *testing.T) {
+	activity := ActivityFromPresence(contract.PresencePayload{
+		Details:    " : ",
+		State:      ":",
+		DetailsURL: "https://example.com/details",
+		StateURL:   "https://example.com/state",
+	})
+
+	if activity.Details != "" || activity.State != "" {
+		t.Fatalf("expected short text to be omitted: %+v", activity)
+	}
+	if activity.DetailsURL != "" || activity.StateURL != "" {
+		t.Fatalf("expected text URLs to be omitted with short text: %+v", activity)
+	}
+}

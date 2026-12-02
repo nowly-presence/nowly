@@ -64,13 +64,15 @@ func sanitizeTextURL(value, text string) string {
 func ActivityFromPresence(p contract.PresencePayload) Activity {
 	largeText := sanitizeAssetText(p.LargeText)
 	smallText := sanitizeAssetText(p.SmallText)
+	details := sanitizeAssetText(p.Details)
+	state := sanitizeAssetText(p.State)
 	activity := Activity{
 		Name:       p.Name,
 		Type:       p.Type,
-		Details:    p.Details,
-		State:      p.State,
-		DetailsURL: sanitizeTextURL(p.DetailsURL, p.Details),
-		StateURL:   sanitizeTextURL(p.StateURL, p.State),
+		Details:    details,
+		State:      state,
+		DetailsURL: sanitizeTextURL(p.DetailsURL, details),
+		StateURL:   sanitizeTextURL(p.StateURL, state),
 	}
 
 	if p.StatusDisplayType != nil && *p.StatusDisplayType >= 0 && *p.StatusDisplayType <= 2 {
