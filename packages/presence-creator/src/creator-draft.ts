@@ -94,7 +94,13 @@ const normalizePage = (page: CreatorPage & {
     },
     timestamps: page.timestamps === "media" ? "media" : "elapsed",
     buttons: upgradeButtons(page.buttons, button),
-    conditions: Array.isArray(page.conditions) ? page.conditions : []
+    conditions: Array.isArray(page.conditions)
+      ? page.conditions.map((condition) => ({
+          ...condition,
+          extraChecks: Array.isArray(condition.extraChecks) ? condition.extraChecks : [],
+          join: condition.join === "or" ? "or" : "and"
+        }))
+      : []
   };
 };
 
@@ -186,7 +192,7 @@ const RESERVED_NAMES: ReadonlySet<string> = new Set(
     .split(" ")
 );
 
-const GENERATED_NAME = /^(rule\d+Matches|buttonUrl\d+)$/;
+const GENERATED_NAME = /^(rule\d+Matches|buttonUrl\d+|textStep[A-Z][a-zA-Z]*)$/;
 
 const isReservedName = (name: string): boolean => RESERVED_NAMES.has(name) || GENERATED_NAME.test(name);
 

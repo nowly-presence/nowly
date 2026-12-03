@@ -1,7 +1,8 @@
 import { SUPPORTED_LOCALES } from "@nowly/locales";
 import { DISCORD_APP_ID_PATTERN } from "@nowly/shared/discord-app";
 import { z } from "zod";
-import { CONDITION_ACTIONS_MAX, CONDITION_VALUE_MAX_LENGTH, CONDITIONS_PER_PAGE_MAX } from "./creator-conditions";
+import { CONDITION_ACTIONS_MAX, CONDITION_CHECKS_MAX, CONDITION_VALUE_MAX_LENGTH, CONDITIONS_PER_PAGE_MAX } from "./creator-conditions";
+import { TEXT_STEP_COUNT_MAX, TEXT_STEP_LAST_PART, TEXT_STEP_PARAM_MAX, TEXT_STEP_SPLIT_INDEX_MAX, TEXT_STEP_WORDS_MAX, TEXT_STEPS_MAX } from "./creator-text-steps";
 import { BUTTONS_MAX, EXTRA_PATHS_MAX, FEATURE_MAX_LENGTH, FEATURES_MAX, PRESENCE_NAME_MAX_LENGTH } from "./creator-draft";
 import { CREATOR_CONDITION_OPERATORS, CREATOR_STEPS, type CreatorDraft } from "./creator-types";
 import { DESCRIPTION_MAX_LENGTH, LONG_DESCRIPTION_MAX_LENGTH } from "./creator-validation";
@@ -37,6 +38,47 @@ const localId = z
   .max(64)
   .regex(/^[A-Za-z0-9_-]+$/);
 
+const stepText = z.string().max(TEXT_STEP_PARAM_MAX);
+
+const stepSchema = z.discriminatedUnion("kind", [
+  z.object({
+    kind: z.literal("split"),
+    separator: stepText,
+    index: z.number().int().min(TEXT_STEP_LAST_PART).max(TEXT_STEP_SPLIT_INDEX_MAX)
+  }),
+  z.object({
+    kind: z.enum(["before", "after"]),
+    separator: stepText
+  }),
+  z.object({
+    kind: z.literal("between"),
+    start: stepText,
+    end: stepText
+  }),
+  z.object({
+    kind: z.literal("replace"),
+    find: stepText,
+    with: stepText
+  }),
+  z.object({
+    kind: z.enum(["removePrefix", "removeSuffix", "fallback"]),
+    text: stepText
+  }),
+  z.object({
+    kind: z.literal("regex"),
+    pattern: stepText
+  }),
+  z.object({
+    kind: z.literal("truncate"),
+    count: z.number().int().min(1).max(TEXT_STEP_COUNT_MAX)
+  }),
+  z.object({
+    kind: z.literal("firstWords"),
+    count: z.number().int().min(1).max(TEXT_STEP_WORDS_MAX)
+  }),
+  z.object({ kind: z.enum(["trim", "collapseSpaces", "lowercase", "uppercase", "capitalize", "digits"]) })
+]);
+
 const sourceSchema = z.discriminatedUnion("kind", [
   z.object({
     kind: z.literal("element"),
@@ -48,9 +90,15 @@ const sourceSchema = z.discriminatedUnion("kind", [
     read: z.enum(["text", "image", "link"])
   }),
   z.object({ kind: z.literal("tabTitle") }),
+  z.object({ kind: z.literal("url") }),
   z.object({
     kind: z.literal("meta"),
     property: z.enum(["og:title", "og:description", "og:image"])
+  }),
+  z.object({
+    kind: z.literal("derived"),
+    from: localId,
+    steps: z.array(stepSchema).max(TEXT_STEPS_MAX)
   })
 ]);
 
@@ -161,13 +209,22 @@ const conditionActionSchema = z.union([
 
 const conditionValue = plainText(CONDITION_VALUE_MAX_LENGTH);
 
-const conditionSchema = z.object({
-  id: localId,
+const conditionCheckShape = {
   variableId: localId,
   type: z.enum(["text", "number", "boolean"]),
   operator: z.enum([...CREATOR_CONDITION_OPERATORS.text, ...CREATOR_CONDITION_OPERATORS.number, ...CREATOR_CONDITION_OPERATORS.boolean]),
   value: conditionValue,
-  valueMax: conditionValue.default(""),
+  valueMax: conditionValue.default("")
+};
+
+const conditionSchema = z.object({
+  id: localId,
+  ...conditionCheckShape,
+  extraChecks: z
+    .array(z.object(conditionCheckShape))
+    .max(CONDITION_CHECKS_MAX - 1)
+    .default([]),
+  join: z.enum(["and", "or"]).default("and"),
   actions: z.array(conditionActionSchema).max(CONDITION_ACTIONS_MAX),
   elseActions: z.array(conditionActionSchema).max(CONDITION_ACTIONS_MAX)
 });
@@ -176,7 +233,7 @@ const pageSchema = z.object({
   id: localId,
   name: plainText(PAGE_NAME_MAX_LENGTH),
   match: z.object({
-    mode: z.enum(["any", "equals", "startsWith", "contains"]),
+    mode: z.enum(["any", "equals", "startsWith", "contains", "pattern", "regex"]),
     path: z.string().max(PATH_MAX_LENGTH),
     extraPaths: z.array(z.string().max(PATH_MAX_LENGTH)).max(EXTRA_PATHS_MAX).default([])
   }),

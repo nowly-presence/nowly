@@ -1,9 +1,11 @@
 import { isDiscordAppId } from "@nowly/shared/discord-app";
 import type { LocaleString as LongLocale } from "@nowly/locales";
-import { imageVariableOf, isUrlTemplate, linkVariableOf, matchPaths, missingVariables } from "./creator-activity";
-import { conditionActionValid, conditionTexts, conditionValueValid, conditionVariable } from "./creator-conditions";
+import { imageVariableOf, isCatchAllPage, isUrlTemplate, linkVariableOf, matchPaths, missingVariables } from "./creator-activity";
+import { derivedProblem } from "./creator-derived";
+import { conditionActionValid, conditionChecksValid, conditionTexts } from "./creator-conditions";
 import { FEATURE_MAX_LENGTH, isValidDomain, isValidPresenceName, presenceSlug, textIn } from "./creator-draft";
 import { writtenLocales } from "./creator-files";
+import { pathMatcher } from "./creator-path-pattern";
 import type { CreatorDraft, CreatorStep } from "./creator-types";
 
 export const DESCRIPTION_MAX_LENGTH = 120;
@@ -31,10 +33,12 @@ export type CreatorIssueCode =
   | "pagesMissing"
   | "pageDetailsMissing"
   | "pageUnknownVariable"
+  | "pageVariableInvalid"
   | "pageButtonLabelMissing"
   | "pageButtonUrlInvalid"
   | "pageImageUrlInvalid"
   | "pageCatchAllNotLast"
+  | "pageAddressInvalid"
   | "pageConditionInvalid"
   | "pageConditionTextMissing";
 
@@ -170,12 +174,28 @@ const pageIssues = (draft: CreatorDraft): CreatorIssue[] => {
   const locales = writtenLocales(draft);
   return draft.pages.flatMap((page, index) => {
     const issues: CreatorIssue[] = [];
-    const isCatchAll = matchPaths(page).length === 0;
+    const isCatchAll = isCatchAllPage(page);
     if (isCatchAll && index < draft.pages.length - 1) issues.push({
       step: "pages",
       code: "pageCatchAllNotLast",
       page: page.name
     });
+
+    const { mode } = page.match;
+    if ((mode === "pattern" || mode === "regex") && matchPaths(page).some((path) => !pathMatcher(mode, path))) issues.push({
+      step: "pages",
+      code: "pageAddressInvalid",
+      page: page.name
+    });
+
+    for (const variable of page.variables) {
+      if (derivedProblem(page, variable)) issues.push({
+        step: "pages",
+        code: "pageVariableInvalid",
+        page: page.name,
+        detail: variable.name
+      });
+    }
 
     for (const button of page.buttons) {
       const { link } = button;
@@ -215,11 +235,7 @@ const pageIssues = (draft: CreatorDraft): CreatorIssue[] => {
 
     page.conditions.forEach((condition, position) => {
       const actions = [...condition.actions, ...condition.elseActions];
-      const invalid =
-        !conditionVariable(page, condition) ||
-        !conditionValueValid(condition) ||
-        actions.length === 0 ||
-        actions.some((action) => !conditionActionValid(page, action));
+      const invalid = !conditionChecksValid(page, condition) || actions.length === 0 || actions.some((action) => !conditionActionValid(page, action));
       if (invalid) issues.push({
         step: "pages",
         code: "pageConditionInvalid",

@@ -47,7 +47,16 @@ const pageChanges = (before: CreatorPage | undefined, after: CreatorPage | undef
     }
   ];
 
-  return PAGE_FIELDS.filter((field) => !same(before[field], after[field])).map((field) => ({
+  const value = (page: CreatorPage, field: (typeof PAGE_FIELDS)[number]): unknown =>
+    field === "conditions"
+      ? page.conditions.map((condition) => ({
+          ...condition,
+          extraChecks: condition.extraChecks ?? [],
+          join: condition.join ?? "and"
+        }))
+      : page[field];
+
+  return PAGE_FIELDS.filter((field) => !same(value(before, field), value(after, field))).map((field) => ({
     field: `page.${field === "buttons" ? "button" : field}`,
     page: label,
     kind: "changed"

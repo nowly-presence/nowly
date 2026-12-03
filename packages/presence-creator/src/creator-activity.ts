@@ -1,6 +1,8 @@
 import type { LocaleString as LongLocale } from "@nowly/locales";
 import { firedActions } from "./creator-conditions";
+import { derivesImage, derivesLink, isImageSource, isLinkSource, resolveVariableValues } from "./creator-derived";
 import { textIn } from "./creator-draft";
+import { catchesEveryPath, pathMatcher } from "./creator-path-pattern";
 import type { CreatorActivityType, CreatorButton, CreatorConditionAction, CreatorDraft, CreatorExtraction, CreatorImage, CreatorLink, CreatorMediaState, CreatorPage, CreatorSmallImage, CreatorTimestamps, CreatorVariable, LocalizedText } from "./creator-types";
 
 const TOKEN = /\{([a-zA-Z][a-zA-Z0-9]*)\}/g;
@@ -28,7 +30,17 @@ export const withoutTrailingSlash = (path: string): string => path.replace(/\/+$
 export const matchPaths = (page: CreatorPage): string[] =>
   page.match.mode === "any" ? [] : [page.match.path, ...(page.match.extraPaths ?? [])].map((path) => path.trim()).filter(Boolean);
 
+export const isCatchAllPage = (page: CreatorPage): boolean => {
+  const paths = matchPaths(page);
+
+  if (paths.length === 0) return true;
+
+  const { mode } = page.match;
+  return (mode === "pattern" || mode === "regex") && paths.some((path) => catchesEveryPath(mode, path));
+};
+
 export const matchesPath = (mode: CreatorPage["match"]["mode"], path: string, pathname: string): boolean => {
+  if (mode === "pattern" || mode === "regex") return pathMatcher(mode, path)?.test(pathname) ?? false;
   if (mode === "equals") return withoutTrailingSlash(pathname) === withoutTrailingSlash(withLeadingSlash(path));
   if (mode === "startsWith") return pathname.startsWith(withLeadingSlash(path));
 
@@ -75,10 +87,11 @@ export const linkVariableOf = (page: CreatorPage, button: CreatorButton): Creato
   return link.kind === "variable" ? variableById(page, link.variableId) : undefined;
 };
 
-export const isImageVariable = (variable: CreatorVariable): boolean =>
-  variable.source.kind === "element" ? variable.source.read === "image" : variable.source.kind === "meta" && variable.source.property === "og:image";
+export const isImageVariable = (variable: CreatorVariable, page: CreatorPage): boolean =>
+  variable.source.kind === "derived" ? derivesImage(page, variable) : isImageSource(variable.source);
 
-export const isLinkVariable = (variable: CreatorVariable): boolean => variable.source.kind === "element" && variable.source.read === "link";
+export const isLinkVariable = (variable: CreatorVariable, page: CreatorPage): boolean =>
+  variable.source.kind === "derived" ? derivesLink(page, variable) : isLinkSource(variable.source);
 
 export const isUrlTemplate = (template: string): boolean => /^https:\/\/[^\s{}]+/.test(template.trim());
 
@@ -113,7 +126,7 @@ const previewLink = (page: CreatorPage, button: CreatorButton, values: Record<st
 };
 
 export const valuesByName = (page: CreatorPage, extraction: CreatorExtraction): Record<string, string | undefined> =>
-  Object.fromEntries(page.variables.map((variable) => [variable.name, extraction.values.find((entry) => entry.variableId === variable.id)?.value]));
+  resolveVariableValues(page, (variable) => extraction.values.find((entry) => entry.variableId === variable.id)?.value);
 
 export type CreatorPreviewActivity = {
   name: string;

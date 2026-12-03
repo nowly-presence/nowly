@@ -8,21 +8,60 @@ export type CreatorTranslationMode = "manual" | "auto";
 
 export type CreatorActivityType = "watching" | "listening" | "playing" | "competing";
 
-export type CreatorMatchMode = "any" | "equals" | "startsWith" | "contains";
+export type CreatorMatchMode = "any" | "equals" | "startsWith" | "contains" | "pattern" | "regex";
 
 export type CreatorReadMode = "text" | "image" | "link";
 
 export type CreatorMetaProperty = "og:title" | "og:description" | "og:image";
+
+export type CreatorTextStep = {
+  kind: "split";
+  separator: string;
+  index: number;
+} | {
+  kind: "before" | "after";
+  separator: string;
+} | {
+  kind: "between";
+  start: string;
+  end: string;
+} | {
+  kind: "replace";
+  find: string;
+  with: string;
+} | {
+  kind: "removePrefix" | "removeSuffix";
+  text: string;
+} | {
+  kind: "regex";
+  pattern: string;
+} | {
+  kind: "truncate" | "firstWords";
+  count: number;
+} | {
+  kind: "fallback";
+  text: string;
+} | {
+  kind: "trim" | "collapseSpaces" | "lowercase" | "uppercase" | "capitalize" | "digits";
+};
+
+export type CreatorTextStepKind = CreatorTextStep["kind"];
 
 export type CreatorSource = {
   kind: "element";
   selector: string;
   read: CreatorReadMode;
 } | {
+  kind: "url";
+} | {
   kind: "tabTitle";
 } | {
   kind: "meta";
   property: CreatorMetaProperty;
+} | {
+  kind: "derived";
+  from: string;
+  steps: CreatorTextStep[];
 };
 
 export type CreatorVariable = {
@@ -123,13 +162,20 @@ export type CreatorConditionAction = {
 
 export type CreatorConditionActionKind = CreatorConditionAction["kind"];
 
-export type CreatorCondition = {
-  id: string;
+export type CreatorConditionCheck = {
   variableId: string;
   type: CreatorConditionType;
   operator: CreatorConditionOperator;
   value: string;
   valueMax: string;
+};
+
+export type CreatorConditionJoin = "and" | "or";
+
+export type CreatorCondition = CreatorConditionCheck & {
+  id: string;
+  extraChecks: CreatorConditionCheck[];
+  join: CreatorConditionJoin;
   actions: CreatorConditionAction[];
   elseActions: CreatorConditionAction[];
 };

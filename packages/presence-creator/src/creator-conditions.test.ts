@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { buildPreviewActivity } from "./creator-activity";
 import { generatePresenceSource } from "./creator-codegen";
-import { createCondition, createConditionAction, evaluateCondition } from "./creator-conditions";
+import { createCondition, createConditionAction, evaluateCondition, firedActions } from "./creator-conditions";
+import { normalizeDraft } from "./creator-draft";
 import { buildLocaleFiles } from "./creator-files";
 import { sampleCreatorDraft } from "./creator-fixtures";
 import { parseCreatorDefinition } from "./creator-schema";
@@ -227,5 +228,101 @@ describe("condition output", () => {
     expect(codes).toContain("pageConditionInvalid");
     expect(codes).toContain("pageConditionTextMissing");
     expect(generatePresenceSource(broken)).not.toContain("rule1Matches");
+  });
+});
+describe("conditions with several tests", () => {
+  const build = (join: "and" | "or", extra: Partial<CreatorCondition["extraChecks"][number]> = {}) =>
+    withConditions((page) => {
+      const [title, channel] = page.variables;
+      return [
+        condition({
+          variableId: title.id,
+          operator: "contains",
+          value: "trailer",
+          join,
+          extraChecks: [
+            {
+              variableId: channel.id,
+              type: "number",
+              operator: "between",
+              value: "1",
+              valueMax: "5",
+              ...extra
+            }
+          ],
+          actions: [action(page, "hidePresence")]
+        })
+      ];
+    });
+
+  const fired = (draft: CreatorDraft, values: Record<string, string>) => firedActions(draft.pages[0], values).length;
+
+  it("requires every test with and and any test with or", () => {
+    expect(
+      fired(build("and"), {
+        title: "Trailer",
+        channel: "3"
+      })
+    ).toBe(1);
+    expect(
+      fired(build("and"), {
+        title: "Trailer",
+        channel: "9"
+      })
+    ).toBe(0);
+    expect(
+      fired(build("or"), {
+        title: "Trailer",
+        channel: "9"
+      })
+    ).toBe(1);
+    expect(
+      fired(build("or"), {
+        title: "Other",
+        channel: "9"
+      })
+    ).toBe(0);
+  });
+
+  it("generates the same joined expression", () => {
+    expect(generatePresenceSource(build("and"))).toContain(
+      'const rule1Matches = textOf(title).includes("trailer") && (numberOf(channel) >= 1 && numberOf(channel) <= 5)'
+    );
+    expect(generatePresenceSource(build("or"))).toContain('includes("trailer") || (numberOf(channel) >= 1 && numberOf(channel) <= 5)');
+  });
+
+  it("declares the number helper used by a later test only", () => {
+    const source = generatePresenceSource(build("and"));
+    expect(source).toContain("const numberOf = ");
+    expect(source).toContain("const textOf = ");
+  });
+
+  it("skips the condition and reports it when one test has a removed variable", () => {
+    const draft = build("or", { variableId: "gone" });
+    expect(
+      fired(draft, {
+        title: "Trailer",
+        channel: "3"
+      })
+    ).toBe(0);
+    expect(generatePresenceSource(draft)).not.toContain("rule1Matches");
+    expect(validateDraft(draft).some((issue) => issue.code === "pageConditionInvalid")).toBe(true);
+  });
+
+  it("reads an old condition as one test", () => {
+    const old = { ...condition({ value: "x" }) } as Partial<CreatorCondition>;
+    delete old.extraChecks;
+    delete old.join;
+    const draft = normalizeDraft(withConditions(() => [old as CreatorCondition]));
+    expect(draft.pages[0].conditions[0].extraChecks).toEqual([]);
+    expect(draft.pages[0].conditions[0].join).toBe("and");
+    const parsed = parseCreatorDefinition({
+      ...draft,
+      pages: draft.pages.map((page) => ({
+        ...page,
+        conditions: [old]
+      }))
+    });
+    expect(parsed?.pages[0].conditions[0].extraChecks).toEqual([]);
   });
 });

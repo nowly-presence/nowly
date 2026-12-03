@@ -1,10 +1,14 @@
 import { CREATOR_BUILTIN_STRINGS } from "./creator-builtin-strings";
 import { imageVariableOf, linkVariableOf, matchPaths, templateTokens, withLeadingSlash, withoutTrailingSlash } from "./creator-activity";
-import { CONDITION_HELPER_SOURCES, conditionExpression, conditionHelper, conditionVariable, usableConditions } from "./creator-conditions";
+import { pathMatcher } from "./creator-path-pattern";
+import { derivesImage, isDerived, orderedVariables, rootVariable } from "./creator-derived";
+import { textStepExpression, textStepHelper, textStepHelperSource, type TextStepHelper } from "./creator-text-steps-code";
+import { usableTextSteps } from "./creator-text-steps";
+import { CONDITION_HELPER_SOURCES, conditionChecks, conditionHelper, conditionRuleExpression, usableConditions } from "./creator-conditions";
 import { pageStringKeys, writtenLocales, type StringKeys } from "./creator-files";
-import type { CreatorActivityType, CreatorButton, CreatorConditionAction, CreatorDraft, CreatorImage, CreatorLink, CreatorPage, CreatorSmallImage, CreatorSource, CreatorTimestamps } from "./creator-types";
+import type { CreatorActivityType, CreatorButton, CreatorConditionAction, CreatorDraft, CreatorImage, CreatorLink, CreatorPage, CreatorSmallImage, CreatorSource, CreatorTimestamps, CreatorVariable } from "./creator-types";
 
-type Helper = "text" | "image" | "link" | "meta" | "title";
+type Helper = "text" | "image" | "link" | "meta" | "title" | "url";
 
 const ACTIVITY_TYPE_NAMES: Record<CreatorActivityType, string> = {
   watching: "Watching",
@@ -35,27 +39,66 @@ const HELPER_SOURCES: Record<Helper, string[]> = {
     "const readMeta = (property: string): string | undefined =>",
     '  document.querySelector<HTMLMetaElement>(`meta[property="${property}"]`)?.content.trim() || undefined'
   ],
+  url: ["const readPageUrl = (): string => window.location.href"],
   title: ["const readTabTitle = (): string | undefined => document.title.trim() || undefined"]
 };
 
 const quote = (value: string): string => JSON.stringify(value);
 
-const helperFor = (source: CreatorSource): Helper => {
+const helperFor = (source: CreatorSource): Helper | null => {
+  if (source.kind === "derived") return null;
   if (source.kind === "tabTitle") return "title";
+  if (source.kind === "url") return "url";
   if (source.kind === "meta") return "meta";
 
   return source.read;
 };
 
-const sourceExpression = (source: CreatorSource): string => {
+const sourceExpression = (source: Exclude<
+  CreatorSource,
+  {
+    kind: "derived";
+  }
+>): string => {
   if (source.kind === "tabTitle") return "readTabTitle()";
+  if (source.kind === "url") return "readPageUrl()";
   if (source.kind === "meta") return `readMeta(${quote(source.property)})`;
 
   const reader = source.read === "text" ? "readText" : source.read === "image" ? "readImage" : "readLink";
   return `${reader}(${quote(source.selector)})`;
 };
 
+const variableLine = (page: CreatorPage, variable: CreatorVariable): string => {
+  const { source } = variable;
+
+  if (source.kind !== "derived") return `const ${variable.name} = ${sourceExpression(source)}`;
+
+  const from = page.variables.find((entry) => entry.id === source.from);
+
+  if (!from || !rootVariable(page, variable)) return `const ${variable.name}: string | undefined = undefined`;
+
+  return `const ${variable.name} = ${textStepExpression(source.steps, from.name, derivesImage(page, variable))}`;
+};
+
+const derivedHelpers = (draft: CreatorDraft): Set<TextStepHelper> =>
+  new Set(
+    draft.pages.flatMap((page) =>
+      page.variables.flatMap((variable) =>
+        isDerived(variable) && rootVariable(page, variable)
+          ? [...usableTextSteps(variable.source.steps).map(textStepHelper), ...(derivesImage(page, variable) ? ["https" as const] : [])]
+          : []
+      )
+    )
+  );
+
 const pathCheck = (mode: CreatorPage["match"]["mode"], path: string): string => {
+  if (mode === "pattern" || mode === "regex") {
+    const matcher = pathMatcher(mode, path);
+
+    if (!matcher) return "false";
+
+    return mode === "pattern" ? `/${matcher.source}/.test(pathname)` : `new RegExp(${quote(path.trim())}, "i").test(pathname)`;
+  }
   if (mode === "contains") return `pathname.includes(${quote(path)})`;
   if (mode === "startsWith") return `pathname.startsWith(${quote(withLeadingSlash(path))})`;
 
@@ -146,10 +189,7 @@ const pageOverrides = (page: CreatorPage): Override[] =>
   });
 
 const conditionLines = (page: CreatorPage): string[] =>
-  usableConditions(page).flatMap((condition, index) => {
-    const variable = conditionVariable(page, condition);
-    return variable ? [`const rule${index + 1}Matches = ${conditionExpression(condition, variable.name)}`] : [];
-  });
+  usableConditions(page).map((condition, index) => `const rule${index + 1}Matches = ${conditionRuleExpression(page, condition)}`);
 
 const fold = (base: string, entries: Guarded[]): string =>
   entries.reduce((current, entry) => `${entry.guards.join(" && ")} ? ${entry.expression} : ${current}`, base);
@@ -309,7 +349,7 @@ const pageBlock = (draft: CreatorDraft, page: CreatorPage, keys: StringKeys, has
   const required = new Set(detailsGuards.length > 0 ? [] : detailsVariables);
   const context: BlockContext = { draft, page, keys, names, required, overrides };
 
-  const lines = page.variables.map((variable) => `const ${variable.name} = ${sourceExpression(variable.source)}`);
+  const lines = orderedVariables(page).map((variable) => variableLine(page, variable));
   lines.push(...conditionLines(page));
   const hiding = overrides.filter((override) => override.action.kind === "hidePresence").map((override) => override.guard);
   if (hiding.length > 0) lines.push(`if (${hiding.join(" || ")}) {`, "  presence.clearActivity()", "  return", "}");
@@ -394,6 +434,8 @@ export const generateSettingsSource = (draft: CreatorDraft): string | null => {
 export const generatePresenceSource = (draft: CreatorDraft): string => {
   const keys = pageStringKeys(draft);
   const sources = draft.pages.flatMap((page) => page.variables.map((variable) => variable.source));
+
+  const stepHelpers = textStepHelperSource(derivedHelpers(draft));
   const helpers = (Object.keys(HELPER_SOURCES) as Helper[]).filter((helper) => sources.some((source) => helperFor(source) === helper));
 
   const usesMedia = draft.pages.some(
@@ -401,7 +443,7 @@ export const generatePresenceSource = (draft: CreatorDraft): string => {
       page.timestamps === "media" || pageOverrides(page).some((override) => override.action.kind === "timestamps" && override.action.timestamps === "media")
   );
   const conditionHelpers = (Object.keys(CONDITION_HELPER_SOURCES) as (keyof typeof CONDITION_HELPER_SOURCES)[]).filter((helper) =>
-    draft.pages.some((page) => usableConditions(page).some((condition) => conditionHelper(condition) === helper))
+    draft.pages.some((page) => usableConditions(page).some((condition) => conditionChecks(condition).some((check) => conditionHelper(check) === helper)))
   );
 
   const tracksPageTime = draft.pages.length > 0;
@@ -447,6 +489,7 @@ export const generatePresenceSource = (draft: CreatorDraft): string => {
     ...(settings.length > 0 ? ['const isEnabled = (value: unknown): boolean => value === true || value === "true"'] : []),
     ...(tracksPageTime ? ['let currentPath = ""', "let pageStartedAt = Math.floor(Date.now() / 1000)"] : []),
     ...helpers.flatMap((helper) => ["", ...HELPER_SOURCES[helper]]),
+    ...stepHelpers,
     ...conditionHelpers.flatMap((helper) => ["", ...CONDITION_HELPER_SOURCES[helper]]),
     "",
     `presence.on("UpdateData", async (${settings.length > 0 ? "ctx" : ""}) => {`,

@@ -1,10 +1,11 @@
 import { isUrlTemplate } from "./creator-activity";
 import { creatorId } from "./creator-draft";
-import { CREATOR_CONDITION_OPERATORS, type CreatorCondition, type CreatorConditionAction, type CreatorConditionActionKind, type CreatorConditionOperator, type CreatorConditionType, type CreatorPage, type CreatorVariable, type LocalizedText } from "./creator-types";
+import { CREATOR_CONDITION_OPERATORS, type CreatorCondition, type CreatorConditionAction, type CreatorConditionCheck, type CreatorConditionActionKind, type CreatorConditionOperator, type CreatorConditionType, type CreatorPage, type CreatorVariable, type LocalizedText } from "./creator-types";
 
 export const CONDITIONS_PER_PAGE_MAX = 10;
 export const CONDITION_ACTIONS_MAX = 8;
 export const CONDITION_VALUE_MAX_LENGTH = 128;
+export const CONDITION_CHECKS_MAX = 4;
 
 export const BUTTON_ACTION_KINDS: readonly CreatorConditionActionKind[] = ["hideButton", "buttonLabel", "buttonLink"];
 
@@ -21,6 +22,8 @@ export const createCondition = (variableId: string): CreatorCondition => ({
   operator: "contains",
   value: "",
   valueMax: "",
+  extraChecks: [],
+  join: "and",
   actions: [],
   elseActions: []
 });
@@ -84,8 +87,18 @@ export const createConditionAction = (kind: CreatorConditionActionKind, page: Cr
   }
 };
 
-export const conditionVariable = (page: CreatorPage, condition: CreatorCondition): CreatorVariable | undefined =>
-  page.variables.find((variable) => variable.id === condition.variableId);
+export const createConditionCheck = (variableId: string): CreatorConditionCheck => ({
+  variableId,
+  type: "text",
+  operator: "contains",
+  value: "",
+  valueMax: ""
+});
+
+export const conditionChecks = (condition: CreatorCondition): CreatorConditionCheck[] => [condition, ...(condition.extraChecks ?? [])];
+
+export const conditionVariable = (page: CreatorPage, check: CreatorConditionCheck): CreatorVariable | undefined =>
+  page.variables.find((variable) => variable.id === check.variableId);
 
 const isNumber = (value: string): boolean => value.trim() !== "" && Number.isFinite(Number(value));
 
@@ -98,7 +111,7 @@ const isPattern = (value: string): boolean => {
   }
 };
 
-export const conditionValueValid = (condition: CreatorCondition): boolean => {
+export const conditionValueValid = (condition: CreatorConditionCheck): boolean => {
   if (!operatorsFor(condition.type).includes(condition.operator)) return false;
   if (!operatorNeedsValue(condition.operator)) return true;
   if (condition.type === "number") {
@@ -141,9 +154,12 @@ export const conditionActionValid = (page: CreatorPage, action: CreatorCondition
 
 export const conditionTexts = (action: CreatorConditionAction): LocalizedText | undefined => ("text" in action ? action.text : undefined);
 
+export const conditionChecksValid = (page: CreatorPage, condition: CreatorCondition): boolean =>
+  conditionChecks(condition).every((check) => Boolean(conditionVariable(page, check)) && conditionValueValid(check));
+
 export const usableConditions = (page: CreatorPage): CreatorCondition[] =>
   page.conditions.flatMap((condition) =>
-    conditionVariable(page, condition) && conditionValueValid(condition)
+    conditionChecksValid(page, condition)
       ? [
           {
             ...condition,
@@ -156,7 +172,7 @@ export const usableConditions = (page: CreatorPage): CreatorCondition[] =>
 
 export const conditionNumber = (value: string | undefined): number => Number.parseFloat((value ?? "").replace(/[^\d.-]/g, ""));
 
-export const evaluateCondition = (condition: CreatorCondition, raw: string | undefined): boolean => {
+export const evaluateCondition = (condition: CreatorConditionCheck, raw: string | undefined): boolean => {
   const text = (raw ?? "").toLowerCase();
   const target = condition.value.trim().toLowerCase();
   const number = conditionNumber(raw);
@@ -208,14 +224,14 @@ export const CONDITION_HELPER_SOURCES = {
 
 const quote = (value: string): string => JSON.stringify(value);
 
-export const conditionHelper = (condition: CreatorCondition): keyof typeof CONDITION_HELPER_SOURCES | null => {
+export const conditionHelper = (condition: CreatorConditionCheck): keyof typeof CONDITION_HELPER_SOURCES | null => {
   if (condition.type === "number") return "number";
   if (["contains", "notContains", "equals", "notEquals", "startsWith", "endsWith"].includes(condition.operator)) return "text";
 
   return null;
 };
 
-export const conditionExpression = (condition: CreatorCondition, name: string): string => {
+export const conditionExpression = (condition: CreatorConditionCheck, name: string): string => {
   const target = quote(condition.value.trim().toLowerCase());
   const min = String(Number(condition.value));
   const max = String(Number(condition.valueMax));
@@ -258,8 +274,37 @@ export const conditionExpression = (condition: CreatorCondition, name: string): 
   }
 };
 
-export const firedActions = (page: CreatorPage, values: Record<string, string | undefined>): CreatorConditionAction[] =>
-  usableConditions(page).flatMap((condition) => {
-    const variable = conditionVariable(page, condition);
-    return variable && evaluateCondition(condition, values[variable.name]) ? condition.actions : condition.elseActions;
+export const conditionHelpers = (condition: CreatorCondition): (keyof typeof CONDITION_HELPER_SOURCES)[] => {
+  const helpers = conditionChecks(condition).flatMap((check) => conditionHelper(check) ?? []);
+
+  return [...new Set(helpers)];
+};
+
+export const conditionRuleExpression = (page: CreatorPage, condition: CreatorCondition): string => {
+  const checks = conditionChecks(condition);
+  const parts = checks.flatMap((check) => {
+    const variable = conditionVariable(page, check);
+
+    if (!variable) return [];
+
+    const expression = conditionExpression(check, variable.name);
+
+    return checks.length > 1 && check.operator === "between" ? [`(${expression})`] : [expression];
   });
+
+  return parts.join(condition.join === "or" ? " || " : " && ");
+};
+
+export const conditionHolds = (page: CreatorPage, condition: CreatorCondition, values: Record<string, string | undefined>): boolean => {
+  const holds = (check: CreatorConditionCheck): boolean => {
+    const variable = conditionVariable(page, check);
+
+    return Boolean(variable) && evaluateCondition(check, values[variable?.name ?? ""]);
+  };
+  const checks = conditionChecks(condition);
+
+  return condition.join === "or" ? checks.some(holds) : checks.every(holds);
+};
+
+export const firedActions = (page: CreatorPage, values: Record<string, string | undefined>): CreatorConditionAction[] =>
+  usableConditions(page).flatMap((condition) => (conditionHolds(page, condition, values) ? condition.actions : condition.elseActions));
