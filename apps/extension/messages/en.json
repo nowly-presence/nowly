@@ -1255,6 +1255,7 @@
   "gift.open": "Open",
   "gift.hint": "Open it to find out what is inside. It stays yours forever.",
   "locker.loading": "Downloading",
+  "cosmetics.variant.group": "Colours",
   "creator.identity.nameLocked": "The name of a published presence cannot change.",
   "creator.submit.errorOutdated": "This presence changed since you started. Open it again from the library to edit the latest version.",
   "creator.submit.errorCodeChanged": "The code of this presence changed outside the creator. It can now only be edited in the code.",
@@ -1272,4 +1273,3 @@
   "detail.multiActivity": "Several activities",
   "detail.multiActivityHint": "Can show at the same time as your other activities."
 }
-  "cosmetics.variant.group": "Colours",

@@ -1255,6 +1255,7 @@
   "gift.open": "열기",
   "gift.hint": "열어서 무엇이 들어 있는지 확인해 보세요. 영원히 당신의 것이에요.",
   "locker.loading": "다운로드 중",
+  "cosmetics.variant.group": "색상",
   "creator.identity.nameLocked": "게시된 프레즌스의 이름은 변경할 수 없습니다.",
   "creator.submit.errorOutdated": "작업을 시작한 뒤 이 프레즌스가 변경되었습니다. 라이브러리에서 다시 열어 최신 버전을 수정하세요.",
   "creator.submit.errorCodeChanged": "이 프레즌스의 코드가 크리에이터 밖에서 변경되었습니다. 이제 코드에서만 수정할 수 있습니다.",
@@ -1272,4 +1273,3 @@
   "detail.multiActivity": "동시 표시 지원",
   "detail.multiActivityHint": "다른 활동과 동시에 표시할 수 있습니다."
 }
-  "cosmetics.variant.group": "색상",

@@ -1255,6 +1255,7 @@
   "gift.open": "Otwórz",
   "gift.hint": "Otwórz go, aby zobaczyć, co jest w środku. Zostaje Twój na zawsze.",
   "locker.loading": "Pobieranie",
+  "cosmetics.variant.group": "Kolory",
   "creator.identity.nameLocked": "Nazwy opublikowanego presence nie można zmienić.",
   "creator.submit.errorOutdated": "To presence zmieniło się od rozpoczęcia edycji. Otwórz je ponownie z biblioteki, aby edytować najnowszą wersję.",
   "creator.submit.errorCodeChanged": "Kod tego presence zmieniono poza kreatorem. Można je teraz edytować tylko w kodzie.",
@@ -1272,4 +1273,3 @@
   "detail.multiActivity": "Wiele aktywności",
   "detail.multiActivityHint": "Może wyświetlać się jednocześnie z innymi aktywnościami."
 }
-  "cosmetics.variant.group": "Kolory",

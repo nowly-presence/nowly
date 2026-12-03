@@ -1255,6 +1255,7 @@
   "gift.open": "Aç",
   "gift.hint": "İçinde ne olduğunu görmek için aç. Sonsuza dek senin olur.",
   "locker.loading": "İndiriliyor",
+  "cosmetics.variant.group": "Renkler",
   "creator.identity.nameLocked": "Yayınlanmış bir presence adı değiştirilemez.",
   "creator.submit.errorOutdated": "Bu presence sen başladıktan sonra değişti. En son sürümü düzenlemek için kitaplıktan yeniden aç.",
   "creator.submit.errorCodeChanged": "Bu presence kodu oluşturucu dışında değiştirildi. Artık yalnızca kod üzerinden düzenlenebilir.",
@@ -1272,4 +1273,3 @@
   "detail.multiActivity": "Çoklu etkinlik",
   "detail.multiActivityHint": "Diğer etkinliklerinle aynı anda gösterilebilir."
 }
-  "cosmetics.variant.group": "Renkler",

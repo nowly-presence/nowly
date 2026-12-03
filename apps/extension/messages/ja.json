@@ -1255,6 +1255,7 @@
   "gift.open": "開ける",
   "gift.hint": "開けて中身を確かめましょう。ずっとあなたのものです。",
   "locker.loading": "ダウンロード中",
+  "cosmetics.variant.group": "カラー",
   "creator.identity.nameLocked": "公開済みのプレゼンスの名前は変更できません。",
   "creator.submit.errorOutdated": "編集を始めた後にこのプレゼンスが変更されました。ライブラリからもう一度開いて、最新版を編集してください。",
   "creator.submit.errorCodeChanged": "このプレゼンスのコードはクリエイター以外で変更されました。今後はコードでのみ編集できます。",
@@ -1272,4 +1273,3 @@
   "detail.multiActivity": "同時表示対応",
   "detail.multiActivityHint": "他のアクティビティと同時に表示できます。"
 }
-  "cosmetics.variant.group": "カラー",

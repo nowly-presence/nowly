@@ -1255,6 +1255,7 @@
   "gift.open": "Öffnen",
   "gift.hint": "Öffne es, um zu sehen, was drin ist. Es gehört dir für immer.",
   "locker.loading": "Wird geladen",
+  "cosmetics.variant.group": "Farben",
   "creator.identity.nameLocked": "Der Name einer veröffentlichten Presence kann nicht geändert werden.",
   "creator.submit.errorOutdated": "Diese Presence wurde geändert, seit du begonnen hast. Öffne sie erneut in der Bibliothek, um die neueste Version zu bearbeiten.",
   "creator.submit.errorCodeChanged": "Der Code dieser Presence wurde außerhalb des Creators geändert. Sie kann jetzt nur noch im Code bearbeitet werden.",
@@ -1272,4 +1273,3 @@
   "detail.multiActivity": "Mehrere Aktivitäten",
   "detail.multiActivityHint": "Kann gleichzeitig mit deinen anderen Aktivitäten angezeigt werden."
 }
-  "cosmetics.variant.group": "Farben",

@@ -1255,6 +1255,7 @@
   "gift.open": "Buka",
   "gift.hint": "Buka untuk melihat isinya. Ia kekal milik anda selamanya.",
   "locker.loading": "Memuat turun",
+  "cosmetics.variant.group": "Warna",
   "creator.identity.nameLocked": "Nama presence yang diterbitkan tidak boleh diubah.",
   "creator.submit.errorOutdated": "Presence ini telah berubah sejak anda mula. Buka semula daripada pustaka untuk menyunting versi terkini.",
   "creator.submit.errorCodeChanged": "Kod presence ini telah diubah di luar pencipta. Kini ia hanya boleh disunting melalui kod.",
@@ -1272,4 +1273,3 @@
   "detail.multiActivity": "Berbilang aktiviti",
   "detail.multiActivityHint": "Boleh dipaparkan serentak dengan aktiviti anda yang lain."
 }
-  "cosmetics.variant.group": "Warna",

@@ -1255,6 +1255,7 @@
   "gift.open": "Άνοιγμα",
   "gift.hint": "Άνοιξέ το για να δεις τι έχει μέσα. Μένει δικό σου για πάντα.",
   "locker.loading": "Λήψη",
+  "cosmetics.variant.group": "Χρώματα",
   "creator.identity.nameLocked": "Το όνομα ενός δημοσιευμένου presence δεν μπορεί να αλλάξει.",
   "creator.submit.errorOutdated": "Αυτό το presence άλλαξε από τότε που ξεκίνησες. Άνοιξέ το ξανά από τη βιβλιοθήκη για να επεξεργαστείς την τελευταία έκδοση.",
   "creator.submit.errorCodeChanged": "Ο κώδικας αυτού του presence άλλαξε εκτός του δημιουργού. Πλέον μπορεί να επεξεργαστεί μόνο μέσω του κώδικα.",
@@ -1272,4 +1273,3 @@
   "detail.multiActivity": "Πολλές δραστηριότητες",
   "detail.multiActivityHint": "Μπορεί να εμφανίζεται ταυτόχρονα με τις άλλες δραστηριότητές σου."
 }
-  "cosmetics.variant.group": "Χρώματα",
