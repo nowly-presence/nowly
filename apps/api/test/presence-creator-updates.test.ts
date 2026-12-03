@@ -131,7 +131,7 @@ describe("reading a published creator presence", { timeout: 15_000 }, () => {
     expect((await read("/creator-presences/unknown", await token(OTHER))).statusCode).toBe(404);
   });
 
-  it("serves a draft base only while the code is the published one", async () => {
+  it("serves a draft base when metadata changes but refuses changed code", async () => {
     await publishPresence();
     const url = `/creator-presences/${slug}/draft`;
 
@@ -141,6 +141,10 @@ describe("reading a published creator presence", { timeout: 15_000 }, () => {
     });
 
     repository.set("stable", folder, "tree-b");
+    repository.setCode("stable", folder, "presence.ts", "tree-a");
+    expect((await read(url, await token(OTHER))).statusCode).toBe(200);
+
+    repository.setCode("stable", folder, "presence.ts", "code-b");
     const changed = await read(url, await token(OTHER));
     expect(changed.statusCode).toBe(409);
     expect(changed.json().error).toBe("CODE_CHANGED");
@@ -214,7 +218,7 @@ describe("proposing an update", { timeout: 15_000 }, () => {
 
   it("refuses an update once the code changed", async () => {
     await publishPresence();
-    repository.set("stable", folder, "tree-b");
+    repository.setCode("stable", folder, "presence.ts", "code-b");
 
     expect((await submit(OTHER, {}, 2)).json().error).toBe("CODE_CHANGED");
     expect(await database.db.select().from(presenceSubmission)).toEqual([]);

@@ -18,6 +18,7 @@ const json = (status: number, body: unknown) =>
 
 export const fakeNoloFolders = () => {
   const trees = new Map<string, string>();
+  const codeFiles = new Map<string, Map<string, string>>();
   const calls: string[] = [];
   let failing = false;
 
@@ -28,6 +29,46 @@ export const fakeNoloFolders = () => {
 
     if (failing) return json(500, { message: "boom" });
     if (path.startsWith("/app/installations/")) return json(201, { token: "installation-token" });
+
+    if (path.startsWith(`${REPOSITORY}/git/ref/heads/`)) {
+      const ref = path.slice(`${REPOSITORY}/git/ref/heads/`.length);
+      return json(200, {
+        object: { sha: `commit-${ref}` }
+      });
+    }
+
+    if (path.startsWith(`${REPOSITORY}/git/commits/`)) {
+      const commit = path.slice(`${REPOSITORY}/git/commits/`.length);
+      return json(200, {
+        tree: { sha: `tree-${commit.replace(/^commit-/, "")}` }
+      });
+    }
+
+    if (path.startsWith(`${REPOSITORY}/git/trees/`)) {
+      const ref = path.slice(`${REPOSITORY}/git/trees/tree-`.length);
+      const tree = [...trees].flatMap(([key, sha]) => {
+        const [at, folder] = key.split(":");
+
+        if (at !== ref) return [];
+
+        return [
+          {
+            path: folder,
+            type: "tree",
+            sha
+          },
+          ...[...(codeFiles.get(key) ?? [])].map(([file, fileSha]) => ({
+            path: file,
+            type: "blob",
+            sha: fileSha
+          }))
+        ];
+      });
+      return json(200, {
+        truncated: false,
+        tree
+      });
+    }
 
     const parent = path.slice(`${REPOSITORY}/contents/`.length);
     const ref = url.searchParams.get("ref") ?? "";
@@ -49,7 +90,17 @@ export const fakeNoloFolders = () => {
 
   return {
     calls,
-    set: (ref: string, folder: string, sha: string) => trees.set(`${ref}:${folder}`, sha),
+    set: (ref: string, folder: string, sha: string) => {
+      const key = `${ref}:${folder}`;
+      trees.set(key, sha);
+      codeFiles.set(key, new Map([[`${folder}/presence.ts`, sha]]));
+    },
+    setCode: (ref: string, folder: string, file: string, sha: string) => {
+      const key = `${ref}:${folder}`;
+      const files = codeFiles.get(key) ?? new Map<string, string>();
+      files.set(`${folder}/${file}`, sha);
+      codeFiles.set(key, files);
+    },
     fail: () => {
       failing = true;
     },

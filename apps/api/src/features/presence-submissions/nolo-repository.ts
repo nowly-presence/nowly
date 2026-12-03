@@ -33,14 +33,17 @@ const PullSchema = z.object({
 });
 const PullListSchema = z.array(PullSchema);
 const TreeSchema = z.object({
+  truncated: z.boolean().optional(),
   tree: z.array(
     z.object({
       path: z.string(),
-      type: z.string()
+      type: z.string(),
+      sha: z.string().optional()
     })
   )
 });
 const PRESENCE_METADATA = /^(src\/[^/]+\/([^/]+))\/metadata\.json$/;
+const CODE_FILE = /\.(?:[cm]?js|[cm]?ts|jsx|tsx)$/i;
 
 const repoPath = (path: string): string => `/repos/${serverEnv.NOLO_REPOSITORY}${path}`;
 
@@ -97,6 +100,28 @@ export const folderTreeSha = (github: GithubClient, folder: string, ref: string)
     (body) => ContentListSchema.parse(body).find((item) => item.type === "dir" && item.path === folder)?.sha ?? null,
     notFoundAs(null)
   );
+
+export const presenceCodeFiles = async (github: GithubClient, folder: string, ref: string): Promise<Record<string, string> | null> => {
+  const commit = ref === serverEnv.NOLO_BASE_BRANCH ? RefSchema.parse(await github("GET", repoPath(`/git/ref/heads/${encodePath(ref)}`))).object.sha : ref;
+  const treeSha = CommitSchema.parse(await github("GET", repoPath(`/git/commits/${encodePath(commit)}`))).tree.sha;
+  const tree = TreeSchema.parse(await github("GET", repoPath(`/git/trees/${treeSha}?recursive=1`)));
+
+  if (tree.truncated) throw new Error("The presence code tree is incomplete.");
+
+  const prefix = `${folder}/`;
+  const entries = tree.tree.filter((entry) => entry.type === "blob" && entry.path.startsWith(prefix) && CODE_FILE.test(entry.path));
+
+  const exists = tree.tree.some((entry) => entry.type === "tree" && entry.path === folder) || entries.length > 0;
+
+  if (!exists) return null;
+
+  return Object.fromEntries(
+    entries.map((entry) => [
+      entry.path.slice(prefix.length),
+      entry.sha ?? ""
+    ])
+  );
+};
 
 export const uploadBlob = async (github: GithubClient, path: string, bytes: Buffer): Promise<TreeEntry> => {
   const blob = ShaSchema.parse(

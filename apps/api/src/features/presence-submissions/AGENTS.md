@@ -15,7 +15,7 @@ Creator submissions, their revisions, reviews and history. Contract with the ext
 - Any account with the `creator` token scope can propose an update of a creator presence. `GET /creator-presences/:slug` (database only, used to show the edit button) and `GET /creator-presences/:slug/draft` (used to open the creator, rate limited) are open to those accounts and to reviewers.
 - An update sends `baseRevision`. Without it a published name answers `409 NAME_TAKEN`; a revision other than the published one answers `409 STALE_REVISION`.
 - The published name and author are kept whatever the client sends. The detail view returns `originalAuthor` when the proposing account is someone else, and the pull request names both.
-- The creator never overwrites code changed by hand (`submission-code-check.ts`): the presence folder at `published_commit` must be the one on `NOLO_BASE_BRANCH`, otherwise `409 CODE_CHANGED`. It is checked when the draft base is loaded, on submit and in the pull request job (which sends the submission back with a `pr.code_changed` event). Without the GitHub app or when GitHub fails, the answer is `503 REPOSITORY_UNAVAILABLE` and the job retries.
+- The creator never overwrites script files changed by hand (`submission-code-check.ts`): JavaScript and TypeScript files in the presence folder at `published_commit` must match `NOLO_BASE_BRANCH`, otherwise `409 CODE_CHANGED`. Metadata, locales and assets can change without locking the creator. It is checked when the draft base is loaded, on submit and in the pull request job (which sends the submission back with a `pr.code_changed` event). Without the GitHub app or when GitHub fails, the answer is `503 REPOSITORY_UNAVAILABLE` and the job retries.
 
 ## Rules
 
