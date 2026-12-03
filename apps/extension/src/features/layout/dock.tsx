@@ -160,7 +160,7 @@ export const Dock = <T extends string>({ items, value, onChange, label, layout, 
   const draggedItem = drag ? byValue.get(drag.tab) : undefined;
 
   return (
-    <nav aria-label={label} className="pointer-events-none fixed inset-x-0 bottom-0 z-30 flex justify-center px-2 pt-6 pb-3">
+    <nav aria-label={label} className="pointer-events-none fixed inset-x-0 bottom-0 z-40 flex justify-center px-2 pt-6 pb-3">
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-canvas via-canvas/85 to-transparent" />
       <div ref={measureRef} aria-hidden className="invisible absolute flex whitespace-nowrap">
         {items.map((item) => (
