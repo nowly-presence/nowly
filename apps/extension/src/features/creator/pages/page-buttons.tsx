@@ -31,7 +31,7 @@ export const PageButtons = ({ draft, page, onChange }: {
   const [active, setLocale] = useEditLocale(`page:${page.id}`, locales, base);
   const [editingId, setEditingId] = useState<string | null>(null);
   const editing = page.buttons.find((button) => button.id === editingId);
-  const textVariables = page.variables.filter((variable) => !isImageVariable(variable));
+  const textVariables = page.variables.filter((variable) => !isImageVariable(variable, page));
 
   const setButton = (next: CreatorButton) =>
     onChange({
@@ -125,7 +125,7 @@ export const PageButtons = ({ draft, page, onChange }: {
               defaultLabel={t("creator.source.currentPage")}
               value={toUrlSource(editing.link)}
               page={page}
-              candidates={page.variables.filter(isLinkVariable)}
+              candidates={page.variables.filter((variable) => isLinkVariable(variable, page))}
               onChange={(next, source) =>
                 onChange({
                   ...next,

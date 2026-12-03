@@ -16,7 +16,7 @@ export const PageConditions = ({ draft, page, onChange }: {
 }) => {
   const { t } = useI18n();
   const [editingId, setEditingId] = useState<string | null>(null);
-  const firstVariable = page.variables.find((variable) => !isImageVariable(variable)) ?? page.variables[0];
+  const firstVariable = page.variables.find((variable) => !isImageVariable(variable, page)) ?? page.variables[0];
 
   const addCondition = () => {
     if (!firstVariable) return;

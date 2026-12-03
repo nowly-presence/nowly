@@ -1,11 +1,13 @@
 import { useState } from "react";
-import { RiAddLine, RiCursorLine, RiDeleteBinLine, RiEyeLine, RiInformationLine } from "@remixicon/react";
+import { RiAddLine, RiCursorLine, RiDeleteBinLine, RiEditLine, RiEyeLine, RiInformationLine, RiMagicLine } from "@remixicon/react";
 import { useI18n, type MessageKey } from "@/hooks/i18n-provider";
 import { sendMessage } from "@/lib/messages";
 import { readableName } from "@/lib/readable-name";
+import { isDerived, resolveVariableValues } from "@nowly/presence-creator/creator-derived";
 import { addVariable, createVariable, removeVariable } from "@nowly/presence-creator/creator-draft";
 import type { CreatorPage, CreatorPick, CreatorSource } from "@nowly/presence-creator/creator-types";
 import { Button } from "@/ui/button";
+import { DotSeparator } from "@/ui/dot-separator";
 import { ButtonGroup } from "@/ui/button-group";
 import { Group } from "@/ui/card";
 import { Frame } from "@/ui/frame";
@@ -13,6 +15,7 @@ import { Row } from "@/ui/row";
 import { Sheet } from "@/ui/sheet";
 import { usePicker } from "@/features/creator/pages/use-picker";
 import { VariableSheet } from "@/features/creator/pages/variable-sheet";
+import { TransformSheet, type TransformTarget } from "@/features/creator/pages/derive/transform-sheet";
 
 type QuickSource = {
   key: MessageKey;
@@ -22,6 +25,12 @@ type QuickSource = {
 };
 
 const QUICK_SOURCES: QuickSource[] = [
+  {
+    key: "creator.variables.url",
+    hint: "creator.variables.urlHint",
+    name: "url",
+    source: { kind: "url" }
+  },
   {
     key: "creator.variables.tabTitle",
     hint: "creator.variables.tabTitleHint",
@@ -78,6 +87,8 @@ export const PageVariables = ({ page, onChange }: {
   const { picking, pick: startPick } = usePicker();
   const [pick, setPick] = useState<CreatorPick | null>(null);
   const [quickOpen, setQuickOpen] = useState(false);
+  const [transform, setTransform] = useState<TransformTarget | null>(null);
+  const samples = resolveVariableValues(page, (variable) => variable.sample);
 
   return (
     <Frame
@@ -114,12 +125,42 @@ export const PageVariables = ({ page, onChange }: {
           key={variable.id}
           title={<span title={variable.source.kind === "element" ? variable.source.selector : undefined}>{readableName(variable.name)}</span>}
           description={
-            <span className="block truncate">
-              {variable.sample ? variable.sample : variable.source.kind === "element" ? t("creator.variables.noSample") : sourceLabel(variable.source)}
+            <span className="flex items-center gap-1.5">
+              {variable.source.kind === "derived" ? (
+                <>
+                  <span className="shrink-0">
+                    {t("creator.derive.from", {
+                      name: readableName(page.variables.find((entry) => variable.source.kind === "derived" && entry.id === variable.source.from)?.name ?? "")
+                    })}
+                  </span>
+                  {samples[variable.name] && <DotSeparator />}
+                  <span className="truncate">{samples[variable.name]}</span>
+                </>
+              ) : (
+                <span className="block truncate">
+                  {variable.sample ? variable.sample : variable.source.kind === "element" ? t("creator.variables.noSample") : sourceLabel(variable.source)}
+                </span>
+              )}
             </span>
           }
           trailing={
             <ButtonGroup label={variable.name}>
+              {isDerived(variable) && (
+                <Button
+                  variant="ghost"
+                  size="icon-sm"
+                  aria-label={t("creator.derive.edit", { name: variable.name })}
+                  onClick={() => {
+                    const from = page.variables.find((entry) => entry.id === variable.source.from);
+                    if (from) setTransform({
+                      from,
+                      editing: variable
+                    });
+                  }}
+                >
+                  <RiEditLine className="size-4" />
+                </Button>
+              )}
               {variable.source.kind === "element" && (
                 <Button
                   variant="ghost"
@@ -128,6 +169,17 @@ export const PageVariables = ({ page, onChange }: {
                   onClick={() => void sendMessage("CREATOR_HIGHLIGHT", { selector: variable.source.kind === "element" ? variable.source.selector : "" })}
                 >
                   <RiEyeLine className="size-4" />
+                </Button>
+              )}
+              {!isDerived(variable) && (
+                <Button
+                  variant="ghost"
+                  size="icon-sm"
+                  aria-label={t("creator.derive.action", { name: variable.name })}
+                  title={t("creator.derive.action", { name: variable.name })}
+                  onClick={() => setTransform({ from: variable })}
+                >
+                  <RiMagicLine className="size-4" />
                 </Button>
               )}
               <Button
@@ -143,6 +195,7 @@ export const PageVariables = ({ page, onChange }: {
           }
         />
       ))}
+      <TransformSheet page={page} target={transform} onClose={() => setTransform(null)} onChange={onChange} />
       <VariableSheet
         pick={pick}
         onClose={() => setPick(null)}

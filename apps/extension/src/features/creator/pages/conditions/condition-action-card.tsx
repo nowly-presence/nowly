@@ -28,7 +28,7 @@ type ActionBodyProps = {
 
 const ActionBody = ({ page, action, locale, base, onChange }: ActionBodyProps) => {
   const { t } = useI18n();
-  const textVariables = page.variables.filter((variable) => !isImageVariable(variable));
+  const textVariables = page.variables.filter((variable) => !isImageVariable(variable, page));
 
   const textInput = (text: LocalizedText, maxLength: number, change: (text: LocalizedText) => void) => (
     <TemplateInput
@@ -66,7 +66,7 @@ const ActionBody = ({ page, action, locale, base, onChange }: ActionBodyProps) =
           defaultLabel={t("creator.page.imageLogo")}
           value={action.image.kind === "logo" ? { kind: "default" } : action.image}
           page={page}
-          candidates={page.variables.filter(isImageVariable)}
+          candidates={page.variables.filter((variable) => isImageVariable(variable, page))}
           onChange={(next, source) =>
             onChange(
               {
@@ -86,7 +86,7 @@ const ActionBody = ({ page, action, locale, base, onChange }: ActionBodyProps) =
           defaultLabel={t("creator.conditions.smallIcon")}
           value={action.image.kind === "icon" ? { kind: "default" } : action.image}
           page={page}
-          candidates={page.variables.filter(isImageVariable)}
+          candidates={page.variables.filter((variable) => isImageVariable(variable, page))}
           onChange={(next, source) =>
             onChange(
               {
@@ -145,7 +145,7 @@ const ActionBody = ({ page, action, locale, base, onChange }: ActionBodyProps) =
             defaultLabel={t("creator.source.currentPage")}
             value={action.link.kind === "page" ? { kind: "default" } : action.link}
             page={page}
-            candidates={page.variables.filter(isLinkVariable)}
+            candidates={page.variables.filter((variable) => isLinkVariable(variable, page))}
             onChange={(next, source) =>
               onChange(
                 {

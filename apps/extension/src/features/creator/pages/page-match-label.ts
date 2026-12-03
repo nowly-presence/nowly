@@ -6,7 +6,9 @@ export const MATCH_MODE_KEYS: Record<CreatorMatchMode, MessageKey> = {
   any: "creator.page.matchAny",
   equals: "creator.page.matchEquals",
   startsWith: "creator.page.matchStartsWith",
-  contains: "creator.page.matchContains"
+  contains: "creator.page.matchContains",
+  pattern: "creator.page.matchPattern",
+  regex: "creator.page.matchRegex"
 };
 
 export const useMatchLabel = () => {

@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
 import { readableName } from "@/lib/readable-name";
 import { useI18n } from "@/hooks/i18n-provider";
-import { conditionVariable, operatorNeedsValue } from "@nowly/presence-creator/creator-conditions";
-import type { CreatorCondition, CreatorConditionAction, CreatorPage } from "@nowly/presence-creator/creator-types";
+import { conditionChecks, conditionVariable, operatorNeedsValue } from "@nowly/presence-creator/creator-conditions";
+import type { CreatorCondition, CreatorConditionAction, CreatorConditionCheck, CreatorPage } from "@nowly/presence-creator/creator-types";
 import type { LongLocale } from "@/shared/locales";
 import { cn } from "@/ui/cn";
 import { DotSeparator } from "@/ui/dot-separator";
@@ -69,6 +69,31 @@ const Branch = ({ tone, label, actions, page, base }: {
   </div>
 );
 
+const CheckLine = ({ page, check, keyword }: {
+  page: CreatorPage;
+  check: CreatorConditionCheck;
+  keyword: string;
+}) => {
+  const { t } = useI18n();
+  const variable = conditionVariable(page, check);
+  const value =
+    check.operator === "between"
+      ? t("creator.conditions.between", {
+          min: check.value,
+          max: check.valueMax
+        })
+      : check.value;
+
+  return (
+    <>
+      <Keyword tone="if">{keyword}</Keyword>
+      <Token>{variable ? readableName(variable.name) : "?"}</Token>
+      <Token muted>{t(`creator.conditions.op.${check.operator}`)}</Token>
+      {operatorNeedsValue(check.operator) && <Token>{value || "?"}</Token>}
+    </>
+  );
+};
+
 export const RuleBlock = ({ page, condition, index, base }: {
   page: CreatorPage;
   condition: CreatorCondition;
@@ -76,23 +101,19 @@ export const RuleBlock = ({ page, condition, index, base }: {
   base: LongLocale;
 }) => {
   const { t } = useI18n();
-  const variable = conditionVariable(page, condition);
-  const value =
-    condition.operator === "between"
-      ? t("creator.conditions.between", {
-          min: condition.value,
-          max: condition.valueMax
-        })
-      : condition.value;
 
   return (
     <div className="flex min-w-0 flex-col gap-2.5">
       <div className="flex flex-wrap items-center gap-1.5">
         <span className="mr-0.5 text-label-sm font-medium text-muted tabular-nums">{index + 1}</span>
-        <Keyword tone="if">{t("creator.conditions.if")}</Keyword>
-        <Token>{variable ? readableName(variable.name) : "?"}</Token>
-        <Token muted>{t(`creator.conditions.op.${condition.operator}`)}</Token>
-        {operatorNeedsValue(condition.operator) && <Token>{value || "?"}</Token>}
+        {conditionChecks(condition).map((check, position) => (
+          <CheckLine
+            key={position}
+            page={page}
+            check={check}
+            keyword={position === 0 ? t("creator.conditions.if") : t(`creator.conditions.join.${condition.join}`)}
+          />
+        ))}
       </div>
       {condition.actions.length > 0 && <Branch tone="then" label={t("creator.conditions.then")} actions={condition.actions} page={page} base={base} />}
       {condition.elseActions.length > 0 && <Branch tone="else" label={t("creator.conditions.else")} actions={condition.elseActions} page={page} base={base} />}

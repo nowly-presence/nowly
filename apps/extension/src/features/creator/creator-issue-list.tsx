@@ -26,10 +26,12 @@ const ISSUE_KEYS: Record<CreatorIssueCode, MessageKey> = {
   pagesMissing: "creator.issue.pagesMissing",
   pageDetailsMissing: "creator.issue.pageDetailsMissing",
   pageUnknownVariable: "creator.issue.pageUnknownVariable",
+  pageVariableInvalid: "creator.issue.pageVariableInvalid",
   pageButtonLabelMissing: "creator.issue.pageButtonLabelMissing",
   pageButtonUrlInvalid: "creator.issue.pageButtonUrlInvalid",
   pageImageUrlInvalid: "creator.issue.pageImageUrlInvalid",
   pageCatchAllNotLast: "creator.issue.pageCatchAllNotLast",
+  pageAddressInvalid: "creator.issue.pageAddressInvalid",
   pageConditionInvalid: "creator.issue.pageConditionInvalid",
   pageConditionTextMissing: "creator.issue.pageConditionTextMissing"
 };

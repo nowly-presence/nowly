@@ -1,13 +1,14 @@
-import { RiCheckboxCircleLine, RiCloseCircleLine } from "@remixicon/react";
+import type { ReactNode } from "react";
+import { RiCheckboxCircleLine, RiCloseCircleLine, RiDeleteBinLine } from "@remixicon/react";
 import { readableName } from "@/lib/readable-name";
 import { useI18n } from "@/hooks/i18n-provider";
 import { CONDITION_VALUE_MAX_LENGTH, conditionValueValid, conditionVariable, evaluateCondition, operatorNeedsValue, operatorsFor } from "@nowly/presence-creator/creator-conditions";
-import type { CreatorCondition, CreatorConditionType, CreatorPage } from "@nowly/presence-creator/creator-types";
+import type { CreatorConditionCheck, CreatorConditionType, CreatorPage } from "@nowly/presence-creator/creator-types";
+import { Button } from "@/ui/button";
 import { Field } from "@/ui/field";
 import { Input } from "@/ui/input";
 import { Segmented } from "@/ui/segmented";
 import { Select } from "@/ui/select";
-import { Keyword } from "@/components/shared/condition-rule-block";
 
 const TYPES: CreatorConditionType[] = ["text", "number", "boolean"];
 const BOUNDS = [
@@ -21,10 +22,12 @@ const BOUNDS = [
   }
 ] as const;
 
-export const ConditionTest = ({ page, condition, onChange }: {
+export const ConditionTest = ({ page, condition, heading, onChange, onRemove }: {
   page: CreatorPage;
-  condition: CreatorCondition;
-  onChange: (condition: CreatorCondition) => void;
+  condition: CreatorConditionCheck;
+  heading: ReactNode;
+  onChange: (condition: CreatorConditionCheck) => void;
+  onRemove?: () => void;
 }) => {
   const { t } = useI18n();
   const variable = conditionVariable(page, condition);
@@ -32,7 +35,14 @@ export const ConditionTest = ({ page, condition, onChange }: {
 
   return (
     <section className="flex flex-col gap-3">
-      <Keyword tone="if">{t("creator.conditions.if")}</Keyword>
+      <div className="flex items-center justify-between gap-2">
+        {heading}
+        {onRemove && (
+          <Button variant="secondary" size="icon-sm" aria-label={t("creator.conditions.removeTest")} onClick={onRemove}>
+            <RiDeleteBinLine className="size-4" />
+          </Button>
+        )}
+      </div>
       <Field label={t("creator.conditions.element")}>
         <Select
           value={condition.variableId}

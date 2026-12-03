@@ -496,7 +496,19 @@ type LocalizedText = Partial<Record<LongLocale, string>>
 type CreatorSource =
   | { kind: "element"; selector: string; read: "text" | "image" | "link" }
   | { kind: "tabTitle" }
+  | { kind: "url" }
   | { kind: "meta"; property: "og:title" | "og:description" | "og:image" }
+  | { kind: "derived"; from: string; steps: CreatorTextStep[] }
+
+type CreatorTextStep =
+  | { kind: "split"; separator: string; index: number }
+  | { kind: "before" | "after"; separator: string }
+  | { kind: "between"; start: string; end: string }
+  | { kind: "replace"; find: string; with: string }
+  | { kind: "removePrefix" | "removeSuffix" | "fallback"; text: string }
+  | { kind: "regex"; pattern: string }
+  | { kind: "truncate" | "firstWords"; count: number }
+  | { kind: "trim" | "collapseSpaces" | "lowercase" | "uppercase" | "capitalize" | "digits" }
 
 type CreatorVariable = { id: string; name: string; source: CreatorSource; sample?: string }
 
@@ -507,7 +519,7 @@ type CreatorLink = { kind: "page" } | { kind: "variable"; variableId: string } |
 type CreatorPage = {
   id: string
   name: string
-  match: { mode: "any" | "equals" | "startsWith" | "contains"; path: string }
+  match: { mode: "any" | "equals" | "startsWith" | "contains" | "pattern" | "regex"; path: string }
   activityType: "watching" | "listening" | "playing" | "competing"
   variables: CreatorVariable[]
   details: LocalizedText
@@ -558,8 +570,9 @@ type CreatorAccount = {
 
 Meaning of the fields the generator uses:
 
-- `match`: the page applies when the URL path matches (`startsWith`, `equals` ignoring the trailing slash, `contains`, or always for `any`). The first matching page wins.
+- `match`: the page applies when the URL path matches (`startsWith`, `equals` ignoring the trailing slash, `contains`, `pattern` with holes: `/movie/[id]` is exactly one segment, `/movie/[id]/[...rest]` one or more trailing segments, whole path, trailing slash ignored, case sensitive; `regex` is a case-insensitive regular expression tested on the pathname; or always for `any`). One shared function (`creator-path-pattern.ts`) builds the RegExp for the preview and the generated code. The first matching page wins. The `url` source reads the full `location.href` (with ? and #) locally: it only reaches Discord if the author puts it in a text or link.
 - `variables`: read on the page. `element` reads the text, the image (`src`, `https://` only) or the link (`href`) of the first element matching the selector.
+- `derived` variables compute a text from another variable of the same page (`from` is its id) by running up to 8 `steps` in order, each on the previous result. A missing input stays missing and nothing throws. Limits: 64 characters per step parameter, split part `1..20` or `-1` for the last one, `truncate` count `1..128`, `firstWords` count `1..32`, at most 4 derived variables chained, no cycle. A step with an empty parameter or an invalid regular expression is skipped by the preview and the generator and reported as `pageVariableInvalid`. Results are trimmed and an empty result counts as missing; `regex` is case-insensitive and returns the first capture group (the whole match without a group). A derived variable of an image source only keeps `https://` values. The generated code declares the `textStep*` helpers it uses and one `const name = textStepX(textStepY(source, ...), ...)` line per derived variable, after its source.
 - `details` and `state`: templates with `{name}`. When a first-line variable is empty, the activity is cleared for that page.
 - `largeImage` and `button.link`: `custom` is an address template; the image or button is omitted while a variable it uses is empty.
 - `timestamps`: `elapsed` counts from arrival on the page; `media` uses the audio or video player, otherwise the time on the page.

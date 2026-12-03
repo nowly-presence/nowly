@@ -31,7 +31,7 @@ export const PageTexts = ({ draft, page, onChange }: {
     draft,
     page.name
   ]);
-  const textVariables = page.variables.filter((variable) => !isImageVariable(variable));
+  const textVariables = page.variables.filter((variable) => !isImageVariable(variable, page));
 
   const example = textVariables[0] ? `{${textVariables[0].name}}` : draft.name.trim() || "Example";
   const placeholderFor = (text: LocalizedText, fallback: string) => (active !== base ? textIn(text, base) || fallback : fallback);

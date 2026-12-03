@@ -1,12 +1,13 @@
 import { useState } from "react";
 import { RiAddLine, RiArrowLeftLine } from "@remixicon/react";
 import { useI18n } from "@/hooks/i18n-provider";
-import { CONDITION_ACTIONS_MAX, createConditionAction } from "@nowly/presence-creator/creator-conditions";
+import { CONDITION_ACTIONS_MAX, CONDITION_CHECKS_MAX, createConditionAction, createConditionCheck } from "@nowly/presence-creator/creator-conditions";
 import { writtenLocales } from "@nowly/presence-creator/creator-files";
-import type { CreatorCondition, CreatorConditionAction, CreatorConditionActionKind, CreatorDraft, CreatorPage } from "@nowly/presence-creator/creator-types";
+import type { CreatorCondition, CreatorConditionAction, CreatorConditionActionKind, CreatorConditionCheck, CreatorConditionJoin, CreatorDraft, CreatorPage } from "@nowly/presence-creator/creator-types";
 import { Button } from "@/ui/button";
 import { Group } from "@/ui/card";
 import { SwitchRow } from "@/ui/row";
+import { Segmented } from "@/ui/segmented";
 import { Sheet } from "@/ui/sheet";
 import { CreatorLocaleTabs, useEditLocale } from "@/features/creator/creator-locale-tabs";
 import { ConditionActionCard } from "@/features/creator/pages/conditions/condition-action-card";
@@ -15,6 +16,8 @@ import { ConditionPicker } from "@/features/creator/pages/conditions/condition-p
 import { ConditionTest } from "@/features/creator/pages/conditions/condition-test";
 
 type Branch = "actions" | "elseActions";
+
+const JOINS: CreatorConditionJoin[] = ["and", "or"];
 
 type ConditionSheetProps = {
   draft: CreatorDraft;
@@ -106,6 +109,66 @@ export const ConditionSheet = ({ draft, page, conditionId, onChange, onClose }: 
     );
   };
 
+  const setCheck = (current: CreatorCondition, position: number, next: CreatorConditionCheck) =>
+    setCondition(
+      position === 0 ? { ...current, ...next } : { ...current, extraChecks: current.extraChecks.map((entry, index) => (index === position - 1 ? next : entry)) }
+    );
+
+  const tests = (current: CreatorCondition) => {
+    const checks = [current, ...current.extraChecks];
+    return (
+      <div className="flex flex-col gap-5">
+        {checks.map((check, position) => (
+          <div key={position} className="flex flex-col gap-5">
+            {position === 1 && (
+              <Segmented<CreatorConditionJoin>
+                label={t("creator.conditions.join")}
+                value={current.join}
+                options={JOINS.map((value) => ({
+                  value,
+                  label: t(`creator.conditions.join.${value}`)
+                }))}
+                onChange={(join) => setCondition({ ...current, join })}
+              />
+            )}
+            <ConditionTest
+              page={page}
+              condition={check}
+              heading={<Keyword tone="if">{position === 0 ? t("creator.conditions.if") : t(`creator.conditions.join.${current.join}`)}</Keyword>}
+              onChange={(next) => setCheck(current, position, next)}
+              onRemove={
+                position === 0
+                  ? undefined
+                  : () =>
+                      setCondition({
+                        ...current,
+                        extraChecks: current.extraChecks.filter((_, index) => index !== position - 1)
+                      })
+              }
+            />
+          </div>
+        ))}
+        <Button
+          variant="secondary"
+          size="sm"
+          icon={<RiAddLine className="size-3.5" />}
+          disabled={checks.length >= CONDITION_CHECKS_MAX}
+          onClick={() =>
+            setCondition({
+              ...current,
+              extraChecks: [
+                ...current.extraChecks,
+                createConditionCheck(page.variables[0]?.id ?? current.variableId)
+              ]
+            })
+          }
+        >
+          {t("creator.conditions.addTest")}
+        </Button>
+      </div>
+    );
+  };
+
   return (
     <Sheet
       open={Boolean(condition)}
@@ -133,7 +196,7 @@ export const ConditionSheet = ({ draft, page, conditionId, onChange, onClose }: 
       {condition && picking && <ConditionPicker page={page} onPick={addAction} />}
       {condition && !picking && (
         <div className="flex flex-col gap-5">
-          <ConditionTest page={page} condition={condition} onChange={setCondition} />
+          {tests(condition)}
           <CreatorLocaleTabs locales={locales} value={locale} base={base} onChange={setLocale} />
           <section className="flex flex-col gap-3">
             <Keyword tone="then">{t("creator.conditions.then")}</Keyword>

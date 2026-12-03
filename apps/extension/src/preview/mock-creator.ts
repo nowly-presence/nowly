@@ -106,11 +106,15 @@ export const createMockCreatorHandlers = (account: MockCreatorAccount): MockHand
           value:
             variable.source.kind === "element"
               ? (sampleValue(variable.source.selector, variable.source.read) ?? variable.sample)
-              : variable.source.kind === "tabTitle"
-                ? "Lo-fi beats to relax and study | Example Tube"
-                : variable.source.property === "og:image"
-                  ? "https://picsum.photos/seed/nowly/640/360"
-                  : "Lo-fi beats to relax and study"
+              : variable.source.kind === "url"
+                ? PREVIEW_PAGE_URL
+                : variable.source.kind === "tabTitle"
+                  ? "Lo-fi beats to relax and study | Example Tube"
+                  : variable.source.kind === "derived"
+                    ? undefined
+                    : variable.source.property === "og:image"
+                      ? "https://picsum.photos/seed/nowly/640/360"
+                      : "Lo-fi beats to relax and study"
         })),
         media: {
           currentTime: 83,

@@ -17,6 +17,8 @@ export const readElementLink = (element: Element | null): string | undefined => 
 
 export const resolveSource = (source: CreatorSource, doc: Document): string | undefined => {
   if (source.kind === "tabTitle") return cleanText(doc.title);
+  if (source.kind === "url") return doc.location.href;
+  if (source.kind === "derived") return undefined;
   if (source.kind === "meta") return cleanText(doc.querySelector<HTMLMetaElement>(`meta[property="${source.property}"]`)?.content);
 
   const element = safeQuery(doc, source.selector);

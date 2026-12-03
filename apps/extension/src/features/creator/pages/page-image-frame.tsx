@@ -22,7 +22,7 @@ export const PageImageFrame = ({ page, onChange }: {
         defaultLabel={t("creator.page.imageLogo")}
         value={toUrlSource(page.largeImage)}
         page={page}
-        candidates={page.variables.filter(isImageVariable)}
+        candidates={page.variables.filter((variable) => isImageVariable(variable, page))}
         onChange={(next, source) =>
           onChange({
             ...next,

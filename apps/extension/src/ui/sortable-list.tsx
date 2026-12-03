@@ -10,6 +10,9 @@ type SortableListProps<T> = {
   label: string;
   itemLabel: (item: T) => string;
   onActivate?: (item: T) => void;
+  appearance?: "plain" | "block";
+  rowClassName?: (item: T) => string;
+  handleLabel?: string;
 };
 
 type DragState = {
@@ -28,7 +31,10 @@ const move = <T,>(list: T[], from: number, to: number): T[] => {
   return next;
 };
 
-export const SortableList = <T,>({ items, getKey, renderItem, onReorder, label, itemLabel, onActivate }: SortableListProps<T>) => {
+export const SortableList = <
+  T,
+>({ items, getKey, renderItem, onReorder, label, itemLabel, onActivate, appearance = "plain", rowClassName, handleLabel }: SortableListProps<T>) => {
+  const block = appearance === "block";
   const [drag, setDrag] = useState<DragState | null>(null);
   const rows = useRef<(HTMLLIElement | null)[]>([]);
   const geometry = useRef<{
@@ -140,15 +146,33 @@ export const SortableList = <T,>({ items, getKey, renderItem, onReorder, label, 
               touchAction: "none"
             }}
             className={cn(
-              "relative flex cursor-grab items-center gap-2.5 rounded-sm border bg-canvas py-1.5 pr-2 pl-2 select-none",
-              dragging
-                ? "z-10 cursor-grabbing border-primary bg-surface"
-                : "border-line transition-transform duration-150 ease-out-soft hover:border-line-strong"
+              "relative flex cursor-grab gap-2.5 select-none",
+              block
+                ? cn(
+                    "items-start gap-2 rounded-lg py-2.5 pr-1.5 pl-1.5",
+                    rowClassName?.(item),
+                    dragging ? "z-10 cursor-grabbing ring-1 ring-primary" : "transition-transform duration-150 ease-out-soft"
+                  )
+                : cn(
+                    "items-center rounded-sm border bg-canvas py-1.5 pr-2 pl-2",
+                    dragging
+                      ? "z-10 cursor-grabbing border-primary bg-surface"
+                      : "border-line transition-transform duration-150 ease-out-soft hover:border-line-strong"
+                  )
             )}
           >
-            <span className="w-4 text-center text-label-sm text-muted tabular-nums">{index + 1}</span>
+            {block ? (
+              <RiDraggable
+                className={cn("mt-1.5 shrink-0", dragging ? "text-primary" : "text-muted")}
+                role={handleLabel ? "img" : undefined}
+                aria-label={handleLabel}
+                aria-hidden={handleLabel ? undefined : true}
+              />
+            ) : (
+              <span className="w-4 text-center text-label-sm text-muted tabular-nums">{index + 1}</span>
+            )}
             {renderItem(item, index)}
-            <RiDraggable className={cn("shrink-0", dragging ? "text-primary" : "text-muted")} aria-hidden />
+            {!block && <RiDraggable className={cn("shrink-0", dragging ? "text-primary" : "text-muted")} aria-hidden />}
           </li>
         );
       })}

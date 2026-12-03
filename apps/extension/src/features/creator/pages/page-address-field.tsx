@@ -4,15 +4,26 @@ import { useI18n } from "@/hooks/i18n-provider";
 import { sendMessage } from "@/lib/messages";
 import { isSiteTab, readPageAddress } from "@/lib/page-address";
 import { EXTRA_PATHS_MAX } from "@nowly/presence-creator/creator-draft";
+import { suggestPathPattern } from "@nowly/presence-creator/creator-path-pattern";
 import { PATH_MAX_LENGTH } from "@nowly/presence-creator/creator-schema";
 import type { CreatorMatchMode, CreatorPage } from "@nowly/presence-creator/creator-types";
 import { Button } from "@/ui/button";
 import { Field } from "@/ui/field";
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/ui/input-group";
+import { InfoTooltip } from "@/ui/info-tooltip";
 import { Select } from "@/ui/select";
 import { MATCH_MODE_KEYS } from "@/features/creator/pages/page-match-label";
 
-const MATCH_MODES: CreatorMatchMode[] = ["startsWith", "equals", "contains", "any"];
+const MATCH_MODES: CreatorMatchMode[] = ["pattern", "startsWith", "equals", "contains", "regex", "any"];
+
+const PLACEHOLDERS: Record<CreatorMatchMode, string> = {
+  pattern: "/movie/[id]",
+  regex: "^/movie/[0-9]+$",
+  startsWith: "/watch",
+  equals: "/watch",
+  contains: "/watch",
+  any: ""
+};
 
 type AddressNotice = {
   tone: "info" | "error" | "success";
@@ -108,14 +119,14 @@ export const PageAddressField = ({ domain, page, onChange }: {
       return;
     }
 
-    const path = new URL(url).pathname;
-    setMatch({
-      mode: page.match.mode === "any" ? "startsWith" : page.match.mode,
-      path
-    });
+    const pathname = new URL(url).pathname;
+    const mode = page.match.mode === "any" ? "startsWith" : page.match.mode;
+    const suggestion = mode === "pattern" ? suggestPathPattern(pathname) : null;
+    const path = suggestion?.pattern ?? pathname;
+    setMatch({ mode, path });
     setNotice({
       tone: "success",
-      text: t("creator.page.useCurrentDone", { path })
+      text: t(suggestion && suggestion.holes > 0 ? "creator.page.useCurrentPattern" : "creator.page.useCurrentDone", { path })
     });
   };
 
@@ -131,6 +142,7 @@ export const PageAddressField = ({ domain, page, onChange }: {
               : t("creator.page.addressHint", { domain })
         }
         invalid={notice?.tone === "error"}
+        action={page.match.mode === "any" ? undefined : <InfoTooltip label={t("detail.information")} text={t("creator.page.addressSyntax")} />}
       >
         {page.match.mode === "any" ? (
           modeSelect(false)
@@ -141,7 +153,7 @@ export const PageAddressField = ({ domain, page, onChange }: {
               <InputGroupInput
                 value={page.match.path}
                 onChange={(event) => changePath(event.target.value)}
-                placeholder="/watch"
+                placeholder={PLACEHOLDERS[page.match.mode]}
                 maxLength={PATH_MAX_LENGTH}
                 spellCheck={false}
               />
@@ -154,7 +166,7 @@ export const PageAddressField = ({ domain, page, onChange }: {
                 <InputGroupInput
                   value={path}
                   onChange={(event) => changePath(event.target.value, index)}
-                  placeholder="/watch"
+                  placeholder={PLACEHOLDERS[page.match.mode]}
                   maxLength={PATH_MAX_LENGTH}
                   spellCheck={false}
                   autoFocus={addedPath && index === page.match.extraPaths.length - 1}
