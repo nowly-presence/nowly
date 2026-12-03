@@ -1,3 +1,4 @@
+import { isAddressSource, readAddressPart } from "@nowly/presence-creator/creator-address";
 import type { CreatorExtraction, CreatorMediaState, CreatorSource, CreatorVariable } from "@nowly/presence-creator/creator-types";
 
 const TEXT_MAX_LENGTH = 200;
@@ -18,6 +19,7 @@ export const readElementLink = (element: Element | null): string | undefined => 
 export const resolveSource = (source: CreatorSource, doc: Document): string | undefined => {
   if (source.kind === "tabTitle") return cleanText(doc.title);
   if (source.kind === "url") return doc.location.href;
+  if (isAddressSource(source)) return readAddressPart(doc.location.href, source);
   if (source.kind === "derived") return undefined;
   if (source.kind === "meta") return cleanText(doc.querySelector<HTMLMetaElement>(`meta[property="${source.property}"]`)?.content);
 

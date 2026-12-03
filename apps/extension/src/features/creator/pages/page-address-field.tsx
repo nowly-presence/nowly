@@ -4,17 +4,19 @@ import { useI18n } from "@/hooks/i18n-provider";
 import { sendMessage } from "@/lib/messages";
 import { isSiteTab, readPageAddress } from "@/lib/page-address";
 import { EXTRA_PATHS_MAX } from "@nowly/presence-creator/creator-draft";
+import { splitAtIdentifiers } from "@nowly/presence-creator/creator-address";
+import { addVariable, createVariable } from "@nowly/presence-creator/creator-draft";
 import { suggestPathPattern } from "@nowly/presence-creator/creator-path-pattern";
 import { PATH_MAX_LENGTH } from "@nowly/presence-creator/creator-schema";
 import type { CreatorMatchMode, CreatorPage } from "@nowly/presence-creator/creator-types";
 import { Button } from "@/ui/button";
 import { Field } from "@/ui/field";
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/ui/input-group";
-import { InfoTooltip } from "@/ui/info-tooltip";
 import { Select } from "@/ui/select";
 import { MATCH_MODE_KEYS } from "@/features/creator/pages/page-match-label";
 
-const MATCH_MODES: CreatorMatchMode[] = ["pattern", "startsWith", "equals", "contains", "regex", "any"];
+const MATCH_MODES: CreatorMatchMode[] = ["startsWith", "equals", "contains", "regex", "any"];
+const LEGACY_MATCH_MODES: CreatorMatchMode[] = ["pattern", ...MATCH_MODES];
 
 const PLACEHOLDERS: Record<CreatorMatchMode, string> = {
   pattern: "/movie/[id]",
@@ -63,7 +65,7 @@ export const PageAddressField = ({ domain, page, onChange }: {
       onChange={(value) => {
         if (isOneOf(MATCH_MODES, value)) setMatch({ mode: value });
       }}
-      options={MATCH_MODES.map((mode) => ({
+      options={(page.match.mode === "pattern" ? LEGACY_MATCH_MODES : MATCH_MODES).map((mode) => ({
         value: mode,
         label: t(MATCH_MODE_KEYS[mode])
       }))}
@@ -120,13 +122,51 @@ export const PageAddressField = ({ domain, page, onChange }: {
     }
 
     const pathname = new URL(url).pathname;
+
+    if (page.match.mode === "pattern") {
+      const suggestion = suggestPathPattern(pathname);
+      setMatch({ path: suggestion.pattern });
+      setNotice({
+        tone: "success",
+        text: t(suggestion.holes > 0 ? "creator.page.useCurrentPattern" : "creator.page.useCurrentDone", { path: suggestion.pattern })
+      });
+      return;
+    }
+
     const mode = page.match.mode === "any" ? "startsWith" : page.match.mode;
-    const suggestion = mode === "pattern" ? suggestPathPattern(pathname) : null;
-    const path = suggestion?.pattern ?? pathname;
-    setMatch({ mode, path });
+    const split = mode === "startsWith" ? splitAtIdentifiers(pathname) : { prefix: pathname, parts: [] };
+    const path = split.prefix === "/" ? pathname : split.prefix;
+    const fresh = split.parts.filter((part) => !page.variables.some((entry) => entry.source.kind === "addressSegment" && entry.source.index === part.index));
+    const segments = pathname.split("/").filter(Boolean);
+
+    let next: CreatorPage = {
+      ...page,
+      match: { ...page.match, mode, path }
+    };
+
+    for (const part of fresh)
+      next = addVariable(
+        next,
+        createVariable(
+          part.name,
+          {
+            kind: "addressSegment",
+            index: part.index
+          },
+          segments[part.index - 1]
+        )
+      ).page;
+
+    onChange(next);
     setNotice({
       tone: "success",
-      text: t(suggestion && suggestion.holes > 0 ? "creator.page.useCurrentPattern" : "creator.page.useCurrentDone", { path })
+      text:
+        fresh.length > 0
+          ? t("creator.page.useCurrentVariables", {
+              path,
+              names: fresh.map((part) => `{${part.name}}`).join(", ")
+            })
+          : t("creator.page.useCurrentDone", { path })
     });
   };
 
@@ -142,7 +182,6 @@ export const PageAddressField = ({ domain, page, onChange }: {
               : t("creator.page.addressHint", { domain })
         }
         invalid={notice?.tone === "error"}
-        action={page.match.mode === "any" ? undefined : <InfoTooltip label={t("detail.information")} text={t("creator.page.addressSyntax")} />}
       >
         {page.match.mode === "any" ? (
           modeSelect(false)

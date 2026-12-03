@@ -56,6 +56,12 @@ export type CreatorSource = {
 } | {
   kind: "tabTitle";
 } | {
+  kind: "addressSegment";
+  index: number;
+} | {
+  kind: "addressQuery";
+  name: string;
+} | {
   kind: "meta";
   property: CreatorMetaProperty;
 } | {

@@ -186,7 +186,7 @@ const RESERVED_NAMES: ReadonlySet<string> = new Set(
     "if implements import in instanceof interface let new null package private protected public return static super switch this throw true try",
     "typeof undefined var void while with yield",
     "baseStrings buttons createMediaTimestamps ctx currentPath data document isEnabled media numberOf pageStartedAt pageUrl pathname presence",
-    "readImage readLink readMeta readTabTitle readText showButtons strings textOf timestamps window"
+    "readAddressQuery readAddressSegment readImage readLink readMeta readTabTitle readText showButtons strings textOf timestamps window"
   ]
     .join(" ")
     .split(" ")

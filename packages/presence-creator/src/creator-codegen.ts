@@ -8,7 +8,7 @@ import { CONDITION_HELPER_SOURCES, conditionChecks, conditionHelper, conditionRu
 import { pageStringKeys, writtenLocales, type StringKeys } from "./creator-files";
 import type { CreatorActivityType, CreatorButton, CreatorConditionAction, CreatorDraft, CreatorImage, CreatorLink, CreatorPage, CreatorSmallImage, CreatorSource, CreatorTimestamps, CreatorVariable } from "./creator-types";
 
-type Helper = "text" | "image" | "link" | "meta" | "title" | "url";
+type Helper = "text" | "image" | "link" | "meta" | "title" | "url" | "addressSegment" | "addressQuery";
 
 const ACTIVITY_TYPE_NAMES: Record<CreatorActivityType, string> = {
   watching: "Watching",
@@ -17,7 +17,7 @@ const ACTIVITY_TYPE_NAMES: Record<CreatorActivityType, string> = {
   competing: "Competing"
 };
 
-const HELPER_SOURCES: Record<Helper, string[]> = {
+export const HELPER_SOURCES: Record<Helper, string[]> = {
   text: [
     "const readText = (selector: string): string | undefined =>",
     '  document.querySelector(selector)?.textContent?.replace(/\\s+/g, " ").trim() || undefined'
@@ -40,7 +40,19 @@ const HELPER_SOURCES: Record<Helper, string[]> = {
     '  document.querySelector<HTMLMetaElement>(`meta[property="${property}"]`)?.content.trim() || undefined'
   ],
   url: ["const readPageUrl = (): string => window.location.href"],
-  title: ["const readTabTitle = (): string | undefined => document.title.trim() || undefined"]
+  title: ["const readTabTitle = (): string | undefined => document.title.trim() || undefined"],
+  addressSegment: [
+    "const readAddressSegment = (index: number): string | undefined => {",
+    '  const value = window.location.pathname.split("/").filter(Boolean)[index - 1]',
+    "  if (!value) return undefined",
+    "  try {",
+    "    return decodeURIComponent(value)",
+    "  } catch {",
+    "    return value",
+    "  }",
+    "}"
+  ],
+  addressQuery: ["const readAddressQuery = (name: string): string | undefined => new URLSearchParams(window.location.search).get(name) || undefined"]
 };
 
 const quote = (value: string): string => JSON.stringify(value);
@@ -49,6 +61,7 @@ const helperFor = (source: CreatorSource): Helper | null => {
   if (source.kind === "derived") return null;
   if (source.kind === "tabTitle") return "title";
   if (source.kind === "url") return "url";
+  if (source.kind === "addressSegment" || source.kind === "addressQuery") return source.kind;
   if (source.kind === "meta") return "meta";
 
   return source.read;
@@ -62,6 +75,8 @@ const sourceExpression = (source: Exclude<
 >): string => {
   if (source.kind === "tabTitle") return "readTabTitle()";
   if (source.kind === "url") return "readPageUrl()";
+  if (source.kind === "addressSegment") return `readAddressSegment(${source.index})`;
+  if (source.kind === "addressQuery") return `readAddressQuery(${quote(source.name)})`;
   if (source.kind === "meta") return `readMeta(${quote(source.property)})`;
 
   const reader = source.read === "text" ? "readText" : source.read === "image" ? "readImage" : "readLink";

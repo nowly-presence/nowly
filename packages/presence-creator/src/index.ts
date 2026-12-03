@@ -1,4 +1,5 @@
 export * from "./creator-activity";
+export * from "./creator-address";
 export * from "./creator-builtin-strings";
 export * from "./creator-codegen";
 export * from "./creator-conditions";

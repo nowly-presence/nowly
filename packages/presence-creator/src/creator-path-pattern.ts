@@ -50,7 +50,7 @@ export const catchesEveryPath = (mode: "pattern" | "regex", path: string): boole
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const LONG_MIXED = /^[A-Za-z0-9_]{11,}$/;
 
-const looksLikeIdentifier = (segment: string): boolean =>
+export const looksLikeIdentifier = (segment: string): boolean =>
   /^\d+$/.test(segment) || UUID.test(segment) || (LONG_MIXED.test(segment) && /\d/.test(segment) && /[A-Za-z]/.test(segment));
 
 export const suggestPathPattern = (pathname: string): {

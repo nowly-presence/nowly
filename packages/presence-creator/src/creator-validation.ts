@@ -1,3 +1,4 @@
+import { addressSourceValid, isAddressSource } from "./creator-address";
 import { isDiscordAppId } from "@nowly/shared/discord-app";
 import type { LocaleString as LongLocale } from "@nowly/locales";
 import { imageVariableOf, isCatchAllPage, isUrlTemplate, linkVariableOf, matchPaths, missingVariables } from "./creator-activity";
@@ -189,7 +190,7 @@ const pageIssues = (draft: CreatorDraft): CreatorIssue[] => {
     });
 
     for (const variable of page.variables) {
-      if (derivedProblem(page, variable)) issues.push({
+      if (derivedProblem(page, variable) || (isAddressSource(variable.source) && !addressSourceValid(variable.source))) issues.push({
         step: "pages",
         code: "pageVariableInvalid",
         page: page.name,

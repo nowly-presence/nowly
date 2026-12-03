@@ -1,10 +1,11 @@
+import { isAddressSource, readAddressPart } from "@nowly/presence-creator/creator-address";
 import { SUBMISSION_TIMELINE, type CreatorAccount } from "@nowly/presence-creator/creator-submission";
 import type { AccountUser } from "@/shared/types";
 import type { CreatorPick, CreatorReadMode, CreatorSubmission } from "@nowly/presence-creator/creator-types";
 import type { MockHandlers } from "@/preview/mock-handlers";
 
 const PICK_LATENCY_MS = 900;
-const PREVIEW_PAGE_URL = "https://www.example-tube.com/watch?v=lofi";
+const PREVIEW_PAGE_URL = "https://www.example-tube.com/video/48210?v=lofi&list=chill";
 const PREVIEW_PR_URL = "https://github.com/nowly-presence/presences/pulls";
 
 const SAMPLE_PICKS: Omit<CreatorPick, "at">[] = [
@@ -106,15 +107,17 @@ export const createMockCreatorHandlers = (account: MockCreatorAccount): MockHand
           value:
             variable.source.kind === "element"
               ? (sampleValue(variable.source.selector, variable.source.read) ?? variable.sample)
-              : variable.source.kind === "url"
-                ? PREVIEW_PAGE_URL
-                : variable.source.kind === "tabTitle"
-                  ? "Lo-fi beats to relax and study | Example Tube"
-                  : variable.source.kind === "derived"
-                    ? undefined
-                    : variable.source.property === "og:image"
-                      ? "https://picsum.photos/seed/nowly/640/360"
-                      : "Lo-fi beats to relax and study"
+              : isAddressSource(variable.source)
+                ? readAddressPart(PREVIEW_PAGE_URL, variable.source)
+                : variable.source.kind === "url"
+                  ? PREVIEW_PAGE_URL
+                  : variable.source.kind === "tabTitle"
+                    ? "Lo-fi beats to relax and study | Example Tube"
+                    : variable.source.kind === "derived"
+                      ? undefined
+                      : variable.source.property === "og:image"
+                        ? "https://picsum.photos/seed/nowly/640/360"
+                        : "Lo-fi beats to relax and study"
         })),
         media: {
           currentTime: 83,

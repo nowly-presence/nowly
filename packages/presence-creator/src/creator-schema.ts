@@ -1,6 +1,7 @@
 import { SUPPORTED_LOCALES } from "@nowly/locales";
 import { DISCORD_APP_ID_PATTERN } from "@nowly/shared/discord-app";
 import { z } from "zod";
+import { ADDRESS_QUERY_NAME_MAX, ADDRESS_SEGMENT_MAX } from "./creator-address";
 import { CONDITION_ACTIONS_MAX, CONDITION_CHECKS_MAX, CONDITION_VALUE_MAX_LENGTH, CONDITIONS_PER_PAGE_MAX } from "./creator-conditions";
 import { TEXT_STEP_COUNT_MAX, TEXT_STEP_LAST_PART, TEXT_STEP_PARAM_MAX, TEXT_STEP_SPLIT_INDEX_MAX, TEXT_STEP_WORDS_MAX, TEXT_STEPS_MAX } from "./creator-text-steps";
 import { BUTTONS_MAX, EXTRA_PATHS_MAX, FEATURE_MAX_LENGTH, FEATURES_MAX, PRESENCE_NAME_MAX_LENGTH } from "./creator-draft";
@@ -91,6 +92,14 @@ const sourceSchema = z.discriminatedUnion("kind", [
   }),
   z.object({ kind: z.literal("tabTitle") }),
   z.object({ kind: z.literal("url") }),
+  z.object({
+    kind: z.literal("addressSegment"),
+    index: z.number().int().min(1).max(ADDRESS_SEGMENT_MAX)
+  }),
+  z.object({
+    kind: z.literal("addressQuery"),
+    name: z.string().trim().min(1).max(ADDRESS_QUERY_NAME_MAX)
+  }),
   z.object({
     kind: z.literal("meta"),
     property: z.enum(["og:title", "og:description", "og:image"])

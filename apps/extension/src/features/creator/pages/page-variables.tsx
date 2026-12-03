@@ -3,9 +3,10 @@ import { RiAddLine, RiCursorLine, RiDeleteBinLine, RiEditLine, RiEyeLine, RiInfo
 import { useI18n, type MessageKey } from "@/hooks/i18n-provider";
 import { sendMessage } from "@/lib/messages";
 import { readableName } from "@/lib/readable-name";
+import { isAddressSource } from "@nowly/presence-creator/creator-address";
 import { isDerived, resolveVariableValues } from "@nowly/presence-creator/creator-derived";
 import { addVariable, createVariable, removeVariable } from "@nowly/presence-creator/creator-draft";
-import type { CreatorPage, CreatorPick, CreatorSource } from "@nowly/presence-creator/creator-types";
+import type { CreatorPage, CreatorPick, CreatorSource, CreatorVariable } from "@nowly/presence-creator/creator-types";
 import { Button } from "@/ui/button";
 import { DotSeparator } from "@/ui/dot-separator";
 import { ButtonGroup } from "@/ui/button-group";
@@ -14,6 +15,7 @@ import { Frame } from "@/ui/frame";
 import { Row } from "@/ui/row";
 import { Sheet } from "@/ui/sheet";
 import { usePicker } from "@/features/creator/pages/use-picker";
+import { AddressVariableSheet } from "@/features/creator/pages/address-variable-sheet";
 import { VariableSheet } from "@/features/creator/pages/variable-sheet";
 import { TransformSheet, type TransformTarget } from "@/features/creator/pages/derive/transform-sheet";
 
@@ -70,6 +72,8 @@ export const useSourceLabel = () => {
   const { t } = useI18n();
   return (source: CreatorSource): string => {
     if (source.kind === "element") return source.selector;
+    if (source.kind === "addressSegment") return t("creator.address.labelSegment", { index: String(source.index) });
+    if (source.kind === "addressQuery") return t("creator.address.labelQuery", { name: source.name });
 
     const quick = QUICK_SOURCES.find(
       (entry) => entry.source.kind === source.kind && (source.kind !== "meta" || (entry.source.kind === "meta" && entry.source.property === source.property))
@@ -88,6 +92,9 @@ export const PageVariables = ({ page, onChange }: {
   const [pick, setPick] = useState<CreatorPick | null>(null);
   const [quickOpen, setQuickOpen] = useState(false);
   const [transform, setTransform] = useState<TransformTarget | null>(null);
+  const [addressSheet, setAddressSheet] = useState<{
+    editing: CreatorVariable | null;
+  } | null>(null);
   const samples = resolveVariableValues(page, (variable) => variable.sample);
 
   return (
@@ -161,6 +168,16 @@ export const PageVariables = ({ page, onChange }: {
                   <RiEditLine className="size-4" />
                 </Button>
               )}
+              {isAddressSource(variable.source) && (
+                <Button
+                  variant="ghost"
+                  size="icon-sm"
+                  aria-label={t("creator.address.edit", { name: variable.name })}
+                  onClick={() => setAddressSheet({ editing: variable })}
+                >
+                  <RiEditLine className="size-4" />
+                </Button>
+              )}
               {variable.source.kind === "element" && (
                 <Button
                   variant="ghost"
@@ -204,6 +221,19 @@ export const PageVariables = ({ page, onChange }: {
           setPick(null);
         }}
       />
+      <AddressVariableSheet
+        open={addressSheet !== null}
+        editing={addressSheet?.editing ?? null}
+        onClose={() => setAddressSheet(null)}
+        onSave={(variable) => {
+          onChange(
+            addressSheet?.editing
+              ? { ...page, variables: page.variables.map((entry) => (entry.id === variable.id ? variable : entry)) }
+              : addVariable(page, variable).page
+          );
+          setAddressSheet(null);
+        }}
+      />
       <Sheet
         open={quickOpen}
         onClose={() => setQuickOpen(false)}
@@ -213,6 +243,16 @@ export const PageVariables = ({ page, onChange }: {
       >
         <div className="flex flex-col gap-3">
           <Group>
+            <Row
+              title={t("creator.variables.address")}
+              description={t("creator.variables.addressHint")}
+              align="start"
+              trailing={<RiAddLine className="size-4 text-primary" aria-hidden />}
+              onClick={() => {
+                setQuickOpen(false);
+                setAddressSheet({ editing: null });
+              }}
+            />
             {QUICK_SOURCES.map((entry) => (
               <Row
                 key={entry.key}
