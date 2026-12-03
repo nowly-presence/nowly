@@ -103,6 +103,30 @@ const translated = async (texts: string[], translate: boolean): Promise<Record<s
   return results;
 };
 
+const withTranslatedVariants = async (pack: CosmeticPackage, translate: boolean): Promise<CosmeticPackage> => {
+  const pending = pack.manifest.variants.filter(({ name }) => name.en && ANNOUNCEMENT_LOCALES.some((locale) => !name[locale]));
+
+  if (!translate || pending.length === 0 || !hasTranslator()) return pack;
+
+  const results = await translated(
+    pending.map(({ name }) => name.en),
+    true
+  );
+
+  const byId = new Map(pending.map(({ id }, index) => [id, results[index]]));
+
+  return {
+    ...pack,
+    manifest: {
+      ...pack.manifest,
+      variants: pack.manifest.variants.map((variant) => {
+        const found = byId.get(variant.id);
+        return found ? { ...variant, name: { ...found, ...variant.name } } : variant;
+      })
+    }
+  };
+};
+
 // Released = claimed at least once, or offered publicly (now or before). Retirement is ignored: a retired item that was public stays released.
 const isReleased = (row: typeof cosmeticItem.$inferSelect, claims: number, offers: (typeof cosmeticOffer.$inferSelect)[], now: Date) => {
   if (claims > 0) return true;
@@ -147,7 +171,8 @@ export const listAdminItems = async (now = new Date()) => {
 };
 
 export const uploadItem = async (actor: AuditActor, input: z.infer<typeof ItemUploadSchema>, now = new Date()) => {
-  const pack = input.package;
+  const pack = await withTranslatedVariants(input.package, input.translate);
+
   const body = JSON.stringify(pack);
   const key = storageKeyOf(pack, now, randomBytes(CODE_BYTES).toString("hex"));
   const sha256 = sha256Base64Url(body);
