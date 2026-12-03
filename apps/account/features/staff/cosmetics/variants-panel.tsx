@@ -309,7 +309,7 @@ export const VariantsPanel = ({ item, onSaved }: {
                       placeholder="#ff0066"
                       className="font-mono"
                       onChange={(event) => {
-                        const { [name]: _removed, ...rest } = draft.variables;
+                        const rest = Object.fromEntries(Object.entries(draft.variables).filter(([key]) => key !== name));
                         setDraft({
                           ...draft,
                           variables: event.target.value ? { ...rest, [name]: event.target.value } : rest
@@ -332,7 +332,7 @@ export const VariantsPanel = ({ item, onSaved }: {
                   disabled={busy}
                   onPick={(file) => void pick(path, file)}
                   onReset={() => {
-                    const { [path]: _removed, ...rest } = draft.files;
+                    const rest = Object.fromEntries(Object.entries(draft.files).filter(([key]) => key !== path));
                     setDraft({
                       ...draft,
                       files: rest
