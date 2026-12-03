@@ -12,6 +12,7 @@ Single next-intl config for web, docs, API, extension and `packages/ui`. `SUPPOR
 
 ## Rules
 
+- Exception: the `staff` namespace of `messages/account` (moderation area) is kept in `en-US` and `fr-FR` only, the other locales fall back to English.
 - `messages/shared` owns navbar, footer, theme and store strings; app catalogs never duplicate those namespaces. App catalogs merge recursively over English and replace arrays whole.
 - Apps call `createRequestConfig` with `loadWebMessages` or `loadDocsMessages` imported from their direct subpath, so one app never loads the other's catalog.
 - Dynamic imports only as lazy loader functions with literal paths in the catalog registries, never eagerly created promises.
