@@ -7,6 +7,7 @@ import { conditionActionValid, conditionChecksValid, conditionTexts } from "./cr
 import { FEATURE_MAX_LENGTH, isValidDomain, isValidPresenceName, presenceSlug, textIn } from "./creator-draft";
 import { writtenLocales } from "./creator-files";
 import { pathMatcher } from "./creator-path-pattern";
+import { optionChoiceLabelLocales, optionLabelLocales, optionProblem, withOptionVariables } from "./creator-options";
 import type { CreatorDraft, CreatorStep } from "./creator-types";
 
 export const DESCRIPTION_MAX_LENGTH = 120;
@@ -41,7 +42,10 @@ export type CreatorIssueCode =
   | "pageCatchAllNotLast"
   | "pageAddressInvalid"
   | "pageConditionInvalid"
-  | "pageConditionTextMissing";
+  | "pageConditionTextMissing"
+  | "optionInvalid"
+  | "optionLabelMissing"
+  | "optionChoiceLabelMissing";
 
 export type CreatorIssue = {
   step: CreatorStep;
@@ -323,12 +327,43 @@ const pageIssues = (draft: CreatorDraft): CreatorIssue[] => {
   });
 };
 
-export const validateDraft = (draft: CreatorDraft, takenSlugs: ReadonlySet<string> = new Set()): CreatorIssue[] => [
-  ...visualIssues(draft),
-  ...identityIssues(draft, takenSlugs),
-  ...languageIssues(draft),
-  ...textIssues(draft),
-  ...pageIssues(draft)
-];
+const optionIssues = (draft: CreatorDraft): CreatorIssue[] =>
+  (draft.options ?? []).flatMap((option) => [
+    ...(optionProblem(draft, option)
+      ? [
+          {
+            step: "options" as const,
+            code: "optionInvalid" as const,
+            detail: option.name
+          }
+        ]
+      : []),
+    ...optionLabelLocales(draft, option).map((locale) => ({
+      step: "options" as const,
+      code: "optionLabelMissing" as const,
+      locale,
+      detail: option.name
+    })),
+    ...(option.type === "select"
+      ? optionChoiceLabelLocales(draft, option).map((locale) => ({
+          step: "options" as const,
+          code: "optionChoiceLabelMissing" as const,
+          locale,
+          detail: option.name
+        }))
+      : [])
+  ]);
+
+export const validateDraft = (source: CreatorDraft, takenSlugs: ReadonlySet<string> = new Set()): CreatorIssue[] => {
+  const draft = withOptionVariables(source);
+  return [
+    ...visualIssues(draft),
+    ...identityIssues(draft, takenSlugs),
+    ...languageIssues(draft),
+    ...textIssues(draft),
+    ...optionIssues(draft),
+    ...pageIssues(draft)
+  ];
+};
 
 export const issuesForStep = (issues: CreatorIssue[], step: CreatorStep): CreatorIssue[] => issues.filter((issue) => issue.step === step);

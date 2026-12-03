@@ -1,6 +1,6 @@
 import type { LocaleString as LongLocale } from "@nowly/locales";
 import type { CreatorDefinition } from "./creator-schema";
-import type { CreatorAssets, CreatorButton, CreatorDraft, CreatorLink, CreatorPage, CreatorSource, CreatorVariable, LocalizedText } from "./creator-types";
+import type { CreatorAssets, CreatorButton, CreatorDraft, CreatorFolder, CreatorLink, CreatorPage, CreatorSource, CreatorVariable, LocalizedText } from "./creator-types";
 
 export const CREATOR_DEFAULT_COLOR = "#0891b2";
 const IDENTIFIER_MAX_LENGTH = 32;
@@ -9,6 +9,8 @@ export const FEATURE_MAX_LENGTH = 80;
 export const BUTTONS_MAX = 2;
 export const EXTRA_PATHS_MAX = 9;
 export const PRESENCE_NAME_MAX_LENGTH = 40;
+export const FOLDERS_MAX = 20;
+export const FOLDER_NAME_MAX_LENGTH = 40;
 
 export const creatorId = (): string => crypto.randomUUID().slice(0, 8);
 
@@ -28,6 +30,8 @@ export const createDraft = (baseLocale: LongLocale, domain?: string, now = Date.
   description: {},
   longDescription: {},
   features: [{}],
+  options: [],
+  folders: [],
   pages: [],
   browsingFallback: false,
   author: { name: "" }
@@ -104,11 +108,83 @@ const normalizePage = (page: CreatorPage & {
   };
 };
 
-export const normalizeDraft = (draft: CreatorDraft): CreatorDraft => ({
-  ...draft,
-  features: draft.features.slice(0, FEATURES_MAX),
-  pages: draft.pages.map(normalizePage)
+export const createFolder = (name: string): CreatorFolder => ({
+  id: creatorId(),
+  name
 });
+
+export const arrangePages = (pages: CreatorPage[], folders: CreatorFolder[]): CreatorPage[] => {
+  const known = new Set(folders.map((folder) => folder.id));
+  const owned = pages.map((page) => (page.folderId && known.has(page.folderId) ? page : { ...page, folderId: undefined }));
+
+  const placed = new Set<string>();
+
+  return owned.flatMap((page) => {
+    if (!page.folderId) return [page];
+    if (placed.has(page.folderId)) return [];
+
+    placed.add(page.folderId);
+    return owned.filter((entry) => entry.folderId === page.folderId);
+  });
+};
+
+export const movePageToFolder = (pages: CreatorPage[], folders: CreatorFolder[], id: string, folderId: string | undefined): CreatorPage[] => {
+  const page = pages.find((entry) => entry.id === id);
+
+  if (!page) return pages;
+
+  const previous = page.folderId;
+  const rest = pages.filter((entry) => entry.id !== id);
+
+  const anchor = folderId ?? previous;
+  const last = anchor ? rest.map((entry) => entry.folderId).lastIndexOf(anchor) : -1;
+  const at = last === -1 ? rest.length : last + 1;
+  const moved = { ...page, folderId };
+
+  return arrangePages([...rest.slice(0, at), moved, ...rest.slice(at)], folders);
+};
+
+export type PageSegment = {
+  folder: CreatorFolder | null;
+  pages: CreatorPage[];
+};
+
+export const pageSegments = (draft: Pick<CreatorDraft, "pages" | "folders">): PageSegment[] => {
+  const segments: PageSegment[] = [];
+
+  for (const page of arrangePages(draft.pages, draft.folders)) {
+    const folder = draft.folders.find((entry) => entry.id === page.folderId) ?? null;
+    const last = segments.at(-1);
+
+    if (last && last.folder?.id === folder?.id) last.pages.push(page);
+    else
+      segments.push({
+        folder,
+        pages: [page]
+      });
+  }
+
+  return [
+    ...segments,
+    ...draft.folders
+      .filter((folder) => !segments.some((segment) => segment.folder?.id === folder.id))
+      .map((folder) => ({
+        folder,
+        pages: []
+      }))
+  ];
+};
+
+export const normalizeDraft = (draft: CreatorDraft): CreatorDraft => {
+  const folders = Array.isArray(draft.folders) ? draft.folders : [];
+  return {
+    ...draft,
+    features: draft.features.slice(0, FEATURES_MAX),
+    options: Array.isArray(draft.options) ? draft.options : [],
+    folders,
+    pages: arrangePages(draft.pages.map(normalizePage), folders)
+  };
+};
 
 export const updateDraft = (definition: CreatorDefinition, baseRevision: number, assets: CreatorAssets, now = Date.now()): CreatorDraft =>
   normalizeDraft({
@@ -194,7 +270,7 @@ const RESERVED_NAMES: ReadonlySet<string> = new Set(
 
 const GENERATED_NAME = /^(rule\d+Matches|buttonUrl\d+|textStep[A-Z][a-zA-Z]*)$/;
 
-const isReservedName = (name: string): boolean => RESERVED_NAMES.has(name) || GENERATED_NAME.test(name);
+export const isReservedName = (name: string): boolean => RESERVED_NAMES.has(name) || GENERATED_NAME.test(name);
 
 export const addVariable = (page: CreatorPage, variable: CreatorVariable): {
   page: CreatorPage;

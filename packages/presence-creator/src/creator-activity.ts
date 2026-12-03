@@ -2,6 +2,7 @@ import type { LocaleString as LongLocale } from "@nowly/locales";
 import { firedActions } from "./creator-conditions";
 import { derivesImage, derivesLink, isImageSource, isLinkSource, resolveVariableValues } from "./creator-derived";
 import { textIn } from "./creator-draft";
+import { pageWithOptions } from "./creator-options";
 import { catchesEveryPath, pathMatcher } from "./creator-path-pattern";
 import type { CreatorActivityType, CreatorButton, CreatorConditionAction, CreatorDraft, CreatorExtraction, CreatorImage, CreatorLink, CreatorMediaState, CreatorPage, CreatorSmallImage, CreatorTimestamps, CreatorVariable, LocalizedText } from "./creator-types";
 
@@ -126,7 +127,10 @@ const previewLink = (page: CreatorPage, button: CreatorButton, values: Record<st
 };
 
 export const valuesByName = (page: CreatorPage, extraction: CreatorExtraction): Record<string, string | undefined> =>
-  resolveVariableValues(page, (variable) => extraction.values.find((entry) => entry.variableId === variable.id)?.value);
+  resolveVariableValues(page, (variable) => {
+    const value = extraction.values.find((entry) => entry.variableId === variable.id)?.value;
+    return value ?? (variable.source.kind === "option" ? variable.sample : undefined);
+  });
 
 export type CreatorPreviewActivity = {
   name: string;
@@ -273,9 +277,10 @@ export const buildPreviewActivity = (draft: CreatorDraft, page: CreatorPage, ext
   pageUrl: string;
   assets?: CreatorImageAssets;
 }): CreatorPreview => {
+  page = pageWithOptions(draft, page);
   const values = valuesByName(page, extraction);
   const read = (text: LocalizedText) => fillTemplate(textIn(text, locale) || textIn(text, draft.baseLocale), values);
-  const missing = page.variables.filter((variable) => !values[variable.name]).map((variable) => variable.name);
+  const missing = page.variables.filter((variable) => variable.source.kind !== "option" && !values[variable.name]).map((variable) => variable.name);
 
   const actions = firedActions(page, values);
   const assets = options.assets ?? {};

@@ -2,6 +2,7 @@ import type { LocaleString as LongLocale } from "@nowly/locales";
 import { CREATOR_BUILTIN_STRINGS } from "./creator-builtin-strings";
 import { conditionTexts, usableConditions } from "./creator-conditions";
 import { pageKey, textIn } from "./creator-draft";
+import { withOptionVariables } from "./creator-options";
 import type { CreatorDraft, CreatorPage, LocalizedText } from "./creator-types";
 
 export const writtenLocales = (draft: CreatorDraft): LongLocale[] => {
@@ -63,8 +64,9 @@ const conditionKeys = (page: CreatorPage, key: string): Record<string, string> =
     conditionTextActions(page).flatMap((actions, rule) => actions.map((action, position) => [action.id, `${key}Rule${rule + 1}Text${position + 1}`]))
   );
 
-export const pageStringKeys = (draft: CreatorDraft): StringKeys[] =>
-  pageKeys(draft.pages).map((key, index) => {
+export const pageStringKeys = (source: CreatorDraft): StringKeys[] => {
+  const draft = withOptionVariables(source);
+  return pageKeys(draft.pages).map((key, index) => {
     const page = draft.pages[index];
     return {
       details: `${key}Details`,
@@ -73,8 +75,10 @@ export const pageStringKeys = (draft: CreatorDraft): StringKeys[] =>
       conditions: conditionKeys(page, key)
     };
   });
+};
 
-export const buildLocaleFiles = (draft: CreatorDraft): Record<string, Record<string, string>> => {
+export const buildLocaleFiles = (source: CreatorDraft): Record<string, Record<string, string>> => {
+  const draft = withOptionVariables(source);
   const keys = pageStringKeys(draft);
   const base = draft.baseLocale;
   return Object.fromEntries(

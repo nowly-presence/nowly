@@ -6,7 +6,8 @@ import { textStepExpression, textStepHelper, textStepHelperSource, type TextStep
 import { usableTextSteps } from "./creator-text-steps";
 import { CONDITION_HELPER_SOURCES, conditionChecks, conditionHelper, conditionRuleExpression, usableConditions } from "./creator-conditions";
 import { pageStringKeys, writtenLocales, type StringKeys } from "./creator-files";
-import type { CreatorActivityType, CreatorButton, CreatorConditionAction, CreatorDraft, CreatorImage, CreatorLink, CreatorPage, CreatorSmallImage, CreatorSource, CreatorTimestamps, CreatorVariable } from "./creator-types";
+import { optionSetting, usableOptions, withOptionVariables } from "./creator-options";
+import type { CreatorActivityType, CreatorButton, CreatorOption, CreatorConditionAction, CreatorDraft, CreatorImage, CreatorLink, CreatorPage, CreatorSmallImage, CreatorSource, CreatorTimestamps, CreatorVariable } from "./creator-types";
 
 type Helper = "text" | "image" | "link" | "meta" | "title" | "url" | "addressSegment" | "addressQuery";
 
@@ -58,7 +59,7 @@ export const HELPER_SOURCES: Record<Helper, string[]> = {
 const quote = (value: string): string => JSON.stringify(value);
 
 const helperFor = (source: CreatorSource): Helper | null => {
-  if (source.kind === "derived") return null;
+  if (source.kind === "derived" || source.kind === "option") return null;
   if (source.kind === "tabTitle") return "title";
   if (source.kind === "url") return "url";
   if (source.kind === "addressSegment" || source.kind === "addressQuery") return source.kind;
@@ -70,7 +71,7 @@ const helperFor = (source: CreatorSource): Helper | null => {
 const sourceExpression = (source: Exclude<
   CreatorSource,
   {
-    kind: "derived";
+    kind: "derived" | "option";
   }
 >): string => {
   if (source.kind === "tabTitle") return "readTabTitle()";
@@ -83,8 +84,15 @@ const sourceExpression = (source: Exclude<
   return `${reader}(${quote(source.selector)})`;
 };
 
-const variableLine = (page: CreatorPage, variable: CreatorVariable): string => {
+const variableLine = (draft: CreatorDraft, page: CreatorPage, variable: CreatorVariable): string => {
   const { source } = variable;
+
+  if (source.kind === "option") {
+    const option = draft.options.find((entry) => entry.id === source.optionId);
+    const read = `ctx.settings.${variable.name}`;
+
+    return `const ${variable.name} = ${option?.type === "boolean" ? `isEnabled(${read}) ? "true" : undefined` : `String(${read} ?? "").trim() || undefined`}`;
+  }
 
   if (source.kind !== "derived") return `const ${variable.name} = ${sourceExpression(source)}`;
 
@@ -364,7 +372,7 @@ const pageBlock = (draft: CreatorDraft, page: CreatorPage, keys: StringKeys, has
   const required = new Set(detailsGuards.length > 0 ? [] : detailsVariables);
   const context: BlockContext = { draft, page, keys, names, required, overrides };
 
-  const lines = orderedVariables(page).map((variable) => variableLine(page, variable));
+  const lines = orderedVariables(page).map((variable) => variableLine(draft, page, variable));
   lines.push(...conditionLines(page));
   const hiding = overrides.filter((override) => override.action.kind === "hidePresence").map((override) => override.guard);
   if (hiding.length > 0) lines.push(`if (${hiding.join(" || ")}) {`, "  presence.clearActivity()", "  return", "}");
@@ -412,7 +420,14 @@ const pageBlock = (draft: CreatorDraft, page: CreatorPage, keys: StringKeys, has
   if (page.buttons.length > 0 && hasButtonSetting) lines.push(...buttonLines(context));
 
   lines.push("await presence.setActivity(data)", "return");
-  return lines;
+
+  // ponytail: an option is declared only where its name appears, a plain text match; upgrade to token analysis if names ever collide with substrings.
+  const optionNames = page.variables.filter((variable) => variable.source.kind === "option").map((variable) => variable.name);
+
+  const declared = (name: string) => `const ${name} = `;
+  const unused = optionNames.filter((name) => !lines.some((line) => !line.startsWith(declared(name)) && new RegExp(String.raw`\b${name}\b`).test(line)));
+
+  return lines.filter((line) => !unused.some((name) => line.startsWith(declared(name))));
 };
 
 const settingEntry = (draft: CreatorDraft, key: "showButtons" | "showBrowsing", fallback: boolean): string[] => {
@@ -429,9 +444,15 @@ const settingEntry = (draft: CreatorDraft, key: "showButtons" | "showBrowsing", 
 
 const indent = (lines: string[], depth: number): string[] => lines.map((line) => (line ? `${"  ".repeat(depth)}${line}` : line));
 
+const optionEntry = (draft: CreatorDraft, option: CreatorOption): string[] => {
+  const json = JSON.stringify(optionSetting(draft, option), null, 2).split("\n");
+  return json.map((line, index) => (index === 0 ? `  ${option.name}: ${line}` : index === json.length - 1 ? `  ${line},` : `  ${line}`));
+};
+
 const settingLines = (draft: CreatorDraft, hasButtons: boolean): string[] => [
   ...(hasButtons ? settingEntry(draft, "showButtons", true) : []),
-  ...(draft.browsingFallback ? settingEntry(draft, "showBrowsing", false) : [])
+  ...(draft.browsingFallback ? settingEntry(draft, "showBrowsing", false) : []),
+  ...usableOptions(draft).flatMap((option) => optionEntry(draft, option))
 ];
 
 export const generateSettingsSource = (draft: CreatorDraft): string | null => {
@@ -446,7 +467,8 @@ export const generateSettingsSource = (draft: CreatorDraft): string | null => {
   return ['import type { PresenceSetting } from "@nowly/sdk"', "", "export default {", ...lines, "} satisfies Record<string, PresenceSetting>", ""].join("\n");
 };
 
-export const generatePresenceSource = (draft: CreatorDraft): string => {
+export const generatePresenceSource = (source: CreatorDraft): string => {
+  const draft = withOptionVariables(source);
   const keys = pageStringKeys(draft);
   const sources = draft.pages.flatMap((page) => page.variables.map((variable) => variable.source));
 

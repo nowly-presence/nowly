@@ -68,6 +68,9 @@ export type CreatorSource = {
   kind: "derived";
   from: string;
   steps: CreatorTextStep[];
+} | {
+  kind: "option";
+  optionId: string;
 };
 
 export type CreatorVariable = {
@@ -186,9 +189,15 @@ export type CreatorCondition = CreatorConditionCheck & {
   elseActions: CreatorConditionAction[];
 };
 
+export type CreatorFolder = {
+  id: string;
+  name: string;
+};
+
 export type CreatorPage = {
   id: string;
   name: string;
+  folderId?: string;
   match: {
     mode: CreatorMatchMode;
     path: string;
@@ -212,7 +221,28 @@ export type CreatorAssets = {
   thumbnailRightsConfirmed: boolean;
 };
 
-export const CREATOR_STEPS = ["visuals", "identity", "language", "texts", "pages", "review"] as const;
+export type CreatorOptionType = "boolean" | "input" | "select" | "slider";
+
+export type CreatorOptionChoice = {
+  id: string;
+  value: string;
+  label: LocalizedText;
+};
+
+export type CreatorOption = {
+  id: string;
+  name: string;
+  type: CreatorOptionType;
+  label: LocalizedText;
+  description: LocalizedText;
+  defaultValue: string;
+  choices: CreatorOptionChoice[];
+  min: number;
+  max: number;
+  step: number;
+};
+
+export const CREATOR_STEPS = ["visuals", "identity", "language", "texts", "options", "pages", "review"] as const;
 
 export type CreatorStep = (typeof CREATOR_STEPS)[number];
 
@@ -249,6 +279,8 @@ export type CreatorDraft = {
   description: LocalizedText;
   longDescription: LocalizedText;
   features: LocalizedText[];
+  options: CreatorOption[];
+  folders: CreatorFolder[];
   pages: CreatorPage[];
   browsingFallback: boolean;
   discordAppId?: string;

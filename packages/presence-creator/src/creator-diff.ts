@@ -18,6 +18,7 @@ const TOP_LEVEL_FIELDS = [
   "description",
   "longDescription",
   "features",
+  "options",
   "browsingFallback",
   "discordAppId"
 ] as const;

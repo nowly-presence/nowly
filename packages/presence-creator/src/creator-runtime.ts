@@ -2,6 +2,7 @@ import { buildPreviewActivity, matchesPage, templateTokens, valuesByName, type C
 import { CREATOR_BUILTIN_STRINGS } from "./creator-builtin-strings";
 import { firedActions } from "./creator-conditions";
 import { writtenLocales } from "./creator-files";
+import { optionRuntimeValue, optionSettings, pageWithOptions } from "./creator-options";
 import type { CreatorDraft, CreatorExtraction, CreatorPage } from "./creator-types";
 import type { LocaleString as LongLocale } from "@nowly/locales";
 
@@ -19,9 +20,11 @@ export type CreatorRuntimeOptions = {
   assets: CreatorImageAssets;
   showButtons: boolean;
   showBrowsing: boolean;
+  optionValues?: Record<string, string | number | boolean>;
 };
 
-const missingFirstLine = (draft: CreatorDraft, page: CreatorPage, extraction: CreatorExtraction): boolean => {
+const missingFirstLine = (draft: CreatorDraft, rawPage: CreatorPage, extraction: CreatorExtraction): boolean => {
+  const page = pageWithOptions(draft, rawPage);
   const values = valuesByName(page, extraction);
 
   if (firedActions(page, values).some((action) => action.kind === "details")) return false;
@@ -38,9 +41,19 @@ export const resolveCreatorActivity =
       ? { details: draft.name.trim(), state: CREATOR_BUILTIN_STRINGS[locale].browsing, largeImageKey: options.assets.logo, type: BROWSING_TYPE }
       : null;
 
-    const preview = buildPreviewActivity(draft, page, extraction, locale, options);
+    const withValues = {
+      ...extraction,
+      values: [
+        ...extraction.values,
+        ...(draft.options ?? []).map((option) => ({
+          variableId: option.id,
+          value: optionRuntimeValue(option, options.optionValues?.[option.name])
+        }))
+      ]
+    };
+    const preview = buildPreviewActivity(draft, page, withValues, locale, options);
 
-    if (preview.hidden || missingFirstLine(draft, page, extraction)) return null;
+    if (preview.hidden || missingFirstLine(draft, page, withValues)) return null;
 
     return {
       ...preview.activity,
@@ -63,5 +76,6 @@ const settingDefinition = (draft: CreatorDraft, key: "showButtons" | "showBrowsi
 
 export const creatorSettings = (draft: CreatorDraft): Record<string, unknown> => ({
   ...(draft.pages.some((page) => page.buttons.length > 0) ? { showButtons: settingDefinition(draft, "showButtons", true) } : {}),
-  ...(draft.browsingFallback ? { showBrowsing: settingDefinition(draft, "showBrowsing", false) } : {})
+  ...(draft.browsingFallback ? { showBrowsing: settingDefinition(draft, "showBrowsing", false) } : {}),
+  ...optionSettings(draft)
 });

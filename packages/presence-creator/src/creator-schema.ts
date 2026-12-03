@@ -4,7 +4,8 @@ import { z } from "zod";
 import { ADDRESS_QUERY_NAME_MAX, ADDRESS_SEGMENT_MAX } from "./creator-address";
 import { CONDITION_ACTIONS_MAX, CONDITION_CHECKS_MAX, CONDITION_VALUE_MAX_LENGTH, CONDITIONS_PER_PAGE_MAX } from "./creator-conditions";
 import { TEXT_STEP_COUNT_MAX, TEXT_STEP_LAST_PART, TEXT_STEP_PARAM_MAX, TEXT_STEP_SPLIT_INDEX_MAX, TEXT_STEP_WORDS_MAX, TEXT_STEPS_MAX } from "./creator-text-steps";
-import { BUTTONS_MAX, EXTRA_PATHS_MAX, FEATURE_MAX_LENGTH, FEATURES_MAX, PRESENCE_NAME_MAX_LENGTH } from "./creator-draft";
+import { OPTION_CHOICES_MAX, OPTION_TEXT_MAX_LENGTH, OPTION_VALUE_MAX_LENGTH, OPTIONS_MAX } from "./creator-options";
+import { BUTTONS_MAX, EXTRA_PATHS_MAX, FOLDER_NAME_MAX_LENGTH, FOLDERS_MAX, FEATURE_MAX_LENGTH, FEATURES_MAX, PRESENCE_NAME_MAX_LENGTH } from "./creator-draft";
 import { CREATOR_CONDITION_OPERATORS, CREATOR_STEPS, type CreatorDraft } from "./creator-types";
 import { DESCRIPTION_MAX_LENGTH, LONG_DESCRIPTION_MAX_LENGTH } from "./creator-validation";
 
@@ -238,9 +239,15 @@ const conditionSchema = z.object({
   elseActions: z.array(conditionActionSchema).max(CONDITION_ACTIONS_MAX)
 });
 
+const folderSchema = z.object({
+  id: localId,
+  name: plainText(FOLDER_NAME_MAX_LENGTH)
+});
+
 const pageSchema = z.object({
   id: localId,
   name: plainText(PAGE_NAME_MAX_LENGTH),
+  folderId: localId.optional(),
   match: z.object({
     mode: z.enum(["any", "equals", "startsWith", "contains", "pattern", "regex"]),
     path: z.string().max(PATH_MAX_LENGTH),
@@ -254,6 +261,27 @@ const pageSchema = z.object({
   timestamps: z.enum(["media", "elapsed"]),
   buttons: z.array(buttonSchema).max(BUTTONS_MAX),
   conditions: z.array(conditionSchema).max(CONDITIONS_PER_PAGE_MAX).default([])
+});
+
+const optionSchema = z.object({
+  id: localId,
+  name: z.string().regex(VARIABLE_NAME),
+  type: z.enum(["boolean", "input", "select", "slider"]),
+  label: localized(OPTION_TEXT_MAX_LENGTH),
+  description: localized(PAGE_TEXT_MAX_LENGTH),
+  defaultValue: plainText(OPTION_VALUE_MAX_LENGTH),
+  choices: z
+    .array(
+      z.object({
+        id: localId,
+        value: plainText(OPTION_VALUE_MAX_LENGTH),
+        label: localized(OPTION_TEXT_MAX_LENGTH)
+      })
+    )
+    .max(OPTION_CHOICES_MAX),
+  min: z.number().finite(),
+  max: z.number().finite(),
+  step: z.number().finite()
 });
 
 export const creatorDefinitionSchema = z.object({
@@ -271,6 +299,8 @@ export const creatorDefinitionSchema = z.object({
   description: localized(DESCRIPTION_MAX_LENGTH),
   longDescription: localized(LONG_DESCRIPTION_MAX_LENGTH),
   features: z.array(localized(FEATURE_MAX_LENGTH)).max(FEATURES_MAX),
+  options: z.array(optionSchema).max(OPTIONS_MAX).default([]),
+  folders: z.array(folderSchema).max(FOLDERS_MAX).default([]),
   pages: z.array(pageSchema).min(1).max(PAGES_MAX),
   browsingFallback: z.boolean(),
   discordAppId: z.string().regex(DISCORD_APP_ID_PATTERN).optional(),
