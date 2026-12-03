@@ -21,7 +21,11 @@ related: presence-creator-page-content, presence-creator-page-address, presence-
 
 Το νέο στοιχείο χρησιμοποιείται όπως τα υπόλοιπα: γράψε το όνομά του σε άγκιστρα, όπως `{episode}`, μέσα σε ένα κείμενο.
 
+![Φύλλο μετατροπής με τρία μπλοκ](https://images.nowly.me/guides-screenshots/presence-creator/20-text-blocks.png "Φύλλο μετατροπής με τρία μπλοκ.")
+
 ## Έτοιμα μπλοκ
+
+![Παλέτα έτοιμων μπλοκ](https://images.nowly.me/guides-screenshots/presence-creator/21-text-blocks-palette.png "Παλέτα έτοιμων μπλοκ.")
 
 | Κατηγορία | Μπλοκ |
 | --- | --- |
@@ -48,6 +52,8 @@ related: presence-creator-page-content, presence-creator-page-address, presence-
 2. Το **Διαχωρισμός στο ... και κράτα το ...** με ` - ` και το δεύτερο μέρος δίνει `Episode 12`.
 3. Το **Κράτα μόνο τα ψηφία** δίνει `12`.
 
+![Ζωντανή προεπισκόπηση ενός δείγματος και του αποτελέσματος](https://images.nowly.me/guides-screenshots/presence-creator/23-transform-preview.png "Ζωντανή προεπισκόπηση ενός δείγματος και του αποτελέσματος.")
+
 ## Σειρά με μεταφορά και απόθεση
 
 Κάθε μπλοκ δουλεύει πάνω στο αποτέλεσμα του μπλοκ από πάνω. Σύρε ένα μπλοκ από τη λαβή του (**Σύρετε για αναδιάταξη**) ή επίλεξέ το και χρησιμοποίησε τα βέλη πάνω και κάτω. Το πρώτο μπλοκ μένει σταθερό.
@@ -63,3 +69,5 @@ related: presence-creator-page-content, presence-creator-page-address, presence-
 3. Επίλεξε το κουμπί δημιουργίας, όπως **Δημιουργία 3 στοιχείων**.
 
 Παίρνεις ένα στοιχείο για κάθε μέρος, με όνομα από το αρχικό και τον αριθμό του μέρους. Η σελίδα πρέπει να έχει χώρο γι' αυτά. Τέλειωσε με τη [ζωντανή δοκιμή](/guides/presence-creator-test-troubleshooting).
+
+![Πάνελ Διαχωρισμός σε μέρη με ένα στοιχείο ανά μέρος](https://images.nowly.me/guides-screenshots/presence-creator/22-split-parts.png "Πάνελ Διαχωρισμός σε μέρη με ένα στοιχείο ανά μέρος.")

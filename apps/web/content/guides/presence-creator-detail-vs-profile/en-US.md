@@ -19,7 +19,11 @@ Write only the fixed start of the address, then take the part that changes as a 
 2. Choose **A part of the path** and the **Part number**: in `/movie/42`, part 1 is `movie` and part 2 is `42`. For `?id=42`, choose **A ? parameter** and write `id` under **Parameter name**.
 3. Give it a **Name**, such as `id`, then choose **Save**.
 
+![Part of the address sheet with the part number and the name](https://images.nowly.me/guides-screenshots/presence-creator/25-address-part-sheet.png "Part of the address sheet with the part number and the name.")
+
 Use `{id}` in a text or a link, or pick the element in a [condition](/guides/presence-creator-conditions).
+
+![Page elements list with the element read from the address](https://images.nowly.me/guides-screenshots/presence-creator/26-address-part-element.png "Page elements list with the element read from the address.")
 
 To tell similar pages apart, give each kind its own page:
 
@@ -33,11 +37,15 @@ To tell similar pages apart, give each kind its own page:
 - **Use the current tab address** fills in the field from your open tab. It keeps the start of the address before the first part that looks like an identifier (a number or a long code) and adds an `id` element for it. A readable part such as `/user/alice` stays in the address, so check the result.
 - Pages made with the older pattern syntax (`/movie/[id]`) keep working and keep their match type.
 
+![Address field with Starts with and /video/](https://images.nowly.me/guides-screenshots/presence-creator/24-page-address-start.png "Address field with Starts with and /video/.")
+
 ## Use a regular expression
 
 For a shape that the start of the address cannot describe, set **Match type** to **Regular expression**. It is tested on the address without the part after `?`, and capital letters are ignored. It is not anchored: start it with `^` and end it with `$` to match the whole address.
 
 For example, `^/(movie|tv)/\d+$` matches `/movie/42` and `/tv/7` but not `/movie/inception`. An invalid expression is reported until you fix it.
+
+![Match type Regular expression with an address](https://images.nowly.me/guides-screenshots/presence-creator/18-page-address-regex.png "Match type Regular expression with an address.")
 
 To cover several shapes with one page, **Add an address** instead: up to 10 addresses with the same match type, and any of them is enough.
 

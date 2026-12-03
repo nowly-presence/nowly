@@ -23,6 +23,8 @@ Eine Bedingung ändert den Status je nach Inhalt der Seite: ein anderer Text bei
 
 Um mehrere Dinge gleichzeitig zu prüfen, wähle **Test hinzufügen** (höchstens 4 Tests). **Tests verknüpfen** legt fest, ob die Regel **Und** (alle Tests sind wahr) oder **Oder** (mindestens einer ist wahr) verlangt. Die Wahl gilt für alle Tests der Regel, und **Diesen Test entfernen** löscht einen.
 
+![Bedingung mit zwei Tests, verbunden durch Und](https://images.nowly.me/guides-screenshots/presence-creator/16-condition-and-or.png "Bedingung mit zwei Tests, verbunden durch Und.")
+
 Der Satz unter der Regel prüft sie mit dem Beispielwert, der beim Auswählen des Elements gespeichert wurde. Für die aktuelle Seite nutzt du den [Live-Test](/guides/presence-creator-test-troubleshooting).
 
 Ein Teil der Seitenadresse, etwa eine Kennung, ist ebenfalls ein Seitenelement: siehe [Die Seitenadresse in einem Status verwenden](/guides/presence-creator-page-address).

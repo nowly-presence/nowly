@@ -35,6 +35,8 @@ O endereço é a parte depois do domínio, como `/watch`. A parte depois de `?` 
 - **Usar o endereço da aba atual** preenche o campo com a sua aba aberta. A aba precisa estar no primeiro site da sua lista. Com **Começa com**, o início do endereço é mantido até a primeira parte que parece um identificador, como um número, e essa parte é adicionada como elemento da página.
 - Se você colar um endereço completo, só o caminho é mantido. Um endereço de outro site é apontado.
 
+![Campo de endereço com Começa com e /video/](https://images.nowly.me/guides-screenshots/presence-creator/24-page-address-start.png "Campo de endereço com Começa com e /video/.")
+
 ## Ordenar as páginas
 
 O Nowly testa as páginas de cima para baixo e usa a **primeira que corresponder**. Arraste-as para deixar as mais precisas primeiro. Uma página com endereço vazio, ou definida como **Todas as páginas**, corresponde a tudo: ela deve ser a última.

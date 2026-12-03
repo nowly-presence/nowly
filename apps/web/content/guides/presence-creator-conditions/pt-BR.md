@@ -23,6 +23,8 @@ Uma condição muda o status conforme o que a página mostra: outro texto em uma
 
 Para verificar várias coisas ao mesmo tempo, escolha **Adicionar um teste** (4 testes no máximo). **Combinar os testes** define se a regra exige **E** (todos os testes são verdadeiros) ou **Ou** (pelo menos um é verdadeiro). A escolha vale para todos os testes da regra, e **Remover este teste** apaga um.
 
+![Condição com dois testes ligados por E](https://images.nowly.me/guides-screenshots/presence-creator/16-condition-and-or.png "Condição com dois testes ligados por E.")
+
 A frase abaixo da regra a verifica com o valor de exemplo salvo quando o elemento foi selecionado. Para verificar a página atual, use o [teste ao vivo](/guides/presence-creator-test-troubleshooting).
 
 Uma parte do endereço da página, como um identificador, também é um elemento da página: veja [Usar o endereço da página em um status](/guides/presence-creator-page-address).

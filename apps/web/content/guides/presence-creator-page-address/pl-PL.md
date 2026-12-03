@@ -19,14 +19,22 @@ Niektóre informacje są tylko w adresie: identyfikator filmu, nazwa użytkownik
 
 Dla `https://site.com/watch/abc123?t=5` część 1 to `watch`, część 2 to `abc123`, a parametr `t` ma wartość `5`. Brakująca część daje pustą wartość, która liczy się jako brak. Możesz ponownie otworzyć element przyciskiem edycji, aby zmienić część.
 
+![Arkusz Część adresu z numerem i nazwą](https://images.nowly.me/guides-screenshots/presence-creator/25-address-part-sheet.png "Arkusz Część adresu z numerem i nazwą.")
+
+![Lista elementów strony z elementem odczytanym z adresu](https://images.nowly.me/guides-screenshots/presence-creator/26-address-part-element.png "Lista elementów strony z elementem odczytanym z adresu.")
+
 ## Dodaj pełny adres strony
 
 1. W **Elementy strony** wybierz **Inna informacja**.
 2. W **Ukryte informacje strony** wybierz **Adres strony**.
 
+![Arkusz ukrytych informacji o stronie](https://images.nowly.me/guides-screenshots/presence-creator/27-more-information-sheet.png "Arkusz ukrytych informacji o stronie.")
+
 Ten element zawiera pełny adres, także części po `?` i `#`. To co innego niż adres wykrywanej strony, który porównuje tylko ścieżkę i pomija wszystko po `?` (zobacz [Odróżnianie strony szczegółów od profilu](/guides/presence-creator-detail-vs-profile)).
 
 Adres jest odczytywany na twoim urządzeniu. Trafia do Discorda tylko wtedy, gdy umieścisz go w tekście lub linku, więc używaj tylko tego, co chcesz pokazać w swoim profilu.
+
+![Lista elementów strony z adresem strony](https://images.nowly.me/guides-screenshots/presence-creator/19-element-page-address.png "Lista elementów strony z adresem strony.")
 
 ## Odczytaj jego część
 

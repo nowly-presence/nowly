@@ -21,7 +21,11 @@ Tytuł strony często zawiera więcej, niż chcesz pokazać, np. `NARUTO - Episo
 
 Nowego elementu używasz jak każdego innego: wpisz jego nazwę w nawiasach klamrowych, np. `{episode}`, w tekście.
 
+![Arkusz przekształcania z trzema blokami](https://images.nowly.me/guides-screenshots/presence-creator/20-text-blocks.png "Arkusz przekształcania z trzema blokami.")
+
 ## Gotowe bloki
+
+![Paleta gotowych bloków](https://images.nowly.me/guides-screenshots/presence-creator/21-text-blocks-palette.png "Paleta gotowych bloków.")
 
 | Kategoria | Bloki |
 | --- | --- |
@@ -48,6 +52,8 @@ Dla tytułu `NARUTO - Episode 12 | Site`:
 2. **Podziel przy ... i zachowaj ...** z ` - ` i drugą częścią daje `Episode 12`.
 3. **Zachowaj tylko cyfry** daje `12`.
 
+![Podgląd na żywo przykładu i jego wyniku](https://images.nowly.me/guides-screenshots/presence-creator/23-transform-preview.png "Podgląd na żywo przykładu i jego wyniku.")
+
 ## Kolejność przez przeciąganie
 
 Każdy blok działa na wyniku bloku powyżej. Przeciągnij blok za uchwyt (**Przeciągnij, aby zmienić kolejność**) albo zaznacz go i użyj strzałek w górę i w dół. Pierwszy blok jest stały.
@@ -63,3 +69,5 @@ Gdy tekst ma kilka fragmentów, np. `Naruto - Episode 12 - Site`, utwórz je wsz
 3. Wybierz przycisk tworzenia, np. **Utwórz elementy: 3**.
 
 Dostajesz jeden element na część, nazwany od oryginału i numeru części. Na stronie musi być na nie miejsce. Na koniec użyj [testu na żywo](/guides/presence-creator-test-troubleshooting).
+
+![Panel Podziel na części z jednym elementem na część](https://images.nowly.me/guides-screenshots/presence-creator/22-split-parts.png "Panel Podziel na części z jednym elementem na część.")

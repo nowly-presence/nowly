@@ -23,6 +23,8 @@ Une condition modifie le statut selon ce que montre la page : un autre texte pou
 
 Pour vérifier plusieurs choses à la fois, choisissez **Ajouter un test** (4 tests au maximum). **Combiner les tests** indique si la règle demande **Et** (tous les tests sont vrais) ou **Ou** (au moins un est vrai). Le choix vaut pour tous les tests de la règle, et **Retirer ce test** en supprime un.
 
+![Condition avec deux tests reliés par Et](https://images.nowly.me/guides-screenshots/presence-creator/16-condition-and-or.png "Condition avec deux tests reliés par Et.")
+
 La phrase sous la règle la vérifie avec la valeur d'exemple enregistrée lors de la sélection de l'élément. Utilisez le [test en direct](/guides/presence-creator-test-troubleshooting) pour vérifier la page actuelle.
 
 Une partie de l'adresse de la page, comme un identifiant, est aussi un élément de la page : voir [Utiliser l'adresse de la page dans un statut](/guides/presence-creator-page-address).

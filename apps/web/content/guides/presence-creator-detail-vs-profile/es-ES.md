@@ -19,7 +19,11 @@ Escribe solo el principio fijo de la dirección y toma la parte que cambia como 
 2. Elige **Una parte de la ruta** y el **Número de la parte**: en `/movie/42`, la parte 1 es `movie` y la parte 2 es `42`. Para `?id=42`, elige **Un parámetro ?** y escribe `id` en **Nombre del parámetro**.
 3. Ponle un **Nombre**, como `id`, y elige **Guardar**.
 
+![Hoja Parte de la dirección con el número y el nombre](https://images.nowly.me/guides-screenshots/presence-creator/25-address-part-sheet.png "Hoja Parte de la dirección con el número y el nombre.")
+
 Usa `{id}` en un texto o un enlace, o elige el elemento en una [condición](/guides/presence-creator-conditions).
+
+![Lista de elementos de la página con el elemento leído de la dirección](https://images.nowly.me/guides-screenshots/presence-creator/26-address-part-element.png "Lista de elementos de la página con el elemento leído de la dirección.")
 
 Para distinguir páginas parecidas, da a cada tipo su propia página:
 
@@ -33,11 +37,15 @@ Para distinguir páginas parecidas, da a cada tipo su propia página:
 - **Usar la dirección de la pestaña actual** rellena el campo con tu pestaña abierta. Conserva el principio de la dirección hasta la primera parte que parece un identificador (un número o un código largo) y añade un elemento `id` para ella. Una parte legible como `/user/alice` se queda en la dirección: revisa el resultado.
 - Las páginas creadas con la antigua sintaxis de patrón (`/movie/[id]`) siguen funcionando y mantienen su tipo de coincidencia.
 
+![Campo de dirección con Empieza por y /video/](https://images.nowly.me/guides-screenshots/presence-creator/24-page-address-start.png "Campo de dirección con Empieza por y /video/.")
+
 ## Usar una expresión regular
 
 Para una forma que el principio de la dirección no puede describir, elige el **Tipo de coincidencia** **Expresión regular**. Se prueba sobre la dirección sin la parte posterior a `?` y se ignoran las mayúsculas. No está anclada: empiézala con `^` y termínala con `$` para abarcar toda la dirección.
 
 Por ejemplo, `^/(movie|tv)/\d+$` coincide con `/movie/42` y `/tv/7`, pero no con `/movie/inception`. Una expresión no válida se señala hasta que la corrijas.
+
+![Tipo de coincidencia Expresión regular con una dirección](https://images.nowly.me/guides-screenshots/presence-creator/18-page-address-regex.png "Tipo de coincidencia Expresión regular con una dirección.")
 
 Para cubrir varias formas con una sola página, usa mejor **Añadir una dirección**: hasta 10 direcciones con el mismo tipo de coincidencia, y basta con una.
 

@@ -21,7 +21,11 @@ related: presence-creator-page-content, presence-creator-page-address, presence-
 
 새 요소는 다른 요소와 똑같이 씁니다. 텍스트에 `{episode}`처럼 중괄호로 이름을 적으면 됩니다.
 
+![블록 세 개가 있는 변환 시트](https://images.nowly.me/guides-screenshots/presence-creator/20-text-blocks.png "블록 세 개가 있는 변환 시트.")
+
 ## 준비된 블록
+
+![기본 블록 팔레트](https://images.nowly.me/guides-screenshots/presence-creator/21-text-blocks-palette.png "기본 블록 팔레트.")
 
 | 카테고리 | 블록 |
 | --- | --- |
@@ -48,6 +52,8 @@ related: presence-creator-page-content, presence-creator-page-address, presence-
 2. **...에서 나누고 ... 남기기**에 ` - `와 두 번째 부분을 지정하면 `Episode 12`가 됩니다.
 3. **숫자만 남기기**를 적용하면 `12`가 됩니다.
 
+![샘플과 결과의 실시간 미리보기](https://images.nowly.me/guides-screenshots/presence-creator/23-transform-preview.png "샘플과 결과의 실시간 미리보기.")
+
 ## 드래그 앤 드롭으로 순서 바꾸기
 
 각 블록은 바로 위 블록의 결과에 적용됩니다. 블록의 핸들을 끌거나(**드래그하여 순서 변경**), 블록을 선택하고 위아래 화살표 키를 사용하세요. 첫 번째 블록은 고정입니다.
@@ -63,3 +69,5 @@ related: presence-creator-page-content, presence-creator-page-address, presence-
 3. **요소 3개 만들기**와 같은 만들기 버튼을 선택합니다.
 
 부분마다 요소가 하나씩 만들어지며, 이름은 원래 요소와 부분 번호를 따릅니다. 페이지에 여유 공간이 있어야 합니다. 마지막으로 [라이브 테스트](/guides/presence-creator-test-troubleshooting)를 해 보세요.
+
+![부분마다 요소를 하나씩 만드는 부분으로 나누기 패널](https://images.nowly.me/guides-screenshots/presence-creator/22-split-parts.png "부분마다 요소를 하나씩 만드는 부분으로 나누기 패널.")

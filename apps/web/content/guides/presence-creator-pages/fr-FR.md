@@ -35,6 +35,8 @@ L'adresse est la partie après le domaine, par exemple `/watch`. La partie aprè
 - **Utiliser l'adresse de l'onglet actuel** remplit le champ à partir de ton onglet ouvert. L'onglet doit être sur le premier site de ta liste. Avec **Commence par**, le début de l'adresse est gardé jusqu'à la première partie qui ressemble à un identifiant, comme un nombre, et cette partie est ajoutée comme élément de la page.
 - Si vous collez une adresse complète, seul son chemin est gardé. Une adresse d'un autre site est signalée.
 
+![Champ d'adresse avec Commence par et /video/](https://images.nowly.me/guides-screenshots/presence-creator/24-page-address-start.png "Champ d'adresse avec Commence par et /video/.")
+
 ## Ordonner les pages
 
 Nowly essaie les pages de haut en bas et utilise la **première qui correspond**. Faites-les glisser pour mettre les plus précises en premier. Une page à l'adresse vide, ou réglée sur **Toutes les pages**, correspond à tout : elle doit être la dernière.

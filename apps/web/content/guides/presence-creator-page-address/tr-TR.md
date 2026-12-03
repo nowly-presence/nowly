@@ -19,14 +19,22 @@ Bazı bilgiler yalnızca adreste bulunur: bir video tanımlayıcısı, bir kulla
 
 `https://site.com/watch/abc123?t=5` için 1. parça `watch`, 2. parça `abc123`, `t` parametresi ise `5`'tir. Eksik bir kısım boş bir değer verir ve eksik sayılır. Kısmı değiştirmek için öğeyi düzenleme düğmesiyle yeniden açabilirsin.
 
+![Numara ve adla Adresin bir kısmı sayfası](https://images.nowly.me/guides-screenshots/presence-creator/25-address-part-sheet.png "Numara ve adla Adresin bir kısmı sayfası.")
+
+![Adresten okunan öğeyle sayfa öğeleri listesi](https://images.nowly.me/guides-screenshots/presence-creator/26-address-part-element.png "Adresten okunan öğeyle sayfa öğeleri listesi.")
+
 ## Sayfanın tam adresini ekle
 
 1. **Sayfa öğeleri** içinde **Diğer bilgi** seçeneğini seç.
 2. **Sayfanın gizli bilgileri** içinde **Sayfa adresi** seçeneğini seç.
 
+![Gizli sayfa bilgileri sayfası](https://images.nowly.me/guides-screenshots/presence-creator/27-more-information-sheet.png "Gizli sayfa bilgileri sayfası.")
+
 Bu öğe, `?` ve `#` sonrası bölümler dahil tam adresi tutar. Bu, yalnızca yolu karşılaştıran ve `?` sonrasını yok sayan algılanan sayfa adresinden farklıdır ([Ayrıntı sayfasını profilden ayırma](/guides/presence-creator-detail-vs-profile) rehberine bak).
 
 Adres cihazında okunur. Discord'a yalnızca bir metne veya bağlantıya koyarsan ulaşır, bu yüzden yalnızca profilinde göstermekten çekinmeyeceğin şeyleri kullan.
+
+![Sayfa adresi öğesiyle sayfa öğeleri listesi](https://images.nowly.me/guides-screenshots/presence-creator/19-element-page-address.png "Sayfa adresi öğesiyle sayfa öğeleri listesi.")
 
 ## Bir bölümünü oku
 

@@ -19,7 +19,11 @@ Adresin yalnızca sabit başını yaz, değişen kısmı sayfa öğesi olarak al
 2. **Yolun bir parçası** ve **Parça numarası** seçeneklerini seç: `/movie/42` içinde 1. parça `movie`, 2. parça `42`'dir. `?id=42` için **Bir ? parametresi** seçeneğini seç ve **Parametre adı** alanına `id` yaz.
 3. `id` gibi bir **Ad** ver ve **Kaydet** seçeneğini seç.
 
+![Numara ve adla Adresin bir kısmı sayfası](https://images.nowly.me/guides-screenshots/presence-creator/25-address-part-sheet.png "Numara ve adla Adresin bir kısmı sayfası.")
+
 `{id}` ifadesini bir metinde veya bağlantıda kullan ya da öğeyi bir [koşulda](/guides/presence-creator-conditions) seç.
+
+![Adresten okunan öğeyle sayfa öğeleri listesi](https://images.nowly.me/guides-screenshots/presence-creator/26-address-part-element.png "Adresten okunan öğeyle sayfa öğeleri listesi.")
 
 Benzer sayfaları ayırmak için her türe kendi sayfasını ver:
 
@@ -33,11 +37,15 @@ Benzer sayfaları ayırmak için her türe kendi sayfasını ver:
 - **Geçerli sekmenin adresini kullan** alanı açık sekmenden doldurur. Kimliğe benzeyen ilk kısma (bir sayı veya uzun bir kod) kadar adresin başını korur ve onun için bir `id` öğesi ekler. `/user/alice` gibi okunabilir bir kısım adreste kalır, bu yüzden sonucu kontrol et.
 - Eski desen söz dizimiyle (`/movie/[id]`) oluşturulan sayfalar çalışmaya devam eder ve eşleşme türlerini korur.
 
+![İle başlar ve /video/ yazılı adres alanı](https://images.nowly.me/guides-screenshots/presence-creator/24-page-address-start.png "İle başlar ve /video/ yazılı adres alanı.")
+
 ## Düzenli ifade kullan
 
 Adresin başıyla anlatılamayan bir biçim için **Eşleşme türü** seçeneğini **Düzenli ifade** yap. `?` sonrasındaki kısım olmadan adreste denenir ve büyük küçük harf ayrımı yapılmaz. Sabitlenmemiştir: adresin tamamını eşleştirmek için `^` ile başla ve `$` ile bitir.
 
 Örneğin `^/(movie|tv)/\d+$` ifadesi `/movie/42` ve `/tv/7` ile eşleşir, `/movie/inception` ile eşleşmez. Geçersiz bir ifade sen düzeltene kadar bildirilir.
+
+![Eşleşme türü Düzenli ifade ve bir adres](https://images.nowly.me/guides-screenshots/presence-creator/18-page-address-regex.png "Eşleşme türü Düzenli ifade ve bir adres.")
 
 Birkaç biçimi tek sayfayla kapsamak için bunun yerine **Adres ekle** seçeneğini kullan: aynı eşleşme türüyle en fazla 10 adres, biri yeterlidir.
 

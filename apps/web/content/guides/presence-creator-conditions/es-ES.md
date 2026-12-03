@@ -23,6 +23,8 @@ Una condición cambia el estado según lo que muestra la página: otro texto par
 
 Para comprobar varias cosas a la vez, elige **Añadir una prueba** (4 pruebas como máximo). **Combinar las pruebas** define si la regla exige **Y** (todas las pruebas se cumplen) u **O** (se cumple al menos una). La elección vale para todas las pruebas de la regla, y **Quitar esta prueba** elimina una.
 
+![Condición con dos pruebas unidas por Y](https://images.nowly.me/guides-screenshots/presence-creator/16-condition-and-or.png "Condición con dos pruebas unidas por Y.")
+
 La frase bajo la regla la comprueba con el valor de ejemplo guardado al seleccionar el elemento. Para comprobar la página actual usa la [prueba en directo](/guides/presence-creator-test-troubleshooting).
 
 Una parte de la dirección de la página, como un identificador, también es un elemento de la página: consulta [Usar la dirección de la página en un estado](/guides/presence-creator-page-address).

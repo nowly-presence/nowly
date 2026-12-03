@@ -19,7 +19,11 @@ Tulis hanya permulaan alamat yang tetap, kemudian ambil bahagian yang berubah se
 2. Pilih **Sebahagian laluan** dan **Nombor bahagian**: dalam `/movie/42`, bahagian 1 ialah `movie` dan bahagian 2 ialah `42`. Untuk `?id=42`, pilih **Parameter ?** dan tulis `id` di bawah **Nama parameter**.
 3. Beri **Nama**, seperti `id`, kemudian pilih **Simpan**.
 
+![Helaian Bahagian alamat dengan nombor dan nama](https://images.nowly.me/guides-screenshots/presence-creator/25-address-part-sheet.png "Helaian Bahagian alamat dengan nombor dan nama.")
+
 Gunakan `{id}` dalam teks atau pautan, atau pilih elemen itu dalam [syarat](/guides/presence-creator-conditions).
+
+![Senarai elemen halaman dengan elemen dibaca daripada alamat](https://images.nowly.me/guides-screenshots/presence-creator/26-address-part-element.png "Senarai elemen halaman dengan elemen dibaca daripada alamat.")
 
 Untuk membezakan halaman yang serupa, beri setiap jenis halamannya sendiri:
 
@@ -33,11 +37,15 @@ Untuk membezakan halaman yang serupa, beri setiap jenis halamannya sendiri:
 - **Guna alamat tab semasa** mengisi ruangan daripada tab yang dibuka. Ia menyimpan permulaan alamat sehingga bahagian pertama yang kelihatan seperti pengecam (nombor atau kod panjang) dan menambah elemen `id` untuknya. Bahagian yang boleh dibaca seperti `/user/alice` kekal dalam alamat, jadi semak hasilnya.
 - Halaman yang dibuat dengan sintaks corak lama (`/movie/[id]`) terus berfungsi dan mengekalkan jenis padanannya.
 
+![Medan alamat dengan Bermula dengan dan /video/](https://images.nowly.me/guides-screenshots/presence-creator/24-page-address-start.png "Medan alamat dengan Bermula dengan dan /video/.")
+
 ## Guna ungkapan nalar
 
 Untuk bentuk yang tidak dapat diterangkan oleh permulaan alamat, tetapkan **Jenis padanan** kepada **Ungkapan nalar**. Ia diuji pada alamat tanpa bahagian selepas `?` dan huruf besar diabaikan. Ia tidak dikunci: mulakan dengan `^` dan akhiri dengan `$` untuk memadankan seluruh alamat.
 
 Contohnya, `^/(movie|tv)/\d+$` sepadan dengan `/movie/42` dan `/tv/7` tetapi bukan `/movie/inception`. Ungkapan yang tidak sah dilaporkan sehingga anda membetulkannya.
+
+![Jenis padanan Ungkapan nalar dengan satu alamat](https://images.nowly.me/guides-screenshots/presence-creator/18-page-address-regex.png "Jenis padanan Ungkapan nalar dengan satu alamat.")
 
 Untuk meliputi beberapa bentuk dengan satu halaman, gunakan **Tambah alamat**: sehingga 10 alamat dengan jenis padanan yang sama, dan satu sahaja sudah cukup.
 

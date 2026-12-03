@@ -23,6 +23,8 @@ Syarat mengubah status mengikut kandungan halaman: teks lain untuk siaran langsu
 
 Untuk menyemak beberapa perkara sekali gus, pilih **Tambah ujian** (maksimum 4 ujian). **Gabungkan ujian** menentukan sama ada peraturan memerlukan **Dan** (semua ujian benar) atau **Atau** (sekurang-kurangnya satu benar). Pilihan ini terpakai pada semua ujian peraturan, dan **Buang ujian ini** memadam satu.
 
+![Syarat dengan dua ujian disambung oleh Dan](https://images.nowly.me/guides-screenshots/presence-creator/16-condition-and-or.png "Syarat dengan dua ujian disambung oleh Dan.")
+
 Ayat di bawah peraturan menyemaknya dengan nilai contoh yang disimpan semasa elemen dipilih. Gunakan [ujian langsung](/guides/presence-creator-test-troubleshooting) untuk menyemak halaman semasa.
 
 Sebahagian alamat halaman, seperti pengecam, juga elemen halaman: lihat [Gunakan alamat halaman dalam status](/guides/presence-creator-page-address).

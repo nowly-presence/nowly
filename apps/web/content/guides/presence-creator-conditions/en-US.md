@@ -23,6 +23,8 @@ A condition changes the status depending on what the page shows: another text fo
 
 To check several things at once, choose **Add a test** (4 tests at most). **Combine the tests** sets whether the rule needs **And** (every test is true) or **Or** (at least one is true). The choice applies to all the tests of the rule, and **Remove this test** deletes one.
 
+![Condition with two tests joined by And](https://images.nowly.me/guides-screenshots/presence-creator/16-condition-and-or.png "Condition with two tests joined by And.")
+
 The sentence under the rule checks it against the example value saved when you picked the element. Use the [live test](/guides/presence-creator-test-troubleshooting) to check the current page.
 
 A part of the page address, such as an identifier, is also a page element: see [Use the page address in a status](/guides/presence-creator-page-address).

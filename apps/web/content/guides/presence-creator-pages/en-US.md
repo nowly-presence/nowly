@@ -35,6 +35,8 @@ The address is the part after the domain, such as `/watch`. The part after `?` i
 - **Use the current tab address** fills in the field from your open tab. The tab must be on the first website of your list. With **Starts with**, it keeps the start of the address before the first part that looks like an identifier, such as a number, and adds that part as a page element.
 - If you paste a full address, only its path is kept. An address from another site is reported.
 
+![Address field with Starts with and /video/](https://images.nowly.me/guides-screenshots/presence-creator/24-page-address-start.png "Address field with Starts with and /video/.")
+
 ## Order the pages
 
 Nowly tries the pages from top to bottom and uses the **first one that matches**. Drag them so that the most specific come first. A page with an empty address, or set to **Every page**, matches everything: it must be last.

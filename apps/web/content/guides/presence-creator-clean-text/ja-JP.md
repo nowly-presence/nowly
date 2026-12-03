@@ -21,7 +21,11 @@ related: presence-creator-page-content, presence-creator-page-address, presence-
 
 新しい要素は、ほかの要素と同じように使えます。テキストの中で `{episode}` のように波かっこで名前を書きます。
 
+![3つのブロックを持つ変換シート](https://images.nowly.me/guides-screenshots/presence-creator/20-text-blocks.png "3つのブロックを持つ変換シート.")
+
 ## 用意されたブロック
+
+![ブロックのパレット](https://images.nowly.me/guides-screenshots/presence-creator/21-text-blocks-palette.png "ブロックのパレット.")
 
 | カテゴリー | ブロック |
 | --- | --- |
@@ -48,6 +52,8 @@ related: presence-creator-page-content, presence-creator-page-address, presence-
 2. **...で分割して...を残す**に ` - ` と 2 番目のパーツを指定すると `Episode 12` になります。
 3. **数字だけを残す**で `12` になります。
 
+![サンプルと結果のライブプレビュー](https://images.nowly.me/guides-screenshots/presence-creator/23-transform-preview.png "サンプルと結果のライブプレビュー.")
+
 ## ドラッグ&ドロップで並べ替える
 
 各ブロックは、すぐ上のブロックの結果に対して働きます。ブロックのハンドルをドラッグ(**ドラッグして並べ替え**)するか、ブロックを選んで上下の矢印キーを使います。最初のブロックは固定です。
@@ -63,3 +69,5 @@ related: presence-creator-page-content, presence-creator-page-address, presence-
 3. **3個の要素を作成**のような作成ボタンを選びます。
 
 パーツごとに 1 つの要素ができ、名前は元の要素とパーツの番号から付きます。ページに空きが必要です。最後に[ライブテスト](/guides/presence-creator-test-troubleshooting)を行ってください。
+
+![部分ごとに要素を作る「部分に分ける」パネル](https://images.nowly.me/guides-screenshots/presence-creator/22-split-parts.png "部分ごとに要素を作る「部分に分ける」パネル.")

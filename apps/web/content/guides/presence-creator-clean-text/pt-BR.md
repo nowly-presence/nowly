@@ -21,7 +21,11 @@ O título de uma página costuma ter mais do que você quer mostrar, como `NARUT
 
 O novo elemento é usado como qualquer outro: escreva o nome dele entre chaves, como `{episode}`, em um texto.
 
+![Folha de transformação com três blocos](https://images.nowly.me/guides-screenshots/presence-creator/20-text-blocks.png "Folha de transformação com três blocos.")
+
 ## Blocos prontos
+
+![Paleta de blocos prontos](https://images.nowly.me/guides-screenshots/presence-creator/21-text-blocks-palette.png "Paleta de blocos prontos.")
 
 | Categoria | Blocos |
 | --- | --- |
@@ -48,6 +52,8 @@ Com o título `NARUTO - Episode 12 | Site`:
 2. **Dividir em ... e manter a ...** com ` - ` e a segunda parte dá `Episode 12`.
 3. **Manter apenas os dígitos** dá `12`.
 
+![Prévia ao vivo de um exemplo e do resultado](https://images.nowly.me/guides-screenshots/presence-creator/23-transform-preview.png "Prévia ao vivo de um exemplo e do resultado.")
+
 ## Ordenar arrastando
 
 Cada bloco trabalha sobre o resultado do bloco acima. Arraste um bloco pela alça (**Arraste para reordenar**) ou selecione-o e use as setas para cima e para baixo. O primeiro bloco fica fixo.
@@ -63,3 +69,5 @@ Quando um texto tem vários pedaços, como `Naruto - Episode 12 - Site`, crie to
 3. Escolha o botão de criação, como **Criar 3 elementos**.
 
 Você recebe um elemento por parte, com o nome do original e o número da parte. A página precisa ter espaço para eles. Termine com o [teste ao vivo](/guides/presence-creator-test-troubleshooting).
+
+![Painel Dividir em partes com um elemento por parte](https://images.nowly.me/guides-screenshots/presence-creator/22-split-parts.png "Painel Dividir em partes com um elemento por parte.")

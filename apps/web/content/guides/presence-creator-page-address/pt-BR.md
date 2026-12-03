@@ -19,14 +19,22 @@ Algumas informações só aparecem no endereço: o identificador de um vídeo, u
 
 Com `https://site.com/watch/abc123?t=5`: a parte 1 é `watch`, a parte 2 é `abc123` e o parâmetro `t` vale `5`. Uma parte ausente dá um valor vazio, que conta como faltando. Você pode reabrir o elemento com o botão de edição para mudar a parte.
 
+![Folha Parte do endereço com o número e o nome](https://images.nowly.me/guides-screenshots/presence-creator/25-address-part-sheet.png "Folha Parte do endereço com o número e o nome.")
+
+![Lista de elementos da página com o elemento lido do endereço](https://images.nowly.me/guides-screenshots/presence-creator/26-address-part-element.png "Lista de elementos da página com o elemento lido do endereço.")
+
 ## Adicionar o endereço completo da página
 
 1. Em **Elementos da página**, escolha **Outra informação**.
 2. Em **Informações ocultas da página**, escolha **Endereço da página**.
 
+![Folha de informações ocultas da página](https://images.nowly.me/guides-screenshots/presence-creator/27-more-information-sheet.png "Folha de informações ocultas da página.")
+
 Esse elemento guarda o endereço completo, com as partes depois de `?` e `#`. Isso é diferente do endereço de uma página detectada, que só compara o caminho e ignora o que vem depois de `?` (veja [Distinguir uma página de detalhe de um perfil](/guides/presence-creator-detail-vs-profile)).
 
 O endereço é lido no seu dispositivo. Ele só chega ao Discord se você o colocar em um texto ou link, então use apenas o que você aceita mostrar no seu perfil.
+
+![Lista de elementos da página com o endereço da página](https://images.nowly.me/guides-screenshots/presence-creator/19-element-page-address.png "Lista de elementos da página com o endereço da página.")
 
 ## Ler uma parte
 

@@ -19,14 +19,22 @@ Sesetengah maklumat hanya ada dalam alamat: pengecam video, nama pengguna, kata 
 
 Untuk `https://site.com/watch/abc123?t=5`: bahagian 1 ialah `watch`, bahagian 2 ialah `abc123` dan parameter `t` ialah `5`. Bahagian yang tiada memberi nilai kosong, yang dikira tiada. Anda boleh membuka semula elemen dengan butang sunting untuk menukar bahagian.
 
+![Helaian Bahagian alamat dengan nombor dan nama](https://images.nowly.me/guides-screenshots/presence-creator/25-address-part-sheet.png "Helaian Bahagian alamat dengan nombor dan nama.")
+
+![Senarai elemen halaman dengan elemen dibaca daripada alamat](https://images.nowly.me/guides-screenshots/presence-creator/26-address-part-element.png "Senarai elemen halaman dengan elemen dibaca daripada alamat.")
+
 ## Tambah alamat penuh halaman
 
 1. Dalam **Elemen halaman**, pilih **Maklumat lain**.
 2. Dalam **Maklumat tersembunyi halaman**, pilih **Alamat halaman**.
 
+![Helaian maklumat tersembunyi halaman](https://images.nowly.me/guides-screenshots/presence-creator/27-more-information-sheet.png "Helaian maklumat tersembunyi halaman.")
+
 Elemen ini menyimpan alamat penuh, termasuk bahagian selepas `?` dan `#`. Ini berbeza daripada alamat halaman yang dikesan, yang hanya membandingkan laluan dan mengabaikan apa yang mengikuti `?` (lihat [Bezakan halaman butiran daripada profil](/guides/presence-creator-detail-vs-profile)).
 
 Alamat dibaca pada peranti anda. Ia hanya sampai ke Discord jika anda meletakkannya dalam teks atau pautan, jadi gunakan hanya apa yang anda sanggup tunjukkan pada profil anda.
+
+![Senarai elemen halaman dengan alamat halaman](https://images.nowly.me/guides-screenshots/presence-creator/19-element-page-address.png "Senarai elemen halaman dengan alamat halaman.")
 
 ## Baca sebahagiannya
 

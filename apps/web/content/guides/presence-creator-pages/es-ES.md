@@ -35,6 +35,8 @@ La dirección es la parte que sigue al dominio, como `/watch`. La parte posterio
 - **Usar la dirección de la pestaña actual** rellena el campo con tu pestaña abierta. La pestaña debe estar en el primer sitio de tu lista. Con **Empieza por**, se conserva el principio de la dirección hasta la primera parte que parece un identificador, como un número, y esa parte se añade como elemento de la página.
 - Si pegas una dirección completa, solo se conserva la ruta. Una dirección de otro sitio se señala.
 
+![Campo de dirección con Empieza por y /video/](https://images.nowly.me/guides-screenshots/presence-creator/24-page-address-start.png "Campo de dirección con Empieza por y /video/.")
+
 ## Ordenar las páginas
 
 Nowly prueba las páginas de arriba abajo y usa la **primera que coincide**. Arrástralas para que las más precisas queden primero. Una página con la dirección vacía, o configurada como **Todas las páginas**, coincide con todo: debe ir la última.

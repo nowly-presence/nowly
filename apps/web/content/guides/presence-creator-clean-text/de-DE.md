@@ -21,7 +21,11 @@ Ein Seitentitel enthält oft mehr, als du zeigen willst, etwa `NARUTO - Episode 
 
 Das neue Element nutzt du wie jedes andere: Schreibe seinen Namen in geschweiften Klammern, etwa `{episode}`, in einen Text.
 
+![Umwandlungsblatt mit drei Blöcken](https://images.nowly.me/guides-screenshots/presence-creator/20-text-blocks.png "Umwandlungsblatt mit drei Blöcken.")
+
 ## Fertige Bausteine
+
+![Palette fertiger Blöcke](https://images.nowly.me/guides-screenshots/presence-creator/21-text-blocks-palette.png "Palette fertiger Blöcke.")
 
 | Kategorie | Bausteine |
 | --- | --- |
@@ -48,6 +52,8 @@ Mit dem Titel `NARUTO - Episode 12 | Site`:
 2. **Bei ... teilen und den ... behalten** mit ` - ` und dem zweiten Teil ergibt `Episode 12`.
 3. **Nur die Ziffern behalten** ergibt `12`.
 
+![Live-Vorschau eines Beispiels und seines Ergebnisses](https://images.nowly.me/guides-screenshots/presence-creator/23-transform-preview.png "Live-Vorschau eines Beispiels und seines Ergebnisses.")
+
 ## Per Drag-and-drop ordnen
 
 Jeder Baustein arbeitet mit dem Ergebnis des Bausteins darüber. Ziehe einen Baustein am Griff (**Zum Umsortieren ziehen**) oder wähle ihn aus und nutze die Pfeiltasten nach oben und unten. Der erste Baustein bleibt fest.
@@ -63,3 +69,5 @@ Enthält ein Text mehrere Stücke, etwa `Naruto - Episode 12 - Site`, erstelle s
 3. Wähle die Schaltfläche zum Erstellen, etwa **3 Elemente erstellen**.
 
 Du erhältst ein Element pro Teil, benannt nach dem Original und der Teilnummer. Auf der Seite muss dafür Platz sein. Prüfe am Ende mit dem [Live-Test](/guides/presence-creator-test-troubleshooting).
+
+![Bereich In Teile aufteilen mit einem Element pro Teil](https://images.nowly.me/guides-screenshots/presence-creator/22-split-parts.png "Bereich In Teile aufteilen mit einem Element pro Teil.")

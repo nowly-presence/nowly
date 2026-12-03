@@ -19,14 +19,22 @@ Manche Informationen stehen nur in der Adresse: eine Video-Kennung, ein Benutzer
 
 Bei `https://site.com/watch/abc123?t=5` ist Teil 1 `watch`, Teil 2 `abc123` und der Parameter `t` hat den Wert `5`. Ein fehlender Teil ergibt einen leeren Wert, der als fehlend gilt. Mit der Bearbeiten-Schaltfläche kannst du das Element wieder öffnen und den Teil ändern.
 
+![Blatt Teil der Adresse mit Nummer und Name](https://images.nowly.me/guides-screenshots/presence-creator/25-address-part-sheet.png "Blatt Teil der Adresse mit Nummer und Name.")
+
+![Liste der Seitenelemente mit dem aus der Adresse gelesenen Element](https://images.nowly.me/guides-screenshots/presence-creator/26-address-part-element.png "Liste der Seitenelemente mit dem aus der Adresse gelesenen Element.")
+
 ## Die vollständige Seitenadresse hinzufügen
 
 1. Wähle unter **Seitenelemente** die Option **Weitere Information**.
 2. Wähle unter **Versteckte Infos der Seite** die Option **Seitenadresse**.
 
+![Blatt mit versteckten Seiteninformationen](https://images.nowly.me/guides-screenshots/presence-creator/27-more-information-sheet.png "Blatt mit versteckten Seiteninformationen.")
+
 Dieses Element enthält die vollständige Adresse, auch die Teile nach `?` und `#`. Das unterscheidet sich von der Adresse einer erkannten Seite, die nur den Pfad vergleicht und alles nach `?` ignoriert (siehe [Detailseite und Profil unterscheiden](/guides/presence-creator-detail-vs-profile)).
 
 Die Adresse wird auf deinem Gerät gelesen. Sie erreicht Discord nur, wenn du sie in einen Text oder Link einfügst. Verwende also nur, was du auf deinem Profil zeigen möchtest.
+
+![Liste der Seitenelemente mit der Seitenadresse](https://images.nowly.me/guides-screenshots/presence-creator/19-element-page-address.png "Liste der Seitenelemente mit der Seitenadresse.")
 
 ## Einen Teil auslesen
 

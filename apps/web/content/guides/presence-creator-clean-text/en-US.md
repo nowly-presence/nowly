@@ -21,7 +21,11 @@ A page title often holds more than you want to show, such as `NARUTO - Episode 1
 
 The new element is used like any other: write its name in braces, such as `{episode}`, in a text.
 
+![Transform sheet with a stack of three blocks](https://images.nowly.me/guides-screenshots/presence-creator/20-text-blocks.png "Transform sheet with a stack of three blocks.")
+
 ## Ready-made blocks
+
+![Palette of ready-made blocks](https://images.nowly.me/guides-screenshots/presence-creator/21-text-blocks-palette.png "Palette of ready-made blocks.")
 
 | Category | Blocks |
 | --- | --- |
@@ -48,6 +52,8 @@ With the title `NARUTO - Episode 12 | Site`:
 2. **Split at ... and keep the ...** with ` - ` and the second part gives `Episode 12`.
 3. **Keep only the digits** gives `12`.
 
+![Live preview of a sample and its result](https://images.nowly.me/guides-screenshots/presence-creator/23-transform-preview.png "Live preview of a sample and its result.")
+
 ## Order by drag and drop
 
 Each block works on the result of the one above it. Drag a block by its handle (**Drag to reorder**), or select it and use the up and down arrow keys. The first block stays fixed.
@@ -63,3 +69,5 @@ When one text holds several pieces, such as `Naruto - Episode 12 - Site`, make t
 3. Choose the creation button, such as **Create 3 elements**.
 
 You get one element per part, named after the original and the part number. The page must have room for them. Finish with the [live test](/guides/presence-creator-test-troubleshooting).
+
+![Split into parts panel with one element per part](https://images.nowly.me/guides-screenshots/presence-creator/22-split-parts.png "Split into parts panel with one element per part.")

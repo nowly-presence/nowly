@@ -23,6 +23,8 @@ Koşul, durumu sayfada görünene göre değiştirir: canlı yayında başka bir
 
 Birden fazla şeyi aynı anda kontrol etmek için **Test ekle** seçeneğini seç (en fazla 4 test). **Testleri birleştir**, kuralın **Ve** (tüm testler doğru) mu yoksa **Veya** (en az biri doğru) mu gerektirdiğini belirler. Seçim kuralın tüm testleri için geçerlidir, **Bu testi kaldır** ise birini siler.
 
+![Ve ile bağlanmış iki testli koşul](https://images.nowly.me/guides-screenshots/presence-creator/16-condition-and-or.png "Ve ile bağlanmış iki testli koşul.")
+
 Kuralın altındaki cümle, kuralı öğeyi seçerken kaydedilen örnek değerle kontrol eder. Geçerli sayfayı kontrol etmek için [canlı testi](/guides/presence-creator-test-troubleshooting) kullan.
 
 Sayfa adresinin bir kısmı, örneğin bir kimlik, aynı zamanda bir sayfa öğesidir: [Sayfa adresini bir durumda kullanma](/guides/presence-creator-page-address) bölümüne bak.

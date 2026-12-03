@@ -35,6 +35,8 @@ Alamat ialah bahagian selepas domain, seperti `/watch`. Bahagian selepas `?` tid
 - **Guna alamat tab semasa** mengisi ruangan daripada tab yang dibuka. Tab mesti berada pada laman web pertama dalam senarai anda. Dengan **Bermula dengan**, permulaan alamat disimpan sehingga bahagian pertama yang kelihatan seperti pengecam, contohnya nombor, dan bahagian itu ditambah sebagai elemen halaman.
 - Jika anda menampal alamat penuh, hanya laluannya disimpan. Alamat daripada laman lain dilaporkan.
 
+![Medan alamat dengan Bermula dengan dan /video/](https://images.nowly.me/guides-screenshots/presence-creator/24-page-address-start.png "Medan alamat dengan Bermula dengan dan /video/.")
+
 ## Susun halaman
 
 Nowly mencuba halaman dari atas ke bawah dan menggunakan **yang pertama sepadan**. Seret supaya yang paling khusus berada dahulu. Halaman dengan alamat kosong, atau ditetapkan kepada **Semua halaman**, sepadan dengan semua: ia mesti terakhir.

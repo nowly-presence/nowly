@@ -19,14 +19,22 @@ related: presence-creator-clean-text, presence-creator-page-content, presence-cr
 
 `https://site.com/watch/abc123?t=5` では、1番目が `watch`、2番目が `abc123`、パラメーター `t` は `5` です。ない部分は空の値になり、未設定として扱われます。編集ボタンで要素を開き直して、部分を変えられます。
 
+![番号と名前を入れた「アドレスの一部」シート](https://images.nowly.me/guides-screenshots/presence-creator/25-address-part-sheet.png "番号と名前を入れた「アドレスの一部」シート.")
+
+![アドレスから読み取った要素を含むページ要素の一覧](https://images.nowly.me/guides-screenshots/presence-creator/26-address-part-element.png "アドレスから読み取った要素を含むページ要素の一覧.")
+
 ## ページのアドレス全体を追加する
 
 1. **ページの要素**で**その他の情報**を選びます。
 2. **ページの隠れた情報**で**ページのアドレス**を選びます。
 
+![ページの隠れた情報のシート](https://images.nowly.me/guides-screenshots/presence-creator/27-more-information-sheet.png "ページの隠れた情報のシート.")
+
 この要素には、`?` や `#` の後ろも含めたアドレス全体が入ります。検出するページのアドレスとは別物で、そちらはパスだけを比較し、`?` より後ろは無視します([詳細ページとプロフィールを見分ける](/guides/presence-creator-detail-vs-profile)を参照)。
 
 アドレスはお使いのデバイス上で読み取られます。テキストやリンクに入れたときだけ Discord に届くので、プロフィールに表示してよいものだけを使ってください。
+
+![ページのアドレスを含むページ要素の一覧](https://images.nowly.me/guides-screenshots/presence-creator/19-element-page-address.png "ページのアドレスを含むページ要素の一覧.")
 
 ## 一部を読み取る
 

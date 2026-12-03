@@ -19,14 +19,22 @@ Certaines informations n'apparaissent que dans l'adresse : un identifiant de vid
 
 Prends `https://site.com/watch/abc123?t=5` : la partie 1 est `watch`, la partie 2 est `abc123` et le paramètre `t` vaut `5`. Une partie absente donne une valeur vide, qui compte comme manquante. Tu peux rouvrir l'élément avec son bouton de modification pour changer la partie.
 
+![Feuille Partie de l'adresse avec le numéro et le nom](https://images.nowly.me/guides-screenshots/presence-creator/25-address-part-sheet.png "Feuille Partie de l'adresse avec le numéro et le nom.")
+
+![Liste des éléments de la page avec l'élément lu dans l'adresse](https://images.nowly.me/guides-screenshots/presence-creator/26-address-part-element.png "Liste des éléments de la page avec l'élément lu dans l'adresse.")
+
 ## Ajouter l'adresse complète de la page
 
 1. Dans **Éléments de la page**, choisis **Autre information**.
 2. Dans **Informations cachées de la page**, choisis **Adresse de la page**.
 
+![Feuille des informations cachées de la page](https://images.nowly.me/guides-screenshots/presence-creator/27-more-information-sheet.png "Feuille des informations cachées de la page.")
+
 Cet élément contient l'adresse complète, avec les parties après `?` et `#`. C'est différent de l'adresse d'une page détectée, qui ne compare que le chemin et ignore ce qui suit `?` (voir [Distinguer une page de détail d'un profil](/guides/presence-creator-detail-vs-profile)).
 
 L'adresse est lue sur ton appareil. Elle n'arrive sur Discord que si tu la mets dans un texte ou un lien : n'utilise que ce que tu acceptes de montrer sur ton profil.
+
+![Liste des éléments de la page avec l'adresse de la page](https://images.nowly.me/guides-screenshots/presence-creator/19-element-page-address.png "Liste des éléments de la page avec l'adresse de la page.")
 
 ## En lire une partie
 

@@ -35,6 +35,8 @@ Die Adresse ist der Teil nach der Domain, etwa `/watch`. Der Teil nach `?` wird 
 - **Adresse des aktuellen Tabs verwenden** füllt das Feld aus deinem geöffneten Tab. Der Tab muss auf der ersten Website deiner Liste sein. Mit **Beginnt mit** bleibt der Anfang der Adresse bis zum ersten Teil, der wie eine Kennung aussieht (etwa eine Zahl), und dieser Teil wird als Seitenelement hinzugefügt.
 - Fügst du eine vollständige Adresse ein, bleibt nur der Pfad. Eine Adresse einer anderen Website wird gemeldet.
 
+![Adressfeld mit Beginnt mit und /video/](https://images.nowly.me/guides-screenshots/presence-creator/24-page-address-start.png "Adressfeld mit Beginnt mit und /video/.")
+
 ## Seiten ordnen
 
 Nowly prüft die Seiten von oben nach unten und nimmt die **erste passende**. Ziehe sie so, dass die genauesten zuerst stehen. Eine Seite mit leerer Adresse oder mit **Alle Seiten** passt auf alles: Sie muss zuletzt stehen.

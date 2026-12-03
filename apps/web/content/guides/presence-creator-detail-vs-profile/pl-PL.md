@@ -19,7 +19,11 @@ Wpisz tylko stały początek adresu, a zmienną część weź jako element stron
 2. Wybierz **Część ścieżki** i **Numer części**: w `/movie/42` część 1 to `movie`, a część 2 to `42`. Dla `?id=42` wybierz **Parametr ?** i wpisz `id` w polu **Nazwa parametru**.
 3. Nadaj **Nazwa**, na przykład `id`, i wybierz **Zapisz**.
 
+![Arkusz Część adresu z numerem i nazwą](https://images.nowly.me/guides-screenshots/presence-creator/25-address-part-sheet.png "Arkusz Część adresu z numerem i nazwą.")
+
 Użyj `{id}` w tekście lub linku albo wybierz element w [warunku](/guides/presence-creator-conditions).
+
+![Lista elementów strony z elementem odczytanym z adresu](https://images.nowly.me/guides-screenshots/presence-creator/26-address-part-element.png "Lista elementów strony z elementem odczytanym z adresu.")
 
 Aby odróżnić podobne strony, daj każdemu rodzajowi własną stronę:
 
@@ -33,11 +37,15 @@ Aby odróżnić podobne strony, daj każdemu rodzajowi własną stronę:
 - **Użyj adresu bieżącej karty** uzupełnia pole na podstawie otwartej karty. Zachowuje początek adresu do pierwszej części przypominającej identyfikator (liczbę lub długi kod) i dodaje dla niej element `id`. Czytelna część, jak `/user/alice`, zostaje w adresie, więc sprawdź wynik.
 - Strony utworzone ze starszą składnią wzorca (`/movie/[id]`) nadal działają i zachowują swój typ dopasowania.
 
+![Pole adresu z Zaczyna się od i /video/](https://images.nowly.me/guides-screenshots/presence-creator/24-page-address-start.png "Pole adresu z Zaczyna się od i /video/.")
+
 ## Użyj wyrażenia regularnego
 
 Dla kształtu, którego początek adresu nie opisze, ustaw **Typ dopasowania** na **Wyrażenie regularne**. Jest sprawdzane na adresie bez części po `?`, a wielkość liter jest ignorowana. Nie jest zakotwiczone: zacznij od `^` i zakończ na `$`, aby objąć cały adres.
 
 Na przykład `^/(movie|tv)/\d+$` pasuje do `/movie/42` i `/tv/7`, ale nie do `/movie/inception`. Nieprawidłowe wyrażenie jest zgłaszane, dopóki go nie poprawisz.
+
+![Typ dopasowania Wyrażenie regularne z adresem](https://images.nowly.me/guides-screenshots/presence-creator/18-page-address-regex.png "Typ dopasowania Wyrażenie regularne z adresem.")
 
 Aby jedną stroną objąć kilka kształtów, użyj raczej **Dodaj adres**: do 10 adresów z tym samym rodzajem dopasowania, wystarczy jeden.
 

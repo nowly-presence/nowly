@@ -23,6 +23,8 @@ related: presence-creator-page-content, presence-creator-test-troubleshooting
 
 複数の項目を同時に確認するには、**条件を追加** を選びます (最大 4 件)。**条件の組み合わせ** で、ルールが **かつ** (すべて満たす) と **または** (どれか 1 つを満たす) のどちらを求めるかを決めます。選択はルールのすべての条件に適用され、**この条件を削除** で 1 件を削除できます。
 
+![And で結んだ2つのテストを持つ条件](https://images.nowly.me/guides-screenshots/presence-creator/16-condition-and-or.png "And で結んだ2つのテストを持つ条件.")
+
 ルールの下の文は、要素を選んだときに保存されたサンプル値で判定します。現在のページで確認するには[ライブテスト](/guides/presence-creator-test-troubleshooting)を使ってください。
 
 識別子など、ページのアドレスの一部もページの要素です。[ステータスでページのアドレスを使う](/guides/presence-creator-page-address)をご覧ください。

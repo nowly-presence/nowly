@@ -35,6 +35,8 @@ Adres to część po domenie, na przykład `/watch`. Część po `?` nie jest po
 - **Użyj adresu bieżącej karty** uzupełnia pole na podstawie otwartej karty. Karta musi być na pierwszej witrynie z Twojej listy. Przy **Zaczyna się od** zachowany zostaje początek adresu do pierwszej części przypominającej identyfikator, na przykład liczby, a ta część jest dodawana jako element strony.
 - Po wklejeniu pełnego adresu zostaje tylko ścieżka. Adres z innego serwisu jest zgłaszany.
 
+![Pole adresu z Zaczyna się od i /video/](https://images.nowly.me/guides-screenshots/presence-creator/24-page-address-start.png "Pole adresu z Zaczyna się od i /video/.")
+
 ## Ustal kolejność stron
 
 Nowly sprawdza strony od góry do dołu i używa **pierwszej pasującej**. Przeciągnij je tak, by najdokładniejsze były na początku. Strona z pustym adresem albo ustawiona na **Wszystkie strony** pasuje do wszystkiego: musi być ostatnia.

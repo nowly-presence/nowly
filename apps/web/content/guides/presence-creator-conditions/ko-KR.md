@@ -23,6 +23,8 @@ related: presence-creator-page-content, presence-creator-test-troubleshooting
 
 여러 항목을 한꺼번에 확인하려면 **조건 추가**를 선택합니다(최대 4개). **조건 결합**에서 규칙이 **그리고**(모든 조건이 참)를 요구할지 **또는**(하나 이상이 참)을 요구할지 정합니다. 선택은 규칙의 모든 조건에 적용되며, **이 조건 삭제**로 하나를 지울 수 있습니다.
 
+![그리고로 묶은 테스트 두 개가 있는 조건](https://images.nowly.me/guides-screenshots/presence-creator/16-condition-and-or.png "그리고로 묶은 테스트 두 개가 있는 조건.")
+
 규칙 아래의 문장은 요소를 고를 때 저장한 예시 값으로 판정합니다. 현재 페이지를 확인하려면 [실시간 테스트](/guides/presence-creator-test-troubleshooting)를 사용하세요.
 
 식별자 같은 페이지 주소의 일부도 페이지 요소입니다. [상태에서 페이지 주소 사용하기](/guides/presence-creator-page-address)를 참고하세요.

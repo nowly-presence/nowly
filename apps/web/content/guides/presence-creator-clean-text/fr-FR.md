@@ -21,7 +21,11 @@ Le titre d'une page contient souvent plus que ce que tu veux montrer, comme `NAR
 
 Le nouvel élément s'utilise comme les autres : écris son nom entre accolades, comme `{episode}`, dans un texte.
 
+![Feuille de transformation avec trois blocs](https://images.nowly.me/guides-screenshots/presence-creator/20-text-blocks.png "Feuille de transformation avec trois blocs.")
+
 ## Blocs prêts à l'emploi
+
+![Palette de blocs prêts à l'emploi](https://images.nowly.me/guides-screenshots/presence-creator/21-text-blocks-palette.png "Palette de blocs prêts à l'emploi.")
 
 | Catégorie | Blocs |
 | --- | --- |
@@ -48,6 +52,8 @@ Avec le titre `NARUTO - Episode 12 | Site` :
 2. **Découper à ... et garder la ...** avec ` - ` et la deuxième partie donne `Episode 12`.
 3. **Garder uniquement les chiffres** donne `12`.
 
+![Aperçu en direct d'un exemple et de son résultat](https://images.nowly.me/guides-screenshots/presence-creator/23-transform-preview.png "Aperçu en direct d'un exemple et de son résultat.")
+
 ## Ordonner par glisser-déposer
 
 Chaque bloc travaille sur le résultat de celui du dessus. Fais glisser un bloc par sa poignée (**Glisser pour réorganiser**), ou sélectionne-le et utilise les flèches haut et bas. Le premier bloc reste fixe.
@@ -63,3 +69,5 @@ Quand un texte contient plusieurs morceaux, comme `Naruto - Episode 12 - Site`, 
 3. Choisis le bouton de création, comme **Créer 3 éléments**.
 
 Tu obtiens un élément par partie, nommé d'après l'original et le numéro de la partie. La page doit avoir de la place pour eux. Termine par le [test en direct](/guides/presence-creator-test-troubleshooting).
+
+![Panneau Séparer en parties avec un élément par partie](https://images.nowly.me/guides-screenshots/presence-creator/22-split-parts.png "Panneau Séparer en parties avec un élément par partie.")

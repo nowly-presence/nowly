@@ -19,14 +19,22 @@ Some information only appears in the address: a video identifier, a username, a 
 
 Take `https://site.com/watch/abc123?t=5`: part 1 is `watch`, part 2 is `abc123`, and the parameter `t` is `5`. A missing part gives an empty value, which counts as missing. You can reopen the element with its edit button to change the part.
 
+![Part of the address sheet with the part number and the name](https://images.nowly.me/guides-screenshots/presence-creator/25-address-part-sheet.png "Part of the address sheet with the part number and the name.")
+
+![Page elements list with the element read from the address](https://images.nowly.me/guides-screenshots/presence-creator/26-address-part-element.png "Page elements list with the element read from the address.")
+
 ## Add the full page address
 
 1. In **Page elements**, choose **Other information**.
 2. In **Hidden page information**, choose **Page address**.
 
+![Hidden page information sheet](https://images.nowly.me/guides-screenshots/presence-creator/27-more-information-sheet.png "Hidden page information sheet.")
+
 This element holds the full address, including the parts after `?` and `#`. That is different from the address of a detected page, which only compares the path and ignores what follows `?` (see [Tell a detail page from a profile](/guides/presence-creator-detail-vs-profile)).
 
 The address is read on your device. It only reaches Discord if you put it in a text or a link, so only use what you are happy to show on your profile.
+
+![Page elements list with the page address element](https://images.nowly.me/guides-screenshots/presence-creator/19-element-page-address.png "Page elements list with the page address element.")
 
 ## Read part of it
 

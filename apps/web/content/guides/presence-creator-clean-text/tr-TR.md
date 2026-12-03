@@ -21,7 +21,11 @@ Bir sayfa başlığı çoğu zaman göstermek istediğinden fazlasını içerir,
 
 Yeni öğe diğerleri gibi kullanılır: adını bir metinde süslü parantez içinde yaz, örneğin `{episode}`.
 
+![Üç bloklu dönüştürme sayfası](https://images.nowly.me/guides-screenshots/presence-creator/20-text-blocks.png "Üç bloklu dönüştürme sayfası.")
+
 ## Hazır bloklar
+
+![Hazır blok paleti](https://images.nowly.me/guides-screenshots/presence-creator/21-text-blocks-palette.png "Hazır blok paleti.")
 
 | Kategori | Bloklar |
 | --- | --- |
@@ -48,6 +52,8 @@ Başlık `NARUTO - Episode 12 | Site` iken:
 2. ` - ` ve ikinci parça ile **... noktasında böl ve ... tut** sonucu `Episode 12` olur.
 3. **Yalnızca rakamları tut** sonucu `12` olur.
 
+![Bir örneğin ve sonucunun canlı önizlemesi](https://images.nowly.me/guides-screenshots/presence-creator/23-transform-preview.png "Bir örneğin ve sonucunun canlı önizlemesi.")
+
 ## Sürükleyip bırakarak sırala
 
 Her blok, üstündeki bloğun sonucu üzerinde çalışır. Bir bloğu tutamacından sürükle (**Sıralamak için sürükleyin**) ya da seçip yukarı ve aşağı ok tuşlarını kullan. İlk blok sabit kalır.
@@ -63,3 +69,5 @@ Bir metin `Naruto - Episode 12 - Site` gibi birden çok parça içeriyorsa hepsi
 3. **3 öğe oluştur** gibi oluşturma düğmesini seç.
 
 Her parça için özgün adı ve parça numarasıyla adlandırılmış bir öğe oluşur. Sayfada bunlara yer olmalıdır. Son olarak [canlı testi](/guides/presence-creator-test-troubleshooting) çalıştır.
+
+![Parça başına bir öğe üreten Parçalara ayır paneli](https://images.nowly.me/guides-screenshots/presence-creator/22-split-parts.png "Parça başına bir öğe üreten Parçalara ayır paneli.")

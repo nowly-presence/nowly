@@ -19,14 +19,22 @@ Cierta información solo aparece en la dirección: el identificador de un vídeo
 
 Con `https://site.com/watch/abc123?t=5`: la parte 1 es `watch`, la parte 2 es `abc123` y el parámetro `t` vale `5`. Una parte que falta da un valor vacío, que cuenta como ausente. Puedes reabrir el elemento con su botón de edición para cambiar la parte.
 
+![Hoja Parte de la dirección con el número y el nombre](https://images.nowly.me/guides-screenshots/presence-creator/25-address-part-sheet.png "Hoja Parte de la dirección con el número y el nombre.")
+
+![Lista de elementos de la página con el elemento leído de la dirección](https://images.nowly.me/guides-screenshots/presence-creator/26-address-part-element.png "Lista de elementos de la página con el elemento leído de la dirección.")
+
 ## Añadir la dirección completa de la página
 
 1. En **Elementos de la página**, elige **Otra información**.
 2. En **Información oculta de la página**, elige **Dirección de la página**.
 
+![Hoja de información oculta de la página](https://images.nowly.me/guides-screenshots/presence-creator/27-more-information-sheet.png "Hoja de información oculta de la página.")
+
 Este elemento contiene la dirección completa, con las partes posteriores a `?` y `#`. Es distinto de la dirección de una página detectada, que solo compara la ruta e ignora lo que sigue a `?` (consulta [Distinguir una página de detalle de un perfil](/guides/presence-creator-detail-vs-profile)).
 
 La dirección se lee en tu dispositivo. Solo llega a Discord si la pones en un texto o un enlace, así que usa únicamente lo que quieras mostrar en tu perfil.
+
+![Lista de elementos de la página con la dirección de la página](https://images.nowly.me/guides-screenshots/presence-creator/19-element-page-address.png "Lista de elementos de la página con la dirección de la página.")
 
 ## Leer una parte
 

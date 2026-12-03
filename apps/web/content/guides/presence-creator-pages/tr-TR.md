@@ -35,6 +35,8 @@ Adres, alan adından sonraki kısımdır, örneğin `/watch`. `?` işaretinden s
 - **Geçerli sekmenin adresini kullan** alanı açık sekmenden doldurur. Sekme, listendeki ilk web sitesinde olmalıdır. **Şununla başlar** ile, bir sayı gibi kimliğe benzeyen ilk kısma kadar adresin başı korunur ve o kısım sayfa öğesi olarak eklenir.
 - Tam bir adres yapıştırırsan yalnızca yolu korunur. Başka bir siteye ait adres bildirilir.
 
+![İle başlar ve /video/ yazılı adres alanı](https://images.nowly.me/guides-screenshots/presence-creator/24-page-address-start.png "İle başlar ve /video/ yazılı adres alanı.")
+
 ## Sayfaları sırala
 
 Nowly sayfaları yukarıdan aşağıya dener ve **ilk eşleşeni** kullanır. En belirgin olanlar önce gelecek şekilde sürükle. Adresi boş olan veya **Tüm sayfalar** olarak ayarlanan sayfa her şeyle eşleşir: sonda olmalıdır.

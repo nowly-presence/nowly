@@ -19,7 +19,11 @@ Escreva só o início fixo do endereço e pegue a parte que muda como elemento d
 2. Escolha **Uma parte do caminho** e o **Número da parte**: em `/movie/42`, a parte 1 é `movie` e a parte 2 é `42`. Para `?id=42`, escolha **Um parâmetro ?** e escreva `id` em **Nome do parâmetro**.
 3. Dê um **Nome**, como `id`, e escolha **Salvar**.
 
+![Folha Parte do endereço com o número e o nome](https://images.nowly.me/guides-screenshots/presence-creator/25-address-part-sheet.png "Folha Parte do endereço com o número e o nome.")
+
 Use `{id}` em um texto ou link, ou escolha o elemento em uma [condição](/guides/presence-creator-conditions).
+
+![Lista de elementos da página com o elemento lido do endereço](https://images.nowly.me/guides-screenshots/presence-creator/26-address-part-element.png "Lista de elementos da página com o elemento lido do endereço.")
 
 Para distinguir páginas parecidas, dê a cada tipo a sua própria página:
 
@@ -33,11 +37,15 @@ Para distinguir páginas parecidas, dê a cada tipo a sua própria página:
 - **Usar o endereço da aba atual** preenche o campo com a sua aba aberta. Ele mantém o início do endereço até a primeira parte que parece um identificador (um número ou um código longo) e adiciona um elemento `id` para ela. Uma parte legível como `/user/alice` fica no endereço: confira o resultado.
 - As páginas feitas com a sintaxe antiga de padrão (`/movie/[id]`) continuam funcionando e mantêm o tipo de correspondência.
 
+![Campo de endereço com Começa com e /video/](https://images.nowly.me/guides-screenshots/presence-creator/24-page-address-start.png "Campo de endereço com Começa com e /video/.")
+
 ## Usar uma expressão regular
 
 Para uma forma que o início do endereço não consegue descrever, defina o **Tipo de correspondência** como **Expressão regular**. Ela é testada no endereço sem a parte depois de `?` e as maiúsculas são ignoradas. Ela não é ancorada: comece com `^` e termine com `$` para pegar o endereço inteiro.
 
 Por exemplo, `^/(movie|tv)/\d+$` corresponde a `/movie/42` e `/tv/7`, mas não a `/movie/inception`. Uma expressão inválida é sinalizada até você corrigi-la.
+
+![Tipo de correspondência Expressão regular com um endereço](https://images.nowly.me/guides-screenshots/presence-creator/18-page-address-regex.png "Tipo de correspondência Expressão regular com um endereço.")
 
 Para cobrir vários formatos com uma só página, use **Adicionar um endereço**: até 10 endereços com o mesmo tipo de correspondência, e um deles basta.
 

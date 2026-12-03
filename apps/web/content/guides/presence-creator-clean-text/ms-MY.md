@@ -21,7 +21,11 @@ Tajuk halaman sering mengandungi lebih daripada yang anda mahu tunjukkan, sepert
 
 Elemen baharu digunakan seperti elemen lain: tulis namanya dalam kurungan kerinting, seperti `{episode}`, dalam teks.
 
+![Helaian ubah dengan tiga blok](https://images.nowly.me/guides-screenshots/presence-creator/20-text-blocks.png "Helaian ubah dengan tiga blok.")
+
 ## Blok sedia ada
+
+![Palet blok siap pakai](https://images.nowly.me/guides-screenshots/presence-creator/21-text-blocks-palette.png "Palet blok siap pakai.")
 
 | Kategori | Blok |
 | --- | --- |
@@ -48,6 +52,8 @@ Dengan tajuk `NARUTO - Episode 12 | Site`:
 2. **Pecah pada ... dan simpan ...** dengan ` - ` dan bahagian kedua memberi `Episode 12`.
 3. **Simpan digit sahaja** memberi `12`.
 
+![Pratonton langsung contoh dan hasilnya](https://images.nowly.me/guides-screenshots/presence-creator/23-transform-preview.png "Pratonton langsung contoh dan hasilnya.")
+
 ## Susun dengan seret dan lepas
 
 Setiap blok bekerja pada hasil blok di atasnya. Seret blok pada pemegangnya (**Seret untuk menyusun semula**), atau pilihnya dan guna kekunci anak panah atas dan bawah. Blok pertama kekal tetap.
@@ -63,3 +69,5 @@ Apabila satu teks mengandungi beberapa kepingan, seperti `Naruto - Episode 12 - 
 3. Pilih butang mencipta, seperti **Cipta 3 elemen**.
 
 Anda mendapat satu elemen bagi setiap bahagian, dinamakan berdasarkan elemen asal dan nombor bahagian. Halaman mesti mempunyai ruang untuknya. Akhiri dengan [ujian langsung](/guides/presence-creator-test-troubleshooting).
+
+![Panel Pisahkan kepada bahagian dengan satu elemen setiap bahagian](https://images.nowly.me/guides-screenshots/presence-creator/22-split-parts.png "Panel Pisahkan kepada bahagian dengan satu elemen setiap bahagian.")

@@ -19,14 +19,22 @@ related: presence-creator-clean-text, presence-creator-page-content, presence-cr
 
 `https://site.com/watch/abc123?t=5`에서 1번 부분은 `watch`, 2번 부분은 `abc123`, 매개변수 `t`는 `5`입니다. 없는 부분은 빈 값이 되며 누락된 것으로 취급됩니다. 편집 버튼으로 요소를 다시 열어 부분을 바꿀 수 있습니다.
 
+![번호와 이름이 있는 주소의 일부 시트](https://images.nowly.me/guides-screenshots/presence-creator/25-address-part-sheet.png "번호와 이름이 있는 주소의 일부 시트.")
+
+![주소에서 읽은 요소가 있는 페이지 요소 목록](https://images.nowly.me/guides-screenshots/presence-creator/26-address-part-element.png "주소에서 읽은 요소가 있는 페이지 요소 목록.")
+
 ## 페이지 전체 주소 추가하기
 
 1. **페이지 요소**에서 **다른 정보**를 선택합니다.
 2. **페이지의 숨은 정보**에서 **페이지 주소**를 선택합니다.
 
+![숨겨진 페이지 정보 시트](https://images.nowly.me/guides-screenshots/presence-creator/27-more-information-sheet.png "숨겨진 페이지 정보 시트.")
+
 이 요소에는 `?`와 `#` 뒤의 부분까지 포함한 전체 주소가 들어 있습니다. 경로만 비교하고 `?` 뒤는 무시하는 감지된 페이지의 주소와는 다릅니다([상세 페이지와 프로필 구분하기](/guides/presence-creator-detail-vs-profile) 참고).
 
 주소는 기기에서 읽습니다. 텍스트나 링크에 넣을 때만 Discord로 전달되므로, 프로필에 보여 줘도 괜찮은 것만 사용하세요.
+
+![페이지 주소 요소가 있는 페이지 요소 목록](https://images.nowly.me/guides-screenshots/presence-creator/19-element-page-address.png "페이지 주소 요소가 있는 페이지 요소 목록.")
 
 ## 일부만 읽기
 

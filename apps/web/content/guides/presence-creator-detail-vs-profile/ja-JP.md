@@ -19,7 +19,11 @@ related: presence-creator-pages, presence-creator-conditions, presence-creator-t
 2. **パスの一部**と**部分の番号**を選びます。`/movie/42` では、1番目が `movie`、2番目が `42` です。`?id=42` なら**? パラメーター**を選び、**パラメーター名**に `id` と入力します。
 3. `id` などの**名前**を付けて、**保存**を選びます。
 
+![番号と名前を入れた「アドレスの一部」シート](https://images.nowly.me/guides-screenshots/presence-creator/25-address-part-sheet.png "番号と名前を入れた「アドレスの一部」シート.")
+
 テキストやリンクで `{id}` を使うか、[条件](/guides/presence-creator-conditions)でその要素を選びます。
+
+![アドレスから読み取った要素を含むページ要素の一覧](https://images.nowly.me/guides-screenshots/presence-creator/26-address-part-element.png "アドレスから読み取った要素を含むページ要素の一覧.")
 
 似たページを区別するには、種類ごとに専用のページを作ります。
 
@@ -33,11 +37,15 @@ related: presence-creator-pages, presence-creator-conditions, presence-creator-t
 - **現在のタブのアドレスを使用** は開いているタブからこの欄を埋めます。識別子(数字や長いコード)に見える最初の部分の手前までを残し、その部分に `id` 要素を追加します。`/user/alice` のように読める部分はアドレスに残るので、結果を確認してください。
 - 以前のパターン構文(`/movie/[id]`)で作ったページは、そのまま動作し、一致の種類も保たれます。
 
+![「で始まる」と /video/ を入れたアドレス欄](https://images.nowly.me/guides-screenshots/presence-creator/24-page-address-start.png "「で始まる」と /video/ を入れたアドレス欄.")
+
 ## 正規表現を使う
 
 アドレスの先頭では表せない形には、**一致の種類**を**正規表現**にします。`?` 以降を除いたアドレスに対して調べられ、大文字と小文字は区別されません。先頭と末尾は固定されないので、アドレス全体に一致させるには `^` で始めて `$` で終えます。
 
 たとえば `^/(movie|tv)/\d+$` は `/movie/42` と `/tv/7` に一致し、`/movie/inception` には一致しません。無効な式は、直すまでエラーとして表示されます。
+
+![一致の種類「正規表現」とアドレス](https://images.nowly.me/guides-screenshots/presence-creator/18-page-address-regex.png "一致の種類「正規表現」とアドレス.")
 
 1 つのページで複数の形を扱うなら、代わりに**アドレスを追加**を使います。同じ一致の種類で最大 10 個のアドレスを登録でき、どれか 1 つに一致すれば十分です。
 

@@ -23,6 +23,8 @@ Warunek zmienia status zależnie od zawartości strony: inny tekst dla transmisj
 
 Aby sprawdzić kilka rzeczy naraz, wybierz **Dodaj test** (najwyżej 4 testy). **Połącz testy** określa, czy reguła wymaga **I** (wszystkie testy są prawdziwe) czy **Lub** (przynajmniej jeden jest prawdziwy). Wybór dotyczy wszystkich testów reguły, a **Usuń ten test** usuwa jeden.
 
+![Warunek z dwoma testami połączonymi przez I](https://images.nowly.me/guides-screenshots/presence-creator/16-condition-and-or.png "Warunek z dwoma testami połączonymi przez I.")
+
 Zdanie pod regułą sprawdza ją na przykładowej wartości zapisanej przy wyborze elementu. Aby sprawdzić bieżącą stronę, użyj [testu na żywo](/guides/presence-creator-test-troubleshooting).
 
 Część adresu strony, na przykład identyfikator, jest też elementem strony: zobacz [Użyj adresu strony w statusie](/guides/presence-creator-page-address).

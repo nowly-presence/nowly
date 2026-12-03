@@ -35,6 +35,8 @@ related: presence-creator-page-content, presence-creator-test-troubleshooting, c
 - **현재 탭 주소 사용**은 열려 있는 탭으로 입력란을 채웁니다. 탭은 목록의 첫 번째 웹사이트여야 합니다. **다음으로 시작**에서는 숫자처럼 식별자로 보이는 첫 번째 부분 앞까지 주소의 시작을 유지하고, 그 부분을 페이지 요소로 추가합니다.
 - 전체 주소를 붙여 넣으면 경로만 남습니다. 다른 사이트의 주소는 알려 줍니다.
 
+![으로 시작함과 /video/ 를 입력한 주소 칸](https://images.nowly.me/guides-screenshots/presence-creator/24-page-address-start.png "으로 시작함과 /video/ 를 입력한 주소 칸.")
+
 ## 페이지 순서 정하기
 
 Nowly는 위에서 아래로 페이지를 확인하고 **처음 일치하는 페이지**를 사용합니다. 가장 구체적인 페이지가 먼저 오도록 끌어서 옮기세요. 주소가 비어 있거나 **모든 페이지**로 설정한 페이지는 모든 주소와 일치하므로 마지막에 있어야 합니다.

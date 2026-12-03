@@ -19,7 +19,11 @@ related: presence-creator-pages, presence-creator-conditions, presence-creator-t
 2. **경로의 일부**와 **부분 번호**를 선택합니다. `/movie/42`에서 1번 부분은 `movie`, 2번 부분은 `42`입니다. `?id=42`라면 **? 매개변수**를 선택하고 **매개변수 이름**에 `id`를 입력합니다.
 3. `id` 같은 **이름**을 지정하고 **저장**를 선택합니다.
 
+![번호와 이름이 있는 주소의 일부 시트](https://images.nowly.me/guides-screenshots/presence-creator/25-address-part-sheet.png "번호와 이름이 있는 주소의 일부 시트.")
+
 텍스트나 링크에서 `{id}`를 사용하거나 [조건](/guides/presence-creator-conditions)에서 해당 요소를 선택하세요.
+
+![주소에서 읽은 요소가 있는 페이지 요소 목록](https://images.nowly.me/guides-screenshots/presence-creator/26-address-part-element.png "주소에서 읽은 요소가 있는 페이지 요소 목록.")
 
 비슷한 페이지를 구분하려면 종류마다 별도의 페이지를 만드세요.
 
@@ -33,11 +37,15 @@ related: presence-creator-pages, presence-creator-conditions, presence-creator-t
 - **현재 탭 주소 사용**은 열려 있는 탭으로 입력란을 채웁니다. 식별자(숫자나 긴 코드)로 보이는 첫 번째 부분 앞까지 주소의 시작을 유지하고, 그 부분에 `id` 요소를 추가합니다. `/user/alice`처럼 읽을 수 있는 부분은 주소에 남으니 결과를 확인하세요.
 - 이전 패턴 구문(`/movie/[id]`)으로 만든 페이지는 계속 작동하며 일치 유형도 유지됩니다.
 
+![으로 시작함과 /video/ 를 입력한 주소 칸](https://images.nowly.me/guides-screenshots/presence-creator/24-page-address-start.png "으로 시작함과 /video/ 를 입력한 주소 칸.")
+
 ## 정규식 사용하기
 
 주소의 시작으로 표현할 수 없는 형태에는 **일치 유형**을 **정규식**으로 설정하세요. `?` 뒤의 부분을 뺀 주소에서 검사하며 대소문자는 구분하지 않습니다. 시작과 끝이 고정되지 않으므로 주소 전체를 일치시키려면 `^`로 시작하고 `$`로 끝내세요.
 
 예를 들어 `^/(movie|tv)/\d+$`는 `/movie/42`와 `/tv/7`에는 일치하지만 `/movie/inception`에는 일치하지 않습니다. 잘못된 식은 고칠 때까지 오류로 표시됩니다.
+
+![일치 유형 정규식과 주소](https://images.nowly.me/guides-screenshots/presence-creator/18-page-address-regex.png "일치 유형 정규식과 주소.")
 
 한 페이지로 여러 형태를 다루려면 **주소 추가**를 사용하세요. 같은 일치 방식으로 최대 10개의 주소를 넣을 수 있고, 하나만 일치해도 됩니다.
 
