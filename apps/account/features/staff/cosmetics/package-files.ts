@@ -9,14 +9,14 @@ export type PackageReading = {
   detail?: string;
 };
 
-const IMAGE_TYPES: Record<string, string> = {
+export const IMAGE_TYPES: Record<string, string> = {
   png: "image/png",
   jpg: "image/jpeg",
   jpeg: "image/jpeg",
   webp: "image/webp"
 };
 
-const dataUrl = async (file: File, type: string) => {
+export const dataUrl = async (file: File, type: string) => {
   const bytes = new Uint8Array(await file.arrayBuffer());
   let binary = "";
 

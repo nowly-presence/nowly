@@ -118,7 +118,7 @@ export const replaceCosmeticPackage = (item: AdminCosmeticItem, pack: CosmeticPa
     names: name,
     descriptions: description,
     legendary: texts?.legendary ?? item.legendary,
-    translate: false
+    translate: true
   });
 };
 
