@@ -1,0 +1,1 @@
+export { extensionBlock } from "@nowly/database/schema/extension-block/extension-block";

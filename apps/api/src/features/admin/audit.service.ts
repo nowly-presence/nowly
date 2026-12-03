@@ -35,11 +35,15 @@ export type AuditAction =
   | "cosmetic.update"
   | "cosmetic.retire"
   | "cosmetic-offer.update"
-  | "cosmetic-offer.delete";
+  | "cosmetic-offer.delete"
+  | "extension-block.create"
+  | "extension-block.update"
+  | "extension-block.lift"
+  | "extension-block.delete";
 
 export type AuditEntry = {
   action: AuditAction;
-  targetType: "announcement" | "user" | "submission" | "presence" | "report" | "cosmetic" | "cosmetic-offer";
+  targetType: "announcement" | "user" | "submission" | "presence" | "report" | "cosmetic" | "cosmetic-offer" | "extension-block";
   targetId: string | null;
   details?: Record<string, unknown>;
 };

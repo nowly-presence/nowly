@@ -9,3 +9,4 @@ export * from "@nowly/database/schema/admin";
 export * from "@nowly/database/schema/creator";
 export * from "@nowly/database/schema/report";
 export * from "@nowly/database/schema/cosmetic";
+export * from "@nowly/database/schema/extension-block";
