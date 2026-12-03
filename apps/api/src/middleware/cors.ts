@@ -15,7 +15,7 @@ const isPublicCorsPath = (path: string): boolean => PUBLIC_CORS_PATHS.has(path) 
 const restrictedCors = cors({
   origin: (origin) => (origin && isAllowedOrigin(origin) ? origin : null),
   allowMethods: ["GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"],
-  allowHeaders: ["Content-Type", "Authorization", "x-user-token", "x-device-token", "x-reporter-key"],
+  allowHeaders: ["Content-Type", "Authorization", "x-user-token", "x-device-token", "x-reporter-key", "x-nowly-version"],
   credentials: true
 });
 

@@ -7,7 +7,9 @@ import { registerCreatorDraftSync } from "@/background/services/creator-drafts-s
 import { registerCommandHandlers } from "@/background/services/commands";
 import { registerCustomActivityEditors } from "@/background/services/custom-activity-editors";
 import { initializeBackground, registerLifecycleHandlers } from "@/background/services/lifecycle";
+import { installVersionHeader } from "@/background/services/version-header";
 
+installVersionHeader();
 registerCustomActivityEditors();
 registerRouter(buildHandlerRegistry());
 registerPresenceRuntimeBridge();
