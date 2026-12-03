@@ -14,19 +14,17 @@ export const readVariantChoices = (value: unknown): Record<string, string> =>
   isRecord(value) ? Object.fromEntries(Object.entries(value).filter((entry): entry is [string, string] => typeof entry[1] === "string")) : {};
 
 export const withVariant = (pack: CosmeticPackage, variantId: string | undefined): CosmeticPackage => {
-  const variables = Object.entries(pack.manifest.variants.find(({ id }) => id === variantId)?.variables ?? {});
+  const variant = pack.manifest.variants.find(({ id }) => id === variantId);
+  const variables = Object.entries(variant?.variables ?? {});
+  const replaced = variant?.files ?? {};
 
-  if (variables.length === 0) return pack;
+  if (variables.length === 0 && Object.keys(replaced).length === 0) return pack;
 
   const block = `${VARIANT_SCOPE}{${variables.map(([name, value]) => `${name}:${value}`).join(";")}}`;
 
   return {
     ...pack,
-    files: {
-      ...pack.files,
-      "style.css": `${pack.files["style.css"] ?? ""}
-${block}`
-    }
+    files: { ...pack.files, ...replaced, ...(variables.length === 0 ? {} : { "style.css": `${pack.files["style.css"] ?? ""}\n${block}` }) }
   };
 };
 

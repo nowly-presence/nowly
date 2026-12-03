@@ -29,13 +29,15 @@ export const isSafeCosmeticFiles = (files: Record<string, string>): boolean =>
 export const COSMETIC_VARIANTS_MAX = 12;
 
 const VARIANT_COLOR = /^#[0-9a-fA-F]{6}$/;
+const VARIANT_FILE_PATH = /^(models|assets)\/[a-z0-9._-]+$/;
 const VARIANT_VALUE = /^(#[0-9a-fA-F]{3,8}|(rgb|hsl)a?\([0-9 ,.%/]+\))$/;
 
 export const cosmeticVariantSchema = z.strictObject({
   id: z.string().regex(/^[a-z0-9-]{1,32}$/),
   name: z.record(z.string(), z.string().min(1).max(60)),
   color: z.string().regex(VARIANT_COLOR),
-  variables: z.record(z.string().regex(/^--[a-z0-9-]+$/), z.string().regex(VARIANT_VALUE)).default({})
+  variables: z.record(z.string().regex(/^--[a-z0-9-]+$/), z.string().regex(VARIANT_VALUE)).default({}),
+  files: z.record(z.string().regex(VARIANT_FILE_PATH), z.string()).optional()
 });
 
 export type CosmeticVariant = z.infer<typeof cosmeticVariantSchema>;
@@ -76,7 +78,7 @@ export const cosmeticPackageSchema = z
     path: ["files", "style.css"],
     message: "Refused CSS: backslash, @import, @namespace, image-set(), image(), src(), element(), cross-fade() or url() outside assets/ and #cos-neon"
   })
-  .refine((pack) => isSafeCosmeticFiles(pack.files), {
+  .refine((pack) => isSafeCosmeticFiles(pack.files) && pack.manifest.variants.every(({ files }) => isSafeCosmeticFiles(files ?? {})), {
     path: ["files"],
     message: "Images must be PNG, JPEG or WebP data"
   });

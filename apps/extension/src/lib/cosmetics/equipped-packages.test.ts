@@ -102,4 +102,41 @@ describe("equipped packages", () => {
     expect(packageCss(readEquippedPackages(stored("nope"))[0])).toBe(":root{--primary:blue}");
     expect(withVariant(readEquippedPackages(stored("nope"))[0], undefined).files["style.css"]).toBe(":root{--primary:blue}");
   });
+
+  it("swaps the files a variant replaces and keeps the rest", () => {
+    const png = "data:image/png;base64,AA==";
+    const other = "data:image/png;base64,AQ==";
+    const [pack] = readEquippedPackages({
+      cosmeticPackages: {
+        owl: {
+          manifest: {
+            id: "owl",
+            type: "cosmetic",
+            slot: "companion",
+            library: 1,
+            variants: [
+              {
+                id: "snowy",
+                name: { en: "Snowy" },
+                color: "#ffffff",
+                variables: {},
+                files: { "assets/owl.png": other }
+              }
+            ]
+          },
+          files: {
+            "assets/owl.png": png,
+            "assets/eye.png": png
+          }
+        }
+      },
+      equippedPackages: ["owl"],
+      cosmeticVariants: { owl: "snowy" }
+    });
+
+    expect(pack.files).toEqual({
+      "assets/owl.png": other,
+      "assets/eye.png": png
+    });
+  });
 });
