@@ -29,6 +29,7 @@ MV3 side-panel extension for Chromium and Firefox.
 - Never use em dashes, en dashes, spaced hyphens as dashes or middle dots in any text (UI, code, docs, commits). Inline separators use `ui/dot-separator.tsx`.
 - Design follows https://nowly.me/design.md: only tokens from `ui/tokens.css`, Satoshi only, no heavy shadows, no saturated secondary colours.
 
+- No staff interface lives in the extension: moderation, publication, announcements and report handling are only on `account.nowly.me/moderation` (`apps/account/features/staff`). The extension only keeps what ordinary users need: their own reports, the presence creator and the blocked version screen.
 - Version blocker: the API can mark a version as blocked; the side panel then shows `features/blocked` instead of the app (visual only, see its `AGENTS.md`). Blocks apply from 2.6.3, older versions have no client code for it.
 
 ## Seasons and Nolo

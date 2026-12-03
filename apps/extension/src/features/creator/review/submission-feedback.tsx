@@ -2,7 +2,7 @@ import { useState } from "react";
 import { RiArrowDownSLine } from "@remixicon/react";
 import { ReviewThread } from "@/components/shared/review-thread";
 import { useI18n, type MessageKey } from "@/hooks/i18n-provider";
-import type { SubmissionReview } from "@/shared/admin/admin-types";
+import type { SubmissionReview } from "@/shared/creator/submission-types";
 import type { CreatorSubmission, SubmissionStatus } from "@nowly/presence-creator/creator-types";
 import { SUBMISSION_TIMELINE } from "@nowly/presence-creator/creator-submission";
 import { submissionStatusKey } from "@/lib/submission-status";

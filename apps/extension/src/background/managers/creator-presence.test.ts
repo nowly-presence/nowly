@@ -1,7 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { activateCreatorPresence, activateSubmissionTest, followCreatorDrafts, refreshCreatorImages } from "@/background/managers/creator-presence";
+import { activateCreatorPresence, followCreatorDrafts, refreshCreatorImages } from "@/background/managers/creator-presence";
 import { uninstallPresence } from "@/background/managers/presence-manager";
-import { fetchSubmissionDetail } from "@/background/services/admin-api";
 import { registerPresenceScript, unregisterPresenceScript } from "@/background/runtime/presence-scripts";
 import { touchCustomAsset, uploadCustomAsset } from "@/background/services/custom-assets-api";
 import { legalDocumentsPending } from "@/background/services/legal-documents";
@@ -24,7 +23,6 @@ vi.mock("@/background/services/custom-assets-api", () => ({
   touchCustomAsset: vi.fn()
 }));
 vi.mock("@/background/services/legal-documents", () => ({ legalDocumentsPending: vi.fn(async () => false) }));
-vi.mock("@/background/services/admin-api", () => ({ fetchSubmissionDetail: vi.fn() }));
 vi.mock("@/background/runtime-logs", () => ({ addRuntimeLog: vi.fn() }));
 
 const storage = new Map<string, unknown>();
@@ -48,8 +46,6 @@ const draft = (patch: Partial<CreatorDraft> = {}): CreatorDraft => {
 };
 
 const saveDrafts = (...drafts: CreatorDraft[]) => storage.set(CREATOR_DRAFTS_KEY, Object.fromEntries(drafts.map((entry) => [entry.id, entry])));
-
-const saveDraftsCalls = () => vi.mocked(chrome.storage.local.set).mock.calls.filter(([values]) => CREATOR_DRAFTS_KEY in values).length;
 
 const installed = () => (storage.get(STORAGE_KEYS.presences) ?? {}) as InstalledPresences;
 
@@ -256,89 +252,5 @@ describe("refreshCreatorImages", () => {
 
     expect(installed()[SLUG].creator?.logoUrl).toBe("https://assets.example/b.png");
     expect(registerPresenceScript).toHaveBeenCalledTimes(1);
-  });
-});
-describe("activateSubmissionTest", () => {
-  const detail = () => {
-    const { assets: _assets, ...definition } = draft();
-    return {
-      ok: true as const,
-      data: {
-        id: "submission-1",
-        slug: "example-tube",
-        kind: "create" as const,
-        status: "submitted" as const,
-        revision: 2,
-        author: null,
-        definition,
-        assets: {
-          logo: "https://cdn.example/logo.png",
-          icon: "https://cdn.example/icon.png"
-        },
-        revisions: [],
-        reviews: [],
-        history: []
-      }
-    };
-  };
-
-  beforeEach(() => {
-    saveDrafts();
-    vi.mocked(fetchSubmissionDetail).mockResolvedValue(detail());
-  });
-
-  it("runs the submitted definition with its hosted images, without a draft or an upload", async () => {
-    const result = await activateSubmissionTest("submission-1");
-
-    expect(result.ok).toBe(true);
-    expect(installed()[result.slug ?? ""]).toMatchObject({
-      source: "creator",
-      enabled: true,
-      creator: {
-        submissionId: "submission-1",
-        updatedAt: 2,
-        logoUrl: "https://cdn.example/logo.png",
-        iconUrl: "https://cdn.example/icon.png"
-      }
-    });
-    expect(result.slug).toMatch(/^local-[0-9a-f]{8}$/);
-    expect(uploadCustomAsset).not.toHaveBeenCalled();
-    expect(saveDraftsCalls()).toBe(0);
-  });
-
-  it("survives the draft follow and the image refresh", async () => {
-    await activateSubmissionTest("submission-1");
-    vi.mocked(registerPresenceScript).mockClear();
-    await followCreatorDrafts();
-    await refreshCreatorImages();
-
-    expect(uninstallPresence).not.toHaveBeenCalled();
-    expect(registerPresenceScript).not.toHaveBeenCalled();
-    expect(touchCustomAsset).not.toHaveBeenCalled();
-  });
-
-  it("reports a submission that cannot be loaded or has no definition", async () => {
-    vi.mocked(fetchSubmissionDetail).mockResolvedValueOnce({
-      ok: false,
-      error: "UNAUTHORIZED"
-    });
-    expect(await activateSubmissionTest("submission-1")).toEqual({
-      ok: false,
-      error: "UNAUTHORIZED"
-    });
-
-    const loaded = detail();
-    vi.mocked(fetchSubmissionDetail).mockResolvedValueOnce({
-      ...loaded,
-      data: {
-        ...loaded.data,
-        definition: null
-      }
-    });
-    expect(await activateSubmissionTest("submission-1")).toEqual({
-      ok: false,
-      error: "DRAFT_INVALID"
-    });
-    expect(installed()).toEqual({});
   });
 });

@@ -5,11 +5,8 @@ import { sendMessage } from "@/lib/messages";
 import { openUrl } from "@/shared/browser-links";
 import { buildTextFiles, creatorDefinition } from "@nowly/presence-creator/creator-export";
 import { authorFromAccount, canEditSubmission, sameAuthor, type CreatorSubmitError } from "@nowly/presence-creator/creator-submission";
-import type { CreatorDraft, CreatorSubmission, SubmissionStatus } from "@nowly/presence-creator/creator-types";
-import { useStaffAccess } from "@/hooks/use-staff-access";
+import type { CreatorDraft, SubmissionStatus } from "@nowly/presence-creator/creator-types";
 import { useSubmissionDetail } from "@/hooks/use-submission-detail";
-import { canPublishSubmission } from "@nowly/presence-creator/creator-submission-policy";
-import { adminErrorKey } from "@/lib/admin-error";
 import { Button } from "@/ui/button";
 import { Card } from "@/ui/card";
 import { creatorSignature } from "@/shared/creator/creator-signature";
@@ -42,9 +39,7 @@ export const SubmitPanel = ({ draft, update, blocked }: {
   const [sending, setSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const submission = draft.submission;
-  const staff = useStaffAccess();
   const isUpdate = draft.baseRevision !== undefined;
-  const publishing = isUpdate && staff.can("publish");
   const thread = useSubmissionDetail(submission?.id ?? null);
 
   const ready = Boolean(account?.creator);
@@ -95,28 +90,6 @@ export const SubmitPanel = ({ draft, update, blocked }: {
     await thread.reload();
   };
 
-  const publishNow = async (target: CreatorSubmission) => {
-    const result = await sendMessage("ADMIN_PUBLISH", {
-      id: target.id,
-      revision: target.revision ?? 1
-    });
-
-    if (result.ok) update({ submission: result.data });
-    else setError(result.message ?? t(adminErrorKey(result.error)));
-
-    return result.ok;
-  };
-
-  const publishExisting = async () => {
-    if (!submission) return;
-
-    setSending(true);
-    setError(null);
-    await publishNow(submission);
-    setSending(false);
-    await thread.reload();
-  };
-
   const submit = async () => {
     const { logo, icon, thumbnail } = draft.assets;
 
@@ -143,7 +116,6 @@ export const SubmitPanel = ({ draft, update, blocked }: {
         submission: result.submission,
         sentSignature: signature
       });
-      if (publishing) await publishNow(result.submission);
       await thread.reload();
     } else {
       if (result.error === "CREATOR_REQUIRED" || result.error === "UNAUTHORIZED") void refresh();
@@ -163,13 +135,7 @@ export const SubmitPanel = ({ draft, update, blocked }: {
     );
   }
 
-  const sendLabel: MessageKey = publishing
-    ? "creator.submit.publish"
-    : isUpdate
-      ? "creator.submit.propose"
-      : submission
-        ? "creator.submit.resend"
-        : "creator.submit.send";
+  const sendLabel: MessageKey = isUpdate ? "creator.submit.propose" : submission ? "creator.submit.resend" : "creator.submit.send";
 
   return (
     <Card className="flex flex-col gap-4 p-4">
@@ -190,16 +156,11 @@ export const SubmitPanel = ({ draft, update, blocked }: {
       {submission && (
         <div className="flex flex-col gap-3 border-t border-line pt-3">
           <SubmissionFeedback submission={submission} reviews={thread.detail?.reviews ?? []} actionable={canEditSubmission(submission)} />
-          {(pending || publishing || submission.prUrl) && (
+          {(pending || submission.prUrl) && (
             <div className="flex flex-wrap gap-2">
               {pending && (
                 <Button size="sm" variant="secondary" icon={<RiRefreshLine className="size-4" />} onClick={() => void refreshStatus()}>
                   {t("creator.submit.refresh")}
-                </Button>
-              )}
-              {publishing && canPublishSubmission(submission.status) && (
-                <Button size="sm" loading={sending} onClick={() => void publishExisting()}>
-                  {t("creator.submit.publishNow")}
                 </Button>
               )}
               {submission.prUrl && (

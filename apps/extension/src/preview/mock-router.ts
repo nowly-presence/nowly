@@ -15,7 +15,7 @@ import { announcementRevision } from "@nowly/shared/announcements";
 import { previewAnnouncements } from "@/preview/announcements-fixtures";
 import { createPublicationMockHandlers } from "@/preview/activity-publication-mock";
 import { createMockCreatorHandlers } from "@/preview/mock-creator";
-import { createMockAdminHandlers } from "@/preview/mock-admin";
+import { createMockSubmissionHandlers } from "@/preview/mock-submission";
 import { createMockReportHandlers } from "@/preview/mock-reports";
 import type { MockHandlers } from "@/preview/mock-handlers";
 import { buildCreatorPresence, creatorSlug } from "@/shared/creator/creator-presence";
@@ -544,9 +544,7 @@ export const createMockRouter = ({ local, session, catalog, installedSlugs, tabA
       creator: () => creatorGranted
     }),
     ...createMockReportHandlers(),
-    ...createMockAdminHandlers({
-      signedIn: () => account.signedIn
-    }),
+    ...createMockSubmissionHandlers(),
     STOP_ACCOUNT_SYNC: async () => {
       await delay(SYNC_LATENCY_MS);
       account = { signedIn: false };

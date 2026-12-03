@@ -2,7 +2,7 @@ import { RiChat3Line } from "@remixicon/react";
 import { useI18n, type MessageKey } from "@/hooks/i18n-provider";
 import { formatDateTime } from "@/lib/format";
 import { commentTarget } from "@/lib/review-fields";
-import type { ReviewVerdict, SubmissionReview } from "@/shared/admin/admin-types";
+import type { ReviewVerdict, SubmissionReview } from "@/shared/creator/submission-types";
 import { Badge } from "@/ui/badge";
 import { Card } from "@/ui/card";
 

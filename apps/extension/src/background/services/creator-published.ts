@@ -1,6 +1,6 @@
 import { getEffectiveApiUrl } from "@/background/services/api-state";
 import { getAccount } from "@/background/storage/account.store";
-import { parsePublishedCreatorPresence, type PublishedCreatorPresence } from "@/shared/admin/admin-types";
+import { parsePublishedCreatorPresence, type PublishedCreatorPresence } from "@/shared/creator/submission-types";
 import { assetUrl } from "@/shared/presence-assets";
 import { updateDraft } from "@nowly/presence-creator/creator-draft";
 import type { PublishedPresenceError, PublishedPresenceResult } from "@nowly/presence-creator/creator-submission";

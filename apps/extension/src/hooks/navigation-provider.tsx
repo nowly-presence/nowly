@@ -28,18 +28,6 @@ export type Route = {
   name: "report";
   id: string;
 } | {
-  name: "admin";
-} | {
-  name: "admin-reports";
-} | {
-  name: "admin-report";
-  id: string;
-} | {
-  name: "admin-review";
-  id: string;
-} | {
-  name: "admin-announcement";
-} | {
   name: "library-categories";
 } | {
   name: "locker";

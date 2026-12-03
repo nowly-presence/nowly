@@ -1,9 +1,8 @@
 import type { MockHandlers } from "@/preview/mock-handlers";
-import type { ReportMessage, ReportStatus, ReportSummary, StaffReportDetail, StaffReportSummary } from "@/shared/reports";
+import type { ReportMessage, ReportStatus, ReportSummary } from "@/shared/reports";
 
 const HOUR_MS = 3_600_000;
 const REPORT_ID = "rep_preview";
-const STAFF_ID = "preview-staff";
 
 const at = (hoursAgo: number): string => new Date(Date.now() - hoursAgo * HOUR_MS).toISOString();
 
@@ -91,31 +90,6 @@ export const createMockReportHandlers = (): MockHandlers => {
       body: "Does it also happen on Shorts?"
     }
   });
-  const staffSummary = (): StaffReportSummary => ({
-    id: REPORT_ID,
-    slug: "youtube",
-    status,
-    reporterLabel: "Anonymous",
-    assigneeId: null,
-    lastMessageAt: at(2),
-    createdAt: at(20),
-    resolvedAt: null,
-    unread: true,
-    lastMessage: {
-      authorRole: "reporter",
-      body: "The title shows Navigation instead of the video title in fullscreen."
-    }
-  });
-  const staffDetail = (): StaffReportDetail => ({
-    id: REPORT_ID,
-    slug: "youtube",
-    status,
-    reporterLabel: "Anonymous",
-    anonymous: true,
-    assigneeId: STAFF_ID,
-    createdAt: at(20),
-    messages: [...messages]
-  });
 
   return {
     REPORT_CREATE: () => ({
@@ -155,40 +129,6 @@ export const createMockReportHandlers = (): MockHandlers => {
       return {
         ok: true,
         ...summary()
-      };
-    },
-    ADMIN_REPORT_LIST: () => ({
-      ok: true,
-      reports: [staffSummary()],
-      counts: {
-        new: 1,
-        awaitingReporter: 1
-      }
-    }),
-    ADMIN_REPORT_THREAD: () => ({
-      ok: true,
-      report: staffDetail()
-    }),
-    ADMIN_REPORT_SEND: ({ message: body, visibility, noteOn, statusTo }) => {
-      messages.push(
-        message({
-          id: `m${messages.length + 1}`,
-          authorRole: "staff",
-          authorName: "Gaëtan",
-          authorStaffRole: "moderator",
-          body,
-          visibility,
-          kind: visibility === "internal" ? "note" : "message",
-          answerTo: noteOn ?? null,
-          createdAt: new Date().toISOString()
-        })
-      );
-
-      if (statusTo) status = statusTo;
-
-      return {
-        ok: true,
-        messages: [...messages]
       };
     }
   };

@@ -20,9 +20,9 @@ import { PresenceLikeButton } from "@/features/presence/presence-like-button";
 import { PresencePrimaryActions } from "@/features/presence/presence-primary-actions";
 import { PresenceReportSheet } from "@/features/presence/presence-report-sheet";
 import { PresenceScheduleSection } from "@/features/presence/presence-schedule-section";
+import { PresenceCreatorEdit } from "@/features/presence/presence-creator-edit";
 import { PresenceSettingsSection } from "@/features/presence/presence-settings-section";
 import { PresenceSnoozeSection } from "@/features/presence/presence-snooze-section";
-import { PresenceModerationActions } from "@/features/presence/presence-moderation-actions";
 import { PresenceStats } from "@/features/presence/presence-stats";
 import { PresenceUninstallSheet } from "@/features/presence/presence-uninstall-sheet";
 import { usePresenceDetails } from "@/features/presence/use-presence-details";
@@ -128,7 +128,7 @@ export const PresenceDetailView = ({ slug }: {
             {t("creator.local.edit")}
           </Button>
         )}
-        {!local && <PresenceModerationActions slug={view.slug} name={view.name} />}
+        {!local && <PresenceCreatorEdit slug={view.slug} />}
 
         {stored && (
           <>

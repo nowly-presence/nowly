@@ -1,39 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { parseQueue, parseSubmissionDetail } from "@/shared/admin/admin-types";
+import { parseSubmissionDetail } from "@/shared/creator/submission-types";
 
-describe("admin payload parsing", () => {
-  it("keeps valid queue rows and drops unknown statuses", () => {
-    const queue = parseQueue({
-      items: [
-        {
-          id: "a",
-          slug: "tube",
-          kind: "update",
-          status: "submitted",
-          revision: 2,
-          updatedAt: "2026-11-03T10:00:00.000Z",
-          author: {
-            id: "u",
-            name: "Ana"
-          }
-        },
-        {
-          id: "b",
-          slug: "bad",
-          status: "nope"
-        }
-      ]
-    });
-    expect(queue).toHaveLength(1);
-    expect(queue?.[0]).toMatchObject({
-      id: "a",
-      kind: "update",
-      revision: 2,
-      author: { name: "Ana" }
-    });
-    expect(parseQueue({})).toBeNull();
-  });
-
+describe("submission payload parsing", () => {
   it("parses reviews with field comments and the withoutReview event flag", () => {
     const detail = parseSubmissionDetail({
       id: "s1",

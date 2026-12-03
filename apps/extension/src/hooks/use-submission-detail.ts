@@ -1,17 +1,17 @@
 import { useCallback, useEffect, useState } from "react";
 import { sendMessage } from "@/lib/messages";
-import type { AdminError, SubmissionDetail } from "@/shared/admin/admin-types";
+import type { SubmissionError, SubmissionDetail } from "@/shared/creator/submission-types";
 
 export type SubmissionDetailState = {
   detail: SubmissionDetail | null;
-  error: AdminError | null;
+  error: SubmissionError | null;
   loading: boolean;
   reload: () => Promise<void>;
 };
 
 export const useSubmissionDetail = (id: string | null): SubmissionDetailState => {
   const [detail, setDetail] = useState<SubmissionDetail | null>(null);
-  const [error, setError] = useState<AdminError | null>(null);
+  const [error, setError] = useState<SubmissionError | null>(null);
   const [loading, setLoading] = useState(Boolean(id));
 
   const reload = useCallback(async () => {

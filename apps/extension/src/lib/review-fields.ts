@@ -1,5 +1,5 @@
 import type { MessageKey } from "@/hooks/i18n-provider";
-import type { FieldComment } from "@/shared/admin/admin-types";
+import type { FieldComment } from "@/shared/creator/submission-types";
 
 const FIELD_KEYS: Record<string, MessageKey> = {
   definition: "submissionReview.field.definition",

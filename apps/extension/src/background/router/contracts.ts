@@ -11,9 +11,9 @@ import type { SupportPromptAction, SupportPromptState } from "@/shared/support-p
 import type { PublishResult, OwnedPublicationResult } from "@/background/services/activity-publication-publisher";
 import type { CustomActivityDeletionPlan } from "@/background/services/custom-activity-deletion-plan";
 import type { CreatorTestResult } from "@/background/managers/creator-test";
-import type { AdminResult, AnnouncementDraft, FieldComment, HiddenPresence, QueueItem, ReviewVerdict, StaffAccess, SubmissionDetail } from "@/shared/admin/admin-types";
+import type { SubmissionDetail, SubmissionResult } from "@/shared/creator/submission-types";
 import type { CreatorExtraction, CreatorPick, CreatorSubmission, CreatorVariable } from "@nowly/presence-creator/creator-types";
-import type { ReportMessage, ReportResult, ReportStatus, ReportSummary, StaffReportCounts, StaffReportDetail, StaffReportFilter, StaffReportSummary } from "@/shared/reports";
+import type { ReportMessage, ReportResult, ReportSummary } from "@/shared/reports";
 import type { CreatorAccount, CreatorSubmissionPayload, CreatorSubmitResult, PublishedPresenceResult } from "@nowly/presence-creator/creator-submission";
 
 export type DiagnosticSnapshot = {
@@ -100,75 +100,11 @@ export type RouterMessageMap = {
     };
     response: PublishResult;
   };
-  ADMIN_GET_ACCESS: {
-    payload: void;
-    response: StaffAccess | null;
-  };
-  ADMIN_FETCH_HIDDEN_PRESENCES: {
-    payload: void;
-    response: AdminResult<HiddenPresence[]>;
-  };
-  ADMIN_SET_PRESENCE_HIDDEN: {
-    payload: {
-      slug: string;
-      hidden: boolean;
-    };
-    response: AdminResult<true>;
-  };
-  ADMIN_DELETE_PRESENCE: {
-    payload: {
-      slug: string;
-    };
-    response: AdminResult<true>;
-  };
-  ADMIN_FETCH_QUEUE: {
-    payload: void;
-    response: AdminResult<QueueItem[]>;
-  };
   SUBMISSION_GET_DETAIL: {
     payload: {
       id: string;
     };
-    response: AdminResult<SubmissionDetail>;
-  };
-  ADMIN_REVIEW: {
-    payload: {
-      id: string;
-      revision: number;
-      verdict: ReviewVerdict;
-      message: string;
-      comments: FieldComment[];
-    };
-    response: AdminResult<CreatorSubmission>;
-  };
-  ADMIN_TEST_SUBMISSION: {
-    payload: {
-      id: string;
-    };
-    response: {
-      ok: boolean;
-      error?: string;
-      slug?: string;
-    };
-  };
-  ADMIN_PUBLISH: {
-    payload: {
-      id: string;
-      revision: number;
-    };
-    response: AdminResult<CreatorSubmission>;
-  };
-  ADMIN_RETRY_PULL_REQUEST: {
-    payload: {
-      id: string;
-    };
-    response: AdminResult<true>;
-  };
-  ADMIN_CREATE_ANNOUNCEMENT: {
-    payload: {
-      announcement: AnnouncementDraft;
-    };
-    response: AdminResult<true>;
+    response: SubmissionResult<SubmissionDetail>;
   };
   GET_OWN_ACTIVITY_PUBLICATION: {
     payload: {
@@ -519,37 +455,6 @@ export type RouterMessageMap = {
     };
     response: ReportResult<{
       report: ReportSummary;
-    }>;
-  };
-  ADMIN_REPORT_LIST: {
-    payload: {
-      filter: StaffReportFilter;
-    };
-    response: ReportResult<{
-      reports: StaffReportSummary[];
-      counts: StaffReportCounts;
-    }>;
-  };
-  ADMIN_REPORT_THREAD: {
-    payload: {
-      id: string;
-    };
-    response: ReportResult<{
-      report: StaffReportDetail;
-    }>;
-  };
-  ADMIN_REPORT_SEND: {
-    payload: {
-      id: string;
-      message: string;
-      visibility: "public" | "internal";
-      noteOn?: string;
-      statusTo?: ReportStatus;
-      choices?: string[];
-      attachments?: string[];
-    };
-    response: ReportResult<{
-      messages: ReportMessage[];
     }>;
   };
   REPORT_IDENTITY: {

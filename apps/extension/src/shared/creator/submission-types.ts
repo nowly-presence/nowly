@@ -1,42 +1,25 @@
-import { ADMIN_CAPABILITIES, type AdminCapability } from "@nowly/shared/roles";
 import { parseCreatorDefinition, type CreatorDefinition } from "@nowly/presence-creator/creator-schema";
 import { isSubmissionStatus } from "@nowly/presence-creator/creator-submission";
 import { REVIEW_VERDICTS, type ReviewVerdict } from "@nowly/presence-creator/creator-submission-policy";
 import type { CreatorFieldChange } from "@nowly/presence-creator/creator-diff";
 import type { SubmissionStatus } from "@nowly/presence-creator/creator-types";
-import type { AnnouncementInput } from "@nowly/shared/announcements";
 
 export type { ReviewVerdict };
 
-export type StaffAccess = {
-  capabilities: AdminCapability[];
-};
+export type SubmissionError = "UNAUTHORIZED" | "FORBIDDEN" | "NOT_FOUND" | "CONFLICT" | "INVALID" | "UNAVAILABLE" | "NETWORK";
 
-export type AdminError = "UNAUTHORIZED" | "FORBIDDEN" | "NOT_FOUND" | "CONFLICT" | "INVALID" | "UNAVAILABLE" | "NETWORK";
-
-export type AdminResult<T> = {
+export type SubmissionResult<T> = {
   ok: true;
   data: T;
 } | {
   ok: false;
-  error: AdminError;
+  error: SubmissionError;
   message?: string;
 };
 
 export type SubmissionPerson = {
   id: string;
   name: string | null;
-};
-
-export type QueueItem = {
-  id: string;
-  slug: string;
-  kind: "create" | "update";
-  status: SubmissionStatus;
-  revision: number;
-  updatedAt: number;
-  author: SubmissionPerson | null;
-  prUrl?: string;
 };
 
 export type FieldComment = {
@@ -94,12 +77,6 @@ export type PublishedCreatorPresence = {
   definition: CreatorDefinition;
 };
 
-export type AnnouncementDraft = AnnouncementInput & {
-  translate: boolean;
-};
-
-export const isAdminCapability = (value: unknown): value is AdminCapability => (ADMIN_CAPABILITIES as readonly unknown[]).includes(value);
-
 const isRecord = (value: unknown): value is Record<string, unknown> => Boolean(value) && typeof value === "object" && !Array.isArray(value);
 
 const text = (value: unknown): string | undefined => (typeof value === "string" && value ? value : undefined);
@@ -118,27 +95,6 @@ const person = (value: unknown): SubmissionPerson | null => {
 };
 
 const kind = (value: unknown): "create" | "update" => (value === "update" ? "update" : "create");
-
-export const parseQueue = (body: unknown): QueueItem[] | null => {
-  if (!isRecord(body) || !Array.isArray(body.items)) return null;
-
-  return body.items.flatMap((entry): QueueItem[] => {
-    if (!isRecord(entry) || typeof entry.id !== "string" || typeof entry.slug !== "string" || !isSubmissionStatus(entry.status)) return [];
-
-    return [
-      {
-        id: entry.id,
-        slug: entry.slug,
-        kind: kind(entry.kind),
-        status: entry.status,
-        revision: typeof entry.revision === "number" ? entry.revision : 1,
-        updatedAt: time(entry.updatedAt),
-        author: person(entry.author),
-        prUrl: text(entry.prUrl)
-      }
-    ];
-  });
-};
 
 const parseComments = (value: unknown): FieldComment[] =>
   Array.isArray(value)
@@ -252,25 +208,3 @@ export const parsePublishedCreatorPresence = (body: unknown): PublishedCreatorPr
   const definition = parseCreatorDefinition(body.definition);
   return definition ? { slug: body.slug, revision: body.revision, definition } : null;
 };
-
-export const parseStaffCapabilities = (body: unknown): AdminCapability[] | null =>
-  isRecord(body) && Array.isArray(body.capabilities) ? body.capabilities.filter(isAdminCapability) : null;
-
-export type HiddenPresence = {
-  slug: string;
-  name: string;
-};
-
-export const parseHiddenPresences = (body: unknown): HiddenPresence[] | null =>
-  isRecord(body) && Array.isArray(body.presences)
-    ? body.presences.flatMap((entry) =>
-        isRecord(entry) && typeof entry.slug === "string"
-          ? [
-              {
-                slug: entry.slug,
-                name: typeof entry.name === "string" ? entry.name : entry.slug
-              }
-            ]
-          : []
-      )
-    : null;
