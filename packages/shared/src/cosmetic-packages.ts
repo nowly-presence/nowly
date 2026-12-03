@@ -26,6 +26,20 @@ const isImageFile = (path: string) => path === "preview.png" || path.startsWith(
 export const isSafeCosmeticFiles = (files: Record<string, string>): boolean =>
   Object.entries(files).every(([path, content]) => !isImageFile(path) || IMAGE_DATA.test(content));
 
+export const COSMETIC_VARIANTS_MAX = 12;
+
+const VARIANT_COLOR = /^#[0-9a-fA-F]{6}$/;
+const VARIANT_VALUE = /^(#[0-9a-fA-F]{3,8}|(rgb|hsl)a?\([0-9 ,.%/]+\))$/;
+
+export const cosmeticVariantSchema = z.strictObject({
+  id: z.string().regex(/^[a-z0-9-]{1,32}$/),
+  name: z.record(z.string(), z.string().min(1).max(60)),
+  color: z.string().regex(VARIANT_COLOR),
+  variables: z.record(z.string().regex(/^--[a-z0-9-]+$/), z.string().regex(VARIANT_VALUE)).default({})
+});
+
+export type CosmeticVariant = z.infer<typeof cosmeticVariantSchema>;
+
 export const cosmeticManifestSchema = z
   .strictObject({
     id: z.string().regex(/^[a-z0-9-]{1,64}$/),
@@ -38,10 +52,15 @@ export const cosmeticManifestSchema = z
     variables: z
       .array(z.string().regex(/^--[a-z0-9-]+$/))
       .max(40)
-      .default([])
+      .default([]),
+    variants: z.array(cosmeticVariantSchema).max(COSMETIC_VARIANTS_MAX).default([])
   })
   .refine((manifest) => manifest.type !== "cosmetic" || manifest.slot !== undefined, {
     path: ["slot"]
+  })
+  .refine((manifest) => new Set(manifest.variants.map((variant) => variant.id)).size === manifest.variants.length, {
+    path: ["variants"],
+    message: "Variant ids must be unique"
   });
 
 export const cosmeticPackageSchema = z
