@@ -7,6 +7,7 @@ import { Hono } from "hono";
 import { z } from "zod";
 import { requireCapability } from "./admin.middleware";
 import { listAdminActions } from "./audit.service";
+import { listCreatorCodeLocks, setCreatorCodeLocked } from "./creator-code-lock.service";
 import { deletePresenceCompletely, listHiddenPresences, setPresenceHidden } from "./presence-moderation.service";
 import { listStaffUsers, searchAdminUsers, setUserRole, setUserVerified } from "./roles.service";
 
@@ -19,6 +20,7 @@ const RoleBodySchema = z.strictObject({ role: z.enum(USER_ROLES) });
 const VerifiedBodySchema = z.strictObject({ verified: z.boolean() });
 const UserSearchSchema = z.strictObject({ q: z.string().trim().min(2).max(64) });
 const HiddenBodySchema = z.strictObject({ hidden: z.boolean() });
+const CodeLockBodySchema = z.strictObject({ locked: z.boolean() });
 const SlugSchema = z
   .string()
   .trim()
@@ -73,6 +75,31 @@ export const adminRoutes = new Hono<AppEnv>()
   .get("/presences/hidden", requireCapability("publish"), async (c) => {
     c.header("Cache-Control", "no-store");
     return c.json({ presences: await listHiddenPresences() });
+  })
+  .get("/presences/code-locks", requireCapability("publish"), async (c) => {
+    c.header("Cache-Control", "no-store");
+    return c.json({ presences: await listCreatorCodeLocks() });
+  })
+  .put("/presences/:slug/code-lock", requireCapability("publish"), async (c) => {
+    const slug = SlugSchema.safeParse(c.req.param("slug"));
+    const body = CodeLockBodySchema.safeParse(await jsonBody(c));
+
+    if (!slug.success || !body.success) return c.json({ error: "INVALID_REQUEST_BODY" }, 400);
+
+    const result = await setCreatorCodeLocked(
+      {
+        kind: "user",
+        userId: accountOf(c).userId
+      },
+      slug.data,
+      body.data.locked
+    );
+
+    if (result === "not-found") return c.json({ error: "PRESENCE_NOT_FOUND" }, 404);
+
+    if (result === "unavailable") return c.json({ error: "REPOSITORY_UNAVAILABLE" }, 503);
+
+    return c.json({ locked: body.data.locked });
   })
   .put("/presences/:slug/hidden", requireCapability("publish"), async (c) => {
     const slug = SlugSchema.safeParse(c.req.param("slug"));

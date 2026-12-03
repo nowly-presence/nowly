@@ -32,6 +32,11 @@ const PullSchema = z.object({
   merged_at: z.string().nullish()
 });
 const PullListSchema = z.array(PullSchema);
+const PullStateSchema = z.object({
+  state: z.string(),
+  merged_at: z.string().nullish(),
+  merge_commit_sha: z.string().nullish()
+});
 const TreeSchema = z.object({
   truncated: z.boolean().optional(),
   tree: z.array(
@@ -101,6 +106,9 @@ export const folderTreeSha = (github: GithubClient, folder: string, ref: string)
     notFoundAs(null)
   );
 
+export const baseCommitSha = async (github: GithubClient): Promise<string> =>
+  RefSchema.parse(await github("GET", repoPath(`/git/ref/heads/${encodePath(serverEnv.NOLO_BASE_BRANCH)}`))).object.sha;
+
 export const presenceCodeFiles = async (github: GithubClient, folder: string, ref: string): Promise<Record<string, string> | null> => {
   const commit = ref === serverEnv.NOLO_BASE_BRANCH ? RefSchema.parse(await github("GET", repoPath(`/git/ref/heads/${encodePath(ref)}`))).object.sha : ref;
   const treeSha = CommitSchema.parse(await github("GET", repoPath(`/git/commits/${encodePath(commit)}`))).tree.sha;
@@ -168,6 +176,22 @@ export const pushBranch = async (github: GithubClient, branch: string, sha: stri
       force: true
     });
   });
+};
+
+export const pullRequestState = async (github: GithubClient, number: number): Promise<
+  | "open"
+  | "closed"
+  | {
+      merged: string;
+    }
+> => {
+  const pull = PullStateSchema.parse(await github("GET", repoPath(`/pulls/${number}`)));
+
+  if (pull.merged_at && pull.merge_commit_sha) return {
+    merged: pull.merge_commit_sha
+  };
+
+  return pull.state === "open" ? "open" : "closed";
 };
 
 export const findReusablePullRequest = async (github: GithubClient, branch: string) => {

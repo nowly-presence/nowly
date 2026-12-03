@@ -293,3 +293,37 @@ describe("published commit", { timeout: 15_000 }, () => {
     expect(stored.publishedCommit).toBe("1234abc");
   });
 });
+
+describe("locking and unlocking the creator code", { timeout: 15_000 }, () => {
+  it("locks on demand and unlocks on the current base code", async () => {
+    await publishPresence();
+    const { listCreatorCodeLocks, setCreatorCodeLocked } = await import("@/features/admin/creator-code-lock.service");
+
+    const actor = {
+      kind: "user",
+      userId: MODERATOR
+    } as const;
+    const draft = async () => (await read(`/creator-presences/${slug}/draft`, await token(OTHER))).statusCode;
+
+    expect(await listCreatorCodeLocks()).toEqual([
+      {
+        slug,
+        locked: false
+      }
+    ]);
+    expect(await setCreatorCodeLocked(actor, slug, true)).toBe("updated");
+    expect(await draft()).toBe(409);
+    expect(await listCreatorCodeLocks()).toEqual([
+      {
+        slug,
+        locked: true
+      }
+    ]);
+
+    repository.setCode("stable", folder, "presence.ts", "code-b");
+    expect(await setCreatorCodeLocked(actor, slug, false)).toBe("updated");
+    expect(await draft()).toBe(200);
+    expect((await database.db.select().from(creatorPresence))[0].publishedCommit).toBe("commit-stable");
+    expect(await setCreatorCodeLocked(actor, "unknown", false)).toBe("not-found");
+  });
+});

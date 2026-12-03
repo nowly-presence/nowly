@@ -14,6 +14,7 @@ import { assertCodeUnchanged } from "./submission-code-check";
 import { SubmissionError } from "./submission-errors";
 import { getCreatorPresence, getSubmissionAuthorId, getSubmissionDetail, countReviewQueue, listOwnCreations, listReviewQueue } from "./submission-detail.service";
 import { openPendingPullRequests, openSubmissionPullRequest } from "./submission-pull-request";
+import { verifyPublication } from "./submission-verify";
 import { markPullRequestClosed, markSubmissionPublished, publishSubmission, reviewSubmission } from "./submission-review.service";
 import { PUBLISHED_DRAFTS_PER_HOUR, PublishBodySchema, PublishedWebhookSchema, QueueFilterSchema, PullRequestClosedWebhookSchema, ReviewBodySchema, SubmitBodySchema, SUBMISSION_BODY_LIMIT, SUBMISSIONS_PER_HOUR, SubmissionIdsSchema } from "./submission.schemas";
 import { listOwnSubmissions, submitPresence } from "./submission.service";
@@ -208,6 +209,13 @@ export const presenceSubmissionRoutes = new Hono<AppEnv>()
       });
       void openSubmissionPullRequest(published.id).catch(() => undefined);
       return c.json(published);
+    } catch (error) {
+      return failure(c, error);
+    }
+  })
+  .post("/presence-submissions/:id/verify", requireCapability("publish"), async (c) => {
+    try {
+      return c.json({ outcome: await verifyPublication(c.req.param("id"), accountOf(c).userId) });
     } catch (error) {
       return failure(c, error);
     }

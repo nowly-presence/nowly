@@ -26,6 +26,8 @@ export type AuditAction =
   | "presence.hide"
   | "presence.show"
   | "presence.delete"
+  | "presence.code-lock"
+  | "presence.code-unlock"
   | "report.reply"
   | "report.note"
   | "report.status"
