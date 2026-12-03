@@ -1,8 +1,10 @@
+import { normalizeDraft } from "@nowly/presence-creator/creator-draft";
 import { validateDraft } from "@nowly/presence-creator/creator-validation";
 import type { CreatorDraft } from "@nowly/presence-creator/creator-types";
 import { broadcastPresencesChanged, uninstallPresence } from "@/background/managers/presence-manager";
 import { registerPresenceScript } from "@/background/runtime/presence-scripts";
 import { addRuntimeLog } from "@/background/runtime-logs";
+import { fetchSubmissionDetail } from "@/background/services/submission-api";
 import { touchCustomAsset, uploadCustomAsset } from "@/background/services/custom-assets-api";
 import { legalDocumentsPending } from "@/background/services/legal-documents";
 import { getPresences, mutatePresences } from "@/background/storage/presences.store";
@@ -13,6 +15,7 @@ import { decodeImageDataUrl, sha256Hex } from "@/shared/custom-image";
 import type { StoredPresence } from "@/shared/types";
 
 const IMAGE_SLOTS = ["logo", "icon"] as const;
+const DRAFT_ID_LENGTH = 8;
 
 export type CreatorActivationResult = {
   ok: boolean;
@@ -119,6 +122,69 @@ export const activateCreatorPresence = (draftId: string): Promise<CreatorActivat
     return {
       ok: true,
       imagesPending: !hasImages(draft, images)
+    };
+  });
+
+export const activateSubmissionTest = (
+  submissionId: string
+): Promise<
+  CreatorActivationResult & {
+    slug?: string;
+  }
+> =>
+  serialize(async () => {
+    if (!userScriptsAvailable()) return {
+      ok: false,
+      error: "USER_SCRIPTS_UNAVAILABLE"
+    };
+
+    const detail = await fetchSubmissionDetail(submissionId);
+
+    if (!detail.ok) return {
+      ok: false,
+      error: detail.error
+    };
+
+    const { definition, assets, revision } = detail.data;
+
+    if (!definition) return {
+      ok: false,
+      error: "DRAFT_INVALID"
+    };
+
+    const draftId = (await sha256Hex(new TextEncoder().encode(submissionId))).slice(0, DRAFT_ID_LENGTH);
+    const draft = normalizeDraft({
+      ...definition,
+      id: draftId,
+      createdAt: revision,
+      updatedAt: revision,
+      step: "review",
+      assets: { thumbnailRightsConfirmed: false }
+    });
+    const slug = creatorSlug(draftId);
+    const built = buildCreatorPresence(
+      draft,
+      {
+        logoUrl: assets.logo,
+        iconUrl: assets.icon
+      },
+      (await getPresences())[slug]
+    );
+    const result = await storePresence(
+      {
+        ...built,
+        creator: built.creator && { ...built.creator, submissionId },
+        enabled: true
+      },
+      false
+    );
+
+    if (!result.ok) return result;
+
+    broadcastPresencesChanged();
+    return {
+      ok: true,
+      slug
     };
   });
 

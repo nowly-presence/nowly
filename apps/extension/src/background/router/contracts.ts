@@ -540,6 +540,16 @@ export type RouterMessageMap = {
       imagesPending?: boolean;
     };
   };
+  TEST_SUBMISSION: {
+    payload: {
+      id: string;
+    };
+    response: {
+      ok: boolean;
+      error?: string;
+      slug?: string;
+    };
+  };
   CREATOR_TEST_ACTIVITY: {
     payload: {
       activity: PresenceData | null;

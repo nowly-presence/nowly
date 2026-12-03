@@ -10,6 +10,7 @@ import { useSubmission } from "@/features/account/lib/use-submission";
 import { Frame } from "@/features/shell/components/frame";
 import { ReviewSectionCard } from "@/features/staff/review/review-section-card";
 import { REVIEW_SECTIONS, SECTION_FIELD, type ReviewSection, type SectionVerdict } from "@/features/staff/review/review-sections";
+import { TestInExtension } from "@/features/staff/review/test-in-extension";
 import { Link } from "@/i18n/navigation";
 import { Button, Progress, RadioGroup, RadioGroupItem, Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue, Textarea } from "@nowly/ui";
 import { RiArrowLeftLine, RiExternalLinkLine } from "@nowly/ui/icons";
@@ -257,6 +258,7 @@ export const ReviewDetail = ({ id }: {
                 {checked ? <p className="text-sm text-muted-foreground">{t(`verify-${checked}`)}</p> : null}
               </Frame>
             ) : null}
+            {reviewer && definition ? <TestInExtension id={id} /> : null}
             <SubmissionThread detail={detail} />
           </div>
         </div>

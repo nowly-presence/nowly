@@ -1,7 +1,7 @@
 import { IS_CANARY } from "@/shared/brand";
 import { ACCOUNT_BASE_URL, WEB_BASE_URL } from "@/shared/constants";
 
-export const ACCOUNT_ORIGIN_MESSAGE_TYPES: readonly string[] = ["NOWLY_SESSION"];
+export const ACCOUNT_ORIGIN_MESSAGE_TYPES: readonly string[] = ["NOWLY_SESSION", "TEST_SUBMISSION"];
 
 export const isAllowedWebOrigin = (origin: string, configured = WEB_BASE_URL): boolean =>
   origin === new URL(configured).origin || (IS_CANARY && (origin === "http://localhost:3000" || origin === "http://127.0.0.1:3000"));

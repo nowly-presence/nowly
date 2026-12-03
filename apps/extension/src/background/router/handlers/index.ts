@@ -1,7 +1,7 @@
 import { handleNowlySession, handleResolveSyncChoice, handleSignOutAccount, handleStartAccountConnect, handleStopAccountSync, handleSyncAccount } from "@/background/router/handlers/account.handlers";
 import { handleClearActivityMessage, handleDebug, handleActivityUpdateMessage, handleSetPresencePause } from "@/background/router/handlers/activity.handlers";
 import { handleGetAnalyticsConsent, handleSetAnalyticsConsent, handleRecordExtensionActive, handleGetRuntimeLogs, handleClearRuntimeLogs } from "@/background/router/handlers/privacy.handlers";
-import { handleCreatorExtract, handleCreatorFetchSubmissions, handleCreatorGetAccount, handleCreatorHighlight, handleCreatorLoadPublished, handleCreatorPickCancel, handleCreatorPickStart, handleCreatorProbePublished, handleCreatorSubmit, handleCreatorSyncDrafts, handleCreatorTestActivity, handleCreatorActivateLocal } from "@/background/router/handlers/creator.handlers";
+import { handleCreatorExtract, handleCreatorFetchSubmissions, handleCreatorGetAccount, handleCreatorHighlight, handleCreatorLoadPublished, handleCreatorPickCancel, handleCreatorPickStart, handleCreatorProbePublished, handleCreatorSubmit, handleCreatorSyncDrafts, handleCreatorTestActivity, handleCreatorActivateLocal, handleTestSubmission } from "@/background/router/handlers/creator.handlers";
 import { handleGetDiagnostic } from "@/background/router/handlers/diagnostics.handlers";
 import { handleGetUserScriptsStatus } from "@/background/router/handlers/native.handlers";
 import { handleBulkToggle, handleBulkUninstall, handleClearSnooze, handleFetchCatalog, handleGetInstallQueue, handleGetPresenceEngagement, handleGetPresences, handleInstall, handleInstallFromApi, handleInstallLocalZip, handleSetPresenceLike, handleSetPresenceSettings, handleSetSchedule, handleSnooze, handleToggle, handleUninstall, handleUpdate } from "@/background/router/handlers/presences.handlers";
@@ -105,6 +105,7 @@ export const buildHandlerRegistry = (): HandlerRegistry => ({
   CREATOR_HIGHLIGHT: handleCreatorHighlight,
   CREATOR_TEST_ACTIVITY: handleCreatorTestActivity,
   CREATOR_ACTIVATE_LOCAL: handleCreatorActivateLocal,
+  TEST_SUBMISSION: handleTestSubmission,
   CREATOR_GET_ACCOUNT: handleCreatorGetAccount,
   CREATOR_SUBMIT: handleCreatorSubmit,
   CREATOR_PROBE_PUBLISHED: handleCreatorProbePublished,

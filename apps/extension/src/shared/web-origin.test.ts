@@ -25,6 +25,8 @@ describe("web origins", () => {
 
   it("checks the sender url of a background message", () => {
     expect(isAllowedWebSender(`${ACCOUNT}/connect?permission=admin`, SITE, "NOWLY_SESSION")).toBe(true);
+    expect(isAllowedWebSender(`${ACCOUNT}/moderation/review/1`, SITE, "TEST_SUBMISSION")).toBe(true);
+    expect(isAllowedWebSender(`${SITE}/library`, SITE, "TEST_SUBMISSION")).toBe(true);
     expect(isAllowedWebSender(`${ACCOUNT}/connect`, SITE, "INSTALL_PRESENCE")).toBe(false);
     expect(isAllowedWebSender(`${SITE}/library`, SITE, "INSTALL_PRESENCE")).toBe(true);
     expect(isAllowedWebSender(undefined, SITE, "NOWLY_SESSION")).toBe(false);

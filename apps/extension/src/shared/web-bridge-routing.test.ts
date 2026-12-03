@@ -28,7 +28,7 @@ describe("web bridge routing", () => {
   });
 
   it("routes the bridge requests that have a router handler", () => {
-    for (const type of ["INSTALL_PRESENCE", "UPDATE_PRESENCE", "UNINSTALL_PRESENCE", "GET_DIAGNOSTIC"]) {
+    for (const type of ["INSTALL_PRESENCE", "UPDATE_PRESENCE", "UNINSTALL_PRESENCE", "GET_DIAGNOSTIC", "TEST_SUBMISSION"]) {
       expect(isWebRouterMessageType(type)).toBe(true);
     }
   });
