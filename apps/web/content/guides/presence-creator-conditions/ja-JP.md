@@ -3,7 +3,7 @@ title: 条件でステータスを変える
 description: ページの要素に応じて文章、画像、ボタンを変えたり、アクティビティを隠したりする方法 (Nowly プレゼンス作成機能ベータ版)。
 category: creator
 order: 5
-updated: 2026-11-28
+updated: 2026-12-03
 related: presence-creator-page-content, presence-creator-test-troubleshooting
 ---
 
@@ -21,7 +21,11 @@ related: presence-creator-page-content, presence-creator-test-troubleshooting
 4. 条件が成り立たないときにも動作させる場合は **それ以外** をオンにします。
 5. **完了** を選びます。
 
+複数の項目を同時に確認するには、**条件を追加** を選びます (最大 4 件)。**条件の組み合わせ** で、ルールが **かつ** (すべて満たす) と **または** (どれか 1 つを満たす) のどちらを求めるかを決めます。選択はルールのすべての条件に適用され、**この条件を削除** で 1 件を削除できます。
+
 ルールの下の文は、要素を選んだときに保存されたサンプル値で判定します。現在のページで確認するには[ライブテスト](/guides/presence-creator-test-troubleshooting)を使ってください。
+
+識別子など、ページのアドレスの一部もページの要素です。[ステータスでページのアドレスを使う](/guides/presence-creator-page-address)をご覧ください。
 
 ## 比較方法
 

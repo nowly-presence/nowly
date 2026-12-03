@@ -3,8 +3,8 @@ title: サイトのページを追加する
 description: Nowly のプレゼンス作成機能 (ベータ) でのアドレスの照合、ページの順番、閲覧中の表示、アクティビティの種類の選び方。
 category: creator
 order: 3
-updated: 2026-11-28
-related: presence-creator-page-content, presence-creator-test-troubleshooting, create-presence-without-code
+updated: 2026-12-03
+related: presence-creator-page-content, presence-creator-test-troubleshooting, create-presence-without-code, presence-creator-page-address
 ---
 
 プレゼンスは、動画、検索、プロフィールなど、ページの種類ごとに違う内容を表示します。**検出するページ** ステップでは、ページを 1 つ以上、最大 20 個まで定義します。
@@ -26,10 +26,13 @@ related: presence-creator-page-content, presence-creator-test-troubleshooting, c
 | 前方一致 | 入力した文字列で始まる |
 | 完全一致 | 入力した文字列と同じ (末尾の `/` は有無を問わない) |
 | 部分一致 | 入力した文字列をどこかに含む |
+| 正規表現 | 入力した正規表現に一致する (大文字と小文字は区別しない) |
 | すべてのページ | サイトのすべてのアドレス |
 
+**前方一致** の `/movie/` は `/movie/42` とその下のすべてのページに一致します。`/user/42` と `/user/42/posts` を区別するには、より具体的なページを先に置きます。Nowly は最初に一致したページを使います。`42` のように変わる部分はアドレスには書かず、ページの要素として取り出します([詳細ページとプロフィールを区別する](/guides/presence-creator-detail-vs-profile)を参照)。**正規表現** は、他の種類では表せない形にだけ使います。無効な式は、直すまで送信できません。詳しくは[ページのアドレスを一致させる](/guides/presence-creator-page-address)をご覧ください。
+
 - **アドレスを追加** を使うと、`/movie/` と `/tv/` のように、同じ一致の種類で 10 個までのアドレスを 1 ページにまとめられます。どれか 1 つに一致すれば適用されます。
-- **現在のタブのアドレスを使用** は開いているタブから入力します。タブはリストの最初のサイトである必要があります。
+- **現在のタブのアドレスを使用** は開いているタブからこの欄を埋めます。タブはリストの最初のウェブサイトである必要があります。**前方一致** では、数字のように識別子に見える最初の部分の手前までを残し、その部分をページの要素として追加します。
 - 完全なアドレスを貼り付けると、パスだけが残ります。別のサイトのアドレスは指摘されます。
 
 ## ページを並べ替える

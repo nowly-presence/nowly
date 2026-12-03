@@ -3,7 +3,7 @@ title: 조건으로 상태 바꾸기
 description: 페이지 요소에 따라 문구, 이미지, 버튼을 바꾸거나 활동을 숨기는 방법입니다(Nowly 프레즌스 크리에이터 베타).
 category: creator
 order: 5
-updated: 2026-11-28
+updated: 2026-12-03
 related: presence-creator-page-content, presence-creator-test-troubleshooting
 ---
 
@@ -21,7 +21,11 @@ related: presence-creator-page-content, presence-creator-test-troubleshooting
 4. 조건이 거짓일 때도 동작하게 하려면 **아니면** 옵션을 켭니다.
 5. **완료**를 선택합니다.
 
+여러 항목을 한꺼번에 확인하려면 **조건 추가**를 선택합니다(최대 4개). **조건 결합**에서 규칙이 **그리고**(모든 조건이 참)를 요구할지 **또는**(하나 이상이 참)을 요구할지 정합니다. 선택은 규칙의 모든 조건에 적용되며, **이 조건 삭제**로 하나를 지울 수 있습니다.
+
 규칙 아래의 문장은 요소를 고를 때 저장한 예시 값으로 판정합니다. 현재 페이지를 확인하려면 [실시간 테스트](/guides/presence-creator-test-troubleshooting)를 사용하세요.
+
+식별자 같은 페이지 주소의 일부도 페이지 요소입니다. [상태에서 페이지 주소 사용하기](/guides/presence-creator-page-address)를 참고하세요.
 
 ## 비교 방식
 

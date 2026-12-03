@@ -3,7 +3,7 @@ title: Zmiana statusu za pomocą warunków
 description: Zależnie od elementu strony zmieniaj teksty, obrazy lub przyciski albo ukryj aktywność w kreatorze obecności Nowly (beta).
 category: creator
 order: 5
-updated: 2026-11-28
+updated: 2026-12-03
 related: presence-creator-page-content, presence-creator-test-troubleshooting
 ---
 
@@ -21,7 +21,11 @@ Warunek zmienia status zależnie od zawartości strony: inny tekst dla transmisj
 4. Opcjonalnie włącz **W przeciwnym razie**, aby działać, gdy warunek jest fałszywy.
 5. Wybierz **Gotowe**.
 
+Aby sprawdzić kilka rzeczy naraz, wybierz **Dodaj test** (najwyżej 4 testy). **Połącz testy** określa, czy reguła wymaga **I** (wszystkie testy są prawdziwe) czy **Lub** (przynajmniej jeden jest prawdziwy). Wybór dotyczy wszystkich testów reguły, a **Usuń ten test** usuwa jeden.
+
 Zdanie pod regułą sprawdza ją na przykładowej wartości zapisanej przy wyborze elementu. Aby sprawdzić bieżącą stronę, użyj [testu na żywo](/guides/presence-creator-test-troubleshooting).
+
+Część adresu strony, na przykład identyfikator, jest też elementem strony: zobacz [Użyj adresu strony w statusie](/guides/presence-creator-page-address).
 
 ## Porównania
 

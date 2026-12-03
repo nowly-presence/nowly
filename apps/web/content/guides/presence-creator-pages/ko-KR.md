@@ -3,8 +3,8 @@ title: 사이트의 페이지 추가
 description: Nowly 프레즌스 크리에이터(베타)에서 주소 일치, 페이지 순서, 탐색 표시, 활동 유형을 설정하는 방법입니다.
 category: creator
 order: 3
-updated: 2026-11-28
-related: presence-creator-page-content, presence-creator-test-troubleshooting, create-presence-without-code
+updated: 2026-12-03
+related: presence-creator-page-content, presence-creator-test-troubleshooting, create-presence-without-code, presence-creator-page-address
 ---
 
 프레즌스는 동영상, 검색, 프로필처럼 페이지 종류마다 다른 내용을 보여 줍니다. **감지할 페이지** 단계에서 페이지를 하나 이상, 최대 20개까지 정의합니다.
@@ -26,10 +26,13 @@ related: presence-creator-page-content, presence-creator-test-troubleshooting, c
 | 다음으로 시작 | 입력한 문구로 시작하는 주소 |
 | 정확히 일치 | 입력한 문구와 같은 주소, 끝의 `/` 유무는 무관 |
 | 포함 | 입력한 문구가 어디든 들어간 주소 |
+| 정규식 | 입력한 정규식과 일치하는 주소(대소문자 구분 안 함) |
 | 모든 페이지 | 사이트의 모든 주소 |
 
+**다음으로 시작**로 `/movie/`를 쓰면 `/movie/42`와 그 아래의 모든 페이지가 일치합니다. `/user/42`와 `/user/42/posts`를 구분하려면 더 구체적인 페이지를 먼저 두세요. Nowly는 처음 일치하는 페이지를 사용합니다. `42`처럼 바뀌는 부분은 주소에 쓰지 않고 페이지 요소로 가져옵니다([상세 페이지와 프로필 구분하기](/guides/presence-creator-detail-vs-profile) 참고). **정규식**은 다른 유형으로 표현할 수 없는 형태에만 사용하세요. 잘못된 식은 고칠 때까지 전송이 막힙니다. 자세한 내용은 [페이지 주소 일치시키기](/guides/presence-creator-page-address)에서 볼 수 있습니다.
+
 - **주소 추가**를 사용하면 `/movie/`와 `/tv/`처럼 같은 일치 방식의 주소를 한 페이지에 최대 10개까지 넣을 수 있습니다. 하나만 맞아도 적용됩니다.
-- **현재 탭 주소 사용**는 열린 탭의 주소로 칸을 채웁니다. 탭은 목록의 첫 번째 웹사이트에 있어야 합니다.
+- **현재 탭 주소 사용**은 열려 있는 탭으로 입력란을 채웁니다. 탭은 목록의 첫 번째 웹사이트여야 합니다. **다음으로 시작**에서는 숫자처럼 식별자로 보이는 첫 번째 부분 앞까지 주소의 시작을 유지하고, 그 부분을 페이지 요소로 추가합니다.
 - 전체 주소를 붙여 넣으면 경로만 남습니다. 다른 사이트의 주소는 알려 줍니다.
 
 ## 페이지 순서 정하기

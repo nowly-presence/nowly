@@ -3,7 +3,7 @@ title: Changer le statut avec des conditions
 description: Selon un élément de la page, changer textes, images ou boutons, ou masquer l'activité avec le créateur de présences de Nowly (bêta).
 category: creator
 order: 5
-updated: 2026-11-28
+updated: 2026-12-03
 related: presence-creator-page-content, presence-creator-test-troubleshooting
 ---
 
@@ -21,7 +21,11 @@ Une condition modifie le statut selon ce que montre la page : un autre texte pou
 4. Activez éventuellement **Sinon** pour agir quand la condition est fausse.
 5. Choisissez **Terminé**.
 
+Pour vérifier plusieurs choses à la fois, choisissez **Ajouter un test** (4 tests au maximum). **Combiner les tests** indique si la règle demande **Et** (tous les tests sont vrais) ou **Ou** (au moins un est vrai). Le choix vaut pour tous les tests de la règle, et **Retirer ce test** en supprime un.
+
 La phrase sous la règle la vérifie avec la valeur d'exemple enregistrée lors de la sélection de l'élément. Utilisez le [test en direct](/guides/presence-creator-test-troubleshooting) pour vérifier la page actuelle.
+
+Une partie de l'adresse de la page, comme un identifiant, est aussi un élément de la page : voir [Utiliser l'adresse de la page dans un statut](/guides/presence-creator-page-address).
 
 ## Les comparaisons
 

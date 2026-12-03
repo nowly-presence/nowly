@@ -3,7 +3,7 @@ title: Den Status mit Bedingungen ändern
 description: Trifft ein Seitenelement eine Regel, ändere Texte, Bilder oder Schaltflächen oder blende die Aktivität aus, mit dem Präsenz-Creator (Beta).
 category: creator
 order: 5
-updated: 2026-11-28
+updated: 2026-12-03
 related: presence-creator-page-content, presence-creator-test-troubleshooting
 ---
 
@@ -21,7 +21,11 @@ Eine Bedingung ändert den Status je nach Inhalt der Seite: ein anderer Text bei
 4. Aktiviere bei Bedarf **Sonst**, um zu handeln, wenn die Bedingung nicht zutrifft.
 5. Wähle **Fertig**.
 
+Um mehrere Dinge gleichzeitig zu prüfen, wähle **Test hinzufügen** (höchstens 4 Tests). **Tests verknüpfen** legt fest, ob die Regel **Und** (alle Tests sind wahr) oder **Oder** (mindestens einer ist wahr) verlangt. Die Wahl gilt für alle Tests der Regel, und **Diesen Test entfernen** löscht einen.
+
 Der Satz unter der Regel prüft sie mit dem Beispielwert, der beim Auswählen des Elements gespeichert wurde. Für die aktuelle Seite nutzt du den [Live-Test](/guides/presence-creator-test-troubleshooting).
+
+Ein Teil der Seitenadresse, etwa eine Kennung, ist ebenfalls ein Seitenelement: siehe [Die Seitenadresse in einem Status verwenden](/guides/presence-creator-page-address).
 
 ## Vergleiche
 

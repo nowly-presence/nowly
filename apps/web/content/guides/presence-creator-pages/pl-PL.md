@@ -3,8 +3,8 @@ title: Dodawanie stron serwisu
 description: Dopasowywanie adresów, kolejność stron, przeglądanie i wybór typu aktywności w kreatorze obecności Nowly (beta).
 category: creator
 order: 3
-updated: 2026-11-28
-related: presence-creator-page-content, presence-creator-test-troubleshooting, create-presence-without-code
+updated: 2026-12-03
+related: presence-creator-page-content, presence-creator-test-troubleshooting, create-presence-without-code, presence-creator-page-address
 ---
 
 Obecność pokazuje co innego na różnych typach stron: filmie, wyszukiwaniu, profilu. W kroku **Wykrywane strony** opisujesz co najmniej jedną stronę, a maksymalnie 20.
@@ -26,10 +26,13 @@ Adres to część po domenie, na przykład `/watch`. Część po `?` nie jest po
 | Zaczyna się od | zaczyna się od twojego tekstu |
 | Dokładnie | jest twoim tekstem, z końcowym `/` lub bez |
 | Zawiera | zawiera twój tekst w dowolnym miejscu |
+| Wyrażenie regularne | pasuje do twojego wyrażenia regularnego, bez rozróżniania wielkości liter |
 | Wszystkie strony | jest dowolnym adresem serwisu |
 
+`/movie/` z opcją **Zaczyna się od** pasuje do `/movie/42` i do wszystkich stron pod nią. Aby odróżnić `/user/42` od `/user/42/posts`, umieść dokładniejszą stronę wyżej: Nowly używa pierwszej pasującej strony. Część, która się zmienia, na przykład `42`, nie jest wpisywana w adresie: weź ją jako element strony (zobacz [Odróżnianie strony szczegółów od profilu](/guides/presence-creator-detail-vs-profile)). Używaj **Wyrażenie regularne** tylko dla kształtu, którego inne typy nie opiszą. Nieprawidłowe wyrażenie blokuje wysyłanie, dopóki go nie poprawisz. Więcej w [Dopasowywanie adresów stron](/guides/presence-creator-page-address).
+
 - **Dodaj adres** pozwala jednej stronie obejmować do 10 adresów z tym samym sposobem dopasowania, na przykład `/movie/` i `/tv/`. Wystarczy jeden z nich.
-- **Użyj adresu bieżącej karty** wypełnia pole z otwartej karty. Karta musi być na pierwszej stronie z twojej listy.
+- **Użyj adresu bieżącej karty** uzupełnia pole na podstawie otwartej karty. Karta musi być na pierwszej witrynie z Twojej listy. Przy **Zaczyna się od** zachowany zostaje początek adresu do pierwszej części przypominającej identyfikator, na przykład liczby, a ta część jest dodawana jako element strony.
 - Po wklejeniu pełnego adresu zostaje tylko ścieżka. Adres z innego serwisu jest zgłaszany.
 
 ## Ustal kolejność stron

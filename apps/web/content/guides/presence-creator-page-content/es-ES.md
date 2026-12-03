@@ -3,8 +3,8 @@ title: Elegir lo que muestra Discord
 description: Selecciona elementos de una página, escribe las líneas y ajusta imagen, botones y tiempo en el creador de presencias de Nowly (beta).
 category: creator
 order: 4
-updated: 2026-11-28
-related: presence-creator-pages, presence-creator-conditions, presence-creator-test-troubleshooting
+updated: 2026-12-03
+related: presence-creator-pages, presence-creator-conditions, presence-creator-test-troubleshooting, presence-creator-clean-text, presence-creator-page-address
 ---
 
 Para cada [página](/guides/presence-creator-pages) eliges qué información leer y cómo aparece en Discord.
@@ -22,7 +22,9 @@ Para cada [página](/guides/presence-creator-pages) eliges qué información lee
 
 El nombre solo conserva letras y cifras; los caracteres no latinos se eliminan. Úsalo entre llaves en tus textos, como `{title}`. Para una imagen o un enlace, selecciona la propia imagen o el propio enlace, no un bloque que los rodee. Las imágenes deben tener una dirección `https`.
 
-Si algo cuesta de pulsar, **Otra información** ofrece el título de la pestaña y el título, la descripción o la imagen de la vista previa del enlace. No todos los sitios los proporcionan. Una página puede tener hasta 12 elementos, y el contenido de un marco incrustado no se puede seleccionar.
+Si algo cuesta de pulsar, **Otra información** ofrece el título de la pestaña y el título, la descripción o la imagen de la vista previa del enlace. No todos los sitios los proporcionan. Una página puede tener hasta 12 elementos, y el contenido de un marco incrustado no se puede seleccionar. **Dirección de la página** ofrece la dirección completa de la página, con sus partes `?` y `#`. Se lee en tu equipo y solo llega a Discord si la usas en un texto o un enlace.
+
+Para limpiar un texto antes de usarlo, elige **Transformar title** en el elemento (la acción lleva el nombre del elemento). **Añadir un bloque** uno a uno para dividir, reemplazar, extraer, cambiar las mayúsculas o limitar el texto, hasta 8 bloques. **Dividir en partes** crea varios elementos a la vez, por ejemplo con **Crear 3 elementos**. Consulta [Limpiar un texto](/guides/presence-creator-clean-text).
 
 > Cada elemento guarda un **valor de ejemplo** leído en la página. Se guarda en el borrador, se sincroniza si la sincronización está activa y se envía con la presencia. No elijas contenido personal o privado: tu nombre, un correo electrónico, mensajes privados.
 

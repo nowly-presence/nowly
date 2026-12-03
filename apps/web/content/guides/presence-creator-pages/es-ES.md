@@ -3,8 +3,8 @@ title: Añadir las páginas de un sitio
 description: Reconocer direcciones, ordenar páginas, gestionar la navegación y elegir el tipo de actividad en el creador de presencias de Nowly (beta).
 category: creator
 order: 3
-updated: 2026-11-28
-related: presence-creator-page-content, presence-creator-test-troubleshooting, create-presence-without-code
+updated: 2026-12-03
+related: presence-creator-page-content, presence-creator-test-troubleshooting, create-presence-without-code, presence-creator-page-address
 ---
 
 Una presencia muestra algo distinto según el tipo de página: un vídeo, una búsqueda, un perfil. En el paso **Páginas detectadas** describes al menos una página y como máximo 20.
@@ -26,10 +26,13 @@ La dirección es la parte que sigue al dominio, como `/watch`. La parte posterio
 | Empieza por | comienza por tu texto |
 | Es exactamente | es tu texto, con o sin `/` final |
 | Contiene | incluye tu texto en cualquier parte |
+| Expresión regular | coincide con tu expresión regular, sin distinguir mayúsculas |
 | Todas las páginas | es cualquier dirección del sitio |
 
+`/movie/` con **Empieza por** coincide con `/movie/42` y con todas las páginas que cuelgan de ella. Para distinguir `/user/42` de `/user/42/posts`, pon primero la página más concreta: Nowly usa la primera página que coincide. La parte que cambia, como el `42`, no se escribe en la dirección: tómala como elemento de la página (consulta [Distingue una página de detalle de un perfil](/guides/presence-creator-detail-vs-profile)). Usa **Expresión regular** solo para una forma que los otros tipos no pueden describir. Una expresión no válida bloquea el envío hasta que la corrijas. Más en [Coincidir con direcciones de páginas](/guides/presence-creator-page-address).
+
 - **Añadir una dirección** permite que una página cubra hasta 10 direcciones con el mismo tipo de coincidencia, como `/movie/` y `/tv/`. Basta con una de ellas.
-- **Usar la dirección de la pestaña actual** rellena el campo desde la pestaña abierta. Esta debe estar en el primer sitio de tu lista.
+- **Usar la dirección de la pestaña actual** rellena el campo con tu pestaña abierta. La pestaña debe estar en el primer sitio de tu lista. Con **Empieza por**, se conserva el principio de la dirección hasta la primera parte que parece un identificador, como un número, y esa parte se añade como elemento de la página.
 - Si pegas una dirección completa, solo se conserva la ruta. Una dirección de otro sitio se señala.
 
 ## Ordenar las páginas

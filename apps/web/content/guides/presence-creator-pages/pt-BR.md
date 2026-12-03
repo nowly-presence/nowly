@@ -3,8 +3,8 @@ title: Adicionar as páginas de um site
 description: Reconhecer endereços, ordenar páginas, tratar a navegação e escolher o tipo de atividade no criador de presenças do Nowly (beta).
 category: creator
 order: 3
-updated: 2026-11-28
-related: presence-creator-page-content, presence-creator-test-troubleshooting, create-presence-without-code
+updated: 2026-12-03
+related: presence-creator-page-content, presence-creator-test-troubleshooting, create-presence-without-code, presence-creator-page-address
 ---
 
 Uma presença mostra algo diferente em cada tipo de página: um vídeo, uma busca, um perfil. Na etapa **Páginas detectadas**, você descreve pelo menos uma página e no máximo 20.
@@ -26,10 +26,13 @@ O endereço é a parte depois do domínio, como `/watch`. A parte depois de `?` 
 | Começa com | começa com o seu texto |
 | É exatamente | é o seu texto, com ou sem `/` no final |
 | Contém | tem o seu texto em qualquer posição |
+| Expressão regular | corresponde à sua expressão regular, sem diferenciar maiúsculas |
 | Todas as páginas | é qualquer endereço do site |
 
+`/movie/` com **Começa com** corresponde a `/movie/42` e a todas as páginas abaixo dela. Para distinguir `/user/42` de `/user/42/posts`, coloque a página mais específica primeiro: o Nowly usa a primeira página que corresponde. A parte que muda, como o `42`, não se escreve no endereço: pegue-a como elemento da página (veja [Distinga uma página de detalhe de um perfil](/guides/presence-creator-detail-vs-profile)). Use **Expressão regular** só para uma forma que os outros tipos não conseguem descrever. Uma expressão inválida bloqueia o envio até você corrigi-la. Mais em [Corresponder endereços de páginas](/guides/presence-creator-page-address).
+
 - **Adicionar um endereço** permite que uma página cubra até 10 endereços com o mesmo tipo de correspondência, como `/movie/` e `/tv/`. Basta um deles.
-- **Usar o endereço da aba atual** preenche o campo a partir da aba aberta. Ela precisa estar no primeiro site da sua lista.
+- **Usar o endereço da aba atual** preenche o campo com a sua aba aberta. A aba precisa estar no primeiro site da sua lista. Com **Começa com**, o início do endereço é mantido até a primeira parte que parece um identificador, como um número, e essa parte é adicionada como elemento da página.
 - Se você colar um endereço completo, só o caminho é mantido. Um endereço de outro site é apontado.
 
 ## Ordenar as páginas

@@ -3,8 +3,8 @@ title: Discord'un ne göstereceğini seçme
 description: Nowly varlık oluşturucuda (beta) sayfa öğelerini seç, durum satırlarını yaz, görseli, düğmeleri ve süreyi ayarla.
 category: creator
 order: 4
-updated: 2026-11-28
-related: presence-creator-pages, presence-creator-conditions, presence-creator-test-troubleshooting
+updated: 2026-12-03
+related: presence-creator-pages, presence-creator-conditions, presence-creator-test-troubleshooting, presence-creator-clean-text, presence-creator-page-address
 ---
 
 Her [sayfa](/guides/presence-creator-pages) için hangi bilginin okunacağını ve Discord'da nasıl görüneceğini sen seçersin.
@@ -22,7 +22,9 @@ Her [sayfa](/guides/presence-creator-pages) için hangi bilginin okunacağını 
 
 Adda yalnızca harf ve rakamlar kalır; Latin dışı karakterler silinir. Metinlerinde süslü ayraç içinde kullan, örneğin `{title}`. Görsel veya bağlantı için çevresindeki bloğu değil, görselin ya da bağlantının kendisini seç. Görsellerin `https` adresi olmalıdır.
 
-Bir şeye tıklamak zorsa **Diğer bilgi** sekme başlığını ve bağlantı önizlemesinin başlığını, açıklamasını veya görselini sunar. Her site bunları sağlamaz. Bir sayfada en fazla 12 öğe olabilir ve gömülü çerçevelerin içeriği seçilemez.
+Bir şeye tıklamak zorsa **Diğer bilgi** sekme başlığını ve bağlantı önizlemesinin başlığını, açıklamasını veya görselini sunar. Her site bunları sağlamaz. Bir sayfada en fazla 12 öğe olabilir ve gömülü çerçevelerin içeriği seçilemez. **Sayfa adresi**, `?` ve `#` bölümleriyle birlikte sayfanın tam adresini verir. Bilgisayarında okunur ve yalnızca bir metinde ya da bağlantıda kullanırsan Discord'a ulaşır.
+
+Bir metni kullanmadan önce temizlemek için öğede **title öğesini dönüştür** seçeneğini seç (eylem, öğenin adını taşır). **Blok ekle** ile tek tek blok ekleyerek metni bölebilir, değiştirebilir, ayıklayabilir, harf biçimini değiştirebilir veya sınırlayabilirsin; en fazla 8 blok. **Parçalara böl** aynı anda birkaç öğe oluşturur, örneğin **3 öğe oluştur** ile. Bkz. [Metni temizleme](/guides/presence-creator-clean-text).
 
 > Her öğe sayfadan okunan bir **örnek değer** saklar. Bu değer taslağa kaydedilir, eşitleme açıksa eşitlenir ve varlıkla birlikte gönderilir. Kişisel veya özel içerik seçme: adın, e-posta adresin, özel mesajlar.
 

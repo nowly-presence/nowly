@@ -3,8 +3,8 @@ title: Choisir ce que Discord affiche
 description: Sélectionner des éléments d'une page, rédiger les lignes, régler image, boutons et temps dans le créateur de présences (bêta).
 category: creator
 order: 4
-updated: 2026-11-28
-related: presence-creator-pages, presence-creator-conditions, presence-creator-test-troubleshooting
+updated: 2026-12-03
+related: presence-creator-pages, presence-creator-conditions, presence-creator-test-troubleshooting, presence-creator-clean-text, presence-creator-page-address
 ---
 
 Pour chaque [page](/guides/presence-creator-pages), vous choisissez les informations à lire et leur présentation sur Discord.
@@ -22,7 +22,9 @@ Pour chaque [page](/guides/presence-creator-pages), vous choisissez les informat
 
 Le nom ne garde que des lettres et des chiffres ; les caractères non latins sont retirés. Utilisez-le entre accolades dans vos textes, par exemple `{title}`. Pour une image ou un lien, sélectionnez l'image ou le lien lui-même, pas un bloc autour. Les images doivent avoir une adresse `https`.
 
-Si un élément est difficile à cliquer, **Autre information** propose le titre de l'onglet ainsi que le titre, la description ou l'image de l'aperçu de lien. Tous les sites ne les fournissent pas. Une page peut avoir jusqu'à 12 éléments, et le contenu d'un cadre intégré ne peut pas être sélectionné.
+Si un élément est difficile à cliquer, **Autre information** propose le titre de l'onglet ainsi que le titre, la description ou l'image de l'aperçu de lien. Tous les sites ne les fournissent pas. Une page peut avoir jusqu'à 12 éléments, et le contenu d'un cadre intégré ne peut pas être sélectionné. **Adresse de la page** donne l'adresse complète de la page, avec ses parties `?` et `#`. Elle est lue sur votre machine et n'atteint Discord que si vous l'utilisez dans un texte ou un lien.
+
+Pour nettoyer un texte avant de l'utiliser, choisissez **Transformer title** sur l'élément (l'action porte le nom de l'élément). **Ajouter un bloc** un par un pour découper, remplacer, extraire, changer la casse ou limiter le texte, jusqu'à 8 blocs. **Découper en parties** crée plusieurs éléments d'un coup, par exemple avec **Créer 3 éléments**. Voir [Nettoyer un texte](/guides/presence-creator-clean-text).
 
 > Chaque élément garde une **valeur d'exemple** lue sur la page. Elle est enregistrée dans le brouillon, synchronisée si les brouillons le sont, et envoyée avec la présence. Ne sélectionnez rien de personnel ou de privé : votre nom, une adresse e-mail, des messages privés.
 

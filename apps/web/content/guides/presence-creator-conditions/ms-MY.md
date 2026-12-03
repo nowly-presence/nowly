@@ -3,7 +3,7 @@ title: Ubah status dengan syarat
 description: Mengikut elemen halaman, ubah teks, imej atau butang, atau sembunyikan aktiviti dalam pencipta kehadiran Nowly (beta).
 category: creator
 order: 5
-updated: 2026-11-28
+updated: 2026-12-03
 related: presence-creator-page-content, presence-creator-test-troubleshooting
 ---
 
@@ -21,7 +21,11 @@ Syarat mengubah status mengikut kandungan halaman: teks lain untuk siaran langsu
 4. Jika mahu, hidupkan **Jika tidak** untuk bertindak apabila syarat itu palsu.
 5. Pilih **Selesai**.
 
+Untuk menyemak beberapa perkara sekali gus, pilih **Tambah ujian** (maksimum 4 ujian). **Gabungkan ujian** menentukan sama ada peraturan memerlukan **Dan** (semua ujian benar) atau **Atau** (sekurang-kurangnya satu benar). Pilihan ini terpakai pada semua ujian peraturan, dan **Buang ujian ini** memadam satu.
+
 Ayat di bawah peraturan menyemaknya dengan nilai contoh yang disimpan semasa elemen dipilih. Gunakan [ujian langsung](/guides/presence-creator-test-troubleshooting) untuk menyemak halaman semasa.
+
+Sebahagian alamat halaman, seperti pengecam, juga elemen halaman: lihat [Gunakan alamat halaman dalam status](/guides/presence-creator-page-address).
 
 ## Perbandingan
 

@@ -3,8 +3,8 @@ title: Seiten einer Website hinzufügen
 description: Adressen abgleichen, Seiten ordnen, Stöbern einrichten und den Aktivitätstyp wählen im Präsenz-Creator von Nowly (Beta).
 category: creator
 order: 3
-updated: 2026-11-28
-related: presence-creator-page-content, presence-creator-test-troubleshooting, create-presence-without-code
+updated: 2026-12-03
+related: presence-creator-page-content, presence-creator-test-troubleshooting, create-presence-without-code, presence-creator-page-address
 ---
 
 Eine Präsenz zeigt je nach Seitenart etwas anderes: ein Video, eine Suche, ein Profil. Im Schritt **Erkannte Seiten** beschreibst du mindestens eine und höchstens 20 Seiten.
@@ -26,10 +26,13 @@ Die Adresse ist der Teil nach der Domain, etwa `/watch`. Der Teil nach `?` wird 
 | Beginnt mit | mit deinem Text anfängt |
 | Ist genau | dein Text ist, mit oder ohne abschließendes `/` |
 | Enthält | deinen Text irgendwo enthält |
+| Regulärer Ausdruck | zu deinem regulären Ausdruck passt, ohne Beachtung der Groß- und Kleinschreibung |
 | Alle Seiten | eine beliebige Adresse der Website ist |
 
+`/movie/` mit **Beginnt mit** passt auf `/movie/42` und auf alle Seiten darunter. Um `/user/42` von `/user/42/posts` zu unterscheiden, setze die genauere Seite zuerst: Nowly nimmt die erste passende Seite. Der Teil, der sich ändert, etwa die `42`, steht nicht in der Adresse: Nimm ihn als Seitenelement (siehe [Detailseite und Profil unterscheiden](/guides/presence-creator-detail-vs-profile)). Verwende **Regulärer Ausdruck** nur für eine Form, die die anderen Arten nicht beschreiben können. Ein ungültiger Ausdruck blockiert das Senden, bis du ihn korrigierst. Mehr unter [Seitenadressen zuordnen](/guides/presence-creator-page-address).
+
 - Mit **Adresse hinzufügen** deckt eine Seite bis zu 10 Adressen derselben Abgleichsart ab, etwa `/movie/` und `/tv/`. Eine davon genügt.
-- **Adresse des aktuellen Tabs verwenden** füllt das Feld aus dem geöffneten Tab. Dieser muss auf der ersten Website deiner Liste sein.
+- **Adresse des aktuellen Tabs verwenden** füllt das Feld aus deinem geöffneten Tab. Der Tab muss auf der ersten Website deiner Liste sein. Mit **Beginnt mit** bleibt der Anfang der Adresse bis zum ersten Teil, der wie eine Kennung aussieht (etwa eine Zahl), und dieser Teil wird als Seitenelement hinzugefügt.
 - Fügst du eine vollständige Adresse ein, bleibt nur der Pfad. Eine Adresse einer anderen Website wird gemeldet.
 
 ## Seiten ordnen

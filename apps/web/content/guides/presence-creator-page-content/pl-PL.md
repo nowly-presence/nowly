@@ -3,8 +3,8 @@ title: Wybierz, co pokazuje Discord
 description: Wybieranie elementów strony, pisanie linii statusu oraz obraz, przyciski i czas w kreatorze obecności Nowly (beta).
 category: creator
 order: 4
-updated: 2026-11-28
-related: presence-creator-pages, presence-creator-conditions, presence-creator-test-troubleshooting
+updated: 2026-12-03
+related: presence-creator-pages, presence-creator-conditions, presence-creator-test-troubleshooting, presence-creator-clean-text, presence-creator-page-address
 ---
 
 Dla każdej [strony](/guides/presence-creator-pages) wybierasz, jakie informacje odczytać i jak mają wyglądać na Discordzie.
@@ -22,7 +22,9 @@ Dla każdej [strony](/guides/presence-creator-pages) wybierasz, jakie informacje
 
 W nazwie zostają tylko litery i cyfry; znaki spoza alfabetu łacińskiego są usuwane. Używaj jej w tekstach w nawiasach klamrowych, np. `{title}`. W przypadku obrazu lub linku zaznacz sam obraz lub link, a nie otaczający go blok. Obrazy muszą mieć adres `https`.
 
-Gdy coś trudno kliknąć, **Inna informacja** proponuje tytuł karty oraz tytuł, opis lub obraz podglądu linku. Nie każda strona je udostępnia. Strona może mieć do 12 elementów, a zawartości osadzonej ramki nie da się wybrać.
+Gdy coś trudno kliknąć, **Inna informacja** proponuje tytuł karty oraz tytuł, opis lub obraz podglądu linku. Nie każda strona je udostępnia. Strona może mieć do 12 elementów, a zawartości osadzonej ramki nie da się wybrać. **Adres strony** podaje pełny adres strony wraz z częściami po `?` i `#`. Jest odczytywany na twoim komputerze i trafia do Discorda tylko wtedy, gdy użyjesz go w tekście lub linku.
+
+Aby oczyścić tekst przed użyciem, wybierz **Przekształć title** przy elemencie (akcja nosi nazwę elementu). **Dodaj blok** po kolei, by podzielić, zamienić, wyodrębnić, zmienić wielkość liter lub ograniczyć tekst, do 8 bloków. **Podziel na części** tworzy kilka elementów naraz, na przykład przez **Utwórz elementy: 3**. Zobacz [Oczyszczanie tekstu](/guides/presence-creator-clean-text).
 
 > Każdy element zachowuje **przykładową wartość** odczytaną ze strony. Jest zapisywana w szkicu, synchronizowana, jeśli synchronizacja działa, i wysyłana razem z obecnością. Nie wybieraj treści osobistych ani prywatnych: imienia i nazwiska, adresu e-mail, prywatnych wiadomości.
 

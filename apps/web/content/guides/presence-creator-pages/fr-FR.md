@@ -3,8 +3,8 @@ title: Ajouter les pages d'un site
 description: Cibler les adresses, ordonner les pages, gérer la navigation et choisir le type d'activité dans le créateur de présences (bêta).
 category: creator
 order: 3
-updated: 2026-11-28
-related: presence-creator-page-content, presence-creator-test-troubleshooting, create-presence-without-code
+updated: 2026-12-03
+related: presence-creator-page-content, presence-creator-test-troubleshooting, create-presence-without-code, presence-creator-page-address
 ---
 
 Une présence affiche autre chose selon le type de page : une vidéo, une recherche, un profil. À l'étape **Pages détectées**, vous décrivez au moins une page, et jusqu'à 20.
@@ -26,10 +26,13 @@ L'adresse est la partie après le domaine, par exemple `/watch`. La partie aprè
 | Commence par | débute par votre texte |
 | Est exactement | est votre texte, avec ou sans `/` final |
 | Contient | comporte votre texte n'importe où |
+| Expression régulière | correspond à votre expression régulière, sans tenir compte des majuscules |
 | Toutes les pages | est n'importe quelle adresse du site |
 
+`/movie/` avec **Commence par** correspond à `/movie/42` et à toutes les pages en dessous. Pour distinguer `/user/42` de `/user/42/posts`, place la page la plus précise en premier : Nowly utilise la première page qui correspond. La partie qui change, comme le `42`, ne s'écrit pas dans l'adresse : prends-la comme élément de la page (voir [Distinguer une page de détail d'un profil](/guides/presence-creator-detail-vs-profile)). Utilise **Expression régulière** seulement pour une forme que les autres types ne savent pas décrire. Une expression invalide bloque l'envoi tant que tu ne l'as pas corrigée. Plus de détails dans [Faire correspondre les adresses de pages](/guides/presence-creator-page-address).
+
 - **Ajouter une adresse** permet à une page de couvrir jusqu'à 10 adresses avec le même type de correspondance, par exemple `/movie/` et `/tv/`. Une seule suffit.
-- **Utiliser l'adresse de l'onglet actuel** remplit le champ depuis l'onglet ouvert. Celui-ci doit être sur le premier site de votre liste.
+- **Utiliser l'adresse de l'onglet actuel** remplit le champ à partir de ton onglet ouvert. L'onglet doit être sur le premier site de ta liste. Avec **Commence par**, le début de l'adresse est gardé jusqu'à la première partie qui ressemble à un identifiant, comme un nombre, et cette partie est ajoutée comme élément de la page.
 - Si vous collez une adresse complète, seul son chemin est gardé. Une adresse d'un autre site est signalée.
 
 ## Ordonner les pages

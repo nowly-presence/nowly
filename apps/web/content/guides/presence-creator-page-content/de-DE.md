@@ -3,8 +3,8 @@ title: Festlegen, was Discord zeigt
 description: Elemente einer Seite wählen, Statuszeilen schreiben sowie Bild, Schaltflächen und Zeit im Präsenz-Creator von Nowly (Beta) einstellen.
 category: creator
 order: 4
-updated: 2026-11-28
-related: presence-creator-pages, presence-creator-conditions, presence-creator-test-troubleshooting
+updated: 2026-12-03
+related: presence-creator-pages, presence-creator-conditions, presence-creator-test-troubleshooting, presence-creator-clean-text, presence-creator-page-address
 ---
 
 Für jede [Seite](/guides/presence-creator-pages) wählst du, welche Informationen gelesen werden und wie sie auf Discord erscheinen.
@@ -22,7 +22,9 @@ Für jede [Seite](/guides/presence-creator-pages) wählst du, welche Information
 
 Der Name behält nur Buchstaben und Ziffern; nicht lateinische Zeichen werden entfernt. Verwende ihn in deinen Texten in geschweiften Klammern, etwa `{title}`. Wähle bei einem Bild oder Link das Bild oder den Link selbst, nicht einen Block darum. Bilder brauchen eine `https`-Adresse.
 
-Ist etwas schwer anzuklicken, bietet **Weitere Information** den Tab-Titel sowie Titel, Beschreibung oder Bild der Linkvorschau an. Nicht jede Website liefert diese Angaben. Eine Seite kann bis zu 12 Elemente haben, und Inhalte in eingebetteten Frames lassen sich nicht auswählen.
+Ist etwas schwer anzuklicken, bietet **Weitere Information** den Tab-Titel sowie Titel, Beschreibung oder Bild der Linkvorschau an. Nicht jede Website liefert diese Angaben. Eine Seite kann bis zu 12 Elemente haben, und Inhalte in eingebetteten Frames lassen sich nicht auswählen. **Seitenadresse** liefert die vollständige Adresse der Seite mit ihren Teilen nach `?` und `#`. Sie wird auf deinem Rechner gelesen und erreicht Discord nur, wenn du sie in einem Text oder Link verwendest.
+
+Um einen Text vor der Verwendung zu bereinigen, wähle am Element **title umwandeln** (die Aktion trägt den Namen des Elements). Füge mit **Baustein hinzufügen** nacheinander Bausteine hinzu, um den Text zu teilen, zu ersetzen, zu extrahieren, die Schreibweise zu ändern oder zu begrenzen, bis zu 8 Bausteine. **In Teile aufteilen** erstellt mehrere Elemente auf einmal, zum Beispiel mit **3 Elemente erstellen**. Siehe [Text bereinigen](/guides/presence-creator-clean-text).
 
 > Jedes Element behält einen **Beispielwert** von der Seite. Er wird im Entwurf gespeichert, bei aktivierter Synchronisierung abgeglichen und mit der Präsenz gesendet. Wähle nichts Persönliches oder Privates: deinen Namen, eine E-Mail-Adresse, private Nachrichten.
 

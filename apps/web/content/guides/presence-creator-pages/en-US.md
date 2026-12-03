@@ -3,8 +3,8 @@ title: Add the pages of a site
 description: Match page addresses, order them, handle browsing and choose the activity type in the Nowly presence creator (beta).
 category: creator
 order: 3
-updated: 2026-11-28
-related: presence-creator-page-content, presence-creator-test-troubleshooting, create-presence-without-code
+updated: 2026-12-03
+related: presence-creator-page-content, presence-creator-test-troubleshooting, create-presence-without-code, presence-creator-page-address
 ---
 
 A presence shows something different on each kind of page: a video, a search, a profile. In the **Detected pages** step, you describe at least one page, and up to 20.
@@ -26,10 +26,13 @@ The address is the part after the domain, such as `/watch`. The part after `?` i
 | Starts with | begins with your text |
 | Is exactly | is your text, with or without a final `/` |
 | Contains | includes your text anywhere |
+| Regular expression | matches your regular expression, ignoring capital letters |
 | Every page | is any address of the site |
 
+`/movie/` with **Starts with** matches `/movie/42` and every page under it. To tell `/user/42` from `/user/42/posts`, put the more specific page first: Nowly uses the first page that matches. The part that changes, such as the `42`, is not written in the address: take it as a page element (see [Tell a detail page from a profile](/guides/presence-creator-detail-vs-profile)). Use **Regular expression** only for a shape the other types cannot describe. An invalid expression blocks sending until you fix it. More in [Match page addresses](/guides/presence-creator-page-address).
+
 - **Add an address** lets one page cover up to 10 addresses with the same match type, such as `/movie/` and `/tv/`. Any of them is enough.
-- **Use the current tab address** fills in the field from your open tab. The tab must be on the first website of your list.
+- **Use the current tab address** fills in the field from your open tab. The tab must be on the first website of your list. With **Starts with**, it keeps the start of the address before the first part that looks like an identifier, such as a number, and adds that part as a page element.
 - If you paste a full address, only its path is kept. An address from another site is reported.
 
 ## Order the pages

@@ -3,8 +3,8 @@ title: Pilih paparan Discord
 description: Pilih elemen halaman, tulis baris status serta tetapkan imej, butang dan masa dalam pencipta kehadiran Nowly (beta).
 category: creator
 order: 4
-updated: 2026-11-28
-related: presence-creator-pages, presence-creator-conditions, presence-creator-test-troubleshooting
+updated: 2026-12-03
+related: presence-creator-pages, presence-creator-conditions, presence-creator-test-troubleshooting, presence-creator-clean-text, presence-creator-page-address
 ---
 
 Bagi setiap [halaman](/guides/presence-creator-pages), anda memilih maklumat yang dibaca dan cara ia muncul di Discord.
@@ -22,7 +22,9 @@ Bagi setiap [halaman](/guides/presence-creator-pages), anda memilih maklumat yan
 
 Nama hanya mengekalkan huruf dan digit; aksara bukan Latin dibuang. Gunakannya dalam kurungan kerinting pada teks anda, seperti `{title}`. Untuk imej atau pautan, pilih imej atau pautan itu sendiri, bukan blok di sekelilingnya. Imej mesti mempunyai alamat `https`.
 
-Jika sesuatu sukar diklik, **Maklumat lain** menawarkan tajuk tab serta tajuk, penerangan atau imej pratonton pautan. Bukan semua laman menyediakannya. Satu halaman boleh mempunyai sehingga 12 elemen, dan kandungan dalam bingkai terbenam tidak boleh dipilih.
+Jika sesuatu sukar diklik, **Maklumat lain** menawarkan tajuk tab serta tajuk, penerangan atau imej pratonton pautan. Bukan semua laman menyediakannya. Satu halaman boleh mempunyai sehingga 12 elemen, dan kandungan dalam bingkai terbenam tidak boleh dipilih. **Alamat halaman** memberikan alamat penuh halaman, termasuk bahagian `?` dan `#`. Ia dibaca pada komputer anda dan hanya sampai ke Discord jika anda menggunakannya dalam teks atau pautan.
+
+Untuk membersihkan teks sebelum digunakan, pilih **Ubah title** pada elemen (tindakan itu membawa nama elemen). **Tambah blok** satu demi satu untuk memecah, menggantikan, mengekstrak, menukar huruf besar kecil atau menghadkan teks, sehingga 8 blok. **Pecah kepada bahagian** mencipta beberapa elemen sekali gus, contohnya dengan **Cipta 3 elemen**. Lihat [Membersihkan teks](/guides/presence-creator-clean-text).
 
 > Setiap elemen menyimpan **nilai contoh** yang dibaca daripada halaman. Ia disimpan dalam draf, disegerakkan jika penyegerakan aktif, dan dihantar bersama kehadiran. Jangan pilih kandungan peribadi: nama anda, alamat e-mel, mesej peribadi.
 

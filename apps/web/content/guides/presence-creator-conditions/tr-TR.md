@@ -3,7 +3,7 @@ title: Durumu koşullarla değiştirme
 description: Nowly varlık oluşturucuda (beta) bir sayfa öğesine göre metinleri, görselleri veya düğmeleri değiştir ya da etkinliği gizle.
 category: creator
 order: 5
-updated: 2026-11-28
+updated: 2026-12-03
 related: presence-creator-page-content, presence-creator-test-troubleshooting
 ---
 
@@ -21,7 +21,11 @@ Koşul, durumu sayfada görünene göre değiştirir: canlı yayında başka bir
 4. Koşul yanlışken de bir şey yapmak için istersen **Değilse** seçeneğini aç.
 5. **Tamam** seçeneğini seç.
 
+Birden fazla şeyi aynı anda kontrol etmek için **Test ekle** seçeneğini seç (en fazla 4 test). **Testleri birleştir**, kuralın **Ve** (tüm testler doğru) mu yoksa **Veya** (en az biri doğru) mu gerektirdiğini belirler. Seçim kuralın tüm testleri için geçerlidir, **Bu testi kaldır** ise birini siler.
+
 Kuralın altındaki cümle, kuralı öğeyi seçerken kaydedilen örnek değerle kontrol eder. Geçerli sayfayı kontrol etmek için [canlı testi](/guides/presence-creator-test-troubleshooting) kullan.
+
+Sayfa adresinin bir kısmı, örneğin bir kimlik, aynı zamanda bir sayfa öğesidir: [Sayfa adresini bir durumda kullanma](/guides/presence-creator-page-address) bölümüne bak.
 
 ## Karşılaştırmalar
 

@@ -3,8 +3,8 @@ title: Discord の表示内容を選ぶ
 description: Nowly のプレゼンス作成機能 (ベータ) でページの要素を選び、ステータスの行、画像、ボタン、時間を設定します。
 category: creator
 order: 4
-updated: 2026-11-28
-related: presence-creator-pages, presence-creator-conditions, presence-creator-test-troubleshooting
+updated: 2026-12-03
+related: presence-creator-pages, presence-creator-conditions, presence-creator-test-troubleshooting, presence-creator-clean-text, presence-creator-page-address
 ---
 
 [ページ](/guides/presence-creator-pages)ごとに、読み取る情報と Discord での見せ方を決めます。
@@ -22,7 +22,9 @@ related: presence-creator-pages, presence-creator-conditions, presence-creator-t
 
 名前に残るのは文字と数字だけで、ラテン文字以外は削除されます。文章では `{title}` のように波かっこで使います。画像やリンクは、周りのブロックではなく画像やリンクそのものを選んでください。画像は `https` のアドレスが必要です。
 
-クリックしにくいものは、**その他の情報** からタブのタイトルや、リンクプレビューのタイトル、説明、画像を選べます。すべてのサイトにあるわけではありません。要素は 1 ページに 12 個まで使え、埋め込みフレーム内の内容は選べません。
+クリックしにくいものは、**その他の情報** からタブのタイトルや、リンクプレビューのタイトル、説明、画像を選べます。すべてのサイトにあるわけではありません。要素は 1 ページに 12 個まで使え、埋め込みフレーム内の内容は選べません。 **ページのアドレス** は、`?` と `#` の部分を含むページの完全なアドレスです。お使いのパソコン上で読み取られ、テキストやリンクで使った場合だけ Discord に届きます。
+
+テキストを使う前に整えるには、要素の **title を変換** を選びます (操作には要素の名前が付きます)。**ブロックを追加** で 1 つずつ追加し、分割、置換、抽出、大文字小文字の変更、長さの制限ができます (最大 8 ブロック)。**パーツに分割** は複数の要素を一度に作成します (例: **3個の要素を作成**)。[テキストを整える](/guides/presence-creator-clean-text)もご覧ください。
 
 > 各要素は、ページから読み取った**サンプル値**を保持します。この値は下書きに保存され、同期が有効なら同期され、プレゼンスと一緒に送信されます。名前、メールアドレス、非公開のメッセージなど、個人的な内容は選ばないでください。
 

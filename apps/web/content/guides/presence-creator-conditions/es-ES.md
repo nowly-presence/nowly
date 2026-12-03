@@ -3,7 +3,7 @@ title: Cambiar el estado con condiciones
 description: Según un elemento de la página, cambia textos, imágenes o botones, u oculta la actividad con el creador de presencias de Nowly (beta).
 category: creator
 order: 5
-updated: 2026-11-28
+updated: 2026-12-03
 related: presence-creator-page-content, presence-creator-test-troubleshooting
 ---
 
@@ -21,7 +21,11 @@ Una condición cambia el estado según lo que muestra la página: otro texto par
 4. Si quieres, activa **Si no** para actuar cuando la condición sea falsa.
 5. Elige **Listo**.
 
+Para comprobar varias cosas a la vez, elige **Añadir una prueba** (4 pruebas como máximo). **Combinar las pruebas** define si la regla exige **Y** (todas las pruebas se cumplen) u **O** (se cumple al menos una). La elección vale para todas las pruebas de la regla, y **Quitar esta prueba** elimina una.
+
 La frase bajo la regla la comprueba con el valor de ejemplo guardado al seleccionar el elemento. Para comprobar la página actual usa la [prueba en directo](/guides/presence-creator-test-troubleshooting).
+
+Una parte de la dirección de la página, como un identificador, también es un elemento de la página: consulta [Usar la dirección de la página en un estado](/guides/presence-creator-page-address).
 
 ## Comparaciones
 

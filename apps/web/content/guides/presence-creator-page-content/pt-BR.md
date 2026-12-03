@@ -3,8 +3,8 @@ title: Escolher o que o Discord mostra
 description: Selecione elementos de uma página, escreva as linhas e ajuste imagem, botões e tempo no criador de presenças do Nowly (beta).
 category: creator
 order: 4
-updated: 2026-11-28
-related: presence-creator-pages, presence-creator-conditions, presence-creator-test-troubleshooting
+updated: 2026-12-03
+related: presence-creator-pages, presence-creator-conditions, presence-creator-test-troubleshooting, presence-creator-clean-text, presence-creator-page-address
 ---
 
 Para cada [página](/guides/presence-creator-pages), você escolhe quais informações ler e como aparecem no Discord.
@@ -22,7 +22,9 @@ Para cada [página](/guides/presence-creator-pages), você escolhe quais informa
 
 O nome mantém apenas letras e números; caracteres não latinos são removidos. Use-o entre chaves nos textos, como `{title}`. Para uma imagem ou um link, selecione a própria imagem ou o próprio link, não um bloco em volta. As imagens precisam de um endereço `https`.
 
-Se algo for difícil de clicar, **Outra informação** oferece o título da aba e o título, a descrição ou a imagem da prévia do link. Nem todo site fornece isso. Uma página pode ter até 12 elementos, e o conteúdo de um quadro incorporado não pode ser selecionado.
+Se algo for difícil de clicar, **Outra informação** oferece o título da aba e o título, a descrição ou a imagem da prévia do link. Nem todo site fornece isso. Uma página pode ter até 12 elementos, e o conteúdo de um quadro incorporado não pode ser selecionado. **Endereço da página** dá o endereço completo da página, com as partes depois de `?` e `#`. Ele é lido no seu computador e só chega ao Discord se você o usar em um texto ou link.
+
+Para limpar um texto antes de usá-lo, escolha **Transformar title** no elemento (a ação leva o nome do elemento). **Adicionar um bloco** um por vez para dividir, substituir, extrair, mudar as maiúsculas ou limitar o texto, até 8 blocos. **Dividir em partes** cria vários elementos de uma vez, por exemplo com **Criar 3 elementos**. Veja [Limpar um texto](/guides/presence-creator-clean-text).
 
 > Cada elemento guarda um **valor de exemplo** lido na página. Ele é salvo no rascunho, sincronizado se a sincronização estiver ativa e enviado com a presença. Não selecione conteúdo pessoal ou privado: seu nome, um e-mail, mensagens privadas.
 

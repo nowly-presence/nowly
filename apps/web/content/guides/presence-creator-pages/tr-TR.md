@@ -3,8 +3,8 @@ title: Bir sitenin sayfalarını ekleme
 description: Nowly varlık oluşturucuda (beta) adres eşleştirme, sayfa sıralama, gezinme ve etkinlik türü seçimi.
 category: creator
 order: 3
-updated: 2026-11-28
-related: presence-creator-page-content, presence-creator-test-troubleshooting, create-presence-without-code
+updated: 2026-12-03
+related: presence-creator-page-content, presence-creator-test-troubleshooting, create-presence-without-code, presence-creator-page-address
 ---
 
 Bir varlık, sayfa türüne göre farklı bir şey gösterir: video, arama, profil. **Algılanan sayfalar** adımında en az bir, en fazla 20 sayfa tanımlarsın.
@@ -26,10 +26,13 @@ Adres, alan adından sonraki kısımdır, örneğin `/watch`. `?` işaretinden s
 | Şununla başlar | metninle başlıyorsa |
 | Tam olarak | sondaki `/` olsun olmasın metninin aynısıysa |
 | İçerir | metnini herhangi bir yerinde içeriyorsa |
+| Düzenli ifade | düzenli ifadenle eşleşiyorsa (büyük/küçük harf ayrımı yok) |
 | Tüm sayfalar | sitenin herhangi bir adresiyse |
 
+**Şununla başlar** ile `/movie/`, `/movie/42` ve altındaki tüm sayfalarla eşleşir. `/user/42` ile `/user/42/posts` sayfalarını ayırmak için daha özel sayfayı öne koy: Nowly eşleşen ilk sayfayı kullanır. `42` gibi değişen kısım adrese yazılmaz: onu sayfa öğesi olarak al ([Ayrıntı sayfasını profilden ayırma](/guides/presence-creator-detail-vs-profile) bölümüne bak). **Düzenli ifade** seçeneğini yalnızca diğer türlerin anlatamadığı bir biçim için kullan. Geçersiz bir ifade, düzeltene kadar gönderimi engeller. Ayrıntılar için [Sayfa adreslerini eşleştirme](/guides/presence-creator-page-address) bölümüne bak.
+
 - **Adres ekle** ile bir sayfa aynı eşleşme türünde en fazla 10 adresi kapsar, örneğin `/movie/` ve `/tv/`. Birinin uyması yeterlidir.
-- **Geçerli sekmenin adresini kullan** alanı açık sekmeden doldurur. Sekme, listendeki ilk sitede olmalıdır.
+- **Geçerli sekmenin adresini kullan** alanı açık sekmenden doldurur. Sekme, listendeki ilk web sitesinde olmalıdır. **Şununla başlar** ile, bir sayı gibi kimliğe benzeyen ilk kısma kadar adresin başı korunur ve o kısım sayfa öğesi olarak eklenir.
 - Tam bir adres yapıştırırsan yalnızca yolu korunur. Başka bir siteye ait adres bildirilir.
 
 ## Sayfaları sırala

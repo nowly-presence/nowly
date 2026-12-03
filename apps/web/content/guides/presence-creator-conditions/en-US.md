@@ -3,7 +3,7 @@ title: Change the status with conditions
 description: If a page element matches a rule, change texts, images, buttons or hide the activity with the Nowly presence creator (beta).
 category: creator
 order: 5
-updated: 2026-11-28
+updated: 2026-12-03
 related: presence-creator-page-content, presence-creator-test-troubleshooting
 ---
 
@@ -21,7 +21,11 @@ A condition changes the status depending on what the page shows: another text fo
 4. Optionally turn on **Else** to act when the condition is false.
 5. Choose **Done**.
 
+To check several things at once, choose **Add a test** (4 tests at most). **Combine the tests** sets whether the rule needs **And** (every test is true) or **Or** (at least one is true). The choice applies to all the tests of the rule, and **Remove this test** deletes one.
+
 The sentence under the rule checks it against the example value saved when you picked the element. Use the [live test](/guides/presence-creator-test-troubleshooting) to check the current page.
+
+A part of the page address, such as an identifier, is also a page element: see [Use the page address in a status](/guides/presence-creator-page-address).
 
 ## Comparisons
 
