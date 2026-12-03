@@ -22,6 +22,7 @@ import { claimCosmetic, fetchOfferStates, refreshCurrentOffers, syncCosmeticLock
 import { getAccountSnapshot } from "@/background/services/account-sync";
 import { getCurrentActivity, getDebug, getPresenceSettings } from "@/background/storage/presences.store";
 import { getAnnouncementsSnapshot } from "@/background/services/announcements";
+import { getExtensionBlockSnapshot } from "@/background/services/extension-blocks";
 import { getCustomActivities } from "@/background/storage/custom-activities.store";
 import { resolveCustomActivityDetection } from "@/background/services/custom-activity-detection";
 import { acknowledgeDiscordIpcIssue, reconnectNative, refreshNativeStatus, restartNative } from "@/background/services/native";
@@ -48,6 +49,7 @@ export const buildHandlerRegistry = (): HandlerRegistry => ({
   COSMETIC_CLAIM: ({ key }) => claimCosmetic(key),
   COSMETIC_CURRENT: () => refreshCurrentOffers(),
   COSMETIC_SYNC: () => syncCosmeticLocker(),
+  GET_EXTENSION_BLOCK: getExtensionBlockSnapshot,
   GET_ANNOUNCEMENTS: getAnnouncementsSnapshot,
   REFRESH_ANNOUNCEMENTS: handleRefreshAnnouncements,
   MARK_ANNOUNCEMENT: handleMarkAnnouncement,

@@ -3,6 +3,7 @@ import type { OnboardingState } from "@/background/storage/onboarding.store";
 import { sendMessage } from "@/lib/messages";
 import { useI18n } from "@/hooks/i18n-provider";
 import { ANNOUNCEMENTS_KEY, emptyAnnouncements, normalizeAnnouncements, type AnnouncementsState } from "@/shared/announcements";
+import { emptyExtensionBlock, EXTENSION_BLOCK_KEY, normalizeExtensionBlock, type ExtensionBlockState } from "@/shared/extension-blocks";
 import { startAnnouncementUpdates } from "@/shared/announcements-live";
 import type { AccountSnapshot, CurrentActivity, CustomActivitiesState, CustomActivityDetection, ExtensionSettings, InstalledPresences, NativeStatus, PresenceCatalogItem, TabState, UserScriptsStatus } from "@/shared/types";
 
@@ -19,6 +20,7 @@ export type CatalogState = {
 };
 
 export type ExtensionState = {
+  extensionBlock: ExtensionBlockState;
   announcements: AnnouncementsState;
   ready: boolean;
   presences: InstalledPresences;
@@ -38,6 +40,7 @@ export type ExtensionState = {
 };
 
 const INITIAL: ExtensionState = {
+  extensionBlock: emptyExtensionBlock(),
   announcements: emptyAnnouncements(),
   ready: false,
   presences: {},
@@ -78,6 +81,7 @@ const INITIAL: ExtensionState = {
 };
 
 type Refreshers = {
+  extensionBlock: () => Promise<void>;
   announcements: () => Promise<void>;
   presences: () => Promise<void>;
   settings: () => Promise<void>;
@@ -126,6 +130,10 @@ export const ExtensionStateProvider = ({ children }: {
       };
 
     return {
+      extensionBlock: safe(
+        () => sendMessage("GET_EXTENSION_BLOCK"),
+        (extensionBlock) => patch({ extensionBlock: normalizeExtensionBlock(extensionBlock) })
+      ),
       announcements: safe(
         () => sendMessage("GET_ANNOUNCEMENTS"),
         (announcements) => patch({ announcements: normalizeAnnouncements(announcements) })
@@ -236,6 +244,7 @@ export const ExtensionStateProvider = ({ children }: {
     let cancelled = false;
     void (async () => {
       await Promise.all([
+        refresh.extensionBlock(),
         refresh.announcements(),
         refresh.presences(),
         refresh.settings(),
@@ -280,6 +289,7 @@ export const ExtensionStateProvider = ({ children }: {
 
       if ("settings" in changes) void refresh.settings();
       if (ANNOUNCEMENTS_KEY in changes) void refresh.announcements();
+      if (EXTENSION_BLOCK_KEY in changes) void refresh.extensionBlock();
       if ("currentActivity" in changes) void refresh.activity();
       if ("presenceSettings" in changes) void refresh.presenceSettings();
       if ("onboarding" in changes) void refresh.onboarding();

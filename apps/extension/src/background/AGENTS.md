@@ -29,6 +29,8 @@
 - Creator submissions reuse the account token (`services/creator-api.ts`) and need its explicit `creator` scope and a Discord id, like public activities; sign-in goes through `START_ACCOUNT_CONNECT` with `permission: "creator"`.
 - Site timers (`preserveSiteTimer`, `services/site-timers.ts`) only transform the broadcast payload; they never store URLs or titles and never sync.
 
+- Version blocks (`services/extension-blocks.ts`, store `extension-blocks.store.ts`, `GET_EXTENSION_BLOCK`): `GET /extension/blocks?version&store` at boot and every 5 minutes (`EXTENSION_BLOCK_ALARM`), sending only the manifest version and `chrome`/`firefox`, same endpoint and size rules as announcements. Fail open: an error or invalid answer never blocks and keeps the known state; only a valid `blocked:false` lifts a block. The state resets when the API base URL or the version changes. Visual only: never stop presence or any other work because of it.
+
 ## Account sync (`services/account-sync.ts`)
 
 - Runs are serialized. A push identical to the last synced `base` makes no request, so applying remote values never loops.

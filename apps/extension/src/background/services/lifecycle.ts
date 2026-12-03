@@ -6,6 +6,7 @@ import { addRuntimeLog } from "@/background/runtime-logs";
 import { refreshPresenceLanguage, syncPresenceScripts } from "@/background/runtime/presence-scripts";
 import { runAccountSync } from "@/background/services/account-sync";
 import { refreshAnnouncements } from "@/background/services/announcements";
+import { refreshExtensionBlock } from "@/background/services/extension-blocks";
 import { initializeCustomApiUrl } from "@/background/services/api-state";
 import { setFocusedTabId } from "@/background/services/background-context";
 import { refreshCustomActivityDetection } from "@/background/services/custom-activity-detection";
@@ -162,6 +163,7 @@ const runBootBackground = async (options: {
   connectNative();
   await initializeCustomApiUrl();
   void refreshAnnouncements().catch(() => {});
+  void refreshExtensionBlock().catch(() => {});
   await syncUninstallUrl();
   await installBundledPresences();
   await followCreatorDrafts().catch(() => {});

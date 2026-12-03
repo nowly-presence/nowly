@@ -1,7 +1,7 @@
 import "@/shared/validation-runtime";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import { App } from "@/entrypoints/sidepanel/app";
+import { BlockGate } from "@/entrypoints/sidepanel/block-gate";
 import { UnavailableView } from "@/features/unavailable/unavailable-view";
 import { isFirefoxMobile } from "@/shared/platform";
 import { ToastProvider } from "@/ui/toast";
@@ -35,7 +35,7 @@ if (isFirefoxMobile()) {
             <CosmeticsProvider>
               <NavigationProvider>
                 <ToastProvider>
-                  <App />
+                  <BlockGate />
                 </ToastProvider>
               </NavigationProvider>
             </CosmeticsProvider>

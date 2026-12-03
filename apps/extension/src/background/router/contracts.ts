@@ -1,4 +1,5 @@
 import type { AnnouncementsState } from "@/shared/announcements";
+import type { ExtensionBlockState } from "@/shared/extension-blocks";
 import type { CosmeticClaimOutcome, OfferStates } from "@/background/services/cosmetics";
 import type { CosmeticGift } from "@/shared/cosmetic-locker";
 import type { PublicationReview, PublicationStatus, PublicationApply, PublicationResult } from "@nowly/shared";
@@ -204,6 +205,10 @@ export type RouterMessageMap = {
     response: {
       ok: boolean;
     };
+  };
+  GET_EXTENSION_BLOCK: {
+    payload: void;
+    response: ExtensionBlockState;
   };
   GET_ANNOUNCEMENTS: {
     payload: void;

@@ -18,6 +18,8 @@ export const storeReviews = (): {
   url: string;
 } => (import.meta.env.BROWSER === "firefox" ? { store: "Firefox Add-ons", url: FIREFOX_REVIEWS_URL } : { store: "Chrome Web Store", url: CHROME_REVIEWS_URL });
 
+export const storeListingUrl = (): string => (import.meta.env.BROWSER === "firefox" ? FIREFOX_REVIEWS_URL : CHROME_REVIEWS_URL).replace(/\/reviews\/?$/, "");
+
 export const openUrl = (url: string): void => {
   void chrome.tabs.create({ url });
 };

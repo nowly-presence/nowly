@@ -9,6 +9,8 @@ import { checkReportUpdates, REPORT_UPDATES_ALARM, REPORT_UPDATES_PERIOD_MINUTES
 import { postNative } from "@/background/services/native";
 import { refreshAnnouncements } from "@/background/services/announcements";
 import { ANNOUNCEMENTS_ALARM } from "@/shared/announcements";
+import { refreshExtensionBlock } from "@/background/services/extension-blocks";
+import { EXTENSION_BLOCK_ALARM, EXTENSION_BLOCK_PERIOD_MINUTES } from "@/shared/extension-blocks";
 import { refreshCreatorImages } from "@/background/managers/creator-presence";
 
 const CUSTOM_IMAGES_ALARM = "custom-images-keepalive";
@@ -22,6 +24,7 @@ const ensureAlarm = async (name: string, periodInMinutes: number): Promise<void>
 export const registerAlarmHandlers = (): void => {
   void ensureAlarm("native-heartbeat", 5);
   void ensureAlarm(ANNOUNCEMENTS_ALARM, 5);
+  void ensureAlarm(EXTENSION_BLOCK_ALARM, EXTENSION_BLOCK_PERIOD_MINUTES);
   void ensureAlarm("api-heartbeat", 5);
   void ensureAlarm(CUSTOM_IMAGES_ALARM, CUSTOM_IMAGES_PERIOD_MINUTES);
   void ensureAlarm(ACCOUNT_SYNC_ALARM, ACCOUNT_SYNC_PERIOD_MINUTES);
@@ -31,6 +34,7 @@ export const registerAlarmHandlers = (): void => {
   chrome.alarms.onAlarm.addListener((alarm) => {
     if (alarm.name === REPORT_UPDATES_ALARM) void checkReportUpdates().catch(() => {});
     if (alarm.name === ANNOUNCEMENTS_ALARM) void refreshAnnouncements().catch(() => {});
+    if (alarm.name === EXTENSION_BLOCK_ALARM) void refreshExtensionBlock().catch(() => {});
     if (alarm.name === "native-heartbeat") postNative({ type: "PING" });
 
     if (alarm.name === "api-heartbeat") {

@@ -29,6 +29,8 @@ MV3 side-panel extension for Chromium and Firefox.
 - Never use em dashes, en dashes, spaced hyphens as dashes or middle dots in any text (UI, code, docs, commits). Inline separators use `ui/dot-separator.tsx`.
 - Design follows https://nowly.me/design.md: only tokens from `ui/tokens.css`, Satoshi only, no heavy shadows, no saturated secondary colours.
 
+- Version blocker: the API can mark a version as blocked; the side panel then shows `features/blocked` instead of the app (visual only, see its `AGENTS.md`). Blocks apply from 2.6.3, older versions have no client code for it.
+
 ## Seasons and Nolo
 
 - Winter is the only season. `resolveSeason` (`shared/seasonal-themes.ts`, tested) is the single rule: seasonal themes enabled, then the override, then the local date (all of December). There are no special day popups.

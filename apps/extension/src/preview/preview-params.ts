@@ -39,6 +39,7 @@ export const previewParams = {
   scriptsDenied: params.get("scripts") === "0",
   developer: params.get("dev") === "1",
   review: params.get("review") === "1",
+  blocked: params.get("blocked") === "1",
   staff: STAFF_ROLES.find((value) => value === params.get("staff")) ?? "none",
   reveal: params.get("reveal") === "1",
   customLive: CUSTOM_MODES.find((value) => value === params.get("custom")) ?? "none",

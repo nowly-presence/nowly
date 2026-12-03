@@ -65,6 +65,11 @@ const initialAccount = (): AccountSnapshot => {
   };
 };
 
+const PREVIEW_BLOCK_MESSAGE: Record<string, string> = {
+  en: "A security issue was found in this version. Update to the latest release to keep using Nowly safely.",
+  fr: "Une faille de sécurité a été trouvée dans cette version. Mettez à jour vers la dernière version pour continuer à utiliser Nowly en toute sécurité."
+};
+
 const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 export const createMockRouter = ({ local, session, catalog, installedSlugs, tabActivities, logs, hasLiveActivity }: MockRouterContext) => {
@@ -163,6 +168,13 @@ export const createMockRouter = ({ local, session, catalog, installedSlugs, tabA
   const handlers: MockHandlers = {
     ...createPublicationMockHandlers(),
     ...createCosmeticMockHandlers(),
+    GET_EXTENSION_BLOCK: () => ({
+      blocked: previewParams.blocked,
+      message: previewParams.blocked ? PREVIEW_BLOCK_MESSAGE : null,
+      checkedAt: Date.now(),
+      apiBaseUrl: "",
+      version: "2.6.3"
+    }),
     GET_ANNOUNCEMENTS: () => announcements,
     REFRESH_ANNOUNCEMENTS: ({ locale }) => ({ ...announcements, locale }),
     MARK_ANNOUNCEMENT: async ({ id, action }) => {
