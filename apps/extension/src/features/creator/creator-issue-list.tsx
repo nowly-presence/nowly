@@ -33,7 +33,10 @@ const ISSUE_KEYS: Record<CreatorIssueCode, MessageKey> = {
   pageCatchAllNotLast: "creator.issue.pageCatchAllNotLast",
   pageAddressInvalid: "creator.issue.pageAddressInvalid",
   pageConditionInvalid: "creator.issue.pageConditionInvalid",
-  pageConditionTextMissing: "creator.issue.pageConditionTextMissing"
+  pageConditionTextMissing: "creator.issue.pageConditionTextMissing",
+  optionInvalid: "creator.issue.optionInvalid",
+  optionLabelMissing: "creator.issue.optionLabelMissing",
+  optionChoiceLabelMissing: "creator.issue.optionChoiceLabelMissing"
 };
 
 const MAX_LENGTHS: Partial<Record<CreatorIssueCode, number>> = {

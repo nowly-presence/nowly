@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { RiAddLine, RiArrowLeftLine } from "@remixicon/react";
 import { useI18n } from "@/hooks/i18n-provider";
 import { CONDITION_ACTIONS_MAX, CONDITION_CHECKS_MAX, createConditionAction, createConditionCheck } from "@nowly/presence-creator/creator-conditions";
@@ -23,13 +23,22 @@ type ConditionSheetProps = {
   draft: CreatorDraft;
   page: CreatorPage;
   conditionId: string | null;
-  onChange: (page: CreatorPage) => void;
+  fresh: CreatorCondition | null;
+  onSave: (page: CreatorPage) => void;
   onClose: () => void;
 };
 
-export const ConditionSheet = ({ draft, page, conditionId, onChange, onClose }: ConditionSheetProps) => {
+export const ConditionSheet = ({ draft, page: saved, conditionId, fresh, onSave, onClose }: ConditionSheetProps) => {
   const { t } = useI18n();
   const [picking, setPicking] = useState<Branch | null>(null);
+  const [work, setWork] = useState<CreatorPage | null>(null);
+  const page = work ?? saved;
+  const onChange = setWork;
+
+  useEffect(() => {
+    setWork(conditionId ? (fresh ? { ...saved, conditions: [...saved.conditions, fresh] } : saved) : null);
+  }, [conditionId]);
+
   const base = draft.baseLocale;
   const locales = writtenLocales(draft);
   const [locale, setLocale] = useEditLocale(`page:${page.id}`, locales, base);
@@ -46,10 +55,15 @@ export const ConditionSheet = ({ draft, page, conditionId, onChange, onClose }: 
     onClose();
   };
 
+  const save = () => {
+    if (work) onSave(work);
+    close();
+  };
+
   const remove = () => {
-    onChange({
-      ...page,
-      conditions: page.conditions.filter((entry) => entry.id !== conditionId)
+    if (!fresh) onSave({
+      ...saved,
+      conditions: saved.conditions.filter((entry) => entry.id !== conditionId)
     });
     close();
   };
@@ -186,7 +200,7 @@ export const ConditionSheet = ({ draft, page, conditionId, onChange, onClose }: 
             <Button variant="danger" className="flex-1" onClick={remove}>
               {t("creator.conditions.remove")}
             </Button>
-            <Button className="flex-1" onClick={close}>
+            <Button className="flex-1" onClick={save}>
               {t("creator.conditions.done")}
             </Button>
           </>

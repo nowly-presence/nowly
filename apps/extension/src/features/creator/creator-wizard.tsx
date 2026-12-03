@@ -14,6 +14,7 @@ import { useDraftEditor } from "@/features/creator/use-draft-editor";
 import { usePageStaging } from "@/features/creator/use-page-staging";
 import { IdentityStep } from "@/features/creator/steps/identity-step";
 import { LanguageStep } from "@/features/creator/steps/language-step";
+import { OptionsStep } from "@/features/creator/steps/options-step";
 import { PagesStep } from "@/features/creator/steps/pages-step";
 import { ReviewStep } from "@/features/creator/steps/review-step";
 import { TextsStep } from "@/features/creator/steps/texts-step";
@@ -138,6 +139,7 @@ export const CreatorWizard = ({ initial, takenSlugs, persist, onExit }: CreatorW
           {draft.step === "identity" && <IdentityStep {...props} />}
           {draft.step === "language" && <LanguageStep {...props} />}
           {draft.step === "texts" && <TextsStep {...props} />}
+          {draft.step === "options" && <OptionsStep {...props} />}
           {draft.step === "pages" && <PagesStep {...props} editingId={editingPage?.id ?? null} onEdit={setEditingPageId} />}
           {draft.step === "review" && <ReviewStep {...props} issues={issues} onGoTo={goTo} />}
         </StepLayout>

@@ -20,7 +20,7 @@ export const resolveSource = (source: CreatorSource, doc: Document): string | un
   if (source.kind === "tabTitle") return cleanText(doc.title);
   if (source.kind === "url") return doc.location.href;
   if (isAddressSource(source)) return readAddressPart(doc.location.href, source);
-  if (source.kind === "derived") return undefined;
+  if (source.kind === "derived" || source.kind === "option") return undefined;
   if (source.kind === "meta") return cleanText(doc.querySelector<HTMLMetaElement>(`meta[property="${source.property}"]`)?.content);
 
   const element = safeQuery(doc, source.selector);

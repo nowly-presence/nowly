@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { RiFileList3Line, RiGlobalLine, RiImageLine, RiPagesLine, RiPaletteLine, RiSendPlaneLine } from "@remixicon/react";
+import { RiFileList3Line, RiEqualizerLine, RiGlobalLine, RiImageLine, RiPagesLine, RiPaletteLine, RiSendPlaneLine } from "@remixicon/react";
 import type { MessageKey } from "@/hooks/i18n-provider";
 import type { CreatorStep } from "@nowly/presence-creator/creator-types";
 
@@ -30,6 +30,11 @@ export const STEP_META: Record<
     icon: <RiFileList3Line className="size-5" />,
     title: "creator.texts.title",
     description: "creator.texts.description"
+  },
+  options: {
+    icon: <RiEqualizerLine className="size-5" />,
+    title: "creator.options.title",
+    description: "creator.options.description"
   },
   pages: {
     icon: <RiPagesLine className="size-5" />,

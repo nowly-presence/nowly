@@ -130,7 +130,7 @@ export const IdentityStep = ({ draft, update }: {
         />
       </Field>
 
-      <DiscordAppField value={draft.discordAppId} onChange={(discordAppId) => update({ discordAppId })} />
+      <DiscordAppField recommended value={draft.discordAppId} onChange={(discordAppId) => update({ discordAppId })} />
     </div>
   );
 };

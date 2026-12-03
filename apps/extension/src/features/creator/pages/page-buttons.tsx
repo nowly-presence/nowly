@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { RiAddLine, RiLinkM, RiSettings3Line } from "@remixicon/react";
 import { useI18n } from "@/hooks/i18n-provider";
 import { isImageVariable, isLinkVariable } from "@nowly/presence-creator/creator-activity";
@@ -20,7 +20,7 @@ const toUrlSource = (link: CreatorLink): UrlSource => (link.kind === "page" ? { 
 
 const toLink = (source: UrlSource): CreatorLink => (source.kind === "default" ? { kind: "page" } : source);
 
-export const PageButtons = ({ draft, page, onChange }: {
+export const PageButtons = ({ draft, page: saved, onChange: commit }: {
   draft: CreatorDraft;
   page: CreatorPage;
   onChange: (page: CreatorPage) => void;
@@ -28,9 +28,27 @@ export const PageButtons = ({ draft, page, onChange }: {
   const { t } = useI18n();
   const base = draft.baseLocale;
   const locales = writtenLocales(draft);
-  const [active, setLocale] = useEditLocale(`page:${page.id}`, locales, base);
+  const [active, setLocale] = useEditLocale(`page:${saved.id}`, locales, base);
   const [editingId, setEditingId] = useState<string | null>(null);
-  const editing = page.buttons.find((button) => button.id === editingId);
+  const [fresh, setFresh] = useState<CreatorButton | null>(null);
+  const [work, setWork] = useState<CreatorPage | null>(null);
+  const page = work ?? saved;
+  const onChange = setWork;
+  const editing = work?.buttons.find((button) => button.id === editingId);
+
+  useEffect(() => {
+    setWork(editingId ? (fresh ? { ...saved, buttons: [...saved.buttons, fresh] } : saved) : null);
+  }, [editingId]);
+
+  const edit = (id: string, created: CreatorButton | null = null) => {
+    setFresh(created);
+    setEditingId(id);
+  };
+
+  const closeEditor = () => {
+    setEditingId(null);
+    setFresh(null);
+  };
   const textVariables = page.variables.filter((variable) => !isImageVariable(variable, page));
 
   const setButton = (next: CreatorButton) =>
@@ -41,19 +59,20 @@ export const PageButtons = ({ draft, page, onChange }: {
 
   const addButton = () => {
     const button = createButton();
-    onChange({
-      ...page,
-      buttons: [...page.buttons, button]
-    });
-    setEditingId(button.id);
+    edit(button.id, button);
   };
 
   const removeButton = (id: string) => {
-    onChange({
-      ...page,
-      buttons: page.buttons.filter((button) => button.id !== id)
+    if (!fresh) commit({
+      ...saved,
+      buttons: saved.buttons.filter((button) => button.id !== id)
     });
-    setEditingId(null);
+    closeEditor();
+  };
+
+  const saveButton = () => {
+    if (work) commit(work);
+    closeEditor();
   };
 
   const linkLabel = (button: CreatorButton): string =>
@@ -65,20 +84,20 @@ export const PageButtons = ({ draft, page, onChange }: {
       description={t("creator.buttons.description", { max: BUTTONS_MAX })}
       padded={false}
       action={
-        <Button size="sm" icon={<RiAddLine className="size-3.5" />} disabled={page.buttons.length >= BUTTONS_MAX} onClick={addButton}>
+        <Button size="sm" icon={<RiAddLine className="size-3.5" />} disabled={saved.buttons.length >= BUTTONS_MAX} onClick={addButton}>
           {t("creator.buttons.addAction")}
         </Button>
       }
     >
-      {page.buttons.length === 0 && <p className="px-4 py-5 text-center text-label-md text-muted">{t("creator.buttons.none")}</p>}
-      {page.buttons.map((button, index) => (
+      {saved.buttons.length === 0 && <p className="px-4 py-5 text-center text-label-md text-muted">{t("creator.buttons.none")}</p>}
+      {saved.buttons.map((button, index) => (
         <Row
           key={button.id}
           leading={<IconTile icon={<RiLinkM className="size-[18px] text-muted" aria-hidden />} />}
           title={textIn(button.label, base) || t("creator.buttons.untitled", { index: index + 1 })}
           description={<span className="block truncate">{linkLabel(button)}</span>}
           trailing={
-            <Button variant="secondary" size="icon-sm" aria-label={t("creator.buttons.edit")} onClick={() => setEditingId(button.id)}>
+            <Button variant="secondary" size="icon-sm" aria-label={t("creator.buttons.edit")} onClick={() => edit(button.id)}>
               <RiSettings3Line className="size-4" />
             </Button>
           }
@@ -86,7 +105,7 @@ export const PageButtons = ({ draft, page, onChange }: {
       ))}
       <Sheet
         open={Boolean(editing)}
-        onClose={() => setEditingId(null)}
+        onClose={closeEditor}
         title={t("creator.buttons.add")}
         closeLabel={t("action.close")}
         footer={
@@ -94,7 +113,7 @@ export const PageButtons = ({ draft, page, onChange }: {
             <Button variant="danger" className="flex-1" onClick={() => editing && removeButton(editing.id)}>
               {t("creator.buttons.remove")}
             </Button>
-            <Button className="flex-1" onClick={() => setEditingId(null)}>
+            <Button className="flex-1" onClick={saveButton}>
               {t("creator.buttons.done")}
             </Button>
           </>

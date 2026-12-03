@@ -1,4 +1,4 @@
-import { RiAddLine, RiCloseLine, RiMapPinLine } from "@remixicon/react";
+import { RiAddLine, RiCloseLine, RiMagicLine, RiMapPinLine } from "@remixicon/react";
 import { useState } from "react";
 import { useI18n } from "@/hooks/i18n-provider";
 import { sendMessage } from "@/lib/messages";
@@ -11,9 +11,10 @@ import { PATH_MAX_LENGTH } from "@nowly/presence-creator/creator-schema";
 import type { CreatorMatchMode, CreatorPage } from "@nowly/presence-creator/creator-types";
 import { Button } from "@/ui/button";
 import { Field } from "@/ui/field";
-import { InputGroup, InputGroupAddon, InputGroupInput } from "@/ui/input-group";
+import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@/ui/input-group";
 import { Select } from "@/ui/select";
 import { MATCH_MODE_KEYS } from "@/features/creator/pages/page-match-label";
+import { PathRegexBuilder } from "@/features/creator/pages/path-regex-builder";
 
 const MATCH_MODES: CreatorMatchMode[] = ["startsWith", "equals", "contains", "regex", "any"];
 const LEGACY_MATCH_MODES: CreatorMatchMode[] = ["pattern", ...MATCH_MODES];
@@ -48,6 +49,7 @@ export const PageAddressField = ({ domain, page, onChange }: {
   const { t } = useI18n();
   const [notice, setNotice] = useState<AddressNotice | null>(null);
   const [addedPath, setAddedPath] = useState(false);
+  const [builder, setBuilder] = useState<number | null>(null);
 
   const setMatch = (partial: Partial<CreatorPage["match"]>) =>
     onChange({
@@ -196,6 +198,11 @@ export const PageAddressField = ({ domain, page, onChange }: {
                 maxLength={PATH_MAX_LENGTH}
                 spellCheck={false}
               />
+              {page.match.mode === "regex" && (
+                <InputGroupButton label={t("creator.regex.build")} onClick={() => setBuilder(-1)}>
+                  <RiMagicLine className="size-4" />
+                </InputGroupButton>
+              )}
             </InputGroup>
             {page.match.extraPaths.map((path, index) => (
               <InputGroup key={index}>
@@ -211,6 +218,11 @@ export const PageAddressField = ({ domain, page, onChange }: {
                   autoFocus={addedPath && index === page.match.extraPaths.length - 1}
                   aria-label={t("creator.page.address")}
                 />
+                {page.match.mode === "regex" && (
+                  <InputGroupButton label={t("creator.regex.build")} onClick={() => setBuilder(index)}>
+                    <RiMagicLine className="size-4" />
+                  </InputGroupButton>
+                )}
                 <button
                   type="button"
                   className="flex w-9 shrink-0 items-center justify-center text-muted transition-colors duration-150 hover:text-ink"
@@ -241,6 +253,17 @@ export const PageAddressField = ({ domain, page, onChange }: {
           {t("creator.page.useCurrent")}
         </Button>
       </div>
+      <PathRegexBuilder
+        open={builder !== null}
+        domain={domain}
+        current={builder === null || builder === -1 ? page.match.path : (page.match.extraPaths[builder] ?? "")}
+        onClose={() => setBuilder(null)}
+        onUse={(source) =>
+          builder === -1 || builder === null
+            ? setMatch({ path: source })
+            : setExtraPaths(page.match.extraPaths.map((path, index) => (index === builder ? source : path)))
+        }
+      />
       {notice && (
         <span role="status" className={`text-label-md ${NOTICE_CLASS[notice.tone]}`}>
           {notice.text}

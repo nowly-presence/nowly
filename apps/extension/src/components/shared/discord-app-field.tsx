@@ -3,19 +3,25 @@ import { RiExternalLinkLine } from "@remixicon/react";
 import { useI18n } from "@/hooks/i18n-provider";
 import { docsUrl, openUrl } from "@/shared/browser-links";
 import { DISCORD_APP_DOCS_PATH } from "@/shared/constants";
+import { Badge } from "@/ui/badge";
 import { Button } from "@/ui/button";
 import { Field } from "@/ui/field";
 import { Input } from "@/ui/input";
 
-export const DiscordAppField = ({ value, onChange, error }: {
+export const DiscordAppField = ({ value, onChange, error, recommended = false }: {
   value: string | undefined;
   onChange: (value: string | undefined) => void;
   error?: ReactNode;
+  recommended?: boolean;
 }) => {
   const { t, locale } = useI18n();
 
   return (
-    <Field label={t("discordApp.label")} hint={t("discordApp.hint")}>
+    <Field
+      label={t("discordApp.label")}
+      hint={t("discordApp.hint")}
+      action={recommended ? <Badge tone="primary">{t("discordApp.recommended")}</Badge> : undefined}
+    >
       <Input
         value={value ?? ""}
         inputMode="numeric"

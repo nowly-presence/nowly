@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { RiApps2Fill, RiApps2Line, RiQuillPenFill, RiQuillPenLine, RiPulseFill, RiPulseLine, RiSettings3Fill, RiSettings3Line, RiMegaphoneFill, RiMegaphoneLine, RiMagicFill, RiMagicLine, RiGiftFill, RiGiftLine, RiArchiveFill, RiArchiveLine } from "@remixicon/react";
 import { AnnouncementsBanner } from "@/features/announcements/announcements-banner";
 import { FeatureReveal } from "@/components/shared/feature-reveal";
@@ -92,7 +92,12 @@ const AppContent = () => {
     preview: developerPreview
   });
   const tab = storedTab === "advent" && !season ? "activity" : storedTab;
-  const packages = useEquippedPackages(seasonal);
+  const equippedPackages = useEquippedPackages(seasonal);
+  const creating = stack.at(-1)?.name === "creator";
+  const packages = useMemo(() => (creating ? equippedPackages.filter(({ manifest }) => manifest.slot === "theme") : equippedPackages), [
+    creating,
+    equippedPackages
+  ]);
   const themed = packages.some(({ manifest }) => manifest.appearance === "dark");
   const theme = useResolvedTheme(themed ? "dark" : state.settings.appearance);
   useTextSize(state.settings.textSize);
