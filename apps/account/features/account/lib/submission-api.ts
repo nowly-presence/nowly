@@ -188,6 +188,15 @@ export const sendReview = async (id: string, review: {
   );
 };
 
+export type PublicationCheck = "published" | "closed" | "open" | "no-pull-request";
+
+export const verifyPublication = async (id: string): Promise<PublicationCheck> =>
+  (
+    await readJson<{
+      outcome: PublicationCheck;
+    }>(await request(`/presence-submissions/${encodeURIComponent(id)}/verify`, { method: "POST" }))
+  ).outcome;
+
 export const publishSubmission = async (id: string, revision: number): Promise<void> => {
   await readJson<unknown>(
     await request(`/presence-submissions/${encodeURIComponent(id)}/publish`, {

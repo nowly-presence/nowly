@@ -2,7 +2,7 @@
 
 import { Frame } from "@/features/shell/components/frame";
 import { PageHeader } from "@/features/shell/components/page-header";
-import { deletePresence, fetchHiddenPresences, fetchPublicPresences, setPresenceHidden, type RepositoryRemoval, type PresenceEntry } from "@/features/staff/api";
+import { deletePresence, fetchCreatorCodeLocks, fetchHiddenPresences, fetchPublicPresences, setCreatorCodeLocked, setPresenceHidden, type RepositoryRemoval, type PresenceEntry } from "@/features/staff/api";
 import { presenceLogoUrl } from "@/lib/api-base";
 import { Badge, Button, Input } from "@nowly/ui";
 import { RiArrowLeftSLine, RiArrowRightSLine } from "@nowly/ui/icons";
@@ -15,6 +15,7 @@ export const PresencesPage = () => {
   const t = useTranslations("staff");
   const [visible, setVisible] = useState<PresenceEntry[] | null>(null);
   const [hidden, setHidden] = useState<PresenceEntry[]>([]);
+  const [locks, setLocks] = useState<Record<string, boolean | null>>({});
   const [query, setQuery] = useState("");
   const [page, setPage] = useState(0);
   const [confirming, setConfirming] = useState<string | null>(null);
@@ -25,11 +26,13 @@ export const PresencesPage = () => {
   const load = useCallback((): void => {
     Promise.all([
       fetchPublicPresences(),
-      fetchHiddenPresences()
+      fetchHiddenPresences(),
+      fetchCreatorCodeLocks().catch(() => [])
     ])
-      .then(([shown, concealed]) => {
+      .then(([shown, concealed, creatorLocks]) => {
         setVisible(shown);
         setHidden(concealed);
+        setLocks(Object.fromEntries(creatorLocks.map((entry) => [entry.slug, entry.locked])));
       })
       .catch(() => setFailed(true));
   }, []);
@@ -128,11 +131,17 @@ export const PresencesPage = () => {
                     <p className="flex items-center gap-2 truncate text-sm font-medium text-foreground">
                       {entry.name}
                       {isHidden ? <Badge variant="outline">{t("presences-hidden-badge")}</Badge> : null}
+                      {locks[entry.slug] ? <Badge variant="outline">{t("presences-locked-badge")}</Badge> : null}
                     </p>
                     <p className="truncate text-xs text-muted-foreground">{entry.slug}</p>
                   </div>
                 </div>
                 <div className="flex gap-1.5">
+                  {typeof locks[entry.slug] === "boolean" ? (
+                    <Button size="sm" variant="outline" disabled={busy} onClick={() => run(setCreatorCodeLocked(entry.slug, !locks[entry.slug]))}>
+                      {locks[entry.slug] ? t("presences-unlock") : t("presences-lock")}
+                    </Button>
+                  ) : null}
                   <Button size="sm" variant="outline" disabled={busy} onClick={() => run(setPresenceHidden(entry.slug, !isHidden))}>
                     {isHidden ? t("presences-show") : t("presences-hide")}
                   </Button>

@@ -4,7 +4,7 @@ import { SubmissionChanges } from "@/features/account/components/submission-chan
 import { SubmissionFiles } from "@/features/account/components/submission-files";
 import { SubmissionStatusBadge } from "@/features/account/components/submission-status-badge";
 import { SubmissionThread } from "@/features/account/components/submission-thread";
-import { publishSubmission, sendReview, type FieldComment, type ReviewVerdict } from "@/features/account/lib/submission-api";
+import { publishSubmission, sendReview, verifyPublication, type PublicationCheck, type FieldComment, type ReviewVerdict } from "@/features/account/lib/submission-api";
 import { submissionSubtitle } from "@/features/account/lib/submission-text";
 import { useSubmission } from "@/features/account/lib/use-submission";
 import { Frame } from "@/features/shell/components/frame";
@@ -29,7 +29,7 @@ export const ReviewDetail = ({ id }: {
 }) => {
   const t = useTranslations("staff");
   const sub = useTranslations("submissionPage");
-  const { load, detail, busy, error, act: runAction, reviewer, canPublish, verdicts } = useSubmission(id, t("error"));
+  const { load, detail, busy, error, act: runAction, reviewer, publisher, canPublish, verdicts } = useSubmission(id, t("error"));
   const [marks, setMarks] = useState<Record<ReviewSection, SectionVerdict>>({
     identity: null,
     images: null,
@@ -40,6 +40,7 @@ export const ReviewDetail = ({ id }: {
   const [message, setMessage] = useState("");
   const [confirmPublish, setConfirmPublish] = useState(false);
   const [verdict, setVerdict] = useState<DecisionVerdict | null>(null);
+  const [checked, setChecked] = useState<PublicationCheck | null>(null);
 
   const act = async (action: () => Promise<void>): Promise<void> => {
     if (!(await runAction(action))) return;
@@ -234,6 +235,26 @@ export const ReviewDetail = ({ id }: {
                     </div>
                   </>
                 ) : null}
+              </Frame>
+            ) : null}
+            {publisher && detail.status === "in_progress" ? (
+              <Frame
+                title={t("verify-title")}
+                description={t("verify-description")}
+                action={
+                  <Button
+                    variant="secondary"
+                    disabled={busy}
+                    onClick={() => {
+                      setChecked(null);
+                      void act(async () => setChecked(await verifyPublication(id)));
+                    }}
+                  >
+                    {t("verify-action")}
+                  </Button>
+                }
+              >
+                {checked ? <p className="text-sm text-muted-foreground">{t(`verify-${checked}`)}</p> : null}
               </Frame>
             ) : null}
             <SubmissionThread detail={detail} />

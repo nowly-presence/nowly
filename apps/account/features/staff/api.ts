@@ -72,6 +72,27 @@ export const fetchHiddenPresences = async (): Promise<PresenceEntry[]> => {
   return body.presences;
 };
 
+export type CreatorCodeLock = {
+  slug: string;
+  locked: boolean | null;
+};
+
+export const fetchCreatorCodeLocks = async (): Promise<CreatorCodeLock[]> => {
+  const body = (await (await ensureOk(await request("/admin/presences/code-locks"))).json()) as {
+    presences: CreatorCodeLock[];
+  };
+  return body.presences;
+};
+
+export const setCreatorCodeLocked = async (slug: string, locked: boolean): Promise<void> => {
+  await ensureOk(
+    await request(`/admin/presences/${encodeURIComponent(slug)}/code-lock`, {
+      method: "PUT",
+      body: JSON.stringify({ locked })
+    })
+  );
+};
+
 export const setPresenceHidden = async (slug: string, hidden: boolean): Promise<void> => {
   await ensureOk(
     await request(`/admin/presences/${encodeURIComponent(slug)}/hidden`, {
