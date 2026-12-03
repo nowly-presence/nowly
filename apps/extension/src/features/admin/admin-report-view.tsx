@@ -45,7 +45,7 @@ export const AdminReportView = ({ id }: {
         {report && (
           <>
             <ReportThreadView messages={report.messages} audience="staff" selfName={self?.name} onNote={setNoteTarget} />
-            <div className="sticky bottom-0 mt-auto flex flex-col gap-2 bg-canvas pt-2">
+            <div className="sticky bottom-0 z-[37] mt-auto flex flex-col gap-2 bg-canvas pt-2">
               <AdminReportComposer
                 key={report.status}
                 status={report.status}

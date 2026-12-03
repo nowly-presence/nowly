@@ -160,111 +160,113 @@ export const Dock = <T extends string>({ items, value, onChange, label, layout, 
   const draggedItem = drag ? byValue.get(drag.tab) : undefined;
 
   return (
-    <nav aria-label={label} className="pointer-events-none fixed inset-x-0 bottom-0 z-40 flex justify-center px-2 pt-6 pb-3">
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-canvas via-canvas/85 to-transparent" />
-      <div ref={measureRef} aria-hidden className="invisible absolute flex whitespace-nowrap">
-        {items.map((item) => (
-          <span key={item.value} className="text-label-md font-medium">
-            {item.label}
-          </span>
-        ))}
-      </div>
-      <LazyMotion features={domMax} strict>
-        <LayoutGroup>
-          <div
-            ref={rowRef}
-            className={cn("pointer-events-auto relative flex w-full items-center justify-center", groupCount > 1 ? "max-w-[372px]" : "max-w-[340px]")}
-            style={{ gap: GROUP_GAP }}
-            onPointerEnter={action ? show : undefined}
-            onPointerLeave={action ? hide : undefined}
-            onFocus={action ? show : undefined}
-            onBlur={action ? (event) => !event.currentTarget.contains(event.relatedTarget) && hide() : undefined}
-          >
-            {action && <DockDrop action={action} center={center} revealed={revealed} />}
-            {preview.map((group, groupIndex) => (
-              <m.div
-                key={groupIndex}
-                layout
-                transition={REFLOW}
-                data-dock-group={groupIndex}
-                data-cosmetic="dock"
-                className={cn(
-                  "flex items-center rounded-xl border border-tertiary-edge bg-tertiary p-1",
-                  compact && group.includes(value) ? "min-w-0" : "min-w-fit"
-                )}
-                style={{
-                  gap: ITEM_GAP,
-                  flexGrow: group.length > 1 ? group.length : 0,
-                  flexShrink: 1,
-                  flexBasis: "auto"
-                }}
-              >
-                {group.map((tab) => {
-                  const item = byValue.get(tab);
-
-                  if (!item) return null;
-
-                  const active = item.value === value;
-                  const showLabel = active || !compact;
-                  const placeholder = drag?.tab === tab;
-                  const button = (
-                    <button
-                      type="button"
-                      aria-current={active ? "page" : undefined}
-                      aria-label={item.label}
-                      title={showLabel ? undefined : item.label}
-                      onPointerDown={(event) => onPointerDown(event, item.value)}
-                      onContextMenu={(event) => event.preventDefault()}
-                      onClick={() => {
-                        if (!consumeClick()) onChange(item.value);
-                      }}
-                      className={cn(
-                        "relative flex h-10 w-full min-w-0 touch-none items-center justify-center rounded-md text-label-md font-medium whitespace-nowrap transition-colors duration-300 ease-out-soft select-none",
-                        compact ? (active ? "gap-1.5 px-2.5" : "px-0") : "gap-2 px-3.5",
-                        active ? "bg-tertiary-line text-on-tertiary" : "text-on-tertiary-muted hover:text-on-tertiary",
-                        placeholder && "invisible"
-                      )}
-                    >
-                      <ItemContent item={item} active={active} showLabel={showLabel} compact={compact} />
-                    </button>
-                  );
-                  return (
-                    <m.div
-                      key={item.value}
-                      layoutId={`dock-${item.value}`}
-                      layout="position"
-                      transition={REFLOW}
-                      data-dock-tab={item.value}
-                      className={cn(
-                        "relative min-w-0",
-                        compact && active ? "flex-initial" : "flex-1",
-                        placeholder && "rounded-md border border-dashed border-tertiary-line"
-                      )}
-                      style={compact && !active ? { minWidth: ICON_ITEM_WIDTH } : undefined}
-                    >
-                      {item.wrap ? <Fragment>{item.wrap(button)}</Fragment> : button}
-                    </m.div>
-                  );
-                })}
-              </m.div>
-            ))}
-          </div>
-        </LayoutGroup>
-      </LazyMotion>
-      {drag && draggedItem && (
-        <div
-          aria-hidden
-          className="pointer-events-none fixed z-40 flex scale-105 items-center justify-center gap-2 rounded-md border border-tertiary-edge bg-tertiary px-3.5 text-label-md font-medium text-on-tertiary ring-1 ring-tertiary-line"
-          style={{
-            left: Math.min(Math.max(0, drag.x - drag.grabOffset), window.innerWidth - drag.width),
-            top: drag.top - LIFT_PX,
-            width: drag.width,
-            height: drag.height
-          }}
-        >
-          <ItemContent item={draggedItem} active={draggedItem.value === value} showLabel={draggedItem.value === value || !compact} compact={compact} />
+    <>
+      <div className="pointer-events-none fixed inset-x-0 bottom-0 z-30 h-20 bg-gradient-to-t from-canvas via-canvas/85 to-transparent" />
+      <nav aria-label={label} className="pointer-events-none fixed inset-x-0 bottom-0 z-40 flex justify-center px-2 pt-6 pb-3">
+        <div ref={measureRef} aria-hidden className="invisible absolute flex whitespace-nowrap">
+          {items.map((item) => (
+            <span key={item.value} className="text-label-md font-medium">
+              {item.label}
+            </span>
+          ))}
         </div>
-      )}
-    </nav>
+        <LazyMotion features={domMax} strict>
+          <LayoutGroup>
+            <div
+              ref={rowRef}
+              className={cn("pointer-events-auto relative flex w-full items-center justify-center", groupCount > 1 ? "max-w-[372px]" : "max-w-[340px]")}
+              style={{ gap: GROUP_GAP }}
+              onPointerEnter={action ? show : undefined}
+              onPointerLeave={action ? hide : undefined}
+              onFocus={action ? show : undefined}
+              onBlur={action ? (event) => !event.currentTarget.contains(event.relatedTarget) && hide() : undefined}
+            >
+              {action && <DockDrop action={action} center={center} revealed={revealed} />}
+              {preview.map((group, groupIndex) => (
+                <m.div
+                  key={groupIndex}
+                  layout
+                  transition={REFLOW}
+                  data-dock-group={groupIndex}
+                  data-cosmetic="dock"
+                  className={cn(
+                    "flex items-center rounded-xl border border-tertiary-edge bg-tertiary p-1",
+                    compact && group.includes(value) ? "min-w-0" : "min-w-fit"
+                  )}
+                  style={{
+                    gap: ITEM_GAP,
+                    flexGrow: group.length > 1 ? group.length : 0,
+                    flexShrink: 1,
+                    flexBasis: "auto"
+                  }}
+                >
+                  {group.map((tab) => {
+                    const item = byValue.get(tab);
+
+                    if (!item) return null;
+
+                    const active = item.value === value;
+                    const showLabel = active || !compact;
+                    const placeholder = drag?.tab === tab;
+                    const button = (
+                      <button
+                        type="button"
+                        aria-current={active ? "page" : undefined}
+                        aria-label={item.label}
+                        title={showLabel ? undefined : item.label}
+                        onPointerDown={(event) => onPointerDown(event, item.value)}
+                        onContextMenu={(event) => event.preventDefault()}
+                        onClick={() => {
+                          if (!consumeClick()) onChange(item.value);
+                        }}
+                        className={cn(
+                          "relative flex h-10 w-full min-w-0 touch-none items-center justify-center rounded-md text-label-md font-medium whitespace-nowrap transition-colors duration-300 ease-out-soft select-none",
+                          compact ? (active ? "gap-1.5 px-2.5" : "px-0") : "gap-2 px-3.5",
+                          active ? "bg-tertiary-line text-on-tertiary" : "text-on-tertiary-muted hover:text-on-tertiary",
+                          placeholder && "invisible"
+                        )}
+                      >
+                        <ItemContent item={item} active={active} showLabel={showLabel} compact={compact} />
+                      </button>
+                    );
+                    return (
+                      <m.div
+                        key={item.value}
+                        layoutId={`dock-${item.value}`}
+                        layout="position"
+                        transition={REFLOW}
+                        data-dock-tab={item.value}
+                        className={cn(
+                          "relative min-w-0",
+                          compact && active ? "flex-initial" : "flex-1",
+                          placeholder && "rounded-md border border-dashed border-tertiary-line"
+                        )}
+                        style={compact && !active ? { minWidth: ICON_ITEM_WIDTH } : undefined}
+                      >
+                        {item.wrap ? <Fragment>{item.wrap(button)}</Fragment> : button}
+                      </m.div>
+                    );
+                  })}
+                </m.div>
+              ))}
+            </div>
+          </LayoutGroup>
+        </LazyMotion>
+        {drag && draggedItem && (
+          <div
+            aria-hidden
+            className="pointer-events-none fixed z-40 flex scale-105 items-center justify-center gap-2 rounded-md border border-tertiary-edge bg-tertiary px-3.5 text-label-md font-medium text-on-tertiary ring-1 ring-tertiary-line"
+            style={{
+              left: Math.min(Math.max(0, drag.x - drag.grabOffset), window.innerWidth - drag.width),
+              top: drag.top - LIFT_PX,
+              width: drag.width,
+              height: drag.height
+            }}
+          >
+            <ItemContent item={draggedItem} active={draggedItem.value === value} showLabel={draggedItem.value === value || !compact} compact={compact} />
+          </div>
+        )}
+      </nav>
+    </>
   );
 };

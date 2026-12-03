@@ -16,6 +16,6 @@ export const StepLayout = ({ icon, title, description, children, footer }: {
       </div>
       {children}
     </div>
-    <div className="sticky bottom-0 z-10 -mx-4 flex flex-col gap-2 bg-canvas px-4 pt-4 pb-4">{footer}</div>
+    <div className="sticky bottom-0 z-[37] -mx-4 flex flex-col gap-2 bg-canvas px-4 pt-4 pb-4">{footer}</div>
   </>
 );

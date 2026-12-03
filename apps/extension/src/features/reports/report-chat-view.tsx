@@ -51,7 +51,7 @@ export const ReportChatView = ({ id }: {
                 </Button>
               </div>
             ) : (
-              <div className="sticky bottom-0 mt-auto flex flex-col gap-2 bg-canvas pt-2">
+              <div className="sticky bottom-0 z-[37] mt-auto flex flex-col gap-2 bg-canvas pt-2">
                 <ChatPromptInput
                   placeholder={t("report.replyPlaceholder")}
                   sendLabel={t("report.sendMessage")}
