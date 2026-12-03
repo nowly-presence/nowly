@@ -47,13 +47,19 @@ export const buildVariantDemoPackage = (): CosmeticPackage => ({
   files: { "style.css": VARIANT_DEMO_CSS }
 });
 
+const readableId = (id: string): string =>
+  id
+    .replace(/^theme-/, "")
+    .replace(/-/g, " ")
+    .replace(/^./, (letter) => letter.toUpperCase());
+
 export const buildMockOwnedItem = (pack: CosmeticPackage): CosmeticItem => ({
   id: pack.manifest.id,
   slug: pack.manifest.id,
   slot: pack.manifest.slot ?? null,
   type: pack.manifest.type,
   legendary: false,
-  name: { en: pack.manifest.id === VARIANT_DEMO_ID ? "Paint pot" : pack.manifest.id },
+  name: { en: pack.manifest.id === VARIANT_DEMO_ID ? "Paint pot" : readableId(pack.manifest.id) },
   description: {},
   version: 1,
   package: {

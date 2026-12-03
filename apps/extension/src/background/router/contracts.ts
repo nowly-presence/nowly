@@ -1,6 +1,6 @@
 import type { AnnouncementsState } from "@/shared/announcements";
 import type { ExtensionBlockState } from "@/shared/extension-blocks";
-import type { CosmeticClaimOutcome, OfferStates } from "@/background/services/cosmetics";
+import type { CosmeticClaimOutcome, OfferStates, RedeemOutcome } from "@/background/services/cosmetics";
 import type { CosmeticGift } from "@/shared/cosmetic-locker";
 import type { PublicationReview, PublicationStatus, PublicationApply, PublicationResult } from "@nowly/shared";
 import type { LegalConfirmation, LegalConfirmationResult, LegalState } from "@nowly/shared/legal";
@@ -193,6 +193,12 @@ export type RouterMessageMap = {
       key: string;
     };
     response: CosmeticClaimOutcome;
+  };
+  COSMETIC_REDEEM: {
+    payload: {
+      code: string;
+    };
+    response: RedeemOutcome;
   };
   COSMETIC_CURRENT: {
     payload: void;

@@ -17,6 +17,17 @@ export type CosmeticClaimOutcome = {
   error: ClaimError | "NETWORK" | "INVALID_PACKAGE" | "UNAUTHORIZED";
 };
 
+export type RedeemOutcome = {
+  ok: true;
+  items: {
+    item: CosmeticItem;
+    alreadyOwned: boolean;
+  }[];
+} | {
+  ok: false;
+  error: "INVALID_CODE" | "RATE_LIMITED" | "UNAUTHORIZED" | "UNAVAILABLE" | "NETWORK" | "INVALID_PACKAGE";
+};
+
 export type OfferStates = {
   ok: true;
   states: Record<string, OfferState>;
@@ -213,6 +224,94 @@ export const claimCosmetic = async (key: string): Promise<CosmeticClaimOutcome> 
     ok: true,
     item: claim.data.item,
     alreadyOwned: claim.data.alreadyOwned
+  };
+};
+
+const REDEEM_STATUS_ERRORS: Record<
+  number,
+  Extract<
+    RedeemOutcome,
+    {
+      ok: false;
+    }
+  >["error"]
+> = {
+  401: "UNAUTHORIZED",
+  429: "RATE_LIMITED",
+  503: "UNAVAILABLE"
+};
+
+export const redeemCode = async (code: string): Promise<RedeemOutcome> => {
+  const token = await accountToken();
+
+  if (!token) return {
+    ok: false,
+    error: "UNAUTHORIZED"
+  };
+
+  const response = await call(
+    "/cosmetics/redeem",
+    {
+      method: "POST",
+      body: JSON.stringify({ code })
+    },
+    token
+  );
+
+  if (!response) return {
+    ok: false,
+    error: "NETWORK"
+  };
+
+  const body: unknown = await response.json().catch(() => null);
+
+  if (!response.ok) {
+    const failed = typeof body === "object" && body !== null && "error" in body && body.error === "INVALID_CODE";
+
+    return {
+      ok: false,
+      error: REDEEM_STATUS_ERRORS[response.status] ?? (response.status === 400 && failed ? "INVALID_CODE" : "NETWORK")
+    };
+  }
+
+  const entries = typeof body === "object" && body !== null && "items" in body && Array.isArray(body.items) ? body.items : [];
+  const parsed = entries.map((entry) =>
+    claimResponseSchema
+      .pick({
+        item: true,
+        alreadyOwned: true
+      })
+      .safeParse(entry)
+  );
+  const items = parsed.flatMap((entry) => (entry.success ? [entry.data] : []));
+
+  if (items.length === 0 || items.length !== parsed.length) return {
+    ok: false,
+    error: "NETWORK"
+  };
+
+  const installed = await installItems(items.map(({ item }) => item));
+
+  if (installed.length === 0) return {
+    ok: false,
+    error: "INVALID_PACKAGE"
+  };
+
+  const claimedAt = new Date().toISOString();
+  const locker = installed.reduce(
+    (current, item) =>
+      addOwned(current, {
+        key: `redeem-${item.id}`,
+        item,
+        receipt: null,
+        claimedAt
+      }),
+    await readLocker()
+  );
+  await writeLocker(locker);
+  return {
+    ok: true,
+    items: items.filter(({ item }) => installed.some((entry) => entry.slug === item.slug))
   };
 };
 

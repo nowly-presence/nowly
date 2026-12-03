@@ -1,9 +1,12 @@
 import { useState } from "react";
+import { RiKey2Line } from "@remixicon/react";
 import { BackHeader, ScreenBody, ScreenTitle } from "@/components/shared/screen";
 import { LockerCard } from "@/features/locker/locker-card";
 import { useCosmetics } from "@/hooks/cosmetics-provider";
 import { useI18n } from "@/hooks/i18n-provider";
 import { textIn } from "@/shared/cosmetic-locker";
+import { RedeemSheet } from "@/features/locker/redeem-sheet";
+import { Button } from "@/ui/button";
 import { Chip } from "@/ui/chip";
 import { EmptyState } from "@/ui/empty-state";
 
@@ -19,6 +22,7 @@ export const LockerView = ({ onBack }: {
   const { t, locale } = useI18n();
   const { owned, equipped, packages, variants, toggle, selectVariant } = useCosmetics();
   const [picked, setSlot] = useState<Slot>("theme");
+  const [redeemOpen, setRedeemOpen] = useState(false);
   const items = owned.filter((item) => item.type === "cosmetic");
   const slots = SLOTS.filter((value) => items.some((item) => slotOf(item.slot) === value));
 
@@ -28,7 +32,15 @@ export const LockerView = ({ onBack }: {
     <>
       {onBack && <BackHeader onBack={onBack} backLabel={t("action.back")} />}
       <ScreenBody>
-        <ScreenTitle title={t("locker.title")} subtitle={t("locker.subtitle")} />
+        <ScreenTitle
+          title={t("locker.title")}
+          subtitle={t("locker.subtitle")}
+          action={
+            <Button size="sm" variant="secondary" icon={<RiKey2Line className="size-4" />} onClick={() => setRedeemOpen(true)}>
+              {t("locker.redeem.button")}
+            </Button>
+          }
+        />
         {items.length === 0 ? (
           <EmptyState title={t("locker.empty")} />
         ) : (
@@ -59,6 +71,7 @@ export const LockerView = ({ onBack }: {
           </>
         )}
       </ScreenBody>
+      <RedeemSheet open={redeemOpen} onClose={() => setRedeemOpen(false)} />
     </>
   );
 };
