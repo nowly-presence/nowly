@@ -813,8 +813,35 @@
     "columns": [
       {
         "status": "Nadchodzące",
-        "title": "Listopad 2026",
+        "title": "Co dalej",
         "completed": false,
+        "description": "Na razie nie widać żadnego dużego celu. Nowly stale się poprawia dzięki regularnym aktualizacjom, a kolejny duży krok pojawi się tutaj, gdy zostanie zdecydowany.",
+        "items": []
+      },
+      {
+        "status": "W toku",
+        "title": "Grudzień 2026",
+        "completed": false,
+        "description": "Zima przychodzi do Nowly z kalendarzem adwentowym i kosmetykami.",
+        "items": [
+          {
+            "title": "Kalendarz adwentowy",
+            "description": "W grudniu każdego dnia otwierają się kolejne drzwiczki, a każde dają kosmetyk, który zostaje z tobą na zawsze."
+          },
+          {
+            "title": "Moja szafka",
+            "description": "Zakładaj motywy, towarzyszy, nastroje i efekty. Twoja kolekcja podąża za tobą wraz z kontem Nowly."
+          },
+          {
+            "title": "Zima w panelu",
+            "description": "Śnieg, girlanda i małe czapeczki przez cały grudzień oraz świąteczny motyw od 26 grudnia."
+          }
+        ]
+      },
+      {
+        "status": "Wydane",
+        "title": "Listopad 2026",
+        "completed": true,
         "description": "Kolejny krok ułatwi tworzenie presence większej liczbie osób.",
         "items": [
           {

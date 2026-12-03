@@ -813,8 +813,35 @@
     "columns": [
       {
         "status": "Akan datang",
-        "title": "November 2026",
+        "title": "Apa seterusnya",
         "completed": false,
+        "description": "Tiada matlamat besar dalam perancangan buat masa ini. Nowly terus bertambah baik melalui kemas kini berkala, dan langkah besar seterusnya akan muncul di sini apabila diputuskan.",
+        "items": []
+      },
+      {
+        "status": "Sedang berjalan",
+        "title": "Disember 2026",
+        "completed": false,
+        "description": "Musim sejuk tiba di Nowly bersama kalendar Advent dan kosmetik.",
+        "items": [
+          {
+            "title": "Kalendar Advent",
+            "description": "Satu pintu dibuka setiap hari pada bulan Disember, dan setiap satu memberi kosmetik yang anda simpan selama-lamanya."
+          },
+          {
+            "title": "Loker saya",
+            "description": "Pakai tema, teman, suasana dan kesan. Koleksi anda mengikuti anda melalui akaun Nowly."
+          },
+          {
+            "title": "Musim sejuk pada panel",
+            "description": "Salji, tali hiasan dan topi kecil sepanjang Disember, serta tema Krismas mulai 26 Disember."
+          }
+        ]
+      },
+      {
+        "status": "Telah siap",
+        "title": "November 2026",
+        "completed": true,
         "description": "Langkah seterusnya menjadikan penciptaan presence boleh diakses oleh lebih ramai orang.",
         "items": [
           {

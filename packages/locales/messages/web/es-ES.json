@@ -813,8 +813,35 @@
     "columns": [
       {
         "status": "Próximamente",
-        "title": "Noviembre de 2026",
+        "title": "Lo que viene",
         "completed": false,
+        "description": "Por ahora no hay ningún gran objetivo a la vista. Nowly sigue mejorando con actualizaciones periódicas, y el próximo gran paso aparecerá aquí cuando se decida.",
+        "items": []
+      },
+      {
+        "status": "En curso",
+        "title": "Diciembre de 2026",
+        "completed": false,
+        "description": "El invierno llega a Nowly con el calendario de Adviento y los cosméticos.",
+        "items": [
+          {
+            "title": "Calendario de Adviento",
+            "description": "Cada día de diciembre se abre una puerta, y cada una regala un cosmético que conservas para siempre."
+          },
+          {
+            "title": "Mi taquilla",
+            "description": "Equipa temas, compañeros, ambientes y efectos. Tu colección te sigue con tu cuenta de Nowly."
+          },
+          {
+            "title": "Invierno en el panel",
+            "description": "Nieve, una guirnalda y gorritos durante todo diciembre, y un tema navideño desde el 26 de diciembre."
+          }
+        ]
+      },
+      {
+        "status": "Publicado",
+        "title": "Noviembre de 2026",
+        "completed": true,
         "description": "El siguiente paso hará que crear presencias sea accesible para más personas.",
         "items": [
           {

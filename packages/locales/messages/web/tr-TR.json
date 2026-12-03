@@ -813,8 +813,35 @@
     "columns": [
       {
         "status": "Yaklaşan",
-        "title": "Kasım 2026",
+        "title": "Sırada ne var",
         "completed": false,
+        "description": "Şimdilik görünürde büyük bir hedef yok. Nowly düzenli güncellemelerle gelişmeye devam ediyor ve bir sonraki büyük adım kararlaştırılınca burada görünecek.",
+        "items": []
+      },
+      {
+        "status": "Sürüyor",
+        "title": "Aralık 2026",
+        "completed": false,
+        "description": "Kış, Advent takvimi ve kozmetiklerle Nowly'ye geliyor.",
+        "items": [
+          {
+            "title": "Advent takvimi",
+            "description": "Aralık boyunca her gün bir kapı açılır ve her kapı sonsuza kadar saklayacağın bir kozmetik verir."
+          },
+          {
+            "title": "Dolabım",
+            "description": "Temaları, yoldaşları, ortamları ve efektleri kuşan. Koleksiyonun Nowly hesabınla seni takip eder."
+          },
+          {
+            "title": "Panelde kış",
+            "description": "Aralık boyunca kar, bir çelenk ve küçük şapkalar, 26 Aralık'tan itibaren de bir Noel teması."
+          }
+        ]
+      },
+      {
+        "status": "Yayınlandı",
+        "title": "Kasım 2026",
+        "completed": true,
         "description": "Sıradaki adım, presence oluşturmayı daha fazla kişi için erişilebilir hale getirecek.",
         "items": [
           {

@@ -813,8 +813,35 @@
     "columns": [
       {
         "status": "출시 예정",
-        "title": "2026년 11월",
+        "title": "앞으로",
         "completed": false,
+        "description": "지금은 눈에 띄는 큰 목표가 없어요. Nowly는 정기 업데이트로 계속 좋아지고 있고, 다음 큰 단계는 정해지는 대로 여기에 올라와요.",
+        "items": []
+      },
+      {
+        "status": "진행 중",
+        "title": "2026년 12월",
+        "completed": false,
+        "description": "대림절 달력과 코스메틱으로 Nowly에도 겨울이 찾아와요.",
+        "items": [
+          {
+            "title": "대림절 달력",
+            "description": "12월에는 매일 문이 하나씩 열리고, 문마다 영원히 간직할 수 있는 코스메틱을 줘요."
+          },
+          {
+            "title": "내 보관함",
+            "description": "테마, 친구, 분위기, 효과를 장착할 수 있어요. 컬렉션은 Nowly 계정으로 이어져요."
+          },
+          {
+            "title": "패널에 찾아온 겨울",
+            "description": "12월 내내 눈, 가랜드, 작은 모자가 나오고 12월 26일부터는 크리스마스 테마도 만나볼 수 있어요."
+          }
+        ]
+      },
+      {
+        "status": "완료됨",
+        "title": "2026년 11월",
+        "completed": true,
         "description": "더 많은 사람이 프레즌스를 만들 수 있도록 다음 단계를 준비합니다.",
         "items": [
           {

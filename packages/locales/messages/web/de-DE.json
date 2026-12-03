@@ -813,8 +813,35 @@
     "columns": [
       {
         "status": "Als Nächstes",
-        "title": "November 2026",
+        "title": "Wie es weitergeht",
         "completed": false,
+        "description": "Im Moment ist kein großes Ziel in Sicht. Nowly wird durch regelmäßige Updates weiter besser, und der nächste große Schritt erscheint hier, sobald er entschieden ist.",
+        "items": []
+      },
+      {
+        "status": "In Arbeit",
+        "title": "Dezember 2026",
+        "completed": false,
+        "description": "Der Winter kommt zu Nowly mit dem Adventskalender und den Kosmetika.",
+        "items": [
+          {
+            "title": "Adventskalender",
+            "description": "Im Dezember öffnet sich jeden Tag eine Tür, und jede schenkt dir ein Kosmetikum, das du für immer behältst."
+          },
+          {
+            "title": "Mein Spind",
+            "description": "Rüste Designs, Begleiter, Stimmungen und Effekte aus. Deine Sammlung folgt dir mit deinem Nowly-Konto."
+          },
+          {
+            "title": "Winter im Panel",
+            "description": "Schnee, eine Girlande und kleine Mützen den ganzen Dezember über und ein Weihnachtsdesign ab dem 26. Dezember."
+          }
+        ]
+      },
+      {
+        "status": "Bereits umgesetzt",
+        "title": "November 2026",
+        "completed": true,
         "description": "Die nächste Phase macht die Erstellung von Presences für mehr Menschen zugänglich.",
         "items": [
           {

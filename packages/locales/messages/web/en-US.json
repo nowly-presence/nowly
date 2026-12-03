@@ -813,8 +813,35 @@
     "columns": [
       {
         "status": "Coming up",
-        "title": "November 2026",
+        "title": "What comes next",
         "completed": false,
+        "description": "No big goal is in sight for now. Nowly keeps getting better through regular updates, and the next major step will appear here once it is decided.",
+        "items": []
+      },
+      {
+        "status": "In progress",
+        "title": "December 2026",
+        "completed": false,
+        "description": "Winter comes to Nowly with the Advent calendar and cosmetics.",
+        "items": [
+          {
+            "title": "Advent calendar",
+            "description": "A door opens each day in December, and each one gives a cosmetic you keep forever."
+          },
+          {
+            "title": "My locker",
+            "description": "Equip themes, companions, ambiences and effects. Your collection follows you with your Nowly account."
+          },
+          {
+            "title": "Winter on the panel",
+            "description": "Snow, a garland and little hats all December, and a Christmas theme from December 26."
+          }
+        ]
+      },
+      {
+        "status": "Shipped",
+        "title": "November 2026",
+        "completed": true,
         "description": "Make presence creation accessible to more people.",
         "items": [
           {
