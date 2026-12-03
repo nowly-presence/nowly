@@ -144,10 +144,14 @@ export const CosmeticsPage = () => {
         <CosmeticSheet
           key={open.id}
           item={open}
+          items={items ?? []}
           status={itemStatus(open.id, open.retiredAt !== null, offers, now)}
           offer={offerOf(open)}
           onClose={() => setOpen(null)}
-          onSaved={load}
+          onSaved={(message) => {
+            if (message) setNotice(message);
+            load();
+          }}
         />
       ) : null}
     </>

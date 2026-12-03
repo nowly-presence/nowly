@@ -2,18 +2,21 @@
 
 import { deleteOffer, saveOffers, type AdminCosmeticItem, type AdminOffer, type ApiFailure } from "@/features/staff/cosmetics/api";
 import { CosmeticImage, StatusBadge, textIn } from "@/features/staff/cosmetics/cosmetic-row";
+import { ItemEdit } from "@/features/staff/cosmetics/item-edit";
+import { VariantsPanel } from "@/features/staff/cosmetics/variants-panel";
 import { ObtentionFields, type Obtention } from "@/features/staff/cosmetics/obtention-fields";
 import { DEFAULT_OFFER_TIME_ZONE, localDay, type ItemStatus } from "@nowly/shared/cosmetic-offers";
-import { Button, Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, Spinner } from "@nowly/ui";
+import { Button, Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, Field, FieldLabel, Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue, Spinner } from "@nowly/ui";
 import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
 
-export const CosmeticSheet = ({ item, status, offer, onClose, onSaved }: {
+export const CosmeticSheet = ({ item, items, status, offer, onClose, onSaved }: {
   item: AdminCosmeticItem;
+  items: AdminCosmeticItem[];
   status: ItemStatus;
   offer: AdminOffer | undefined;
   onClose: () => void;
-  onSaved: () => void;
+  onSaved: (notice?: string) => void;
 }) => {
   const t = useTranslations("staff");
   const locale = useLocale();
@@ -30,9 +33,12 @@ export const CosmeticSheet = ({ item, status, offer, onClose, onSaved }: {
       title: {}
     }
   );
+  const [offerItemId, setOfferItemId] = useState(item.id);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const reversed = obtention.closesOn !== null && obtention.closesOn < obtention.opensOn;
+  const swappable = items.filter((other) => other.id === item.id || (other.retiredAt === null && other.type === item.type && other.slot === item.slot));
+
   const published = offer?.status === "published";
 
   const act = async (action: () => Promise<unknown>, confirmText?: string) => {
@@ -60,7 +66,7 @@ export const CosmeticSheet = ({ item, status, offer, onClose, onSaved }: {
     saveOffers([
       {
         ...obtention,
-        itemId: item.id,
+        itemId: offerItemId,
         status,
         note: offer?.note ?? ""
       }
@@ -87,9 +93,49 @@ export const CosmeticSheet = ({ item, status, offer, onClose, onSaved }: {
           <CosmeticImage item={item} className="aspect-[5/9] w-full rounded-[12px] ring-1 ring-foreground/10" />
           <div className="flex flex-col gap-3">
             <h3 className="text-sm font-medium text-foreground">{t("cosmetics-step-obtention")}</h3>
+            {offer && offer.claims === 0 ? (
+              <Field>
+                <FieldLabel>{t("cosmetics-offer-item")}</FieldLabel>
+                <Select
+                  items={swappable.map((other) => ({
+                    value: other.id,
+                    label: textIn(other.name, locale) || other.slug
+                  }))}
+                  value={offerItemId}
+                  onValueChange={(next) => next && setOfferItemId(next)}
+                >
+                  <SelectTrigger className="w-full">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent alignItemWithTrigger={false}>
+                    <SelectGroup>
+                      {swappable.map((other) => (
+                        <SelectItem key={other.id} value={other.id}>
+                          {textIn(other.name, locale) || other.slug}
+                        </SelectItem>
+                      ))}
+                    </SelectGroup>
+                  </SelectContent>
+                </Select>
+              </Field>
+            ) : null}
             <ObtentionFields value={obtention} decor={decor} lockedKey={offer !== undefined} onChange={(patch) => setObtention({ ...obtention, ...patch })} />
           </div>
         </div>
+        <VariantsPanel
+          item={item}
+          onSaved={(notice) => {
+            onSaved(notice);
+            onClose();
+          }}
+        />
+        <ItemEdit
+          item={item}
+          onSaved={(notice) => {
+            onSaved(notice);
+            onClose();
+          }}
+        />
         <DialogFooter>
           {error || reversed ? <span className="mr-auto self-center text-xs text-destructive">{error ?? t("cosmetics-dates-reversed")}</span> : null}
           {offer && offer.claims === 0 ? (

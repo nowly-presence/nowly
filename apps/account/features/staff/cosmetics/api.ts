@@ -9,6 +9,7 @@ export type AdminCosmeticItem = CosmeticItem & {
   retiredAt: string | null;
   createdAt: string;
   claims: number;
+  released: boolean;
 };
 
 export type OfferStatus = "draft" | "published" | "closed";
@@ -65,23 +66,69 @@ export const fetchCosmeticItems = async () =>
     storage: boolean;
   }>(await request("/admin/cosmetics/items"));
 
-export const uploadCosmeticItem = async (input: { package: CosmeticPackage; name: string; description: string; legendary: boolean; translate: boolean }) =>
-  (
-    await read<{
-      item: AdminCosmeticItem;
-    }>(
-      await request("/admin/cosmetics/items", {
-        method: "POST",
-        body: JSON.stringify(input)
-      })
-    )
-  ).item;
+type UploadInput = {
+  package: CosmeticPackage;
+  name: string;
+  description: string;
+  legendary: boolean;
+  translate: boolean;
+  names?: Record<string, string>;
+  descriptions?: Record<string, string>;
+};
+
+const upload = async (input: UploadInput) =>
+  read<{
+    item: AdminCosmeticItem;
+    inPlace: boolean;
+  }>(
+    await request("/admin/cosmetics/items", {
+      method: "POST",
+      body: JSON.stringify(input)
+    })
+  );
+
+export const uploadCosmeticItem = async (input: UploadInput) => (await upload(input)).item;
+
+// Re-upload an existing item's package keeping its texts; the server decides in place or version + 1.
+export const savedNotice = (
+  t: (
+    key: string,
+    values: {
+      version: number;
+    }
+  ) => string,
+  result: {
+    item: AdminCosmeticItem;
+    inPlace: boolean;
+  }
+) => t(result.inPlace ? "cosmetics-saved-in-place" : "cosmetics-saved-new-version", { version: result.item.version });
+
+export const replaceCosmeticPackage = (item: AdminCosmeticItem, pack: CosmeticPackage, texts?: {
+  name: Record<string, string>;
+  description: Record<string, string>;
+  legendary: boolean;
+}) => {
+  const name = texts?.name ?? item.name;
+  const description = texts?.description ?? item.description;
+
+  return upload({
+    package: pack,
+    name: name.en ?? item.slug,
+    description: description.en ?? "",
+    names: name,
+    descriptions: description,
+    legendary: texts?.legendary ?? item.legendary,
+    translate: false
+  });
+};
 
 export const patchCosmeticItem = async (
   id: string,
   patch: {
     retired?: boolean;
     legendary?: boolean;
+    name?: Record<string, string>;
+    description?: Record<string, string>;
   }
 ) =>
   read<{
