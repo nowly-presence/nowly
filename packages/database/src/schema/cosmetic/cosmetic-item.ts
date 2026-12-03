@@ -1,6 +1,13 @@
 import { sql } from "drizzle-orm";
 import { boolean, check, integer, jsonb, pgTable, text, timestamp, uniqueIndex } from "drizzle-orm/pg-core";
 
+export type CosmeticLegacyPackage = {
+  storageKey: string;
+  sha256: string;
+  size: number;
+  signature: string;
+};
+
 export const cosmeticItem = pgTable(
   "cosmetic_items",
   {
@@ -21,6 +28,7 @@ export const cosmeticItem = pgTable(
     size: integer("size").notNull(),
     signature: text("signature").notNull(),
     signedAt: text("signed_at").notNull(),
+    legacy: jsonb("legacy").$type<CosmeticLegacyPackage | null>(),
     hasPreview: boolean("has_preview").default(false).notNull(),
     retiredAt: timestamp("retired_at", {
       withTimezone: true,

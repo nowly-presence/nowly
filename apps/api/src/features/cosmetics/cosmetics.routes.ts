@@ -11,6 +11,7 @@ import { COSMETIC_PACKAGE_MAX_BYTES } from "@nowly/shared/cosmetic-packages";
 import { clampUtcOffset, DEFAULT_OFFER_TIME_ZONE, dayIn, MAX_RECEIPTS, offerKeySchema, offerKeysQuerySchema, type ClaimError } from "@nowly/shared/cosmetic-offers";
 import { Hono, type Context } from "hono";
 import { z } from "zod";
+import { clientVersion } from "@/features/cosmetics/client-version";
 import { readCosmeticPackage, servesLocalCosmetics, STORAGE_KEY, hasCosmeticStorage } from "@/features/cosmetics/cosmetic-storage";
 import { deleteOffer, ItemPatchSchema, ItemUploadSchema, listAdminItems, listAdminOffers, OfferInputSchema, patchItem, putOffers, readItemPackage, uploadItem } from "@/features/cosmetics/cosmetics-admin.service";
 import { claimOffer, currentOffers, importReceipts, listLocker, offerStates } from "@/features/cosmetics/cosmetics.service";
@@ -60,6 +61,7 @@ const claimantOf = async (c: Context): Promise<{
 };
 
 export const cosmeticsRoutes = new Hono<AppEnv>()
+  .use(clientVersion)
   .get(
     "/offers",
     rateLimit({

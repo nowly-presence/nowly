@@ -1,6 +1,7 @@
 import type { AppEnv } from "@/context";
 import { accountOf, requireTokenOrSession } from "@/features/account/extension-token.middleware";
 import { requireSecretOrCapability } from "@/features/admin/admin.middleware";
+import { clientVersion } from "@/features/cosmetics/client-version";
 import { MINUTE_MS, rateLimit } from "@/middleware/rate-limit";
 import { jsonBody } from "@/shared/request-body";
 import { RedeemBodySchema, RedeemCodeCreateSchema, RedeemCodeUpdateSchema } from "@nowly/shared/redeem-codes";
@@ -39,7 +40,7 @@ export const resetRedeemFailures = (): void => {
 
 const invalidCode = (c: Context) => c.json({ error: "INVALID_CODE" }, 400);
 
-export const redeemRoutes = new Hono<AppEnv>().post(
+export const redeemRoutes = new Hono<AppEnv>().use(clientVersion).post(
   "/redeem",
   rateLimit({
     name: "cosmetic-redeem-ip",

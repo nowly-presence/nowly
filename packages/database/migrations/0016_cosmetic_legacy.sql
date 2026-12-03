@@ -1,0 +1,1 @@
+ALTER TABLE "cosmetic_items" ADD COLUMN "legacy" jsonb;

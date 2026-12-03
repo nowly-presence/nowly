@@ -2,7 +2,7 @@ import { getDb } from "@/db/client";
 import { recordAdminAction, type AuditActor } from "@/features/admin/audit.service";
 import { canonicalJson, sha256Base64Url, signPresenceRelease } from "@/shared/crypto.service";
 import { hasTranslator, translateTexts } from "@/shared/translation";
-import { cosmeticClaim, cosmeticItem, cosmeticOffer } from "@nowly/database/schema/cosmetic";
+import { cosmeticClaim, cosmeticItem, cosmeticOffer, type CosmeticLegacyPackage as CosmeticLegacy } from "@nowly/database/schema/cosmetic";
 import { ANNOUNCEMENT_LOCALES } from "@nowly/shared/announcements";
 import { cosmeticPackageSchema, type CosmeticPackage } from "@nowly/shared/cosmetic-packages";
 import { cosmeticSignedPayload, itemStatus, offerConditionSchema, offerDaySchema, offerKeySchema, offerTimeZoneSchema, OFFER_KINDS, OFFER_STATUSES } from "@nowly/shared/cosmetic-offers";
@@ -170,6 +170,41 @@ export const listAdminItems = async (now = new Date()) => {
   });
 };
 
+// Extensions before 2.6.3 refuse a manifest with `variants`: they get a second signed copy without it.
+const legacyPackage = async ({ pack, id, version, signedAt, now }: {
+  pack: CosmeticPackage;
+  id: string;
+  version: number;
+  signedAt: string;
+  now: Date;
+}): Promise<CosmeticLegacy | null> => {
+  if (pack.manifest.variants.length === 0) return null;
+
+  const { variants: _variants, ...manifest } = pack.manifest;
+  const body = JSON.stringify({ ...pack, manifest });
+  const storageKey = storageKeyOf(pack, now, randomBytes(CODE_BYTES).toString("hex"));
+  const sha256 = sha256Base64Url(body);
+
+  await putCosmeticPackage(storageKey, body);
+
+  return {
+    storageKey,
+    sha256,
+    size: Buffer.byteLength(body),
+    signature: signPresenceRelease(
+      canonicalJson(
+        cosmeticSignedPayload({
+          id,
+          slug: pack.manifest.id,
+          version,
+          sha256,
+          signedAt
+        })
+      )
+    )
+  };
+};
+
 export const uploadItem = async (actor: AuditActor, input: z.infer<typeof ItemUploadSchema>, now = new Date()) => {
   const pack = await withTranslatedVariants(input.package, input.translate);
 
@@ -210,6 +245,8 @@ export const uploadItem = async (actor: AuditActor, input: z.infer<typeof ItemUp
       ? [existing.name, existing.description]
       : await translated([input.name, input.description], input.translate);
 
+  const legacy = await legacyPackage({ pack, id, version, signedAt, now });
+
   await putCosmeticPackage(key, body);
 
   const values = {
@@ -227,6 +264,7 @@ export const uploadItem = async (actor: AuditActor, input: z.infer<typeof ItemUp
     size: Buffer.byteLength(body),
     signature,
     signedAt,
+    legacy,
     hasPreview: pack.files["preview.png"] !== undefined,
     retiredAt: null
   };
@@ -250,6 +288,10 @@ export const uploadItem = async (actor: AuditActor, input: z.infer<typeof ItemUp
     });
     return saved;
   });
+
+  if (inPlace && existing.legacy && existing.legacy.storageKey !== legacy?.storageKey) await deleteCosmeticPackage(existing.legacy.storageKey).catch((error) =>
+    console.warn("Old legacy cosmetic package not deleted", error)
+  );
 
   if (inPlace && existing.storageKey !== key) await deleteCosmeticPackage(existing.storageKey).catch((error) =>
     console.warn("Old cosmetic package not deleted", error)

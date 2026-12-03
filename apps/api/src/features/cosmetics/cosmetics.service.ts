@@ -3,6 +3,8 @@ import { cosmeticClaim, cosmeticItem, cosmeticOffer } from "@nowly/database/sche
 import { dayIn, offerConditionSchema, offerState, type ClaimError, type CosmeticItem, type OfferCondition, type OfferState } from "@nowly/shared/cosmetic-offers";
 import { and, asc, eq, inArray, isNull, like } from "drizzle-orm";
 import { randomBytes } from "node:crypto";
+import { servesLegacyPackages } from "@/features/cosmetics/client-version";
+import { cosmeticPackageUrl } from "@/features/cosmetics/cosmetic-storage";
 import { issueReceipt, readReceipt, type Receipt } from "@/features/cosmetics/cosmetic-receipts";
 
 type ItemRow = typeof cosmeticItem.$inferSelect;
@@ -13,6 +15,18 @@ const RECEIPT_ID_BYTES = 16;
 const isRecord = (value: unknown): value is Record<string, string> =>
   typeof value === "object" && value !== null && !Array.isArray(value) && Object.values(value).every((text) => typeof text === "string");
 
+const packageOf = (row: ItemRow): CosmeticItem["package"] => {
+  const legacy = servesLegacyPackages() ? row.legacy : null;
+
+  return {
+    url: legacy ? cosmeticPackageUrl(legacy.storageKey) : row.packageUrl,
+    sha256: legacy?.sha256 ?? row.sha256,
+    size: legacy?.size ?? row.size,
+    signature: legacy?.signature ?? row.signature,
+    signedAt: row.signedAt
+  };
+};
+
 export const publicItem = (row: ItemRow): CosmeticItem => ({
   id: row.id,
   slug: row.slug,
@@ -22,13 +36,7 @@ export const publicItem = (row: ItemRow): CosmeticItem => ({
   name: isRecord(row.name) ? row.name : {},
   description: isRecord(row.description) ? row.description : {},
   version: row.version,
-  package: {
-    url: row.packageUrl,
-    sha256: row.sha256,
-    size: row.size,
-    signature: row.signature,
-    signedAt: row.signedAt
-  }
+  package: packageOf(row)
 });
 
 export const conditionsOf = (value: unknown): OfferCondition[] =>

@@ -442,6 +442,51 @@ describe("editing a package before release", () => {
     ]);
     expect(JSON.parse(readFileSync(join(storage, item.storageKey), "utf8")).manifest.variants[0].id).toBe("night");
   });
+
+  it("serves a copy without variants to extensions older than 2.6.3", async () => {
+    asAdmin();
+    const uploaded = await inject(await app(), {
+      method: "POST",
+      url: "/admin/cosmetics/items",
+      payload: {
+        package: {
+          ...pack("owl-legacy"),
+          manifest: {
+            ...pack("owl-legacy").manifest,
+            variants: [
+              {
+                id: "night",
+                name: { en: "Night" },
+                color: "#112233",
+                variables: {}
+              }
+            ]
+          }
+        },
+        name: "Owl",
+        translate: false
+      }
+    });
+    asVisitor();
+    const { item } = uploaded.json();
+    expect((await publish("legacy-owl", item.id, "2026-01-01")).statusCode).toBe(200);
+    at("2026-06-01T12:00:00Z");
+
+    const old = (await claim("legacy-owl")).json().item.package;
+    const current = (
+      await claim("legacy-owl", {
+        headers: { "x-nowly-version": "2.6.3" }
+      })
+    ).json().item.package;
+
+    expect(current.sha256).toBe(item.package.sha256);
+    expect(old.sha256).not.toBe(item.package.sha256);
+    expect(old.signature).not.toBe(item.package.signature);
+
+    const key = old.url.slice(old.url.lastIndexOf("cosmetics/"));
+    const legacyBody = JSON.parse(readFileSync(join(storage, key), "utf8"));
+    expect("variants" in legacyBody.manifest).toBe(false);
+  });
 });
 
 describe("advent calendar", () => {

@@ -113,6 +113,13 @@
       "when": 1796307535135,
       "tag": "0015_redeem_codes",
       "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "7",
+      "when": 1796325291524,
+      "tag": "0016_cosmetic_legacy",
+      "breakpoints": true
     }
   ]
 }
