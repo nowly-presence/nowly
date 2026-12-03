@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import type { CosmeticPackage } from "@nowly/shared/cosmetic-packages";
-import { DISPLAYED_DECORS_KEY, EQUIPPED_PACKAGES_KEY, PACKAGES_KEY, readEquippedPackages } from "@/lib/cosmetics/equipped-packages";
+import { DISPLAYED_DECORS_KEY, EQUIPPED_PACKAGES_KEY, PACKAGES_KEY, readEquippedPackages, VARIANTS_KEY } from "@/lib/cosmetics/equipped-packages";
 
-const KEYS = [PACKAGES_KEY, EQUIPPED_PACKAGES_KEY, DISPLAYED_DECORS_KEY];
+const KEYS = [PACKAGES_KEY, EQUIPPED_PACKAGES_KEY, DISPLAYED_DECORS_KEY, VARIANTS_KEY];
 const NONE: CosmeticPackage[] = [];
 
 export const useEquippedPackages = (decors: boolean): CosmeticPackage[] => {

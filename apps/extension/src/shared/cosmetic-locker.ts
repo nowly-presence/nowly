@@ -110,4 +110,22 @@ export const toggleEquipped = (equipped: string[], slug: string, packages: Recor
   return [...kept, slug];
 };
 
+export const isPackageCurrent = (
+  item: CosmeticItem,
+  stored: {
+    installed: boolean;
+    version: unknown;
+    sha256: unknown;
+  }
+): boolean => stored.installed && stored.version === item.version && stored.sha256 === item.package.sha256;
+
+export const chooseVariant = (choices: Record<string, string>, slug: string, variantId: string): Record<string, string> => {
+  if (choices[slug] !== variantId) return {
+    ...choices,
+    [slug]: variantId
+  };
+
+  return Object.fromEntries(Object.entries(choices).filter(([other]) => other !== slug));
+};
+
 export const textIn = (texts: Record<string, string>, locale: string): string => texts[locale] ?? texts.en ?? Object.values(texts)[0] ?? "";

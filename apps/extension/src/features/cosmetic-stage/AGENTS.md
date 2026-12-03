@@ -4,7 +4,9 @@ Engine for cosmetic packages. Cosmetics are written and published with the cosme
 
 ## Flow
 
-- `background/services/cosmetics.ts` asks the API for key states, claims, current gifts and decors, and the account locker. It keeps a package only after checking its SHA-256 and its ECDSA signature (`verifySignedPayload`, same key as presence releases). Storage keys: `cosmeticPackages`, `cosmeticPackageVersions`, `cosmeticLocker` (claims with their receipts), `cosmeticDecors`, `cosmeticGifts`, `equippedPackages`, `cosmeticVisits`. Logic shared with the UI is in `shared/cosmetic-locker.ts` (tested).
+- `background/services/cosmetics.ts` asks the API for key states, claims, current gifts and decors, and the account locker. It keeps a package only after checking its SHA-256 and its ECDSA signature (`verifySignedPayload`, same key as presence releases). Storage keys: `cosmeticPackages`, `cosmeticPackageVersions`, `cosmeticLocker` (claims with their receipts), `cosmeticDecors`, `cosmeticGifts`, `equippedPackages`, `cosmeticVisits`, `cosmeticVariants`, `cosmeticPackageVersions`, `cosmeticPackageHashes`. Logic shared with the UI is in `shared/cosmetic-locker.ts` (tested).
+- A stored package is kept only while both its version and its `sha256` match the offer (`isPackageCurrent`, `shared/cosmetic-locker.ts`): staff can replace an unreleased cosmetic in place with the same version and a new hash, and entries stored before hashes were recorded are downloaded once more. Sha and signature are always verified.
+- Variants: a manifest may list up to 12 `variants` (id, localized name, swatch `color`, `variables`). Owning the cosmetic gives all of them. The choice is stored per slug in `cosmeticVariants` (device only, not synced; picking the chosen one again clears it, an unknown id means the default look) and applied in `readEquippedPackages` (`withVariant`) by appending `:root:root:root{--var:value}` to the package stylesheet, which beats the `:root.dark` rules of the sheet. The sandbox palette reads computed values of the manifest `variables` list, so it follows the variant without extra code; variables outside that list only restyle the CSS. Swatches are `components/shared/variant-swatches.tsx`, shown under each locker card and in the advent reward sheet; picking one equips the cosmetic if it is not.
 - `hooks/cosmetics-provider.tsx` exposes owned items, opened keys, equipped ids and `claim`. Signed in, it syncs the locker on open (receipts are imported first).
 - `cosmetic-styles.tsx` applies each package stylesheet to the real interface and mounts the neon filter (`#cos-neon`) when a sheet uses it.
 - `stage-frame.tsx` mounts one isolated frame per layer (`back`, `front`) inside the app root, under modals. It sends a scene snapshot every frame (hook positions are re-read every 300 ms, and on the next frame after any scroll so snow caps follow the cards) and turns the returned zones into real buttons whose position and look are pinned with inline `!important`. A frame silent for 5 seconds or navigated a second time is removed; a package whose start never completes three times in a row is skipped until it changes (`lib/cosmetics/crash-guard.ts`). Nothing runs with reduced motion.
@@ -22,7 +24,7 @@ Firefox gets the same isolated page and sandbox CSP as Chromium (`scripts/genera
 
 ## Preview
 
-`?packages=<id>,<id>` loads packages built by the cosmetics kit (`dist/`) without the API. `?dev=1&view=advent&advent=1` shows the calendar any day. The preview frame is not isolated.
+`?packages=<id>,<id>` loads packages built by the cosmetics kit (`dist/`) without the API and lists them in the mock locker. `?packages=variant-demo` is a built-in theme with three variants (`preview/mock-cosmetic-variants.ts`). `?dev=1&view=advent&advent=1` shows the calendar any day. The preview frame is not isolated.
 
 ## Not verified on a real build
 

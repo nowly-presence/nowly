@@ -2,6 +2,7 @@ import { useState } from "react";
 import { adventKey, type CosmeticItem } from "@nowly/shared/cosmetic-offers";
 import { AccountConnectButton } from "@/components/shared/account-connect-button";
 import { ScreenBody, ScreenTitle } from "@/components/shared/screen";
+import { VariantSwatches } from "@/components/shared/variant-swatches";
 import { CALENDAR_COLUMNS, CALENDAR_ROWS, DOORS, paperOfDay } from "@/features/advent/calendar-layout";
 import { Door, type DoorState } from "@/features/advent/door";
 import { GiftReveal } from "@/features/advent/gift-reveal";
@@ -24,7 +25,7 @@ export const AdventView = () => {
   const { t, locale } = useI18n();
   const { push } = useNav();
   const { today } = useSeason();
-  const { opened, equipped, itemOf, packages, claim, toggle } = useCosmetics();
+  const { opened, equipped, variants, itemOf, packages, claim, toggle, selectVariant } = useCosmetics();
   const year = today.getMonth() === 0 ? today.getFullYear() - 1 : today.getFullYear();
   const keys = DOORS.map(({ day }) => adventKey(year, day));
 
@@ -136,6 +137,14 @@ export const AdventView = () => {
         }
       >
         {revealed && <GiftReveal key={revealed.item.id} item={revealed.item} pack={revealedPack} skin={paperOfDay(revealed.day)} />}
+        {revealed && (
+          <VariantSwatches
+            className="mt-3"
+            variants={revealedPack?.manifest.variants ?? []}
+            selected={variants[revealed.item.slug]}
+            onSelect={(id) => selectVariant(revealed.item.slug, id)}
+          />
+        )}
       </Sheet>
     </ScreenBody>
   );

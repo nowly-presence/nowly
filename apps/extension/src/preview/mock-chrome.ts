@@ -1,5 +1,6 @@
 import type { RouterRequest } from "@/background/router/contracts";
 import packageJson from "../../package.json";
+import { buildMockLocker, buildVariantDemoPackage, VARIANT_DEMO_ID } from "@/preview/mock-cosmetic-variants";
 import { createMockEvent } from "@/preview/mock-events";
 import { createMockRouter } from "@/preview/mock-router";
 import { createMockStorageArea, type StorageChanges } from "@/preview/mock-storage";
@@ -62,13 +63,14 @@ export const installMockChrome = async (): Promise<void> => {
     await Promise.all(
       previewParams.packages.map(async (id) => [
         id,
-        await (await fetch(`/__fixtures/cosmetics/${id}.json`)).json()
+        id === VARIANT_DEMO_ID ? buildVariantDemoPackage() : await (await fetch(`/__fixtures/cosmetics/${id}.json`)).json()
       ])
     )
   );
 
   await local.set({
     cosmeticPackages,
+    cosmeticLocker: buildMockLocker(Object.values(cosmeticPackages)),
     equippedPackages: previewParams.packages,
     presences,
     currentActivity,

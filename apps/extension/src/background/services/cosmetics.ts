@@ -6,7 +6,7 @@ import { getEffectiveApiUrl } from "@/background/services/api-state";
 import { sha256Base64Url, verifySignedPayload } from "@/background/services/release-security";
 import { getAccount } from "@/background/storage/account.store";
 import { PACKAGES_KEY } from "@/lib/cosmetics/equipped-packages";
-import { addOwned, DECORS_KEY, GIFTS_KEY, LOCKER_KEY, mergeServerLocker, ownedItems, parseLocker, receiptsOf, type CosmeticGift, type CosmeticLocker } from "@/shared/cosmetic-locker";
+import { addOwned, isPackageCurrent, DECORS_KEY, GIFTS_KEY, LOCKER_KEY, mergeServerLocker, ownedItems, parseLocker, receiptsOf, type CosmeticGift, type CosmeticLocker } from "@/shared/cosmetic-locker";
 
 export type CosmeticClaimOutcome = {
   ok: true;
@@ -53,6 +53,7 @@ const readLocker = async (): Promise<CosmeticLocker> => parseLocker((await chrom
 const writeLocker = (locker: CosmeticLocker) => chrome.storage.local.set({ [LOCKER_KEY]: locker });
 
 const VERSIONS_KEY = "cosmeticPackageVersions";
+const HASHES_KEY = "cosmeticPackageHashes";
 
 const recordOf = (value: unknown): Record<string, unknown> => (typeof value === "object" && value !== null && !Array.isArray(value) ? { ...value } : {});
 
@@ -96,14 +97,21 @@ export const downloadPackage = async (item: CosmeticItem): Promise<CosmeticPacka
 };
 
 export const installItems = async (items: CosmeticItem[]): Promise<CosmeticItem[]> => {
-  const current = await chrome.storage.local.get([PACKAGES_KEY, VERSIONS_KEY]);
+  const current = await chrome.storage.local.get([PACKAGES_KEY, VERSIONS_KEY, HASHES_KEY]);
 
   const stored = recordOf(current[PACKAGES_KEY]);
   const versions = recordOf(current[VERSIONS_KEY]);
+  const hashes = recordOf(current[HASHES_KEY]);
   const installed: CosmeticItem[] = [];
 
   for (const item of items) {
-    if (stored[item.slug] !== undefined && versions[item.slug] === item.version) {
+    if (
+      isPackageCurrent(item, {
+        installed: stored[item.slug] !== undefined,
+        version: versions[item.slug],
+        sha256: hashes[item.slug]
+      })
+    ) {
       installed.push(item);
       continue;
     }
@@ -117,12 +125,14 @@ export const installItems = async (items: CosmeticItem[]): Promise<CosmeticItem[
 
     stored[item.slug] = pack;
     versions[item.slug] = item.version;
+    hashes[item.slug] = item.package.sha256;
     installed.push(item);
   }
 
   await chrome.storage.local.set({
     [PACKAGES_KEY]: stored,
-    [VERSIONS_KEY]: versions
+    [VERSIONS_KEY]: versions,
+    [HASHES_KEY]: hashes
   });
   return installed;
 };

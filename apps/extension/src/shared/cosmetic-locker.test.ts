@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { cosmeticPackageSchema } from "@nowly/shared/cosmetic-packages";
-import { addOwned, mergeServerLocker, openedKeys, ownedItems, parseLocker, receiptsOf, textIn, toggleEquipped } from "@/shared/cosmetic-locker";
+import { addOwned, chooseVariant, isPackageCurrent, mergeServerLocker, openedKeys, ownedItems, parseLocker, receiptsOf, textIn, toggleEquipped } from "@/shared/cosmetic-locker";
 
 const item = (slug: string, version = 1) => ({
   id: `id-${slug}`,
@@ -104,5 +104,54 @@ describe("cosmetic locker", () => {
       )
     ).toBe("Chauve-souris");
     expect(textIn({ en: "Bat" }, "ja")).toBe("Bat");
+  });
+
+  it("picks a variant per cosmetic and clears it when picked again", () => {
+    const picked = chooseVariant({ other: "x" }, "bat", "rose");
+
+    expect(picked).toEqual({
+      other: "x",
+      bat: "rose"
+    });
+    expect(chooseVariant(picked, "bat", "mint")).toEqual({
+      other: "x",
+      bat: "mint"
+    });
+    expect(chooseVariant(picked, "bat", "rose")).toEqual({ other: "x" });
+  });
+
+  it("redownloads a package whose hash changed at the same version or has no stored hash", () => {
+    const current = item("bat");
+    const stored = {
+      installed: true,
+      version: current.version,
+      sha256: current.package.sha256
+    };
+
+    expect(isPackageCurrent(current, stored)).toBe(true);
+    expect(
+      isPackageCurrent(current, {
+        ...stored,
+        sha256: "old"
+      })
+    ).toBe(false);
+    expect(
+      isPackageCurrent(current, {
+        ...stored,
+        sha256: undefined
+      })
+    ).toBe(false);
+    expect(
+      isPackageCurrent(current, {
+        ...stored,
+        version: current.version - 1
+      })
+    ).toBe(false);
+    expect(
+      isPackageCurrent(current, {
+        ...stored,
+        installed: false
+      })
+    ).toBe(false);
   });
 });

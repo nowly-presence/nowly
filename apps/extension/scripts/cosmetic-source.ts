@@ -3,7 +3,7 @@ import { join } from "path";
 import { z } from "zod";
 import { offerConditionSchema, offerDaySchema, offerKeySchema, offerTimeZoneSchema, OFFER_KINDS } from "@nowly/shared/cosmetic-offers";
 
-const ENGINE_KEYS = ["id", "type", "slot", "library", "layer", "order", "appearance", "variables"] as const;
+const ENGINE_KEYS = ["id", "type", "slot", "library", "layer", "order", "appearance", "variables", "variants"] as const;
 const texts = z.record(z.string(), z.string().trim().min(1).max(300));
 
 export const releaseSchema = z.strictObject({

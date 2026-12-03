@@ -62,4 +62,18 @@ describe("assemble cosmetic", () => {
       join(root, "themes", "2026_12_20_retro")
     ]);
   });
+
+  it("carries the variants of the kit manifest into the package", async () => {
+    const variants = [
+      {
+        id: "rose",
+        name: { en: "Rose" },
+        color: "#e0527a",
+        variables: { "--primary": "#e0527a" }
+      }
+    ];
+    const built = await assembleCosmetic(source({ "cosmetic.json": JSON.stringify({ ...JSON.parse(manifest), variants }) }));
+
+    expect(built.manifest.variants).toEqual(variants);
+  });
 });

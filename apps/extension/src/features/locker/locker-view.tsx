@@ -17,7 +17,7 @@ export const LockerView = ({ onBack }: {
   onBack?: () => void;
 }) => {
   const { t, locale } = useI18n();
-  const { owned, equipped, packages, toggle } = useCosmetics();
+  const { owned, equipped, packages, variants, toggle, selectVariant } = useCosmetics();
   const [picked, setSlot] = useState<Slot>("theme");
   const items = owned.filter((item) => item.type === "cosmetic");
   const slots = SLOTS.filter((value) => items.some((item) => slotOf(item.slot) === value));
@@ -49,7 +49,9 @@ export const LockerView = ({ onBack }: {
                       name={textIn(item.name, locale)}
                       pack={packages[item.slug]}
                       active={equipped.includes(item.slug)}
+                      variant={variants[item.slug]}
                       onToggle={() => toggle(item.slug)}
+                      onVariant={(id) => selectVariant(item.slug, id)}
                     />
                   </li>
                 ))}

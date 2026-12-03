@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readEquippedPackages } from "@/lib/cosmetics/equipped-packages";
+import { readEquippedPackages, withVariant } from "@/lib/cosmetics/equipped-packages";
 import { packageCss } from "@nowly/shared/cosmetic-packages";
 
 const pack = (id: string, library = 1, files: Record<string, string> = {}) => ({
@@ -68,5 +68,38 @@ describe("equipped packages", () => {
         files: { "style.css": css }
       })
     ).toBeNull();
+  });
+
+  it("applies the chosen variant to the stylesheet and ignores unknown ids", () => {
+    const base = {
+      manifest: {
+        id: "a",
+        type: "cosmetic",
+        slot: "theme",
+        library: 1,
+        variables: ["--primary"],
+        variants: [
+          {
+            id: "rose",
+            name: { en: "Rose" },
+            color: "#e0527a",
+            variables: {
+              "--primary": "#e0527a",
+              "--x": "#fff"
+            }
+          }
+        ]
+      },
+      files: { "style.css": ":root{--primary:blue}" }
+    };
+    const stored = (choice: string) => ({
+      cosmeticPackages: { a: base },
+      equippedPackages: ["a"],
+      cosmeticVariants: { a: choice }
+    });
+
+    expect(packageCss(readEquippedPackages(stored("rose"))[0])).toContain(":root:root:root{--primary:#e0527a;--x:#fff}");
+    expect(packageCss(readEquippedPackages(stored("nope"))[0])).toBe(":root{--primary:blue}");
+    expect(withVariant(readEquippedPackages(stored("nope"))[0], undefined).files["style.css"]).toBe(":root{--primary:blue}");
   });
 });
