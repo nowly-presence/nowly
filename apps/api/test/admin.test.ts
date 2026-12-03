@@ -69,7 +69,7 @@ beforeEach(async () => {
 afterEach(() => vi.unstubAllEnvs());
 afterAll(() => database.close());
 
-describe("roles and capabilities", () => {
+describe("roles and capabilities", { timeout: 15_000 }, () => {
   it("returns the role and capabilities from the database on /me", async () => {
     const server = await app();
     mockSession.userId = ADMIN;

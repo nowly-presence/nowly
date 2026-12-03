@@ -136,6 +136,31 @@ const fakeGithub = async (input: string | URL | Request, init?: RequestInit): Pr
   if (method === "GET" && path === `${repo}/git/commits/base-commit`) return json(200, {
     tree: { sha: "base-tree" }
   });
+  if (method === "GET" && path.startsWith(`${repo}/git/commits/`)) return json(200, {
+    tree: { sha: `tree-${path.slice(`${repo}/git/commits/`.length)}` }
+  });
+  if (method === "GET" && path.startsWith(`${repo}/git/trees/`)) {
+    const at = path.slice(`${repo}/git/trees/`.length);
+    const sha = github.folderTrees.get(at === "base-tree" ? "stable" : at.replace(/^tree-/, ""));
+
+    return json(200, {
+      truncated: false,
+      tree: sha
+        ? [
+            {
+              path: folder,
+              type: "tree",
+              sha
+            },
+            {
+              path: `${folder}/presence.ts`,
+              type: "blob",
+              sha
+            }
+          ]
+        : []
+    });
+  }
   if (method === "POST" && path === `${repo}/git/trees`) return github.failTrees ? json(500, { message: "boom" }) : json(201, { sha: "new-tree" });
   if (method === "POST" && path === `${repo}/git/commits`) return json(201, { sha: `commit-${github.calls.length}` });
   if (method === "POST" && path === `${repo}/git/refs`) {
