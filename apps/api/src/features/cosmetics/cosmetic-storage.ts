@@ -1,6 +1,6 @@
-import { GetObjectCommand, PutObjectCommand } from "@aws-sdk/client-s3";
+import { DeleteObjectCommand, GetObjectCommand, PutObjectCommand } from "@aws-sdk/client-s3";
 import { serverEnv } from "@nowly/env/server";
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { dirname, resolve, sep } from "node:path";
 import { hasObjectStorage, objectStorage } from "@/shared/object-storage";
 
@@ -41,6 +41,25 @@ export const putCosmeticPackage = async (key: string, body: string): Promise<voi
 
   await mkdir(dirname(path), { recursive: true });
   await writeFile(path, body, "utf8");
+};
+
+export const deleteCosmeticPackage = async (key: string): Promise<void> => {
+  if (!STORAGE_KEY.test(key)) return;
+
+  if (hasObjectStorage()) {
+    await objectStorage().send(
+      new DeleteObjectCommand({
+        Bucket: serverEnv.R2_BUCKET,
+        Key: key
+      })
+    );
+    return;
+  }
+
+  const directory = localDir();
+  const path = directory ? localPath(directory, key) : null;
+
+  if (path) await rm(path, { force: true });
 };
 
 export const readCosmeticPackage = async (key: string): Promise<string | null> => {

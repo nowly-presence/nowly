@@ -1,5 +1,5 @@
 import { createPublicKey, generateKeyPairSync, verify } from "node:crypto";
-import { mkdtempSync, readFileSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
@@ -256,6 +256,17 @@ describe("cosmetic packages in the admin", () => {
       )
     ).toBe(true);
 
+    await putOffers([
+      {
+        key: "bat-key",
+        kind: "button",
+        status: "published",
+        itemId: first.id,
+        opensOn: "2026-11-01",
+        closesOn: null
+      }
+    ]);
+
     const second = (await upload("bat")).json().item;
     expect(second).toMatchObject({
       id: first.id,
@@ -266,6 +277,170 @@ describe("cosmetic packages in the admin", () => {
     const served = await inject(await app(), { url: `/cosmetics/local/${second.storageKey}` });
     expect(served.statusCode).toBe(200);
     expect((await inject(await app(), { url: "/cosmetics/local/cosmetics/../../secret" })).statusCode).toBe(404);
+  });
+});
+
+describe("editing a package before release", () => {
+  const items = async () => {
+    asAdmin();
+    const response = await inject(await app(), { url: "/admin/cosmetics/items" });
+    asVisitor();
+    return response.json().items as {
+      id: string;
+      version: number;
+      released: boolean;
+    }[];
+  };
+  const publish = (key: string, itemId: string, opensOn: string, extra: Record<string, unknown> = {}) =>
+    putOffers([
+      {
+        key,
+        kind: "button",
+        status: "published",
+        itemId,
+        opensOn,
+        closesOn: null,
+        ...extra
+      }
+    ]);
+
+  it("replaces a draft in place with the same id and version", async () => {
+    const first = (await upload("bat")).json();
+    expect(first.inPlace).toBe(false);
+    asAdmin();
+    const response = await inject(await app(), {
+      method: "POST",
+      url: "/admin/cosmetics/items",
+      payload: {
+        package: pack("bat", { "style.css": "b { color: red }" }),
+        name: "The bat",
+        translate: false
+      }
+    });
+    asVisitor();
+    const second = response.json();
+    expect(second.inPlace).toBe(true);
+    expect(second.item).toMatchObject({
+      id: first.item.id,
+      version: 1,
+      released: false
+    });
+    expect(second.item.storageKey).not.toBe(first.item.storageKey);
+    expect(second.item.package.sha256).not.toBe(first.item.package.sha256);
+    expect(existsSync(join(storage, first.item.storageKey))).toBe(false);
+    expect(sha256Base64Url(readFileSync(join(storage, second.item.storageKey), "utf8"))).toBe(second.item.package.sha256);
+    expect((await items())[0]).toMatchObject({
+      version: 1,
+      released: false
+    });
+  });
+
+  it("replaces a scheduled item in place, then bumps the version once it is public", async () => {
+    const id = (await upload("bat")).json().item.id;
+    expect((await publish("bat-key", id, "2026-12-10")).statusCode).toBe(200);
+    expect((await upload("bat")).json()).toMatchObject({
+      inPlace: true,
+      item: { version: 1 }
+    });
+    at("2026-12-10T12:00:00Z");
+    const bumped = (await upload("bat")).json();
+    expect(bumped).toMatchObject({
+      inPlace: false,
+      item: {
+        id,
+        version: 2,
+        released: true
+      }
+    });
+  });
+
+  it("treats an ended item as released", async () => {
+    const id = (await upload("bat")).json().item.id;
+    await publish("bat-key", id, "2026-11-01", { closesOn: "2026-11-02" });
+    expect((await upload("bat")).json()).toMatchObject({
+      inPlace: false,
+      item: { version: 2 }
+    });
+  });
+
+  it("treats a claimed item as released even when its offer is a draft", async () => {
+    const id = (await upload("bat")).json().item.id;
+    await publish("bat-key", id, "2026-11-01");
+    const tokens = await tokenOf(ALICE);
+    expect((await claim("bat-key", { headers: tokens })).statusCode).toBe(200);
+    await putOffers([
+      {
+        key: "bat-key",
+        kind: "button",
+        status: "draft",
+        itemId: id,
+        opensOn: "2026-11-01",
+        closesOn: null
+      }
+    ]);
+    expect((await upload("bat")).json()).toMatchObject({
+      inPlace: false,
+      item: {
+        version: 2,
+        released: true,
+        claims: 1
+      }
+    });
+    expect((await items())[0].released).toBe(true);
+  });
+
+  it("ignores staff keys when judging release", async () => {
+    const id = (await upload("bat")).json().item.id;
+    await publish("bat-staff", id, "2026-11-01", {
+      conditions: [{ type: "staff" }]
+    });
+    expect((await upload("bat")).json()).toMatchObject({
+      inPlace: true,
+      item: { version: 1 }
+    });
+  });
+
+  it("lets an unclaimed key change its item", async () => {
+    const a = (await upload("bat")).json().item.id;
+    const b = (await upload("owl")).json().item.id;
+    await publish("swap", a, "2026-12-20");
+    const response = await publish("swap", b, "2026-12-20");
+    expect(response.statusCode).toBe(200);
+    expect(response.json().offers[0].itemId).toBe(b);
+  });
+
+  it("round trips manifest variants through an upload", async () => {
+    const variants = [
+      {
+        id: "night",
+        name: { en: "Night" },
+        color: "#112233",
+        variables: {}
+      }
+    ];
+    asAdmin();
+    const response = await inject(await app(), {
+      method: "POST",
+      url: "/admin/cosmetics/items",
+      payload: {
+        package: {
+          ...pack("bat"),
+          manifest: { ...pack("bat").manifest, variants }
+        },
+        name: "Bat",
+        translate: false
+      }
+    });
+    asVisitor();
+    expect(response.statusCode).toBe(201);
+    const item = response.json().item;
+    expect(item.manifest.variants).toMatchObject([
+      {
+        id: "night",
+        color: "#112233"
+      }
+    ]);
+    expect(JSON.parse(readFileSync(join(storage, item.storageKey), "utf8")).manifest.variants[0].id).toBe("night");
   });
 });
 

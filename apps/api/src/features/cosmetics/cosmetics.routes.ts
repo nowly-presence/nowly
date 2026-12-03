@@ -209,7 +209,7 @@ export const cosmeticsAdminRoutes = new Hono<AppEnv>()
       400
     );
 
-    return c.json({ item: await uploadItem(c.get("actor"), body.data) }, 201);
+    return c.json(await uploadItem(c.get("actor"), body.data), 201);
   })
   .patch("/items/:id", async (c) => {
     const body = ItemPatchSchema.safeParse(await jsonBody(c));

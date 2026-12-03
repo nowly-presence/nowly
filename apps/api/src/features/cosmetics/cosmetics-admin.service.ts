@@ -5,11 +5,11 @@ import { hasTranslator, translateTexts } from "@/shared/translation";
 import { cosmeticClaim, cosmeticItem, cosmeticOffer } from "@nowly/database/schema/cosmetic";
 import { ANNOUNCEMENT_LOCALES } from "@nowly/shared/announcements";
 import { cosmeticPackageSchema, type CosmeticPackage } from "@nowly/shared/cosmetic-packages";
-import { cosmeticSignedPayload, offerConditionSchema, offerDaySchema, offerKeySchema, offerTimeZoneSchema, OFFER_KINDS, OFFER_STATUSES } from "@nowly/shared/cosmetic-offers";
+import { cosmeticSignedPayload, itemStatus, offerConditionSchema, offerDaySchema, offerKeySchema, offerTimeZoneSchema, OFFER_KINDS, OFFER_STATUSES } from "@nowly/shared/cosmetic-offers";
 import { count, desc, eq } from "drizzle-orm";
 import { randomBytes } from "node:crypto";
 import { z } from "zod";
-import { cosmeticPackageUrl, putCosmeticPackage, readCosmeticPackage } from "@/features/cosmetics/cosmetic-storage";
+import { cosmeticPackageUrl, deleteCosmeticPackage, putCosmeticPackage, readCosmeticPackage } from "@/features/cosmetics/cosmetic-storage";
 import { publicItem } from "@/features/cosmetics/cosmetics.service";
 
 const CODE_BYTES = 6;
@@ -103,7 +103,15 @@ const translated = async (texts: string[], translate: boolean): Promise<Record<s
   return results;
 };
 
-const adminItem = (row: typeof cosmeticItem.$inferSelect, claims: number) => ({
+// Released = claimed at least once, or offered publicly (now or before). Retirement is ignored: a retired item that was public stays released.
+const isReleased = (row: typeof cosmeticItem.$inferSelect, claims: number, offers: (typeof cosmeticOffer.$inferSelect)[], now: Date) => {
+  if (claims > 0) return true;
+
+  const status = itemStatus(row.id, false, offers, now);
+  return status === "public" || status === "ended";
+};
+
+const adminItem = (row: typeof cosmeticItem.$inferSelect, claims: number, released: boolean) => ({
   ...publicItem(row),
   storageKey: row.storageKey,
   hasPreview: row.hasPreview,
@@ -111,7 +119,8 @@ const adminItem = (row: typeof cosmeticItem.$inferSelect, claims: number) => ({
   retiredAt: row.retiredAt?.toISOString() ?? null,
   createdAt: row.createdAt.toISOString(),
   updatedAt: row.updatedAt.toISOString(),
-  claims
+  claims,
+  released
 });
 
 const claimCounts = async (column: typeof cosmeticClaim.itemId | typeof cosmeticClaim.offerKey) => {
@@ -125,12 +134,16 @@ const claimCounts = async (column: typeof cosmeticClaim.itemId | typeof cosmetic
   return new Map(rows.map(({ id, total }) => [id, total]));
 };
 
-export const listAdminItems = async () => {
-  const [rows, counts] = await Promise.all([
+export const listAdminItems = async (now = new Date()) => {
+  const [rows, counts, offers] = await Promise.all([
     getDb().select().from(cosmeticItem).orderBy(desc(cosmeticItem.createdAt)),
-    claimCounts(cosmeticClaim.itemId)
+    claimCounts(cosmeticClaim.itemId),
+    getDb().select().from(cosmeticOffer)
   ]);
-  return rows.map((row) => adminItem(row, counts.get(row.id) ?? 0));
+  return rows.map((row) => {
+    const claims = counts.get(row.id) ?? 0;
+    return adminItem(row, claims, isReleased(row, claims, offers, now));
+  });
 };
 
 export const uploadItem = async (actor: AuditActor, input: z.infer<typeof ItemUploadSchema>, now = new Date()) => {
@@ -142,7 +155,11 @@ export const uploadItem = async (actor: AuditActor, input: z.infer<typeof ItemUp
   const [existing] = await getDb().select().from(cosmeticItem).where(eq(cosmeticItem.slug, pack.manifest.id)).limit(1);
 
   const id = existing?.id ?? randomBytes(ID_BYTES).toString("base64url");
-  const version = (existing?.version ?? 0) + 1;
+  const claims = existing ? ((await claimCounts(cosmeticClaim.itemId)).get(id) ?? 0) : 0;
+  const released = existing ? isReleased(existing, claims, await getDb().select().from(cosmeticOffer), now) : false;
+  // Not released yet: replace the package in place (same id and version, new file, new hash and signature).
+  const inPlace = existing !== undefined && !released;
+  const version = inPlace ? existing.version : (existing?.version ?? 0) + 1;
   const signature = signPresenceRelease(
     canonicalJson(
       cosmeticSignedPayload({
@@ -202,13 +219,21 @@ export const uploadItem = async (actor: AuditActor, input: z.infer<typeof ItemUp
       targetId: id,
       details: {
         slug: pack.manifest.id,
-        version
+        version,
+        ...(existing ? { inPlace } : {})
       }
     });
     return saved;
   });
 
-  return adminItem(row, 0);
+  if (inPlace && existing.storageKey !== key) await deleteCosmeticPackage(existing.storageKey).catch((error) =>
+    console.warn("Old cosmetic package not deleted", error)
+  );
+
+  return {
+    item: adminItem(row, claims, released),
+    inPlace
+  };
 };
 
 const isSameText = (stored: unknown, english: string) =>
