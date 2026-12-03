@@ -25,6 +25,7 @@ export const serverEnv = createEnv({
     R2_SECRET_ACCESS_KEY: required.optional(),
     R2_PUBLIC_URL: z.string().trim().url().default("https://cdn.nowly.me"),
     COSMETIC_RECEIPT_SECRET: required.optional(),
+    REDEEM_CODE_SECRET: required.optional(),
     CUSTOM_ASSETS_CRON_SECRET: required.optional(),
     SMTP_HOST: required.optional(),
     SMTP_PORT: z.coerce.number().int().positive().default(465),

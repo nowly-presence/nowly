@@ -51,6 +51,8 @@
     "./schema/cosmetic/*": "./src/schema/cosmetic/*.ts",
     "./schema/extension-block": "./src/schema/extension-block/index.ts",
     "./schema/extension-block/*": "./src/schema/extension-block/*.ts",
+    "./schema/redeem-code": "./src/schema/redeem-code/index.ts",
+    "./schema/redeem-code/*": "./src/schema/redeem-code/*.ts",
     "./migrate": "./src/migrate.ts"
   },
   "scripts": {

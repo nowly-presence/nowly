@@ -6,7 +6,7 @@ import { cosmeticClaim, cosmeticItem, cosmeticOffer } from "@nowly/database/sche
 import { ANNOUNCEMENT_LOCALES } from "@nowly/shared/announcements";
 import { cosmeticPackageSchema, type CosmeticPackage } from "@nowly/shared/cosmetic-packages";
 import { cosmeticSignedPayload, itemStatus, offerConditionSchema, offerDaySchema, offerKeySchema, offerTimeZoneSchema, OFFER_KINDS, OFFER_STATUSES } from "@nowly/shared/cosmetic-offers";
-import { count, desc, eq } from "drizzle-orm";
+import { count, desc, eq, notLike } from "drizzle-orm";
 import { randomBytes } from "node:crypto";
 import { z } from "zod";
 import { cosmeticPackageUrl, deleteCosmeticPackage, putCosmeticPackage, readCosmeticPackage } from "@/features/cosmetics/cosmetic-storage";
@@ -281,7 +281,7 @@ const adminOffer = (row: typeof cosmeticOffer.$inferSelect, claims: number) => (
 
 export const listAdminOffers = async () => {
   const [rows, counts] = await Promise.all([
-    getDb().select().from(cosmeticOffer).orderBy(cosmeticOffer.key),
+    getDb().select().from(cosmeticOffer).where(notLike(cosmeticOffer.key, "redeem-%")).orderBy(cosmeticOffer.key),
     claimCounts(cosmeticClaim.offerKey)
   ]);
   return rows.map((row) => adminOffer(row, counts.get(row.key) ?? 0));

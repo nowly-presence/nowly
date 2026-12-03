@@ -40,7 +40,8 @@
     "./cosmetic-packages": "./src/cosmetic-packages.ts",
     "./cosmetic-library": "./src/cosmetic-library.ts",
     "./cosmetic-offers": "./src/cosmetic-offers.ts",
-    "./extension-blocks": "./src/extension-blocks.ts"
+    "./extension-blocks": "./src/extension-blocks.ts",
+    "./redeem-codes": "./src/redeem-codes.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit"

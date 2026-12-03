@@ -39,11 +39,15 @@ export type AuditAction =
   | "extension-block.create"
   | "extension-block.update"
   | "extension-block.lift"
-  | "extension-block.delete";
+  | "extension-block.delete"
+  | "redeem-code.create"
+  | "redeem-code.update"
+  | "redeem-code.disable"
+  | "redeem-code.delete";
 
 export type AuditEntry = {
   action: AuditAction;
-  targetType: "announcement" | "user" | "submission" | "presence" | "report" | "cosmetic" | "cosmetic-offer" | "extension-block";
+  targetType: "announcement" | "user" | "submission" | "presence" | "report" | "cosmetic" | "cosmetic-offer" | "extension-block" | "redeem-code";
   targetId: string | null;
   details?: Record<string, unknown>;
 };
