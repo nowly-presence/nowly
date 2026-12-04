@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { RiBracesLine } from "@remixicon/react";
 import { readableName } from "@/lib/readable-name";
 import { useI18n } from "@/hooks/i18n-provider";
@@ -19,6 +19,7 @@ export type TemplateField = {
   invalid?: boolean;
   spellCheck?: boolean;
   prefix?: string;
+  leading?: ReactNode;
   onChange: (value: string) => void;
 };
 
@@ -75,6 +76,7 @@ const TemplateRow = ({ field, variables }: {
   return (
     <Field label={field.label} hint={field.hint} optional={field.optional ? t("creator.texts.optional") : undefined} invalid={field.invalid}>
       <InputGroup>
+        {field.leading}
         {prefix && (
           <InputGroupAddon text className="pr-0">
             {prefix}

@@ -1,4 +1,5 @@
 import { RiDeleteBinLine } from "@remixicon/react";
+import type { ReactNode } from "react";
 import { useI18n } from "@/hooks/i18n-provider";
 import { isImageVariable, isLinkVariable } from "@nowly/presence-creator/creator-activity";
 import { textIn } from "@nowly/presence-creator/creator-draft";
@@ -9,11 +10,11 @@ import { Button } from "@/ui/button";
 import { Field } from "@/ui/field";
 import { OptionCards } from "@/ui/option-cards";
 import { Select } from "@/ui/select";
+import { ACTIVITY_META, ACTIVITY_TYPES } from "@/features/creator/pages/activity-type-meta";
 import { TemplateInput } from "@/features/creator/pages/template-input";
 import { UrlSourceField } from "@/features/creator/pages/url-source-field";
 import { ACTION_META, buttonOptions } from "@/components/shared/condition-action-meta";
 
-const ACTIVITY_TYPES: CreatorActivityType[] = ["watching", "listening", "playing", "competing"];
 const TIMESTAMPS: CreatorTimestamps[] = ["elapsed", "media"];
 
 type ActionChange = (action: CreatorConditionAction, page?: CreatorPage) => void;
@@ -30,8 +31,9 @@ const ActionBody = ({ page, action, locale, base, onChange }: ActionBodyProps) =
   const { t } = useI18n();
   const textVariables = page.variables.filter((variable) => !isImageVariable(variable, page));
 
-  const textInput = (text: LocalizedText, maxLength: number, change: (text: LocalizedText) => void) => (
+  const textInput = (text: LocalizedText, maxLength: number, change: (text: LocalizedText) => void, leading?: ReactNode) => (
     <TemplateInput
+      leading={leading}
       label={t("creator.conditions.newText")}
       value={text[locale] ?? ""}
       placeholder={locale !== base ? textIn(text, base) || t("creator.conditions.textPlaceholder") : t("creator.conditions.textPlaceholder")}
@@ -55,9 +57,31 @@ const ActionBody = ({ page, action, locale, base, onChange }: ActionBodyProps) =
   switch (action.kind) {
     case "details":
     case "state":
-    case "activityName":
     case "imageText":
       return textInput(action.text, PAGE_TEXT_MAX_LENGTH, (text) => onChange({ ...action, text }));
+    case "activityName":
+      return textInput(
+        action.text,
+        PAGE_TEXT_MAX_LENGTH,
+        (text) => onChange({ ...action, text }),
+        <Select
+          bare
+          iconOnly
+          value={action.activityType ?? page.activityType}
+          options={ACTIVITY_TYPES.map((value) => ({
+            value,
+            label: t(ACTIVITY_META[value].label),
+            icon: ACTIVITY_META[value].icon
+          }))}
+          onChange={(value) =>
+            onChange({
+              ...action,
+              activityType: value === page.activityType ? undefined : (value as CreatorActivityType)
+            })
+          }
+          aria-label={t("creator.conditions.action.activityType.label")}
+        />
+      );
     case "largeImage":
       return (
         <UrlSourceField
@@ -167,13 +191,14 @@ const ActionBody = ({ page, action, locale, base, onChange }: ActionBodyProps) =
   }
 };
 
-export const ConditionActionCard = ({ onRemove, ...props }: ActionBodyProps & {
+export const ConditionActionCard = ({ onRemove, footer, ...props }: ActionBodyProps & {
   onRemove: () => void;
+  footer?: ReactNode;
 }) => {
   const { t } = useI18n();
 
   return (
-    <div className="flex flex-col rounded-md border border-line bg-surface">
+    <div className="flex flex-col overflow-hidden rounded-md border border-line bg-surface">
       <div className="flex items-center gap-2.5 py-2 pr-2 pl-3">
         {ACTION_META[props.action.kind].icon}
         <span className="min-w-0 flex-1 truncate text-label-lg font-medium text-ink">{t(`creator.conditions.action.${props.action.kind}.label`)}</span>
@@ -184,6 +209,7 @@ export const ConditionActionCard = ({ onRemove, ...props }: ActionBodyProps & {
       <div className="border-t border-line p-3">
         <ActionBody {...props} />
       </div>
+      {footer && <div className="border-t border-line">{footer}</div>}
     </div>
   );
 };

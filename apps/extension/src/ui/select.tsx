@@ -19,13 +19,14 @@ type SelectProps = {
   className?: string;
   disabled?: boolean;
   bare?: boolean;
+  iconOnly?: boolean;
 };
 
 const MENU_MAX_HEIGHT = 272;
 const GAP = 6;
 const MENU_MIN_WIDTH = 208;
 
-export const Select = ({ value, options, onChange, className, disabled, bare = false, ...props }: SelectProps) => {
+export const Select = ({ value, options, onChange, className, disabled, bare = false, iconOnly = false, ...props }: SelectProps) => {
   const field = useFieldIds();
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
@@ -182,7 +183,7 @@ export const Select = ({ value, options, onChange, className, disabled, bare = f
         )}
       >
         {selected?.icon}
-        <span className={cn("min-w-0 truncate", !bare && "flex-1")}>{selected?.label}</span>
+        {!iconOnly && <span className={cn("min-w-0 truncate", !bare && "flex-1")}>{selected?.label}</span>}
         <RiArrowDownSLine className={cn("shrink-0 text-muted transition-transform duration-200", open && "rotate-180")} />
       </button>
       {open &&
