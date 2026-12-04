@@ -1,17 +1,17 @@
-import { useEffect, useState } from "react";
-import { RiAddLine, RiArrowLeftLine } from "@remixicon/react";
+import { useEffect, useState, type ReactNode } from "react";
+import { RiArrowLeftLine, RiFilter3Line, RiFlashlightLine, RiGitBranchLine } from "@remixicon/react";
 import { useI18n } from "@/hooks/i18n-provider";
 import { CONDITION_ACTIONS_MAX, CONDITION_CHECKS_MAX, createConditionAction, createConditionCheck } from "@nowly/presence-creator/creator-conditions";
 import { writtenLocales } from "@nowly/presence-creator/creator-files";
 import type { CreatorCondition, CreatorConditionAction, CreatorConditionActionKind, CreatorConditionCheck, CreatorConditionJoin, CreatorDraft, CreatorPage } from "@nowly/presence-creator/creator-types";
 import { Button } from "@/ui/button";
-import { Group } from "@/ui/card";
-import { SwitchRow } from "@/ui/row";
 import { Segmented } from "@/ui/segmented";
 import { Sheet } from "@/ui/sheet";
 import { CreatorLocaleTabs, useEditLocale } from "@/features/creator/creator-locale-tabs";
 import { ConditionActionCard } from "@/features/creator/pages/conditions/condition-action-card";
 import { Keyword } from "@/components/shared/condition-rule-block";
+import { ConditionAddTile } from "@/features/creator/pages/conditions/condition-add-tile";
+import { Rail, RailStep } from "@/features/creator/pages/conditions/condition-rail";
 import { ConditionPicker } from "@/features/creator/pages/conditions/condition-picker";
 import { ConditionTest } from "@/features/creator/pages/conditions/condition-test";
 
@@ -81,7 +81,11 @@ export const ConditionSheet = ({ draft, page: saved, conditionId, fresh, onSave,
     setPicking(null);
   };
 
-  const actionList = (current: CreatorCondition, branch: Branch) => {
+  const actionList = (current: CreatorCondition, branch: Branch, add: {
+    label: string;
+    hint: string;
+    icon: ReactNode;
+  }) => {
     const replace = (action: CreatorConditionAction, nextPage: CreatorPage = page) => {
       const latest = nextPage.conditions.find((entry) => entry.id === current.id) ?? current;
       setCondition(
@@ -92,9 +96,12 @@ export const ConditionSheet = ({ draft, page: saved, conditionId, fresh, onSave,
         nextPage
       );
     };
+    const addTile = (disabled: boolean, bare: boolean) => (
+      <ConditionAddTile icon={add.icon} label={add.label} hint={add.hint} disabled={disabled} bare={bare} onClick={() => setPicking(branch)} />
+    );
     return (
       <div className="flex flex-col gap-2">
-        {current[branch].map((action) => (
+        {current[branch].map((action, position) => (
           <ConditionActionCard
             key={action.id}
             page={page}
@@ -108,17 +115,10 @@ export const ConditionSheet = ({ draft, page: saved, conditionId, fresh, onSave,
                 [branch]: current[branch].filter((entry) => entry.id !== action.id)
               })
             }
+            footer={position === current[branch].length - 1 ? addTile(current[branch].length >= CONDITION_ACTIONS_MAX, true) : undefined}
           />
         ))}
-        <Button
-          variant="secondary"
-          size="sm"
-          icon={<RiAddLine className="size-3.5" />}
-          disabled={current[branch].length >= CONDITION_ACTIONS_MAX}
-          onClick={() => setPicking(branch)}
-        >
-          {t("creator.conditions.addAction")}
-        </Button>
+        {current[branch].length === 0 && addTile(false, false)}
       </div>
     );
   };
@@ -148,7 +148,33 @@ export const ConditionSheet = ({ draft, page: saved, conditionId, fresh, onSave,
             <ConditionTest
               page={page}
               condition={check}
-              heading={<Keyword tone="if">{position === 0 ? t("creator.conditions.if") : t(`creator.conditions.join.${current.join}`)}</Keyword>}
+              heading={
+                <Keyword tone="if">
+                  {position === 0
+                    ? t("creator.conditions.if")
+                    : t(`creator.conditions.join.${current.join}`)}
+                </Keyword>
+              }
+              footer={
+                position === checks.length - 1 ? (
+                  <ConditionAddTile
+                    bare
+                    icon={<RiFilter3Line className="size-[18px] text-muted" />}
+                    label={t("creator.conditions.addTest")}
+                    hint={t("creator.conditions.addTestHint")}
+                    disabled={checks.length >= CONDITION_CHECKS_MAX}
+                    onClick={() =>
+                      setCondition({
+                        ...current,
+                        extraChecks: [
+                          ...current.extraChecks,
+                          createConditionCheck(page.variables[0]?.id ?? current.variableId)
+                        ]
+                      })
+                    }
+                  />
+                ) : undefined
+              }
               onChange={(next) => setCheck(current, position, next)}
               onRemove={
                 position === 0
@@ -162,23 +188,6 @@ export const ConditionSheet = ({ draft, page: saved, conditionId, fresh, onSave,
             />
           </div>
         ))}
-        <Button
-          variant="secondary"
-          size="sm"
-          icon={<RiAddLine className="size-3.5" />}
-          disabled={checks.length >= CONDITION_CHECKS_MAX}
-          onClick={() =>
-            setCondition({
-              ...current,
-              extraChecks: [
-                ...current.extraChecks,
-                createConditionCheck(page.variables[0]?.id ?? current.variableId)
-              ]
-            })
-          }
-        >
-          {t("creator.conditions.addTest")}
-        </Button>
       </div>
     );
   };
@@ -187,6 +196,7 @@ export const ConditionSheet = ({ draft, page: saved, conditionId, fresh, onSave,
     <Sheet
       open={Boolean(condition)}
       onClose={close}
+      hideClose={Boolean(picking)}
       title={picking ? t("creator.conditions.pickTitle") : t("creator.conditions.sheetTitle")}
       description={picking ? t("creator.conditions.pickHint") : undefined}
       closeLabel={t("action.close")}
@@ -207,34 +217,32 @@ export const ConditionSheet = ({ draft, page: saved, conditionId, fresh, onSave,
         )
       }
     >
-      {condition && picking && <ConditionPicker page={page} onPick={addAction} />}
+      {condition && picking && <ConditionPicker page={page} taken={condition[picking].map((action) => action.kind)} onPick={addAction} />}
       {condition && !picking && (
         <div className="flex flex-col gap-5">
-          {tests(condition)}
           <CreatorLocaleTabs locales={locales} value={locale} base={base} onChange={setLocale} />
-          <section className="flex flex-col gap-3">
-            <Keyword tone="then">{t("creator.conditions.then")}</Keyword>
-            {actionList(condition, "actions")}
-          </section>
-          <section className="flex flex-col gap-3">
-            <Group>
-              <SwitchRow
-                title={t("creator.conditions.else")}
-                description={t("creator.conditions.elseHint")}
-                checked={condition.elseActions.length > 0}
-                onChange={(checked) =>
-                  checked
-                    ? setPicking("elseActions")
-                    : setCondition({
-                        ...condition,
-                        elseActions: []
-                      })
-                }
-                label={t("creator.conditions.else")}
-              />
-            </Group>
-            {condition.elseActions.length > 0 && actionList(condition, "elseActions")}
-          </section>
+          <Rail>
+            <RailStep tone="if">{tests(condition)}</RailStep>
+            <RailStep tone="then">
+              <Keyword tone="then">{t("creator.conditions.then")}</Keyword>
+              {actionList(condition, "actions", {
+                icon: <RiFlashlightLine className="size-[18px] text-muted" />,
+                label: t("creator.conditions.addAction"),
+                hint: t("creator.conditions.addActionHint")
+              })}
+            </RailStep>
+            <RailStep tone="else">
+              <Keyword tone="else">{t("creator.conditions.else")}</Keyword>
+              {actionList(condition, "elseActions", {
+                icon: <RiGitBranchLine className="size-[18px] text-muted" />,
+                label:
+                  condition.elseActions.length > 0
+                    ? t("creator.conditions.addAction")
+                    : t("creator.conditions.addElse"),
+                hint: t("creator.conditions.elseHint")
+              })}
+            </RailStep>
+          </Rail>
         </div>
       )}
     </Sheet>
