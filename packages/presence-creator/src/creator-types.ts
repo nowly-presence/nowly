@@ -128,12 +128,17 @@ export type CreatorSmallImage = {
   template: string;
 };
 
-export type CreatorTextActionKind = "details" | "state" | "activityName" | "imageText";
+export type CreatorTextActionKind = "details" | "state" | "imageText";
 
 export type CreatorConditionAction = {
   id: string;
   kind: CreatorTextActionKind;
   text: LocalizedText;
+} | {
+  id: string;
+  kind: "activityName";
+  text: LocalizedText;
+  activityType?: CreatorActivityType;
 } | {
   id: string;
   kind: "largeImage";

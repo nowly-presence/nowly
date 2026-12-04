@@ -392,7 +392,7 @@ const pageBlock = (draft: CreatorDraft, page: CreatorPage, keys: StringKeys, has
     override.action.kind === "smallImage" ? [sourceOverride(page, override.guard, override.action.image, names, "Assets.Icon")] : []
   );
   const types = overrides.flatMap((override) =>
-    override.action.kind === "activityType"
+    (override.action.kind === "activityType" || override.action.kind === "activityName") && override.action.activityType
       ? [
           {
             guards: [override.guard],

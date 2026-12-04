@@ -171,8 +171,14 @@ const activityTypeSchema = z.enum(["watching", "listening", "playing", "competin
 const conditionActionSchema = z.union([
   z.object({
     id: localId,
-    kind: z.enum(["details", "state", "activityName", "imageText"]),
+    kind: z.enum(["details", "state", "imageText"]),
     text: localized(PAGE_TEXT_MAX_LENGTH)
+  }),
+  z.object({
+    id: localId,
+    kind: z.literal("activityName"),
+    text: localized(PAGE_TEXT_MAX_LENGTH),
+    activityType: activityTypeSchema.optional()
   }),
   z.object({
     id: localId,

@@ -224,7 +224,8 @@ const applyAction = (state: PreviewState, action: CreatorConditionAction, contex
     case "activityName":
       return {
         ...state,
-        name: context.read(action.text)
+        name: context.read(action.text),
+        type: action.activityType ?? state.type
       };
     case "imageText":
       return {
