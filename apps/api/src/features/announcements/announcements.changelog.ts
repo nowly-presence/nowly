@@ -32,6 +32,14 @@ const releaseTimestamp = (value: string): string | null => {
     return iso.slice(0, 10) === value ? iso : null;
   }
 
+  const dateTime = /^(\d{4}-\d{2}-\d{2})T\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:\d{2})$/.exec(value);
+
+  if (dateTime) {
+    const timestamp = Date.parse(value);
+
+    return releaseTimestamp(dateTime[1]) && Number.isFinite(timestamp) ? new Date(timestamp).toISOString() : null;
+  }
+
   const englishDate = /^(January|February|March|April|May|June|July|August|September|October|November|December) ([1-9]|[12]\d|3[01]), (\d{4})$/.exec(value);
 
   if (!englishDate) return null;

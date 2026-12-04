@@ -56,6 +56,19 @@ describe("release announcements", () => {
     await expectCanonicalFallback("published: false");
   });
 
+  it("accepts a release dated with a time and an offset, but not before that moment or on an impossible day", async () => {
+    files.readdir.mockResolvedValue(["2-6-4", "2-6-5", "2-6-6"]);
+    files.readFile.mockImplementation(async (path: string) => {
+      if (path.includes("2-6-4")) return document("2026-12-04T12:00:00+01:00");
+      if (path.includes("2-6-5")) return document("2026-12-05T18:00:00+01:00");
+
+      return document("2026-02-31T10:00:00+01:00");
+    });
+    const result = await readReleaseAnnouncements("en", Date.parse("2026-12-05T10:00:00Z"));
+    expect(result.map((item) => item.id)).toEqual(["release-2-6-4"]);
+    expect(result[0].publishedAt).toBe("2026-12-04T11:00:00.000Z");
+  });
+
   it("includes the existing English-language launch date while rejecting undetermined and invalid dates", async () => {
     files.readdir.mockResolvedValue(["1-0-0", "1-1-0", "1-2-0"]);
     files.readFile.mockImplementation(async (path: string) => {
