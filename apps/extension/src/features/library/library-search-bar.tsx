@@ -1,14 +1,11 @@
-import { useEffect, useRef, useState } from "react";
+import { useRef } from "react";
 import { RiCloseCircleFill, RiCloseLine, RiLayoutGridLine, RiSearchLine } from "@remixicon/react";
 import { useI18n } from "@/hooks/i18n-provider";
 import { categoryKey } from "@/lib/presence-categories";
 import { Button } from "@/ui/button";
 import { Chip } from "@/ui/chip";
-import { cn } from "@/ui/cn";
 import { Input } from "@/ui/input";
 import type { LibraryCategory } from "@/features/library/library-catalog";
-
-const HEADER_HEIGHT = 56;
 
 type LibrarySearchBarProps = {
   query: string;
@@ -21,31 +18,9 @@ type LibrarySearchBarProps = {
 export const LibrarySearchBar = ({ query, onQueryChange, category, onClearCategory, onOpenCategories }: LibrarySearchBarProps) => {
   const { t } = useI18n();
   const inputRef = useRef<HTMLInputElement>(null);
-  const barRef = useRef<HTMLDivElement>(null);
-  const [stuck, setStuck] = useState(false);
-
-  useEffect(() => {
-    const bar = barRef.current;
-
-    if (!bar) return;
-
-    const observer = new IntersectionObserver(([entry]) => setStuck(entry.intersectionRatio < 1 && entry.boundingClientRect.top <= HEADER_HEIGHT), {
-      rootMargin: `-${HEADER_HEIGHT + 1}px 0px 0px 0px`,
-      threshold: 1
-    });
-    observer.observe(bar);
-    return () => observer.disconnect();
-  }, []);
 
   return (
-    <div
-      ref={barRef}
-      className={cn(
-        "sticky top-14 z-10 -mt-6 flex flex-col gap-3 border border-t-0 py-3",
-        stuck ? "-mx-4 border-transparent px-8" : "rounded-b-lg border-line bg-surface/55 px-4 backdrop-blur-md"
-      )}
-    >
-      {stuck && <div aria-hidden className="absolute -inset-x-[100vw] inset-y-0 -z-10 bg-bar backdrop-blur-md" />}
+    <div className="flex flex-col gap-3">
       <div className="flex items-center gap-2">
         <div className="min-w-0 flex-1">
           <Input
