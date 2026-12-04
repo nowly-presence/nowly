@@ -36,7 +36,7 @@ export const LockerView = ({ onBack }: {
           title={t("locker.title")}
           subtitle={t("locker.subtitle")}
           action={
-            <Button size="sm" variant="secondary" icon={<RiKey2Line className="size-4" />} onClick={() => setRedeemOpen(true)}>
+            <Button size="sm" icon={<RiKey2Line className="size-4" />} onClick={() => setRedeemOpen(true)}>
               {t("locker.redeem.button")}
             </Button>
           }

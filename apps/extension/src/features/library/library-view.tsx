@@ -45,7 +45,6 @@ export const LibraryView = () => {
   return (
     <ScreenBody>
       <ScreenTitle
-        attached
         title={t("library.title")}
         subtitle={
           views.length > 0 ? (

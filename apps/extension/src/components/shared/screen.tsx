@@ -2,23 +2,14 @@ import type { ReactNode } from "react";
 import { RiArrowLeftLine } from "@remixicon/react";
 import { cn } from "@/ui/cn";
 
-export const ScreenTitle = ({ title, badge, subtitle, action, attached }: {
-  title: string;
-  badge?: ReactNode;
-  subtitle?: ReactNode;
-  action?: ReactNode;
-  attached?: boolean;
-}) => (
-  <div
-    data-cosmetic="card"
-    className={cn("flex flex-col gap-1 rounded-lg border border-line bg-surface/55 p-4 backdrop-blur-sm", attached && "rounded-b-none border-b-0 pb-0")}
-  >
-    <h1 className="flex flex-wrap items-center gap-x-2 text-headline-sm font-medium tracking-[-0.3px] text-ink">
+export const ScreenTitle = ({ title, badge, subtitle, action }: { title: string; badge?: ReactNode; subtitle?: ReactNode; action?: ReactNode }) => (
+  <div data-cosmetic="card" className="flex flex-col gap-1 rounded-lg bg-linear-to-b from-surface to-transparent px-3.5 py-3">
+    <h1 className="flex flex-wrap items-center gap-x-2.5 text-headline-sm font-medium tracking-[-0.3px] text-ink">
       {title}
       {badge}
     </h1>
     {subtitle && <p className="text-body-sm text-muted">{subtitle}</p>}
-    {action && <div className="mt-2 flex justify-end">{action}</div>}
+    {action && <div className="mt-2 flex">{action}</div>}
   </div>
 );
 
