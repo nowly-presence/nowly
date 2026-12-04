@@ -10,6 +10,7 @@ import { usePresenceActions } from "@/hooks/use-presence-actions";
 import { openUrl, siteUrl } from "@/shared/browser-links";
 import { Button } from "@/ui/button";
 import { Card } from "@/ui/card";
+import { Row } from "@/ui/row";
 import { EmptyState } from "@/ui/empty-state";
 import { Section } from "@/ui/section";
 import { Skeleton } from "@/ui/skeleton";
@@ -89,7 +90,27 @@ export const PresenceDetailView = ({ slug }: {
       <BackHeader
         onBack={pop}
         backLabel={t("action.back")}
-        action={local ? undefined : <PresenceLikeButton liked={engagement.liked} likes={engagement.likes} onToggle={() => void engagement.toggleLike()} />}
+        action={
+          local ? (
+            draftId && (
+              <Button
+                size="sm"
+                variant="secondary"
+                icon={<RiEditLine className="size-4" />}
+                onClick={() =>
+                  push({
+                    name: "creator",
+                    draftId
+                  })
+                }
+              >
+                {t("creator.local.edit")}
+              </Button>
+            )
+          ) : (
+            <PresenceLikeButton liked={engagement.liked} likes={engagement.likes} onToggle={() => void engagement.toggleLike()} />
+          )
+        }
       />
 
       <ScreenBody className="gap-6 pt-0">
@@ -113,21 +134,6 @@ export const PresenceDetailView = ({ slug }: {
 
         <PresenceAboutSection view={view} />
 
-        {draftId && (
-          <Button
-            variant="secondary"
-            className="w-full"
-            icon={<RiEditLine />}
-            onClick={() =>
-              push({
-                name: "creator",
-                draftId
-              })
-            }
-          >
-            {t("creator.local.edit")}
-          </Button>
-        )}
         {!local && <PresenceCreatorEdit slug={view.slug} />}
 
         {stored && (
@@ -138,25 +144,24 @@ export const PresenceDetailView = ({ slug }: {
           </>
         )}
 
-        <PresenceInfoSection view={view} stored={stored} />
-
-        <div className="flex flex-col gap-2">
-          {stored && (
-            <Button variant="destructive" className="w-full" icon={<RiDeleteBinLine />} onClick={() => setUninstallOpen(true)}>
-              {t("detail.uninstall")}
-            </Button>
-          )}
+        <PresenceInfoSection view={view} stored={stored}>
           {!local && (
-            <div className="grid grid-cols-2 gap-2">
-              <Button variant="muted" icon={<RiExternalLinkLine />} onClick={() => openUrl(siteUrl(`/library/${slug}`))}>
-                {t("detail.viewOnWeb")}
-              </Button>
-              <Button variant="muted" icon={<RiFlagLine />} onClick={() => setReportOpen(true)}>
-                {t("detail.report")}
-              </Button>
-            </div>
+            <Row
+              title={t("detail.viewOnWeb")}
+              leading={<RiExternalLinkLine className="size-4.5" />}
+              chevron
+              onClick={() => openUrl(siteUrl(`/library/${slug}`))}
+            />
           )}
-        </div>
+          {!local && <Row title={t("detail.report")} leading={<RiFlagLine className="size-4.5" />} chevron onClick={() => setReportOpen(true)} />}
+          {stored && (
+            <Row
+              title={<span className="text-danger">{t("detail.uninstall")}</span>}
+              leading={<RiDeleteBinLine className="size-4.5 text-danger" />}
+              onClick={() => setUninstallOpen(true)}
+            />
+          )}
+        </PresenceInfoSection>
       </ScreenBody>
 
       <PresenceReportSheet slug={slug} name={view.name} open={reportOpen} onClose={() => setReportOpen(false)} />

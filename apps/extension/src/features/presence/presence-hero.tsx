@@ -5,6 +5,7 @@ import { categoryKey } from "@/lib/presence-categories";
 import type { PresenceView } from "@/lib/presence-view";
 import { Badge } from "@/ui/badge";
 import { DotSeparator } from "@/ui/dot-separator";
+import { InfoTooltip } from "@/ui/info-tooltip";
 import { AuthorLink } from "@/features/presence/author-link";
 import { isDiscordAppId } from "@nowly/shared/discord-app";
 
@@ -43,9 +44,9 @@ export const PresenceHero = ({ view, version, local }: {
         {local && <Badge tone="outline">{t("creator.local.badge")}</Badge>}
         {view.discordNative && <Badge tone="outline">{t("detail.discordNative")}</Badge>}
         {isDiscordAppId(view.discordAppId) && (
-          <span title={t("detail.multiActivityHint")}>
+          <InfoTooltip label={t("detail.multiActivity")} text={t("detail.multiActivityHint")}>
             <Badge tone="outline">{t("detail.multiActivity")}</Badge>
-          </span>
+          </InfoTooltip>
         )}
       </div>
     </div>

@@ -1,6 +1,7 @@
 import { RiCheckLine } from "@remixicon/react";
 import { useI18n } from "@/hooks/i18n-provider";
 import type { PresenceView } from "@/lib/presence-view";
+import { Card } from "@/ui/card";
 import { Section } from "@/ui/section";
 
 export const PresenceAboutSection = ({ view }: {
@@ -13,7 +14,7 @@ export const PresenceAboutSection = ({ view }: {
 
   return (
     <Section title={t("detail.about")}>
-      <div className="flex flex-col gap-4 px-1">
+      <Card className="flex flex-col gap-4 p-4">
         {description && <p className="text-body-sm text-ink/85">{description}</p>}
         {view.features.length > 0 && (
           <ul className="flex flex-col gap-2">
@@ -27,7 +28,7 @@ export const PresenceAboutSection = ({ view }: {
             ))}
           </ul>
         )}
-      </div>
+      </Card>
     </Section>
   );
 };
