@@ -8,6 +8,7 @@ type SheetProps = {
   onClose: () => void;
   title: string;
   hideTitle?: boolean;
+  hideClose?: boolean;
   description?: string;
   progress?: {
     current: number;
@@ -18,7 +19,7 @@ type SheetProps = {
   closeLabel: string;
 };
 
-export const Sheet = ({ open, onClose, title, hideTitle = false, description, progress, children, footer, closeLabel }: SheetProps) => {
+export const Sheet = ({ open, onClose, title, hideTitle = false, hideClose = false, description, progress, children, footer, closeLabel }: SheetProps) => {
   const panelRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef(onClose);
   closeRef.current = onClose;
@@ -61,14 +62,16 @@ export const Sheet = ({ open, onClose, title, hideTitle = false, description, pr
             <h2 className="text-body-md font-medium text-ink">{title}</h2>
             {description && <p className="text-body-sm text-muted">{description}</p>}
           </div>
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label={closeLabel}
-            className="-mt-1 -mr-1 flex size-8 items-center justify-center rounded-md text-muted hover:bg-hover hover:text-ink"
-          >
-            <RiCloseLine className="size-5" />
-          </button>
+          {!hideClose && (
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label={closeLabel}
+              className="-mt-1 -mr-1 flex size-8 items-center justify-center rounded-md text-muted hover:bg-hover hover:text-ink"
+            >
+              <RiCloseLine className="size-5" />
+            </button>
+          )}
         </div>
         {children && <div className="scroll-thin overflow-y-auto px-4 pb-4">{children}</div>}
         {footer && <div className={cn("flex gap-2 border-t border-line px-4 py-3")}>{footer}</div>}

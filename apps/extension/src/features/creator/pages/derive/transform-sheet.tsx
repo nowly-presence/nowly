@@ -138,6 +138,7 @@ const Editor = ({ page, target, onClose, onChange }: {
     <Sheet
       open
       onClose={onClose}
+      hideClose={view !== "stack"}
       title={view === "palette" ? t("creator.derive.paletteTitle") : view === "parts" ? t("creator.derive.splitParts") : t("creator.derive.title")}
       description={
         view === "palette" ? t("creator.derive.paletteDescription") : view === "parts" ? t("creator.derive.splitPartsHint") : t("creator.derive.description")
