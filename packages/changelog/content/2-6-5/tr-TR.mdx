@@ -1,0 +1,13 @@
+---
+title: 2.6.5
+date: 2026-12-05T18:00:00+01:00
+description: "Sunum oluşturucuda daha anlaşılır bir koşul penceresi: yeni yerleşim, etkinlik türü menüsü ve daha okunaklı seçenek testleri."
+stores: [chrome, firefox]
+---
+
+## Varlık oluşturucu
+
+- Bir koşulda seçeneği sayfa öğesi olarak seçtiğinizde testler artık "sayfada var" ve "sayfada yok" yerine "açık" ve "kapalı" der, önizleme de varsayılan ayardan söz eder.
+- Bir koşulda Etkinlik adını değiştir, alanın başında sayfanın mevcut türünden başlayarak etkinlik türünü de değiştirmek için bir simge menüsü sunar. Etkinlik türünü değiştir kullanılabilir kalır ama aynı listede ad değiştirildiğinde soluk görünür.
+- Koşul penceresi yeniden düzenlendi: testler, eylemler ve Değilse durumu dikey bir çizgi boyunca sıralanır, her test kendi kartında durur ve ekleme düğmeleri kartın altına yapışıktır. Değilse durumu artık anahtar yerine bir düğmeyle eklenir.
+- Eylem seçimi, sayfada düğme yoksa Düğmeler bölümünü gizler ve bunu kısa bir notla açıklar. Pencere içindeki adımlarda kapatma çarpısı kaldırıldı; yanlışlıkla dokunmak artık tüm koşulu kapatmaz.

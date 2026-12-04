@@ -1,0 +1,13 @@
+---
+title: 2.6.5
+date: 2026-12-05T18:00:00+01:00
+description: "A clearer condition window in the presence creator: new layout, an activity type menu and easier to read option tests."
+stores: [chrome, firefox]
+---
+
+## Presence creator
+
+- When you pick an option as the page element of a condition, the tests now read "is turned on" and "is turned off" instead of "is on the page" and "is not on the page", and the preview mentions the default setting.
+- In a condition, Change the activity name now has an icon menu at the start of the field to also switch the activity type, starting from the page's current type. Change the activity type stays available, but is greyed out once the name is changed in the same list.
+- The condition window is reorganised: the tests, the actions and the else branch follow a vertical line, each test sits in its own card, and the add buttons are attached to the bottom of their card. The else branch is now added with a button instead of a switch.
+- Choosing an action hides the Buttons section when the page has no button and explains it with a short note. The close cross is gone from the steps inside a window, so a stray tap no longer closes the whole condition.
