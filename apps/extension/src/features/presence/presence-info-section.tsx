@@ -51,7 +51,7 @@ export const PresenceInfoSection = ({ view, stored, children }: {
         {stored && <Row title={t("detail.installedOn")} trailing={<span className="text-label-md">{formatDate(stored.installedAt, locale)}</span>} />}
         {children && (
           <div className="px-1.5 pb-1.5">
-            <div className="divide-y divide-line overflow-hidden rounded-md border border-line">{children}</div>
+            <div className="divide-y divide-line overflow-hidden rounded-sm border border-line">{children}</div>
           </div>
         )}
       </Group>
