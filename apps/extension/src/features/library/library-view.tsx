@@ -62,16 +62,15 @@ export const LibraryView = () => {
             t("library.subtitle")
           )
         }
-      />
-
-      <LibrarySearchBar
-        query={libraryQuery}
-        onQueryChange={setLibraryQuery}
-        category={category}
-        onClearCategory={() => setLibraryCategory("all")}
-        onOpenCategories={() => push({ name: "library-categories" })}
-      />
-
+      >
+        <LibrarySearchBar
+          query={libraryQuery}
+          onQueryChange={setLibraryQuery}
+          category={category}
+          onClearCategory={() => setLibraryCategory("all")}
+          onOpenCategories={() => push({ name: "library-categories" })}
+        />
+      </ScreenTitle>
       {state.catalog.status === "error" && views.length === 0 ? (
         <Card>
           <EmptyState

@@ -1,3 +1,4 @@
+import { PACKAGE_STARTS_KEY } from "@/lib/cosmetics/crash-guard";
 import { pruneStaleTabPresences } from "@/background/managers/tab-presence-pruning";
 import { broadcastActiveTab, handleClearActivity, handleRemovedTab } from "@/background/managers/activity-manager";
 import { drainInstallQueue, installBundledPresences } from "@/background/managers/presence-manager";
@@ -199,6 +200,7 @@ export const registerLifecycleHandlers = (): void => {
   });
 
   chrome.runtime.onInstalled.addListener(async (details) => {
+    await chrome.storage.local.remove(PACKAGE_STARTS_KEY);
     enableSidePanelAction();
     registerContextMenu();
     const presences = await bootBackground({ syncScripts: false });

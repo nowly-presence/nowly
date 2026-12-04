@@ -4,6 +4,7 @@ import { useI18n } from "@/hooks/i18n-provider";
 import { pageSegments } from "@nowly/presence-creator/creator-draft";
 import { CREATOR_STEPS, type CreatorDraft, type CreatorStep } from "@nowly/presence-creator/creator-types";
 import { issuesForStep, type CreatorIssue } from "@nowly/presence-creator/creator-validation";
+import { Button } from "@/ui/button";
 import { cn } from "@/ui/cn";
 import { Sheet } from "@/ui/sheet";
 import { STEP_META } from "@/features/creator/creator-steps";
@@ -51,8 +52,9 @@ export const CreatorStepSheet = ({ draft, issues, current, onGoToStep, onOpenPag
 
   return (
     <>
-      <button
-        type="button"
+      <Button
+        variant="secondary"
+        className="min-w-0 border-line bg-surface"
         onClick={() => {
           setExpanded(new Set());
           setOpen(true);
@@ -62,12 +64,13 @@ export const CreatorStepSheet = ({ draft, issues, current, onGoToStep, onOpenPag
           step: index + 1,
           total: CREATOR_STEPS.length
         })}, ${t(STEP_META[current].title)}`}
-        className="flex h-9 min-w-0 items-center gap-2 rounded-full border border-line bg-surface pr-2.5 pl-1.5 text-label-md font-medium hover:bg-hover"
       >
-        <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-primary text-label-sm text-on-primary">{index + 1}</span>
         <span className="truncate">{t(STEP_META[current].title)}</span>
+        <span className="shrink-0 text-label-md text-muted tabular-nums">
+          {index + 1}/{CREATOR_STEPS.length}
+        </span>
         <RiArrowDownSLine className="size-4 shrink-0 text-muted" />
-      </button>
+      </Button>
       <Sheet open={open} onClose={() => setOpen(false)} title={t("creator.stepSheet.title")} closeLabel={t("action.close")}>
         <ol className="flex flex-col">
           {CREATOR_STEPS.map((step, position) => {

@@ -81,7 +81,7 @@ export const CreatorWizard = ({ initial, takenSlugs, persist, onExit }: CreatorW
 
   return (
     <div className="flex min-h-full flex-col">
-      <header className="sticky top-0 z-20 grid h-14 grid-cols-[1fr_auto_1fr] items-center gap-3 bg-canvas/90 px-2 backdrop-blur-md">
+      <header className="sticky top-0 z-20 flex h-14 items-center justify-between gap-3 bg-canvas/90 px-2 backdrop-blur-md">
         <button
           type="button"
           onClick={back}
@@ -98,7 +98,6 @@ export const CreatorWizard = ({ initial, takenSlugs, persist, onExit }: CreatorW
           onGoToStep={(step) => leave(() => goTo(step))}
           onOpenPage={(id) => leave(() => openPage(id))}
         />
-        <span />
       </header>
 
       <div key={draft.step} className="flex flex-1 animate-push flex-col px-4">

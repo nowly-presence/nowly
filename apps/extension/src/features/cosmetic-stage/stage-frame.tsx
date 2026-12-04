@@ -264,6 +264,9 @@ export const StageFrame = ({ layer, packages, day, visits, equipped }: {
       cancelAnimationFrame(request);
       window.clearInterval(watch);
       window.clearTimeout(healthy);
+
+      if (started) void recordStarts((starts) => markHealthy(starts, packages));
+
       window.removeEventListener("message", onMessage);
       frame?.removeEventListener("load", onLoad);
 
