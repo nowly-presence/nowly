@@ -55,16 +55,7 @@ export const CosmeticStage = ({ packages }: {
       <CosmeticStyles packages={packages} />
       {!still &&
         layers.map(({ layer, scripted }) =>
-          scripted.length === 0 ? null : (
-            <StageFrame
-              key={`${layer}:${scripted.map(({ manifest }) => manifest.id).join()}`}
-              layer={layer}
-              packages={scripted}
-              day={day}
-              visits={visits.length}
-              equipped={equipped}
-            />
-          )
+          scripted.length === 0 ? null : <StageFrame key={layer} layer={layer} packages={scripted} day={day} visits={visits.length} equipped={equipped} />
         )}
     </>
   );

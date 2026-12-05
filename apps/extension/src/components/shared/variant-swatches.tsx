@@ -28,8 +28,8 @@ export const VariantSwatches = ({ variants, selected, onSelect, className }: {
             onClick={() => onSelect(id)}
             style={{ backgroundColor: color }}
             className={cn(
-              "size-5 rounded-full border border-line-strong transition-transform duration-150 hover:scale-110",
-              selected === id && "ring-2 ring-ink ring-offset-2 ring-offset-surface"
+              "relative size-5 rounded-full border border-line-strong transition-[transform,margin] duration-200 hover:scale-110",
+              selected === id && "z-10 ring-2 ring-ink ring-offset-1 ring-offset-surface"
             )}
           />
         );

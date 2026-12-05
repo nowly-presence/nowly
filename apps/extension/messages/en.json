@@ -1176,6 +1176,7 @@
   "locker.equip": "Equip",
   "locker.unequip": "Unequip",
   "locker.equipped": "Equipped",
+  "locker.info": "Details",
   "locker.slot.theme": "Themes",
   "locker.slot.companion": "Companions",
   "locker.slot.ambience": "Ambiences",

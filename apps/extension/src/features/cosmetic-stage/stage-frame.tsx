@@ -77,6 +77,9 @@ export const StageFrame = ({ layer, packages, day, visits, equipped }: {
   equipped: string[];
 }) => {
   const ref = useRef<HTMLIFrameElement>(null);
+  const packagesRef = useRef(packages);
+  const readyRef = useRef(false);
+  packagesRef.current = packages;
   const { locale } = useI18n();
   const world = useRef({
     day,
@@ -97,18 +100,28 @@ export const StageFrame = ({ layer, packages, day, visits, equipped }: {
 
   const send = (message: HostMessage) => ref.current?.contentWindow?.postMessage(message, "*");
 
+  const loadMessage = (): HostMessage => ({
+    type: "load",
+    cosmetics: packagesRef.current.map(({ manifest, files }) => ({
+      id: manifest.id,
+      order: manifest.order,
+      script: files["script.js"] ?? "",
+      files
+    }))
+  });
+
+  const variablesOf = () => [...new Set(packagesRef.current.flatMap(({ manifest }) => manifest.variables))];
+
   useEffect(() => {
     if (silent) return;
 
-    const owners = new Set(packages.map(({ manifest }) => manifest.id));
-    const variables = [...new Set(packages.flatMap(({ manifest }) => manifest.variables))];
     let request = 0;
     let last = performance.now();
     let heardAt = last;
     let activeAt = last;
     let refreshedAt = 0;
     let calm = 0;
-    let scene = readScene(variables);
+    let scene = readScene(variablesOf());
     let cursor: Point | null = null;
     let moved: SceneSnapshot["moved"] = null;
     let taps: Point[] = [];
@@ -129,7 +142,7 @@ export const StageFrame = ({ layer, packages, day, visits, equipped }: {
 
       if (now - refreshedAt > REFRESH_MS) {
         refreshedAt = now;
-        scene = readScene(variables);
+        scene = readScene(variablesOf());
       }
 
       const resting = now - activeAt > IDLE_MS;
@@ -154,6 +167,7 @@ export const StageFrame = ({ layer, packages, day, visits, equipped }: {
       if (message.type === "error") console.warn(`Cosmetic ${message.cosmetic} stopped: ${message.message}`);
 
       if (message.type === "zones") {
+        const owners = new Set(packagesRef.current.map(({ manifest }) => manifest.id));
         const owned = message.zones.filter((zone) => owners.has(zone.cosmetic));
 
         const next = JSON.stringify(owned);
@@ -167,17 +181,10 @@ export const StageFrame = ({ layer, packages, day, visits, equipped }: {
       if (message.type !== "ready" || started) return;
 
       started = true;
-      void recordStarts((starts) => markStarted(starts, packages));
-      healthy = window.setTimeout(() => void recordStarts((starts) => markHealthy(starts, packages)), HEALTHY_AFTER_MS);
-      send({
-        type: "load",
-        cosmetics: packages.map(({ manifest, files }) => ({
-          id: manifest.id,
-          order: manifest.order,
-          script: files["script.js"] ?? "",
-          files
-        }))
-      });
+      readyRef.current = true;
+      void recordStarts((starts) => markStarted(starts, packagesRef.current));
+      healthy = window.setTimeout(() => void recordStarts((starts) => markHealthy(starts, packagesRef.current)), HEALTHY_AFTER_MS);
+      send(loadMessage());
       cancelAnimationFrame(request);
       request = requestAnimationFrame(loop);
     };
@@ -265,7 +272,9 @@ export const StageFrame = ({ layer, packages, day, visits, equipped }: {
       window.clearInterval(watch);
       window.clearTimeout(healthy);
 
-      if (started) void recordStarts((starts) => markHealthy(starts, packages));
+      readyRef.current = false;
+
+      if (started) void recordStarts((starts) => markHealthy(starts, packagesRef.current));
 
       window.removeEventListener("message", onMessage);
       frame?.removeEventListener("load", onLoad);
@@ -279,7 +288,11 @@ export const StageFrame = ({ layer, packages, day, visits, equipped }: {
       window.removeEventListener("scroll", onScroll, { capture: true });
       setZones([]);
     };
-  }, [packages, silent]);
+  }, [silent]);
+
+  useEffect(() => {
+    if (readyRef.current) send(loadMessage());
+  }, [packages]);
 
   useEffect(() => {
     if (activity) send({

@@ -1176,6 +1176,7 @@
   "locker.equip": "장착",
   "locker.unequip": "해제",
   "locker.equipped": "장착 중",
+  "locker.info": "상세 정보",
   "locker.slot.theme": "테마",
   "locker.slot.companion": "친구",
   "locker.slot.ambience": "분위기",

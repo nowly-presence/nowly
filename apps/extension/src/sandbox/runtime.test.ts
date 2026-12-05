@@ -66,6 +66,33 @@ describe("cosmetic runtime", () => {
     expect(painted).toEqual(["early", "late"]);
   });
 
+  it("keeps the state of unchanged cosmetics when the set changes", () => {
+    const counter = "let count = 0; cosmetic.frame((ctx) => ctx.fillText(String(++count), 0, 0));";
+    const { runtime, painted, ctx } = setup({
+      counter: [100, counter]
+    });
+    runtime.paint(ctx, 1, 0.016);
+    runtime.receive({
+      type: "load",
+      cosmetics: [
+        {
+          id: "counter",
+          order: 100,
+          script: counter,
+          files: {}
+        },
+        {
+          id: "other",
+          order: 200,
+          script: says("other"),
+          files: {}
+        }
+      ]
+    });
+    runtime.paint(ctx, 2, 0.016);
+    expect(painted).toEqual(["1", "2", "other"]);
+  });
+
   it("removes a failing cosmetic and keeps the others", () => {
     const { runtime, painted, posted, ctx } = setup({
       broken: [1, 'cosmetic.frame(() => { throw new Error("boom"); });'],

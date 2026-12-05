@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { RiKey2Line } from "@remixicon/react";
+import type { CosmeticItem } from "@nowly/shared/cosmetic-offers";
 import { BackHeader, ScreenBody, ScreenTitle } from "@/components/shared/screen";
+import { CosmeticInfoSheet } from "@/features/locker/cosmetic-info-sheet";
 import { LockerCard } from "@/features/locker/locker-card";
 import { useCosmetics } from "@/hooks/cosmetics-provider";
 import { useI18n } from "@/hooks/i18n-provider";
@@ -23,6 +25,7 @@ export const LockerView = ({ onBack }: {
   const { owned, equipped, packages, variants, toggle, selectVariant } = useCosmetics();
   const [picked, setSlot] = useState<Slot>("theme");
   const [redeemOpen, setRedeemOpen] = useState(false);
+  const [info, setInfo] = useState<CosmeticItem | null>(null);
   const items = owned.filter((item) => item.type === "cosmetic");
   const slots = SLOTS.filter((value) => items.some((item) => slotOf(item.slot) === value));
 
@@ -64,6 +67,7 @@ export const LockerView = ({ onBack }: {
                       variant={variants[item.slug]}
                       onToggle={() => toggle(item.slug)}
                       onVariant={(id) => selectVariant(item.slug, id)}
+                      onInfo={() => setInfo(item)}
                     />
                   </li>
                 ))}
@@ -71,6 +75,13 @@ export const LockerView = ({ onBack }: {
           </>
         )}
       </ScreenBody>
+      <CosmeticInfoSheet
+        item={info}
+        pack={info ? packages[info.slug] : undefined}
+        active={info ? equipped.includes(info.slug) : false}
+        onClose={() => setInfo(null)}
+        onToggle={() => info && toggle(info.slug)}
+      />
       <RedeemSheet open={redeemOpen} onClose={() => setRedeemOpen(false)} />
     </>
   );

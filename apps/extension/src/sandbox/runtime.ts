@@ -12,6 +12,7 @@ type Listener = Parameters<CosmeticApi["on"]>[1];
 
 type Running = {
   id: string;
+  source: string;
   painters: Painter[];
   listeners: {
     event: string;
@@ -27,6 +28,10 @@ const describe = (error: unknown): string => {
   }
 };
 
+const sourceOf = ({ script, files }: LoadedCosmetic): string =>
+  `${script}
+${JSON.stringify(Object.entries(files).filter(([name]) => name !== "style.css"))}`;
+
 const accumulate = (previous: SceneSnapshot | null, next: SceneSnapshot): SceneSnapshot => ({
   ...next,
   taps: [...(previous?.taps ?? []), ...next.taps],
@@ -41,6 +46,7 @@ export const createRuntime = ({ post, voxel }: {
   let scene: SceneSnapshot | null = null;
   let frame: CosmeticFrame | null = null;
   let zones: CosmeticZone[] = [];
+  const shared: Record<string, unknown> = {};
 
   const drop = (id: string, error: unknown) => {
     running = running.filter((cosmetic) => cosmetic.id !== id);
@@ -60,12 +66,19 @@ export const createRuntime = ({ post, voxel }: {
   };
 
   const load = (cosmetics: LoadedCosmetic[]) => {
-    const shared: Record<string, unknown> = {};
-    running = [];
+    const sources = new Map(
+      cosmetics.map((cosmetic) => [
+        cosmetic.id,
+        sourceOf(cosmetic)
+      ])
+    );
+    running = running.filter(({ id, source }) => sources.get(id) === source);
+    const started = new Set(running.map(({ id }) => id));
 
-    for (const { id, script, files } of [...cosmetics].sort((a, b) => a.order - b.order)) {
+    for (const { id, script, files } of [...cosmetics].filter((cosmetic) => !started.has(cosmetic.id)).sort((a, b) => a.order - b.order)) {
       const cosmetic: Running = {
         id,
+        source: sources.get(id) ?? "",
         painters: [],
         listeners: []
       };
@@ -104,6 +117,9 @@ export const createRuntime = ({ post, voxel }: {
       running.push(cosmetic);
       guard(id, () => void new Function("cosmetic", script)(api));
     }
+
+    const order = new Map(cosmetics.map((cosmetic) => [cosmetic.id, cosmetic.order]));
+    running.sort((a, b) => (order.get(a.id) ?? 0) - (order.get(b.id) ?? 0));
   };
 
   return {

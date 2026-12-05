@@ -1176,6 +1176,7 @@
   "locker.equip": "装備する",
   "locker.unequip": "外す",
   "locker.equipped": "装備中",
+  "locker.info": "詳細",
   "locker.slot.theme": "テーマ",
   "locker.slot.companion": "仲間",
   "locker.slot.ambience": "雰囲気",
