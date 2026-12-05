@@ -134,7 +134,10 @@ describe("local consented cohort accounting", () => {
     expect(
       events()
         .filter((event) => event.name === "retention_return")
-        .map((event) => event.data)
+        .map((event) => ({
+          ...event.data,
+          browser: undefined
+        }))
     ).toEqual([
       {
         cohort_day: "2026-10-01",
@@ -188,5 +191,19 @@ describe("local consented cohort accounting", () => {
     await trackProduct(use, { daily: "use:store:video" });
     await trackProduct(use, { daily: "use:store:video" });
     expect(events().map((event) => event.name)).toEqual(["extension_first_seen", "onboarding_completed", "presence_used"]);
+  });
+});
+describe("browser family", () => {
+  it("tells Chromium forks apart and sends it with every event", async () => {
+    const { browserOf } = await import("./telemetry");
+
+    const chrome = "Mozilla/5.0 AppleWebKit/537.36 Chrome/130.0.0.0 Safari/537.36";
+
+    expect(browserOf(chrome, false)).toBe("chrome");
+    expect(browserOf(`${chrome} Edg/130.0`, false)).toBe("edge");
+    expect(browserOf(`${chrome} OPR/115.0`, false)).toBe("opera");
+    expect(browserOf(`${chrome} Vivaldi/7.0`, false)).toBe("vivaldi");
+    expect(browserOf("Mozilla/5.0 Firefox/130.0", true)).toBe("firefox");
+    expect(browserOf("curl/8", false)).toBe("other");
   });
 });

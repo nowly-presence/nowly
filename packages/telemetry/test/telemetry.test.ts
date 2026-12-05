@@ -262,3 +262,17 @@ describe("product telemetry privacy contract", () => {
     expect(await sendEvent("https://api.test", input, () => true)).toBe(false);
   });
 });
+describe("extension version in the statistics payload", () => {
+  const event = {
+    id: crypto.randomUUID(),
+    name: "extension_active",
+    source: "extension",
+    data: {}
+  } as const;
+
+  it("adds a valid version header and drops anything else", () => {
+    expect(umamiPayload(event, "2.6.6").payload.data).toMatchObject({ extension_version: "2.6.6" });
+    expect(umamiPayload(event, "2.6.6; drop").payload.data).not.toHaveProperty("extension_version");
+    expect(umamiPayload(event).payload.data).not.toHaveProperty("extension_version");
+  });
+});

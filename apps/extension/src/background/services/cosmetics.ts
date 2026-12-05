@@ -4,6 +4,7 @@ import { COSMETIC_PACKAGE_MAX_BYTES, cosmeticPackageSchema, type CosmeticPackage
 import { addRuntimeLog } from "@/background/runtime-logs";
 import { getEffectiveApiUrl } from "@/background/services/api-state";
 import { sha256Base64Url, verifySignedPayload } from "@/background/services/release-security";
+import { trackAdventDoor, trackRedeem } from "@/background/services/cosmetic-telemetry";
 import { getAccount } from "@/background/storage/account.store";
 import { PACKAGES_KEY } from "@/lib/cosmetics/equipped-packages";
 import { addOwned, isPackageCurrent, DECORS_KEY, GIFTS_KEY, LOCKER_KEY, mergeServerLocker, ownedItems, parseLocker, receiptsOf, type CosmeticGift, type CosmeticLocker } from "@/shared/cosmetic-locker";
@@ -220,6 +221,7 @@ export const claimCosmetic = async (key: string): Promise<CosmeticClaimOutcome> 
       claimedAt: new Date().toISOString()
     })
   );
+  if (!claim.data.alreadyOwned) trackAdventDoor(key);
   return {
     ok: true,
     item: claim.data.item,
@@ -309,6 +311,7 @@ export const redeemCode = async (code: string): Promise<RedeemOutcome> => {
     await readLocker()
   );
   await writeLocker(locker);
+  void trackRedeem(code);
   return {
     ok: true,
     items: items.filter(({ item }) => installed.some((entry) => entry.slug === item.slug))

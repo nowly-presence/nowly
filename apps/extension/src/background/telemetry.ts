@@ -1,10 +1,21 @@
-import { sendEvent, retentionPlan, localStateSchema, type EventInput } from "@nowly/telemetry";
+import { browsers, sendEvent, retentionPlan, localStateSchema, type EventInput } from "@nowly/telemetry";
 import { getEffectiveApiUrl } from "@/background/services/api-state";
 import { getAnalyticsConsent } from "@/background/storage/device.store";
 import { getSettings } from "@/background/storage/settings.store";
 import { IS_CANARY } from "@/shared/brand";
 
 const KEY = "productTelemetryV1";
+
+// Coarse family only, from the user agent. The relay talks to the statistics server with one fixed user agent, so this is the only browser signal.
+export const browserOf = (agent: string, firefox = import.meta.env.BROWSER === "firefox"): (typeof browsers)[number] => {
+  if (firefox) return "firefox";
+  if (/Edg(e|A|iOS)?\//.test(agent)) return "edge";
+  if (/OPR\//.test(agent)) return "opera";
+  if (/Vivaldi\//.test(agent)) return "vivaldi";
+
+  return /Chrome\//.test(agent) ? "chrome" : "other";
+};
+
 let pending: Promise<unknown> = Promise.resolve();
 
 const canSendTelemetry = async (): Promise<boolean> => {
@@ -14,7 +25,18 @@ const canSendTelemetry = async (): Promise<boolean> => {
 };
 
 const sendProductEvent = (input: EventInput): Promise<boolean> =>
-  sendEvent(getEffectiveApiUrl(), input, canSendTelemetry, IS_CANARY ? { canary: true } : undefined);
+  sendEvent(
+    getEffectiveApiUrl(),
+    {
+      ...input,
+      data: {
+        ...input.data,
+        browser: browserOf(navigator.userAgent)
+      }
+    } as EventInput,
+    canSendTelemetry,
+    IS_CANARY ? { canary: true } : undefined
+  );
 
 const serialized = <T>(task: () => Promise<T>): Promise<T> => {
   const next = pending.then(task, task);

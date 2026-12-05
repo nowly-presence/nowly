@@ -9,6 +9,9 @@ const category = z.enum(categories);
 const empty = z.strictObject({});
 const date = z.iso.date();
 const presence = z.strictObject({ category });
+const cosmetic = z.strictObject({ cosmetic: z.string().regex(/^[a-z0-9_]{1,64}$/) });
+export const browsers = ["chrome", "edge", "opera", "vivaldi", "firefox", "other"] as const;
+
 const retentionDays = [1, 7, 30] as const;
 const retentionDay = z.literal(retentionDays);
 
@@ -17,7 +20,10 @@ const variant = <N extends string, D extends z.ZodRawShape>(name: N, data: z.Zod
     id: z.uuid(),
     name: z.literal(name),
     source,
-    data: data.extend({ canary: z.literal(true).optional() })
+    data: data.extend({
+      canary: z.literal(true).optional(),
+      browser: z.enum(browsers).optional()
+    })
   });
 
 const webEvents = [
@@ -30,6 +36,10 @@ const extensionEvents = [
   variant("extension_active", empty),
   variant("onboarding_completed", empty),
   variant("native_connected", empty),
+  variant("advent_door_opened", z.strictObject({ day: z.number().int().min(1).max(24) })),
+  variant("cosmetic_enabled", cosmetic),
+  variant("cosmetic_disabled", cosmetic),
+  variant("redeem_code_used", z.strictObject({ code: z.string().regex(/^[0-9a-f]{12}$/) })),
   variant(
     "presence_used",
     z.strictObject({
@@ -89,7 +99,10 @@ export const ingestSchema = z.strictObject({
   event: eventSchema
 });
 
-export const umamiPayload = (event: ProductEvent) => {
+const VERSION_PATTERN = /^\d{1,6}(\.\d{1,6}){0,3}$/;
+
+/** `version` is the X-Nowly-Version header the extension adds to every API request; anything that is not a plain version is dropped. */
+export const umamiPayload = (event: ProductEvent, version?: string) => {
   const channel = channelOf(event.name) ?? "extension";
 
   return {
@@ -102,6 +115,7 @@ export const umamiPayload = (event: ProductEvent) => {
       data: {
         schema_version: 1,
         source: event.source,
+        ...(version && VERSION_PATTERN.test(version) && event.source === "extension" ? { extension_version: version } : {}),
         ...event.data
       }
     }

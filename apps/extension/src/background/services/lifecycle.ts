@@ -3,6 +3,7 @@ import { pruneStaleTabPresences } from "@/background/managers/tab-presence-pruni
 import { broadcastActiveTab, handleClearActivity, handleRemovedTab } from "@/background/managers/activity-manager";
 import { drainInstallQueue, installBundledPresences } from "@/background/managers/presence-manager";
 import { trackProduct } from "@/background/telemetry";
+import { trackEquipChange } from "@/background/services/cosmetic-telemetry";
 import { addRuntimeLog } from "@/background/runtime-logs";
 import { refreshPresenceLanguage, syncPresenceScripts } from "@/background/runtime/presence-scripts";
 import { runAccountSync } from "@/background/services/account-sync";
@@ -217,7 +218,10 @@ export const registerLifecycleHandlers = (): void => {
   }
 
   chrome.storage.onChanged.addListener((changes, area) => {
-    if (area === "local" && LOCALE_PREFERENCE_KEY in changes) void refreshPresenceLanguage();
+    if (area !== "local") return;
+
+    if (LOCALE_PREFERENCE_KEY in changes) void refreshPresenceLanguage();
+    trackEquipChange(changes);
   });
 
   registerCreatorPresenceFollow();

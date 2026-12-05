@@ -18,7 +18,7 @@ class TelemetryRelayError extends Error {
 export const createRelay = (fetcher: typeof fetch = (...args) => fetch(...args)) => {
   const seen = new Map<string, number>();
   const pending = new Map<string, Promise<void>>();
-  return (event: ProductEvent): Promise<void> => {
+  return (event: ProductEvent, version?: string): Promise<void> => {
     const now = Date.now();
 
     for (const [id, expires] of seen) if (expires <= now) seen.delete(id);
@@ -40,7 +40,7 @@ export const createRelay = (fetcher: typeof fetch = (...args) => fetch(...args))
             "Content-Type": "application/json",
             "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36 NowlyProductTelemetry/1.0"
           },
-          body: JSON.stringify(umamiPayload(event)),
+          body: JSON.stringify(umamiPayload(event, version)),
           signal: AbortSignal.timeout(3000),
           redirect: "error"
         });
@@ -106,7 +106,7 @@ export const createTelemetryRoutes = (relay = createRelay()) =>
       if (process.env.NODE_ENV !== "production") return c.json({ error: "TELEMETRY_DISABLED" }, 503);
 
       try {
-        await relay(parsed.data.event);
+        await relay(parsed.data.event, c.req.header("x-nowly-version"));
         return c.json({ ok: true });
       } catch (error) {
         const diagnostic = error instanceof TelemetryRelayError ? error.diagnostic : { errorName: "UnknownError" };

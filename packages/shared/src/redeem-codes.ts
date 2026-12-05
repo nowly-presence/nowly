@@ -10,6 +10,13 @@ export const REDEEM_CODE_MAX_USES = 1_000_000;
 /** Uppercase, spaces and dashes removed. The only form that is ever hashed. */
 export const normalizeRedeemCode = (value: string): string => value.toUpperCase().replace(/[\s-]/g, "");
 
+/** First 12 hex characters of the SHA-256 of the normalised code: what the extension sends to the statistics instead of the code. */
+export const redeemFingerprint = async (code: string): Promise<string> => {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(normalizeRedeemCode(code)));
+
+  return [...new Uint8Array(digest).slice(0, 6)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
+};
+
 /** XXXX-XXXX-XXXX-XXXX for display. */
 export const formatRedeemCode = (normalized: string): string => normalized.match(/.{1,4}/g)?.join("-") ?? normalized;
 
