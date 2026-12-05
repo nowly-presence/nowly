@@ -3,6 +3,7 @@
 import { Frame } from "@/features/shell/components/frame";
 import { PageHeader } from "@/features/shell/components/page-header";
 import { deleteCode, fetchCodes, updateCode, type AdminRedeemCode } from "@/features/staff/redeem-codes/api";
+import { FingerprintCard } from "@/features/staff/redeem-codes/fingerprint-card";
 import { CodeRevealDialog } from "@/features/staff/redeem-codes/code-reveal-dialog";
 import { RedeemCodeDialog } from "@/features/staff/redeem-codes/redeem-code-dialog";
 import { RedeemCodeRow } from "@/features/staff/redeem-codes/redeem-code-row";
@@ -56,6 +57,7 @@ export const RedeemCodesPage = () => {
         </Button>
       </PageHeader>
       <div className="flex max-w-3xl flex-col gap-4">
+        <FingerprintCard />
         {failed ? <p className="text-sm text-destructive">{t("error")}</p> : null}
         {!codes && !failed ? <p className="text-sm text-muted-foreground">{t("loading")}</p> : null}
         {codes ? (
