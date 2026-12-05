@@ -62,7 +62,11 @@ export const CodeBlock = async ({ className, children, filename, language, ["dat
     try {
       highlightedCode = await codeToHtml(code, {
         lang: normalizeLanguage(lang),
-        theme: "github-dark"
+        themes: {
+          light: "github-light",
+          dark: "github-dark"
+        },
+        defaultColor: false
       });
     } catch {
       highlightedCode = null;
@@ -70,8 +74,8 @@ export const CodeBlock = async ({ className, children, filename, language, ["dat
   }
 
   return (
-    <div className="group relative my-6 overflow-hidden rounded-lg border border-border bg-card">
-      <div className="bg-muted/50 flex min-w-0 items-center justify-between border-b border-border px-4 py-2">
+    <div className="group relative my-6 overflow-hidden rounded-[16px] bg-card shadow-[0_0_0_1px_rgba(228,242,255,0.06)]">
+      <div className="flex min-w-0 items-center justify-between border-b border-border bg-foreground/[0.03] px-4 py-2">
         <div className="flex items-center gap-2 overflow-hidden">
           {lang && (languageIcons[normalizeLanguage(lang)] ?? <code className="text-muted-foreground/60 text-xs font-semibold">{lang.toUpperCase()}</code>)}
           {resolvedFilename && <code className="text-muted-foreground truncate text-sm">{resolvedFilename}</code>}

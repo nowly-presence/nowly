@@ -11,7 +11,8 @@
     "open-table-of-contents": "Άνοιγμα πίνακα περιεχομένων",
     "previous": "Προηγούμενο",
     "next": "Επόμενο",
-    "menu": "Μενού"
+    "menu": "Μενού",
+    "minutes": "{count} λεπτά ανάγνωσης"
   },
   "docsUi": {
     "search-placeholder": "Αναζήτηση τεκμηρίωσης...",
@@ -50,5 +51,10 @@
     "resources": "Πόροι",
     "github": "Αποθετήριο GitHub",
     "doc-description": "Τεκμηρίωση για {title}"
+  },
+  "docsHome": {
+    "eyebrow": "Τεκμηρίωση",
+    "title": "Όλα για τη χρήση του Nowly και τη δημιουργία παρουσιών",
+    "description": "Εγκατάστησε το Nowly, διόρθωσε μια κατάσταση που δεν εμφανίζεται και γράψε τα δικά σου scripts Discord Rich Presence."
   }
 }

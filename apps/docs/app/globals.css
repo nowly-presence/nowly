@@ -2,6 +2,7 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 @import "@nowly/ui/theme.css";
+@import "@nowly/ui/site-theme.css";
 
 :root:not(.dark) {
   --primary: #0891B2;
@@ -46,19 +47,19 @@
 }
 
 .docs-sidebar-scroll {
-  scrollbar-width: thin;
-  scrollbar-color: color-mix(in oklab, var(--foreground) 18%, transparent) transparent;
+  scrollbar-width: none;
 }
 
 .docs-sidebar-scroll::-webkit-scrollbar {
-  width: 6px;
+  display: none;
 }
 
-.docs-sidebar-scroll::-webkit-scrollbar-track {
-  background: transparent;
+.shiki,
+.shiki span {
+  color: var(--shiki-light);
 }
 
-.docs-sidebar-scroll::-webkit-scrollbar-thumb {
-  background: color-mix(in oklab, var(--foreground) 18%, transparent);
-  border-radius: 999px;
+.dark .shiki,
+.dark .shiki span {
+  color: var(--shiki-dark);
 }

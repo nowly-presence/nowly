@@ -70,7 +70,7 @@ export const SearchCommand: FC<SearchCommandProps> = ({ open, onOpenChange }) =>
   const hasResults = results.length > 0;
 
   return (
-    <CommandDialog open={open} onOpenChange={onOpenChange}>
+    <CommandDialog open={open} onOpenChange={onOpenChange} className="top-[16%] rounded-[20px]! sm:max-w-2xl">
       <CommandInput placeholder={t("search-placeholder")} value={query} onValueChange={setQuery} />
 
       <CommandList>
@@ -94,15 +94,15 @@ export const SearchCommand: FC<SearchCommandProps> = ({ open, onOpenChange }) =>
                 key={result.href}
                 value={[result.title, result.description, result.matchContext].filter(Boolean).join(" ")}
                 onSelect={() => handleSelect(result.href)}
-                className="px-4 py-3 rounded-xl data-[selected=true]:bg-card-2"
+                className="rounded-xl px-4 py-3"
               >
                 <div className="min-w-0 flex-1">
-                  <p className="truncate font-medium">{result.title}</p>
+                  <p className="truncate text-base font-medium">{result.title}</p>
 
                   {result.matchContext ? (
-                    <p className="line-clamp-1 text-xs text-muted-foreground">...{result.matchContext}...</p>
+                    <p className="mt-0.5 line-clamp-1 text-sm text-muted-foreground">...{result.matchContext}...</p>
                   ) : result.description ? (
-                    <p className="line-clamp-1 text-xs text-muted-foreground">{result.description}</p>
+                    <p className="mt-0.5 line-clamp-1 text-sm text-muted-foreground">{result.description}</p>
                   ) : null}
                 </div>
               </CommandItem>

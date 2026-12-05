@@ -1,6 +1,6 @@
 "use client";
 
-import { Badge, cn } from "@nowly/ui";
+import { Badge } from "@nowly/ui";
 import type { FC, ReactElement, ReactNode } from "react";
 import { useTranslations } from "next-intl";
 
@@ -53,7 +53,7 @@ const EmptyCell: FC = (): ReactElement => <span className="text-muted-foreground
 
 const InlineCode: FC<{
   children: ReactNode;
-}> = ({ children }): ReactElement => <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-primary">{children}</code>;
+}> = ({ children }): ReactElement => <code className="rounded-md bg-foreground/[0.08] px-1.5 py-0.5 font-mono text-xs text-foreground">{children}</code>;
 
 const TypeValue: FC<{
   type: string;
@@ -62,19 +62,19 @@ const TypeValue: FC<{
 const tableConfigs = {
   type: {
     renderRow: (prop: TypeProperty): ReactElement => (
-      <tr key={prop.name} className="border-b border-border last:border-0 even:bg-muted/20">
-        <td className="border-r border-border px-4 py-3 align-top">
+      <tr key={prop.name} className="border-b border-border last:border-0 ">
+        <td className="px-4 py-3 align-top">
           <InlineCode>
             {prop.name}
             {prop.required ? <span className="ml-0.5 text-destructive">*</span> : null}
           </InlineCode>
         </td>
 
-        <td className="border-r border-border px-4 py-3 align-top">
+        <td className="px-4 py-3 align-top">
           <TypeValue type={prop.type} />
         </td>
 
-        <td className="border-r border-border px-4 py-3 align-top text-foreground">{prop.description || <EmptyCell />}</td>
+        <td className="px-4 py-3 align-top text-foreground">{prop.description || <EmptyCell />}</td>
 
         <td className="px-4 py-3 align-top">{prop.defaultValue ? <InlineCode>{prop.defaultValue}</InlineCode> : <EmptyCell />}</td>
       </tr>
@@ -83,10 +83,10 @@ const tableConfigs = {
 
   language: {
     renderRow: (lang: LanguageEntry): ReactElement => (
-      <tr key={lang.code} className="border-b border-border last:border-0 even:bg-muted/20">
-        <td className="border-r border-border px-4 py-3 font-medium text-foreground">{lang.language}</td>
+      <tr key={lang.code} className="border-b border-border last:border-0 ">
+        <td className="px-4 py-3 font-medium text-foreground">{lang.language}</td>
 
-        <td className="border-r border-border px-4 py-3">
+        <td className="px-4 py-3">
           <InlineCode>{lang.code}</InlineCode>
         </td>
 
@@ -99,12 +99,12 @@ const tableConfigs = {
 
   api: {
     renderRow: (method: ApiMethod): ReactElement => (
-      <tr key={method.method} className="border-b border-border last:border-0 even:bg-muted/20">
-        <td className="border-r border-border px-4 py-3 align-top">
+      <tr key={method.method} className="border-b border-border last:border-0 ">
+        <td className="px-4 py-3 align-top">
           <InlineCode>{method.method}()</InlineCode>
         </td>
 
-        <td className="border-r border-border px-4 py-3 align-top text-foreground">{method.description}</td>
+        <td className="px-4 py-3 align-top text-foreground">{method.description}</td>
 
         <td className="px-4 py-3 align-top">
           <TypeValue type={method.returns} />
@@ -115,14 +115,14 @@ const tableConfigs = {
 
   error: {
     renderRow: (error: ErrorEntry): ReactElement => (
-      <tr key={`${error.status}-${error.error}`} className="border-b border-border last:border-0 even:bg-muted/20">
-        <td className="border-r border-border px-4 py-3 align-top">
+      <tr key={`${error.status}-${error.error}`} className="border-b border-border last:border-0 ">
+        <td className="px-4 py-3 align-top">
           <Badge variant="destructive" className="font-mono text-xs">
             {error.status}
           </Badge>
         </td>
 
-        <td className="border-r border-border px-4 py-3 align-top font-medium text-foreground">{error.error}</td>
+        <td className="px-4 py-3 align-top font-medium text-foreground">{error.error}</td>
 
         <td className="px-4 py-3 align-top text-foreground">{error.solution}</td>
       </tr>
@@ -159,15 +159,12 @@ export const DataTable: FC<DataTableProps> = ({ variant, data }): ReactElement =
   }[variant];
 
   return (
-    <div className="overflow-x-auto rounded-md border border-border">
+    <div className="overflow-x-auto rounded-[16px] bg-foreground/[0.04] shadow-[0_0_0_1px_rgba(228,242,255,0.06)]">
       <table className="w-full min-w-full border-collapse text-sm">
         <thead>
-          <tr className="border-b border-border bg-muted/30">
-            {headers.map((header, index) => (
-              <th
-                key={header}
-                className={cn("px-4 py-3 text-left text-sm font-semibold text-muted-foreground", { "border-r border-border": index < headers.length - 1 })}
-              >
+          <tr className="border-b border-border">
+            {headers.map((header) => (
+              <th key={header} className="px-4 py-3 text-left text-[0.7rem] font-medium uppercase tracking-[0.12em] text-muted-foreground">
                 {header}
               </th>
             ))}

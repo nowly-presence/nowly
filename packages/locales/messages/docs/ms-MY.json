@@ -11,7 +11,8 @@
     "open-table-of-contents": "Buka jadual kandungan",
     "previous": "Sebelumnya",
     "next": "Seterusnya",
-    "menu": "Menu"
+    "menu": "Menu",
+    "minutes": "{count} min bacaan"
   },
   "docsUi": {
     "search-placeholder": "Cari dokumentasi...",
@@ -50,5 +51,10 @@
     "resources": "Sumber",
     "github": "Repositori GitHub",
     "doc-description": "Dokumentasi untuk {title}"
+  },
+  "docsHome": {
+    "eyebrow": "Dokumentasi",
+    "title": "Segala-galanya untuk menggunakan Nowly dan mencipta presence",
+    "description": "Pasang Nowly, betulkan status yang tidak muncul dan tulis skrip Discord Rich Presence anda sendiri."
   }
 }

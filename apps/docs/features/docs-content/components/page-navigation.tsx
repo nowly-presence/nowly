@@ -1,9 +1,10 @@
 "use client";
 
-import { RiArrowLeftSLine, RiArrowRightSLine } from "@nowly/ui/icons";
+import { RiArrowLeftLine, RiArrowRightLine } from "@nowly/ui/icons";
 import type { DocNavigationItem } from "@/features/docs-content/lib/types";
 import { docHref } from "@/features/docs-content/lib/href";
 import { Link } from "@/i18n/navigation";
+import { Card, CardContent } from "@nowly/ui";
 import { useTranslations } from "next-intl";
 import type { FC } from "react";
 
@@ -16,31 +17,35 @@ export const PageNavigation: FC<PageNavigationProps> = ({ prev, next }) => {
   const t = useTranslations("docs");
 
   return (
-    <nav className="mt-16 flex items-center border-t border-border pt-8">
-      {prev && (
-        <div className="flex-1">
-          <Link href={docHref(prev.slug)} className="group flex flex-col gap-1 rounded-lg p-3 transition-colors hover:bg-card-hover">
-            <span className="flex items-center gap-1 text-xs text-muted-foreground">
-              <RiArrowLeftSLine size={14} />
-              {t("previous")}
-            </span>
-
-            <span className="text-sm font-medium group-hover:text-accent transition-colors">{prev.title}</span>
-          </Link>
-        </div>
+    <nav className="mt-12 grid gap-4 sm:grid-cols-2">
+      {prev ? (
+        <Link href={docHref(prev.slug)} className="group block rounded-[16px] outline-offset-4">
+          <Card size="sm" className="h-full transition-colors group-hover:bg-foreground/6">
+            <CardContent>
+              <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
+                <RiArrowLeftLine className="size-3.5 text-accent transition-transform group-hover:-translate-x-0.5" />
+                {t("previous")}
+              </span>
+              <span className="mt-1 block font-medium text-foreground">{prev.title}</span>
+            </CardContent>
+          </Card>
+        </Link>
+      ) : (
+        <span className="hidden sm:block" />
       )}
 
       {next && (
-        <div className="flex-1 text-right">
-          <Link href={docHref(next.slug)} className="group flex flex-col gap-1 rounded-lg p-3 transition-colors hover:bg-card-hover">
-            <span className="flex items-center justify-end gap-1 text-xs text-muted-foreground">
-              {t("next")}
-              <RiArrowRightSLine size={14} />
-            </span>
-
-            <span className="text-sm font-medium group-hover:text-accent transition-colors">{next.title}</span>
-          </Link>
-        </div>
+        <Link href={docHref(next.slug)} className="group block rounded-[16px] text-right outline-offset-4">
+          <Card size="sm" className="h-full transition-colors group-hover:bg-foreground/6">
+            <CardContent>
+              <span className="flex items-center justify-end gap-1.5 text-xs text-muted-foreground">
+                {t("next")}
+                <RiArrowRightLine className="size-3.5 text-accent transition-transform group-hover:translate-x-0.5" />
+              </span>
+              <span className="mt-1 block font-medium text-foreground">{next.title}</span>
+            </CardContent>
+          </Card>
+        </Link>
       )}
     </nav>
   );

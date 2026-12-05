@@ -74,6 +74,10 @@ const Page = async ({ params }: Props): Promise<ReactElement> => {
 
   const { prev, next } = getAdjacentPages(doc.path, locale);
 
+  const category = getCategoryForPath(doc.path, locale);
+  const minutes = Math.max(1, Math.ceil(doc.content.split(/\s+/).length / 220));
+  const tDocs = await getTranslations("docs");
+
   return (
     <>
       <ScrollToTop />
@@ -82,19 +86,22 @@ const Page = async ({ params }: Props): Promise<ReactElement> => {
         description={doc.description}
         path={docHref(doc.path)}
         locale={getDocLocales(doc.path).includes(locale) ? locale : "en-US"}
-        category={getCategoryForPath(doc.path, locale)}
+        category={category}
       />
-      <article className="py-8">
-        <div className="flex items-start justify-between gap-4 mb-2">
-          <h1 className="text-3xl font-semibold font-heading">{doc.title}</h1>
-          <OpenIn slug={doc.sourcePath} locale={locale} />
-        </div>
-
-        {doc.description && <p className="text-muted-foreground mb-8 text-lg">{doc.description}</p>}
+      <article className="min-w-0 max-w-3xl">
+        <header className="mb-10">
+          <div className="flex items-start justify-between gap-4">
+            <p className="text-[0.7rem] font-medium uppercase tracking-[0.2em] text-accent">{category}</p>
+            <OpenIn slug={doc.sourcePath} locale={locale} />
+          </div>
+          <h1 className="mt-2 text-pretty text-[2.1rem] font-medium leading-[1.1] tracking-tight text-foreground sm:text-[2.6rem]">{doc.title}</h1>
+          {doc.description && <p className="mt-4 text-[1.1rem] leading-relaxed text-foreground/68">{doc.description}</p>}
+          <p className="mt-4 text-sm text-muted-foreground">{tDocs("minutes", { count: minutes })}</p>
+        </header>
 
         {content}
 
-        <div className="mt-8 flex items-center border-t border-border pt-4">
+        <div className="mt-14 flex items-center">
           <EditOnGitHub slug={doc.sourcePath} locale={locale} />
         </div>
 

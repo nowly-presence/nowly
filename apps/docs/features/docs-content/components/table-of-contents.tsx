@@ -42,35 +42,32 @@ export const TableOfContents: FC<TableOfContentsProps> = ({ items }) => {
 
   return (
     <>
-      <nav
-        className="docs-sidebar-scroll hidden xl:block fixed top-16 w-56 max-h-[calc(100vh-4rem)] overflow-y-auto pt-8"
-        style={{ right: "max(1rem, calc((100vw - 1280px) / 2 + 1rem))" }}
-      >
-        <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-3">{t("on-this-page")}</p>
-        <ul className="space-y-1.5">
-          {items.map((item) => (
-            <li key={item.id}>
-              <a
-                href={`#${item.id}`}
-                className={cn(
-                  "block text-sm transition-colors py-0.5 border-l-2 pl-3",
-                  item.level === 3 && "pl-6",
-                  activeId === item.id
-                    ? "text-accent border-accent font-medium"
-                    : "text-muted-foreground border-transparent hover:text-foreground hover:border-border-light"
-                )}
-              >
-                {item.text}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
+      <aside className="hidden self-stretch xl:block">
+        <nav className="docs-sidebar-scroll sticky top-32 max-h-[calc(100dvh-9rem)] overflow-y-auto pb-8" aria-label={t("on-this-page")}>
+          <p className="mb-3 text-[0.7rem] font-medium uppercase tracking-[0.16em] text-muted-foreground/80">{t("on-this-page")}</p>
+          <ul className="border-l border-border">
+            {items.map((item) => (
+              <li key={item.id}>
+                <a
+                  href={`#${item.id}`}
+                  className={cn(
+                    "-ml-px block border-l py-1 pl-4 text-sm leading-snug transition-colors",
+                    item.level === 3 && "pl-7",
+                    activeId === item.id ? "border-accent font-medium text-accent" : "border-transparent text-muted-foreground hover:text-foreground"
+                  )}
+                >
+                  {item.text}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </aside>
 
       <button
         type="button"
         onClick={() => setMobileOpen(true)}
-        className="xl:hidden fixed bottom-6 right-6 z-40 flex items-center gap-2 rounded-full bg-accent text-background px-4 py-3 shadow-lg"
+        className="xl:hidden fixed bottom-6 right-6 z-40 flex items-center gap-2 rounded-full bg-primary px-4 py-3 text-primary-foreground shadow-lg"
         aria-label={t("open-table-of-contents")}
       >
         <RiNodeTree size={18} />

@@ -11,7 +11,8 @@
     "open-table-of-contents": "İçindekiler tablosunu aç",
     "previous": "Önceki",
     "next": "Sonraki",
-    "menu": "Menü"
+    "menu": "Menü",
+    "minutes": "{count} dk okuma"
   },
   "docsUi": {
     "search-placeholder": "Belgelerde ara...",
@@ -50,5 +51,10 @@
     "resources": "Kaynaklar",
     "github": "GitHub Deposu",
     "doc-description": "{title} için belgeler"
+  },
+  "docsHome": {
+    "eyebrow": "Dokümantasyon",
+    "title": "Nowly'yi kullanmak ve varlıklar oluşturmak için her şey",
+    "description": "Nowly'yi kur, görünmeyen bir durumu düzelt ve kendi Discord Rich Presence betiklerini yaz."
   }
 }

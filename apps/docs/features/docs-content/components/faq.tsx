@@ -26,9 +26,9 @@ type FaqItemProps = {
 
 const FaqItemComponent: FC<FaqItemProps> = ({ item, isOpen, onToggle }) => {
   return (
-    <div className="border-border/50 border-b last:border-b-0">
+    <div className="border-border border-b last:border-b-0">
       <button onClick={onToggle} className="group flex w-full items-center justify-between gap-4 py-4 text-left" aria-expanded={isOpen}>
-        <span className="text-foreground group-hover:text-primary text-sm font-medium transition-colors">{item.question}</span>
+        <span className="text-foreground group-hover:text-accent text-[0.95rem] font-medium transition-colors">{item.question}</span>
         <RiArrowDownSLine
           className={cn("text-muted-foreground group-hover:text-primary h-4 w-4 shrink-0 transition-all duration-200", isOpen && "rotate-180")}
         />
@@ -54,9 +54,9 @@ export const Faq: FC<FaqProps> = ({ title, description, items, className, allowM
   };
 
   return (
-    <div className={cn("my-6 overflow-hidden rounded-lg border border-border", className)}>
+    <div className={cn("my-6 overflow-hidden rounded-[16px] bg-foreground/[0.04] shadow-[0_0_0_1px_rgba(228,242,255,0.06)]", className)}>
       {title && (
-        <div className="bg-muted/50 border-border/50 border-b px-4 py-3">
+        <div className="border-border border-b px-5 py-4">
           <h3 className="text-foreground flex items-center gap-2 text-sm font-semibold">
             <RiQuestionLine className="text-primary h-4 w-4" />
             {title}
@@ -64,7 +64,7 @@ export const Faq: FC<FaqProps> = ({ title, description, items, className, allowM
           {description && <p className="text-muted-foreground mt-1 text-xs">{description}</p>}
         </div>
       )}
-      <div className="px-4">
+      <div className="px-5">
         {items.map((item, index) => (
           <FaqItemComponent key={index} item={item} isOpen={openIndexes.includes(index)} onToggle={() => handleToggle(index)} />
         ))}

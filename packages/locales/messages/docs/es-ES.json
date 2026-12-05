@@ -11,7 +11,8 @@
     "open-table-of-contents": "Abrir tabla de contenidos",
     "previous": "Anterior",
     "next": "Siguiente",
-    "menu": "Menú"
+    "menu": "Menú",
+    "minutes": "{count} min de lectura"
   },
   "docsUi": {
     "search-placeholder": "Buscar en la documentación...",
@@ -50,5 +51,10 @@
     "resources": "Recursos",
     "github": "Repositorio de GitHub",
     "doc-description": "Documentación de {title}"
+  },
+  "docsHome": {
+    "eyebrow": "Documentación",
+    "title": "Todo para usar Nowly y crear presencias",
+    "description": "Instala Nowly, arregla un estado que no aparece y escribe tus propios scripts de Rich Presence de Discord."
   }
 }

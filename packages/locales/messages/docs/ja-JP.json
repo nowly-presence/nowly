@@ -11,7 +11,8 @@
     "open-table-of-contents": "目次を開く",
     "previous": "前へ",
     "next": "次へ",
-    "menu": "メニュー"
+    "menu": "メニュー",
+    "minutes": "読了目安 {count} 分"
   },
   "docsUi": {
     "search-placeholder": "ドキュメントを検索...",
@@ -50,5 +51,10 @@
     "resources": "リソース",
     "github": "GitHubリポジトリ",
     "doc-description": "{title}のドキュメント"
+  },
+  "docsHome": {
+    "eyebrow": "ドキュメント",
+    "title": "Nowly の使い方とプレゼンス作成のすべて",
+    "description": "Nowly をインストールし、表示されないステータスを直し、独自の Discord Rich Presence スクリプトを書きましょう。"
   }
 }

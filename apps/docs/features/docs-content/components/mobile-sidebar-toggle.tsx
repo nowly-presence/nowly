@@ -1,6 +1,7 @@
 "use client";
 
-import { RiMenuLine } from "@nowly/ui/icons";
+import { Button } from "@nowly/ui";
+import { RiMenu2Line } from "@nowly/ui/icons";
 import { useTranslations } from "next-intl";
 import { useSidebar } from "@/components/sidebar-context";
 
@@ -9,11 +10,11 @@ export const MobileSidebarToggle = () => {
   const { toggle } = useSidebar();
 
   return (
-    <div className="lg:hidden mb-4">
-      <button type="button" onClick={toggle} className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground">
-        <RiMenuLine className="size-[18px]" />
-        <span>{t("menu")}</span>
-      </button>
+    <div className="mb-6 lg:hidden">
+      <Button type="button" variant="secondary" size="sm" onClick={toggle}>
+        <RiMenu2Line />
+        {t("menu")}
+      </Button>
     </div>
   );
 };

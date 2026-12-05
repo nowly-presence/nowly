@@ -2,7 +2,11 @@
 
 import { SearchCommand } from "@/features/docs-content/components/search-command";
 import { useHotkeys } from "react-hotkeys-hook";
-import { useState, type FC, type ReactNode } from "react";
+import { createContext, useContext, useState, type FC, type ReactNode } from "react";
+
+const SearchContext = createContext<() => void>(() => {});
+
+export const useOpenSearch = (): (() => void) => useContext(SearchContext);
 
 const SearchProvider: FC<{
   children: ReactNode;
@@ -21,10 +25,10 @@ const SearchProvider: FC<{
   );
 
   return (
-    <>
+    <SearchContext.Provider value={() => setOpen(true)}>
       <SearchCommand open={open} onOpenChange={setOpen} />
       {children}
-    </>
+    </SearchContext.Provider>
   );
 };
 

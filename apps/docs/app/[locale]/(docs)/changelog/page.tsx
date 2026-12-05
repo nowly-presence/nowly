@@ -14,6 +14,15 @@ import type { ReactElement } from "react";
 
 const CHANGELOG_SLUG = "changelog";
 
+// Unreleased versions carry a placeholder such as "To be determined" instead of a date.
+const formatReleaseDate = (date: string | null, locale: string): string | null => {
+  const match = date ? /^(\d{4})-(\d{2})-(\d{2})/.exec(date) : null;
+
+  if (!match) return null;
+
+  return new Intl.DateTimeFormat(locale, { dateStyle: "long" }).format(new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3])));
+};
+
 const generateMetadata = async (): Promise<Metadata> => {
   const locale = await getLocale();
 
@@ -60,30 +69,42 @@ const Page = async (): Promise<ReactElement> => {
   const releases = getChangelogList(locale);
   const { content, tocItems } = await compileDoc(doc.content);
 
+  const tDocs = await getTranslations("docs");
+
   return (
     <>
       <ScrollToTop />
-      <article className="py-8">
-        <div className="flex items-start justify-between gap-4 mb-2">
-          <h1 className="text-3xl font-semibold font-heading">{doc.title}</h1>
-        </div>
-
-        {doc.description && <p className="text-muted-foreground mb-8 text-lg">{doc.description}</p>}
+      <article className="min-w-0 max-w-3xl">
+        <header className="mb-10">
+          <p className="text-[0.7rem] font-medium uppercase tracking-[0.2em] text-accent">{tDocs("documentation")}</p>
+          <h1 className="mt-2 text-pretty text-[2.1rem] font-medium leading-[1.1] tracking-tight text-foreground sm:text-[2.6rem]">{doc.title}</h1>
+          {doc.description && <p className="mt-4 text-[1.1rem] leading-relaxed text-foreground/68">{doc.description}</p>}
+        </header>
 
         {content}
 
-        {releases.map((release) => (
-          <div key={release.slug} className="mb-2 [&+div]:mt-6">
-            <h2 className="text-2xl font-semibold mt-10 mb-3">
-              <Link href={`/changelog/${release.slug}`} className="hover:underline">
-                {release.version}
-              </Link>
-            </h2>
-            {release.description && <p className="mb-4 leading-relaxed text-foreground/85">{release.description}</p>}
-          </div>
-        ))}
+        <ol className="mt-10 border-l border-border">
+          {releases.map((release) => (
+            <li key={release.slug} className="relative pb-10 pl-8 last:pb-0">
+              <span className="absolute -left-[5px] top-2 size-2.5 rounded-full bg-accent ring-4 ring-background" aria-hidden="true" />
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                <h2 className="text-xl font-medium tracking-tight">
+                  <Link href={`/changelog/${release.slug}`} className="hover:text-accent">
+                    {release.version}
+                  </Link>
+                </h2>
+                {formatReleaseDate(release.date, locale) && (
+                  <time dateTime={release.date ?? undefined} className="text-sm text-muted-foreground">
+                    {formatReleaseDate(release.date, locale)}
+                  </time>
+                )}
+              </div>
+              {release.description && <p className="mt-2 leading-[1.75] text-foreground/80">{release.description}</p>}
+            </li>
+          ))}
+        </ol>
 
-        <div className="mt-8 flex items-center border-t border-border pt-4">
+        <div className="mt-14 flex items-center">
           <EditOnGitHub slug={CHANGELOG_SLUG} locale="en-US" />
         </div>
       </article>

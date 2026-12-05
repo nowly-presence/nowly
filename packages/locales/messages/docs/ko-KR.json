@@ -11,7 +11,8 @@
     "open-table-of-contents": "목차 열기",
     "previous": "이전",
     "next": "다음",
-    "menu": "메뉴"
+    "menu": "메뉴",
+    "minutes": "읽는 데 {count}분"
   },
   "docsUi": {
     "search-placeholder": "문서 검색...",
@@ -50,5 +51,10 @@
     "resources": "리소스",
     "github": "GitHub 저장소",
     "doc-description": "{title} 문서"
+  },
+  "docsHome": {
+    "eyebrow": "문서",
+    "title": "Nowly 사용법과 프레즌스 제작에 필요한 모든 것",
+    "description": "Nowly를 설치하고, 표시되지 않는 상태를 해결하고, 나만의 Discord Rich Presence 스크립트를 작성하세요."
   }
 }
