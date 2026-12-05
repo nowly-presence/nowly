@@ -87,6 +87,8 @@ export type RedeemCodeUpdate = z.infer<typeof RedeemCodeUpdateSchema>;
 export type AdminRedeemCode = {
   id: string;
   hint: string;
+  /** What the statistics hold instead of the code. Null for codes created before it was kept. */
+  fingerprint: string | null;
   label: string;
   maxUses: number | null;
   usedCount: number;

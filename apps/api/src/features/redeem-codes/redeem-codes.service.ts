@@ -6,7 +6,7 @@ import { cosmeticClaim, cosmeticItem, cosmeticOffer } from "@nowly/database/sche
 import { redeemCode, redeemCodeItem, redeemCodeUse } from "@nowly/database/schema/redeem-code";
 import { serverEnv } from "@nowly/env/server";
 import type { CosmeticItem } from "@nowly/shared/cosmetic-offers";
-import { formatRedeemCode, normalizeRedeemCode, REDEEM_CODE_ALPHABET, REDEEM_CODE_LENGTH, type AdminRedeemCode, type RedeemCodeCreate, type RedeemCodeUpdate } from "@nowly/shared/redeem-codes";
+import { redeemFingerprint, formatRedeemCode, normalizeRedeemCode, REDEEM_CODE_ALPHABET, REDEEM_CODE_LENGTH, type AdminRedeemCode, type RedeemCodeCreate, type RedeemCodeUpdate } from "@nowly/shared/redeem-codes";
 import { and, desc, eq, gt, inArray, isNull, lt, lte, or, sql } from "drizzle-orm";
 import { createHmac, randomBytes, randomInt } from "node:crypto";
 
@@ -28,6 +28,7 @@ const iso = (date: Date | null): string | null => date?.toISOString() ?? null;
 const toAdmin = (row: Row, items: AdminRedeemCode["items"]): AdminRedeemCode => ({
   id: row.id,
   hint: row.hint,
+  fingerprint: row.fingerprint,
   label: row.label,
   maxUses: row.maxUses,
   usedCount: row.usedCount,
@@ -110,6 +111,7 @@ export const createCode = async (actor: AuditActor, input: RedeemCodeCreate): Pr
         id: randomBytes(9).toString("base64url"),
         codeHash: hashCode(normalized, key),
         hint: normalized.slice(-4),
+        fingerprint: await redeemFingerprint(normalized),
         label: input.label,
         maxUses: input.maxUses,
         startsAt: input.startsAt ? new Date(input.startsAt) : null,

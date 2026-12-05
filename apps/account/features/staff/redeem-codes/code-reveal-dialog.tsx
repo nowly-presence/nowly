@@ -2,7 +2,7 @@
 
 import { Button, Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@nowly/ui";
 import { RiCheckLine, RiFileCopyLine } from "@nowly/ui/icons";
-import { formatRedeemCode } from "@nowly/shared/redeem-codes";
+import { formatRedeemCode, redeemFingerprint } from "@nowly/shared/redeem-codes";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 
@@ -13,6 +13,10 @@ export const CodeRevealDialog = ({ code, onClose }: {
   const t = useTranslations("staff");
   const [copied, setCopied] = useState(false);
   const shown = formatRedeemCode(code);
+
+  const copyFingerprint = (): void => {
+    void redeemFingerprint(code).then((print) => navigator.clipboard.writeText(print));
+  };
 
   const copy = (): void => {
     void navigator.clipboard.writeText(shown).then(() => setCopied(true));
@@ -30,6 +34,10 @@ export const CodeRevealDialog = ({ code, onClose }: {
           <Button variant="outline" onClick={copy}>
             {copied ? <RiCheckLine /> : <RiFileCopyLine />}
             {copied ? t("redeem-copied") : t("redeem-copy")}
+          </Button>
+          <Button variant="outline" onClick={copyFingerprint}>
+            <RiFileCopyLine />
+            {t("redeem-copy-fingerprint")}
           </Button>
           <Button onClick={onClose}>{t("redeem-close")}</Button>
         </DialogFooter>

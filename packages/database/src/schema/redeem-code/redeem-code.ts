@@ -7,6 +7,7 @@ export const redeemCode = pgTable(
     id: text("id").primaryKey(),
     codeHash: text("code_hash").notNull(),
     hint: text("hint").notNull(),
+    fingerprint: text("fingerprint"),
     label: text("label").default("").notNull(),
     maxUses: integer("max_uses"),
     usedCount: integer("used_count").default(0).notNull(),

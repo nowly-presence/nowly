@@ -655,6 +655,7 @@
     "redeem-created-description": "Copie-le maintenant. Il ne sera plus affiché.",
     "redeem-copy": "Copier",
     "redeem-copied": "Copié",
+    "redeem-copy-fingerprint": "Copier l'empreinte",
     "redeem-close": "Fermer",
     "redeem-error-taken": "Ce code existe déjà.",
     "redeem-error-unavailable": "Les codes cadeaux ne sont pas configurés sur le serveur.",

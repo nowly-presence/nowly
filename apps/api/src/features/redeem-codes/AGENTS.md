@@ -4,7 +4,7 @@ A signed-in user types a code in the extension locker and unlocks one or several
 
 ## Model
 
-- `redeem_codes`: `code_hash` (unique, HMAC-SHA256 of the normalised code keyed by `REDEEM_CODE_SECRET`), `hint` (last 4 characters, staff list only), `label`, `max_uses` (null is unlimited), `used_count`, `starts_at`, `expires_at`, `disabled_at`, `created_by`. The code itself is never stored.
+- `redeem_codes`: `code_hash` (unique, HMAC-SHA256 of the normalised code keyed by `REDEEM_CODE_SECRET`), `hint` (last 4 characters, staff list only), `label`, `max_uses` (null is unlimited), `used_count`, `starts_at`, `expires_at`, `disabled_at`, `created_by`. The code itself is never stored. `fingerprint` (12 hex characters of its SHA-256, `redeemFingerprint`) is kept for codes created from now on: it is what the statistics hold for a redeemed code, and the staff list copies it. Older codes have none (null): use the fingerprint card.
 - `redeem_code_items` (code, item): what a code grants, a pack is several rows. `redeem_code_uses` (code, user), primary key on both: one use per account.
 - Normalisation (`@nowly/shared/redeem-codes`): uppercase, spaces and dashes removed. Generated codes are 16 characters from `ABCDEFGHJKLMNPQRSTUVWXYZ23456789`, shown as `XXXX-XXXX-XXXX-XXXX`, returned in clear once, by the create response only. A staff-supplied code needs 8 to 64 characters of `A-Z0-9` after normalisation.
 - Without `REDEEM_CODE_SECRET`, creating and redeeming answer `503 REDEEM_UNAVAILABLE`.

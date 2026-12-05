@@ -655,6 +655,7 @@
     "redeem-created-description": "Copy it now. It will not be shown again.",
     "redeem-copy": "Copy",
     "redeem-copied": "Copied",
+    "redeem-copy-fingerprint": "Copy fingerprint",
     "redeem-close": "Close",
     "redeem-error-taken": "This code already exists.",
     "redeem-error-unavailable": "Redeem codes are not set up on the server.",
