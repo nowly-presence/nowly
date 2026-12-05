@@ -36,10 +36,9 @@ export const AnnouncementsDetailView = ({ id }: {
       <ScreenBody>
         {item && text ? (
           <article className="flex flex-col gap-4">
-            <div className="flex flex-col gap-1.5">
-              <ScreenTitle title={text.title} subtitle={text.description} />
+            <ScreenTitle title={text.title} subtitle={text.description}>
               <AnnouncementsMeta item={item} detail />
-            </div>
+            </ScreenTitle>
 
             {state.announcements.offline && <p className="text-body-sm text-muted">{t("announcements.offline")}</p>}
             <AnnouncementsMarkdown content={text.content} />

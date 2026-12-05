@@ -1,6 +1,6 @@
 {
   "name": "@nowly/extension",
-  "version": "2.6.5",
+  "version": "2.6.6",
   "description": "Nowly browser extension for automatic website activity detection, custom activities and Discord Rich Presence.",
   "contributors": [
     {

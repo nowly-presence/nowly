@@ -15,7 +15,7 @@ export const AnnouncementsMeta = ({ item, detail = false }: {
   return (
     <span
       className={
-        detail ? "flex flex-col gap-1 text-body font-normal text-muted" : "flex flex-row flex-wrap items-center gap-1 text-label-sm font-normal text-muted"
+        detail ? "flex flex-col gap-0.5 text-body-sm font-normal text-muted" : "flex flex-row flex-wrap items-center gap-1 text-label-sm font-normal text-muted"
       }
     >
       <time dateTime={item.publishedAt}>{date(item.publishedAt)}</time>
