@@ -10,4 +10,5 @@ export * from "@nowly/database/schema/creator";
 export * from "@nowly/database/schema/report";
 export * from "@nowly/database/schema/cosmetic";
 export * from "@nowly/database/schema/extension-block";
+export * from "@nowly/database/schema/feature-flag";
 export * from "@nowly/database/schema/redeem-code";

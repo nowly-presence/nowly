@@ -4,7 +4,7 @@ import { useSessionUser } from "@/features/account/components/session-provider";
 import { fetchReviewQueue } from "@/features/account/lib/submission-api";
 import { SidebarShell, type SidebarItem } from "@/features/shell/components/sidebar-shell";
 import { isActiveNavItem, visibleNavItems, type NavItem } from "@/features/staff/shell/navigation";
-import { RiArrowLeftLine, RiBellLine, RiDashboardLine, RiFlagLine, RiForbidLine, RiGiftLine, RiGroupLine, RiHistoryLine, RiInboxLine, RiShapesLine, RiTicketLine } from "@nowly/ui/icons";
+import { RiArrowLeftLine, RiBellLine, RiDashboardLine, RiFlagLine, RiForbidLine, RiGiftLine, RiGroupLine, RiHistoryLine, RiInboxLine, RiShapesLine, RiTicketLine, RiToggleLine } from "@nowly/ui/icons";
 import { useTranslations } from "next-intl";
 import { useEffect, useState, type ComponentType, type PropsWithChildren } from "react";
 
@@ -22,6 +22,7 @@ const NAV_ICONS: Record<
   announcements: RiBellLine,
   cosmetics: RiGiftLine,
   blocks: RiForbidLine,
+  flags: RiToggleLine,
   redeemCodes: RiTicketLine,
   audit: RiHistoryLine
 };

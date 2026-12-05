@@ -10,6 +10,7 @@ import { NavigationProvider } from "@/hooks/navigation-provider";
 import { ExtensionStateProvider } from "@/hooks/extension-state-provider";
 import { SeasonProvider } from "@/hooks/season-provider";
 import { CosmeticsProvider } from "@/hooks/cosmetics-provider";
+import { FeatureFlagsProvider } from "@/hooks/feature-flags-provider";
 import "@/entrypoints/sidepanel/styles.css";
 
 const rootElement = document.getElementById("root");
@@ -32,13 +33,15 @@ if (isFirefoxMobile()) {
       <I18nProvider>
         <ExtensionStateProvider>
           <SeasonProvider>
-            <CosmeticsProvider>
-              <NavigationProvider>
-                <ToastProvider>
-                  <BlockGate />
-                </ToastProvider>
-              </NavigationProvider>
-            </CosmeticsProvider>
+            <FeatureFlagsProvider>
+              <CosmeticsProvider>
+                <NavigationProvider>
+                  <ToastProvider>
+                    <BlockGate />
+                  </ToastProvider>
+                </NavigationProvider>
+              </CosmeticsProvider>
+            </FeatureFlagsProvider>
           </SeasonProvider>
         </ExtensionStateProvider>
       </I18nProvider>

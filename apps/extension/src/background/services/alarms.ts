@@ -10,6 +10,7 @@ import { postNative } from "@/background/services/native";
 import { refreshAnnouncements } from "@/background/services/announcements";
 import { ANNOUNCEMENTS_ALARM } from "@/shared/announcements";
 import { refreshExtensionBlock } from "@/background/services/extension-blocks";
+import { refreshFeatureFlags } from "@/background/services/feature-flags";
 import { EXTENSION_BLOCK_ALARM, EXTENSION_BLOCK_PERIOD_MINUTES } from "@/shared/extension-blocks";
 import { refreshCreatorImages } from "@/background/managers/creator-presence";
 
@@ -34,7 +35,12 @@ export const registerAlarmHandlers = (): void => {
   chrome.alarms.onAlarm.addListener((alarm) => {
     if (alarm.name === REPORT_UPDATES_ALARM) void checkReportUpdates().catch(() => {});
     if (alarm.name === ANNOUNCEMENTS_ALARM) void refreshAnnouncements().catch(() => {});
-    if (alarm.name === EXTENSION_BLOCK_ALARM) void refreshExtensionBlock().catch(() => {});
+
+    if (alarm.name === EXTENSION_BLOCK_ALARM) {
+      void refreshExtensionBlock().catch(() => {});
+      void refreshFeatureFlags().catch(() => {});
+    }
+
     if (alarm.name === "native-heartbeat") postNative({ type: "PING" });
 
     if (alarm.name === "api-heartbeat") {

@@ -9,6 +9,7 @@ import { refreshPresenceLanguage, syncPresenceScripts } from "@/background/runti
 import { runAccountSync } from "@/background/services/account-sync";
 import { refreshAnnouncements } from "@/background/services/announcements";
 import { refreshExtensionBlock } from "@/background/services/extension-blocks";
+import { refreshFeatureFlags } from "@/background/services/feature-flags";
 import { initializeCustomApiUrl } from "@/background/services/api-state";
 import { setFocusedTabId } from "@/background/services/background-context";
 import { refreshCustomActivityDetection } from "@/background/services/custom-activity-detection";
@@ -166,6 +167,7 @@ const runBootBackground = async (options: {
   await initializeCustomApiUrl();
   void refreshAnnouncements().catch(() => {});
   void refreshExtensionBlock().catch(() => {});
+  void refreshFeatureFlags().catch(() => {});
   await syncUninstallUrl();
   await installBundledPresences();
   await followCreatorDrafts().catch(() => {});

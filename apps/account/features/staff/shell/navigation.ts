@@ -11,8 +11,9 @@ export type NavItem = {
     | "/moderation/audit"
     | "/moderation/cosmetics"
     | "/moderation/blocks"
+    | "/moderation/flags"
     | "/moderation/redeem-codes";
-  key: "overview" | "review" | "reports" | "presences" | "users" | "announcements" | "cosmetics" | "blocks" | "redeemCodes" | "audit";
+  key: "overview" | "review" | "reports" | "presences" | "users" | "announcements" | "cosmetics" | "blocks" | "flags" | "redeemCodes" | "audit";
   capability: AdminCapability;
 };
 
@@ -55,6 +56,11 @@ export const NAV_ITEMS: readonly NavItem[] = [
   {
     href: "/moderation/blocks",
     key: "blocks",
+    capability: "manage"
+  },
+  {
+    href: "/moderation/flags",
+    key: "flags",
     capability: "manage"
   },
   {

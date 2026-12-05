@@ -7,6 +7,7 @@ import { assetsRoutes } from "@/features/assets/assets.routes";
 import { getAuth } from "@/features/auth/better-auth";
 import { contactRoutes } from "@/features/contact/contact.routes";
 import { extensionBlocksAdminRoutes, extensionBlocksRoutes } from "@/features/extension-blocks/extension-blocks.routes";
+import { featureFlagsAdminRoutes, featureFlagsRoutes } from "@/features/feature-flags/feature-flags.routes";
 import { cosmeticsAdminRoutes, cosmeticsRoutes } from "@/features/cosmetics/cosmetics.routes";
 import { redeemCodesAdminRoutes, redeemRoutes } from "@/features/redeem-codes/redeem-codes.routes";
 import { customAssetsCronRoutes, customAssetsRoutes } from "@/features/custom-assets/custom-assets.routes";
@@ -83,7 +84,9 @@ export const createApp = ({ logRequests = false }: AppOptions = {}) => {
   app.route("/admin/cosmetics", cosmeticsAdminRoutes);
   app.route("/admin/redeem-codes", redeemCodesAdminRoutes);
   app.route("/extension", extensionBlocksRoutes);
+  app.route("/extension", featureFlagsRoutes);
   app.route("/admin/extension-blocks", extensionBlocksAdminRoutes);
+  app.route("/admin/feature-flags", featureFlagsAdminRoutes);
   app.route("/admin", adminRoutes);
   app.route("/", presenceSubmissionRoutes);
   app.route("/", presenceReportRoutes);

@@ -45,11 +45,16 @@ export type AuditAction =
   | "redeem-code.create"
   | "redeem-code.update"
   | "redeem-code.disable"
-  | "redeem-code.delete";
+  | "redeem-code.delete"
+  | "feature-flag.create"
+  | "feature-flag.update"
+  | "feature-flag.publish"
+  | "feature-flag.delete";
 
 export type AuditEntry = {
   action: AuditAction;
-  targetType: "announcement" | "user" | "submission" | "presence" | "report" | "cosmetic" | "cosmetic-offer" | "extension-block" | "redeem-code";
+  targetType:
+    "announcement" | "user" | "submission" | "presence" | "report" | "cosmetic" | "cosmetic-offer" | "extension-block" | "redeem-code" | "feature-flag";
   targetId: string | null;
   details?: Record<string, unknown>;
 };

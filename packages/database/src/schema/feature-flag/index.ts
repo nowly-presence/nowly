@@ -1,0 +1,1 @@
+export { featureFlag } from "@nowly/database/schema/feature-flag/feature-flag";
