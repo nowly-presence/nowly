@@ -40,6 +40,8 @@ Typed environment access for the Nowly monorepo.
 | `NOLO_BASE_BRANCH` | No | `stable` |
 | `COSMETIC_RECEIPT_SECRET` | Yes for anonymous claims | - |
 | `REDEEM_CODE_SECRET` | Yes for redeem codes | - |
+| `UMAMI_URL` | No | `https://stats.nowly.me` |
+| `UMAMI_API_KEY` | Yes for the staff statistics page | - |
 | `AZURE_TRANSLATOR_KEY` | No | - |
 | `WORKERS_AI_ACCOUNT_ID` | No | `R2_ACCOUNT_ID` |
 | `WORKERS_AI_API_TOKEN` | No | - |

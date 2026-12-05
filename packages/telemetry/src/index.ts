@@ -59,7 +59,7 @@ const extensionEvents = [
 const webEventNames = new Set<string>(webEvents.map((event) => event.shape.name.value));
 const extensionEventNames = new Set<string>(extensionEvents.map((event) => event.shape.name.value));
 
-const CHANNELS = {
+export const CHANNELS = {
   web: "b68279a9-5bcc-454a-9147-37fdef5dbebf",
   extension: "55bb24f3-93b3-4738-a1f7-7c214027c7e6"
 } as const;
