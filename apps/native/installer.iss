@@ -67,6 +67,55 @@ Filename: "powershell.exe"; Parameters: "-Command ""Remove-MpPreference -Exclusi
 
 [Code]
 
+// Removes a previous install living in another folder, so only one host stays active
+procedure RemoveOldInstall(OldDir: string);
+var
+  ResultCode: Integer;
+  Name: string;
+  Names: array of string;
+  I: Integer;
+begin
+  OldDir := RemoveBackslash(OldDir);
+  if (OldDir = '') or (CompareText(OldDir, RemoveBackslash(ExpandConstant('{app}'))) = 0) then
+    Exit;
+  if not FileExists(OldDir + '\{#MyAppExeName}') then
+    Exit;
+
+  Exec('taskkill.exe', '/f /im {#MyAppExeName}', '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
+  Sleep(500);
+
+  SetArrayLength(Names, 7);
+  Names[0] := '{#MyAppExeName}';
+  Names[1] := 'installer.ico';
+  Names[2] := '{#HostName}.json';
+  Names[3] := '{#HostName}-firefox.json';
+  Names[4] := 'unins000.exe';
+  Names[5] := 'unins000.dat';
+  Names[6] := 'unins000.msg';
+  for I := 0 to GetArrayLength(Names) - 1 do
+  begin
+    Name := OldDir + '\' + Names[I];
+    if FileExists(Name) then
+      DeleteFile(Name);
+  end;
+  // Only succeeds when empty: never wipes a folder holding other files
+  RemoveDir(OldDir);
+end;
+
+procedure CleanPreviousInstalls;
+var
+  OldDir: string;
+  Key: string;
+begin
+  Key := 'Software\Microsoft\Windows\CurrentVersion\Uninstall\{A1B2C3D4-E5F6-7890-ABCD-EF1234567890}_is1';
+  if RegQueryStringValue(HKCU, Key, 'Inno Setup: App Path', OldDir) then
+    RemoveOldInstall(OldDir);
+  if RegQueryStringValue(HKLM, Key, 'Inno Setup: App Path', OldDir) then
+    RemoveOldInstall(OldDir);
+  // Default folder of installers before the folder could be chosen
+  RemoveOldInstall(ExpandConstant('{localappdata}\{#InstallFolder}'));
+end;
+
 procedure CurStepChanged(CurStep: TSetupStep);
 var
   ManifestPath: string;
@@ -75,6 +124,9 @@ var
   FirefoxManifestPath: string;
   FirefoxManifest: string;
 begin
+  if CurStep = ssInstall then
+    CleanPreviousInstalls;
+
   if CurStep = ssPostInstall then
   begin
     ManifestPath := ExpandConstant('{app}\{#HostName}.json');
