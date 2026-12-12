@@ -6,6 +6,7 @@ import { CurrentTabSection } from "@/features/activity/current-tab-section";
 import { CustomActivitiesSection } from "@/features/activity/custom-activities-section";
 import { InstalledPresencesSection } from "@/features/activity/installed-presences-section";
 import { LiveActivitySection } from "@/features/activity/live-activity-section";
+import { RecapRow } from "@/features/activity/recap-row";
 import { QueuedActivitiesSection } from "@/features/activity/queued-activities-section";
 import { ReportsSection } from "@/features/activity/reports-section";
 import { SupportCard } from "@/features/activity/support-card";
@@ -29,6 +30,7 @@ export const ActivityView = () => {
   return (
     <ScreenBody>
       <ScreenTitle title={t("activity.pageTitle")} subtitle={t("activity.pageDescription")} />
+      <RecapRow />
       <LiveActivitySection hasPresences={sortedPresences.length > 0} />
       <ReportsSection />
       <CurrentTabSection />

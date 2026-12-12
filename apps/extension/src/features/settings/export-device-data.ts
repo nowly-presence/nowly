@@ -1,7 +1,7 @@
 import { downloadJsonFile } from "@/lib/download-json-file";
 import { sendMessage } from "@/lib/messages";
 
-const LOCAL_KEYS = ["settings", "presenceSettings", "deviceId"];
+const LOCAL_KEYS = ["settings", "presenceSettings", "deviceId", "recap"];
 
 export const exportDeviceData = async (installedSlugs: string[]): Promise<boolean> => {
   const [result, local] = await Promise.all([

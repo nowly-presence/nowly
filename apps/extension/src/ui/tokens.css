@@ -40,6 +40,17 @@
 
   --text-scale: 1;
 
+  --recap-bg: #07080c;
+  --recap-ink: #e4f2ff;
+  --recap-muted: #808e9b;
+  --recap-card: rgb(228 242 255 / 0.06);
+  --recap-tile: rgb(228 242 255 / 0.09);
+  --recap-accent: #22d3ee;
+  --recap-teal: #0f2b36;
+  --recap-red: #3a0a14;
+  --recap-violet: #1d1240;
+  --recap-amber: #2b1d08;
+
   color-scheme: light;
 }
 

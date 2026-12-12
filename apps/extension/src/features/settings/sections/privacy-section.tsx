@@ -2,6 +2,7 @@ import { exportDeviceData } from "@/features/settings/export-device-data";
 import { useExtensionState } from "@/hooks/extension-state-provider";
 import { useI18n } from "@/hooks/i18n-provider";
 import { sendMessage } from "@/lib/messages";
+import { isRecapEnabled } from "@/shared/recap";
 import { Button } from "@/ui/button";
 import { Group } from "@/ui/card";
 import { Row, SwitchRow } from "@/ui/row";
@@ -12,7 +13,7 @@ import { RiDownload2Line } from "@remixicon/react";
 import { useState } from "react";
 
 export const PrivacySection = () => {
-  const { state, refresh } = useExtensionState();
+  const { state, refresh, updateSettings } = useExtensionState();
   const { t } = useI18n();
   const { toast } = useToast();
   const [busy, setBusy] = useState<"export" | "delete" | null>(null);
@@ -48,6 +49,15 @@ export const PrivacySection = () => {
           checked={state.analyticsConsent}
           label={t("settings.analytics")}
           onChange={(checked) => void setConsent(checked)}
+        />
+
+        <SwitchRow
+          align="start"
+          title={t("settings.recap")}
+          description={t("settings.recapHint")}
+          checked={isRecapEnabled(state.settings.recapEnabled, state.analyticsConsent)}
+          label={t("settings.recap")}
+          onChange={(checked) => void updateSettings({ recapEnabled: checked })}
         />
 
         <Row

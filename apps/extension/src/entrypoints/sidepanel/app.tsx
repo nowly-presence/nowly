@@ -27,6 +27,7 @@ import { assetUrl } from "@/shared/presence-assets";
 import { AdventView } from "@/features/advent/advent-view";
 import { OfferedGift } from "@/features/advent/offered-gift";
 import { LockerView } from "@/features/locker/locker-view";
+import { RecapPrompt } from "@/features/recap/recap-prompt";
 import { CosmeticStage } from "@/features/cosmetic-stage/cosmetic-stage";
 import { Skeleton } from "@/ui/skeleton";
 
@@ -47,6 +48,7 @@ const SettingsView = lazy(async () => ({ default: (await import("@/features/sett
 const AnnouncementsView = lazy(async () => ({ default: (await import("@/features/announcements/announcements-view")).AnnouncementsView }));
 const AnnouncementsDetailView = lazy(async () => ({ default: (await import("@/features/announcements/announcements-detail-view")).AnnouncementsDetailView }));
 
+const RecapView = lazy(async () => ({ default: (await import("@/features/recap/recap-view")).RecapView }));
 const ReportChatView = lazy(async () => ({ default: (await import("@/features/reports/report-chat-view")).ReportChatView }));
 
 const PanelLoading = () => (
@@ -133,7 +135,7 @@ const AppContent = () => {
         }
       : undefined;
   const focusedRoute = stack.at(-1)?.name;
-  const focused = focusedRoute === "creator" || focusedRoute === "report";
+  const focused = focusedRoute === "creator" || focusedRoute === "report" || focusedRoute === "recap";
 
   const selectTab = (next: Tab) => {
     if (next === tab && stack.length === 0) {
@@ -181,6 +183,7 @@ const AppContent = () => {
                 {route.name === "report" && <ReportChatView id={route.id} />}
                 {route.name === "library-categories" && <LibraryCategoriesView />}
                 {route.name === "locker" && <LockerView onBack={pop} />}
+                {route.name === "recap" && <RecapView onClose={pop} />}
               </Suspense>
             </Layer>
           ))}
@@ -272,6 +275,7 @@ const AppContent = () => {
           <DiscordIpcPrompt />
           <AccountChoicePrompt />
           <OfferedGift />
+          <RecapPrompt />
         </main>
       </div>
     </FeatureRevealProvider>

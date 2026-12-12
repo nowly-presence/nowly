@@ -31,6 +31,8 @@ export type Route = {
   name: "library-categories";
 } | {
   name: "locker";
+} | {
+  name: "recap";
 };
 
 type NavValue = {
