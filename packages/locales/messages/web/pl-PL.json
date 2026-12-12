@@ -935,7 +935,7 @@
     "badge": "Prywatność",
     "title": "Polityka prywatności",
     "description": "Jak Nowly traktuje Twoje dane, co zostaje na Twoim urządzeniu, a co zależy od Twojej zgody.",
-    "last-updated": "2026-11-29",
+    "last-updated": "2026-12-12",
     "data-region": "Unia Europejska (VPS dostarczany przez Contabo GmbH, Niemcy)",
     "intro": "Polityka opisuje przetwarzanie danych osobowych przez administratora <strong>{publisherName}</strong>. Wiadomości Rich Presence trafiają do Discorda lokalnie przez aplikację komputerową. Nie wszystkie funkcje są jednak lokalne: synchronizacja, żądania obrazów, zlecone przesyłanie plików i opcjonalne statystyki korzystają z API lub dostawców.",
     "sections": [
@@ -949,7 +949,7 @@
       },
       {
         "title": "Dane przetwarzane na Twoim urządzeniu (rozszerzenie)",
-        "body": "Pamięć lokalna zawiera obecności, podpisane pakiety, ustawienia, skróty, stan konfiguracji, bieżącą aktywność, logi z URL obsługiwanych stron, kopię profilu Discord (ID, nazwa, awatar), własne aktywności i obrazy. Wygenerowany UUID identyfikuje instalację dla żądanych usług API, w tym przesyłania obrazów, niezależnie od zgody na statystyki. Funkcje sieciowe opisano niżej. Reset lub odinstalowanie usuwa dane lokalne, nie od razu zdalne obrazy i kopie osób trzecich."
+        "body": "Pamięć lokalna zawiera obecności, podpisane pakiety, ustawienia, skróty, stan konfiguracji, bieżącą aktywność, logi z URL obsługiwanych stron, kopię profilu Discord (ID, nazwa, awatar), własne aktywności i obrazy. Wygenerowany UUID identyfikuje instalację dla żądanych usług API, w tym przesyłania obrazów, niezależnie od zgody na statystyki. Funkcje sieciowe opisano niżej. Reset lub odinstalowanie usuwa dane lokalne, nie od razu zdalne obrazy i kopie osób trzecich.<br/><br/>Podsumowanie roku: rozszerzenie może liczyć, dla każdej usługi, minuty udostępnione na Discordzie wraz z miesiącem, dniem i godziną. Przy tych licznikach przechowuje tylko nazwę, identyfikator i kolor usługi, nigdy tytułów, adresów ani własnych aktywności, i wyłącznie za bieżący rok. Dane te pozostają w Twojej przeglądarce: nie są do nas wysyłane ani synchronizowane. Funkcja jest domyślnie włączona, jeśli zaakceptowano statystyki użytkowania, i można ją w każdej chwili włączyć lub wyłączyć w ustawieniach rozszerzenia. Wyłączenie zatrzymuje liczenie; usunięcie danych urządzenia lub odinstalowanie usuwa te dane. Obraz do udostępnienia powstaje na Twoim urządzeniu i opuszcza je tylko wtedy, gdy go udostępnisz."
       },
       {
         "title": "Własne aktywności, obrazy i udostępnianie",

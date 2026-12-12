@@ -935,7 +935,7 @@
     "badge": "Privacy",
     "title": "Privacy Policy",
     "description": "How Nowly handles your data, what stays on your device, and what depends on your consent.",
-    "last-updated": "2026-11-29",
+    "last-updated": "2026-12-12",
     "data-region": "European Union (VPS provided by Contabo GmbH, Germany)",
     "intro": "This policy describes how <strong>{publisherName}</strong> processes personal data as controller. Rich Presence messages reach Discord through the desktop app on your device. This local transmission does not mean that all features are offline: account sync, image requests, user-requested uploads and optional analytics involve our API or providers as described below.",
     "sections": [
@@ -949,7 +949,7 @@
       },
       {
         "title": "Data processed on your device (extension)",
-        "body": "Browser local storage contains installed presences and signed bundles, settings, shortcuts, onboarding state, current activity, debug logs (including supported-site URLs), a local Discord profile snapshot (ID, name, avatar), custom activities and local image copies. A generated device UUID identifies the installation for requested API services, including uploads, independently of analytics consent. Optional sync, uploads and other network features are described separately below. Resetting or uninstalling removes local data, not an immediate erasure of remote images or copies held by others."
+        "body": "Browser local storage contains installed presences and signed bundles, settings, shortcuts, onboarding state, current activity, debug logs (including supported-site URLs), a local Discord profile snapshot (ID, name, avatar), custom activities and local image copies. A generated device UUID identifies the installation for requested API services, including uploads, independently of analytics consent. Optional sync, uploads and other network features are described separately below. Resetting or uninstalling removes local data, not an immediate erasure of remote images or copies held by others.<br/><br/>Year-end recap: the extension can count, per service, the minutes shared on Discord, with their month, day and hour. It keeps only the service name, identifier and colour with these counters, never titles, addresses or custom activities, and only for the current year. This data stays in your browser: it is not sent to us and not synced. It is on by default if you accepted usage statistics, and you can turn it on or off at any time in the extension settings. Turning it off stops the counting; erasing device data or uninstalling removes it. The share image is created on your device and leaves it only if you share it."
       },
       {
         "title": "Custom activities, uploaded images and sharing",

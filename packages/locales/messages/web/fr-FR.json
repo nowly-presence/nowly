@@ -935,7 +935,7 @@
     "badge": "Confidentialité",
     "title": "Politique de confidentialité",
     "description": "Comment Nowly traite vos données, ce qui reste sur votre appareil et ce qui dépend de votre consentement.",
-    "last-updated": "2026-11-29",
+    "last-updated": "2026-12-12",
     "data-region": "Union européenne (VPS fourni par Contabo GmbH, Allemagne)",
     "intro": "La présente politique décrit les traitements de données personnelles effectués par <strong>{publisherName}</strong>, responsable de traitement. Les messages Rich Presence parviennent à Discord via l'application bureau sur votre appareil. Cette transmission locale ne signifie pas que toutes les fonctions restent hors ligne : synchronisation du compte, requêtes d'images, envois demandés par l'utilisateur et statistiques facultatives font appel à notre API ou à des prestataires, comme indiqué ci-dessous.",
     "sections": [
@@ -949,7 +949,7 @@
       },
       {
         "title": "Données traitées sur votre appareil (extension)",
-        "body": "Le stockage local du navigateur contient les présences et paquets signés, réglages, raccourcis, état d'accueil, activité en cours, journaux de débogage (dont les URL des sites reconnus), une copie locale du profil Discord (identifiant, nom, avatar), les activités personnalisées et les copies d'images. Un UUID généré identifie l'installation pour les services API demandés, notamment les envois d'images, indépendamment du consentement aux statistiques. La synchronisation facultative, les envois et les autres fonctions réseau sont décrits séparément ci-dessous. Réinitialiser ou désinstaller efface les données locales, pas immédiatement les images distantes ni les copies détenues par des tiers."
+        "body": "Le stockage local du navigateur contient les présences et paquets signés, réglages, raccourcis, état d'accueil, activité en cours, journaux de débogage (dont les URL des sites reconnus), une copie locale du profil Discord (identifiant, nom, avatar), les activités personnalisées et les copies d'images. Un UUID généré identifie l'installation pour les services API demandés, notamment les envois d'images, indépendamment du consentement aux statistiques. La synchronisation facultative, les envois et les autres fonctions réseau sont décrits séparément ci-dessous. Réinitialiser ou désinstaller efface les données locales, pas immédiatement les images distantes ni les copies détenues par des tiers.<br/><br/>Récap de fin d’année : l’extension peut compter, par service, les minutes partagées sur Discord, avec leur mois, leur jour et leur heure. Elle ne conserve avec ces compteurs que le nom, l’identifiant et la couleur du service, jamais les titres, les adresses ni les activités personnalisées, et uniquement pour l’année en cours. Ces données restent dans votre navigateur : elles ne nous sont pas envoyées et ne sont pas synchronisées. Le récap est activé par défaut si vous avez accepté les statistiques d’usage, et vous pouvez l’activer ou le désactiver à tout moment dans les réglages de l’extension. Le désactiver arrête le comptage ; l’effacement des données de l’appareil ou la désinstallation les supprime. L’image à partager est créée sur votre appareil et ne le quitte que si vous la partagez."
       },
       {
         "title": "Activités personnalisées, images envoyées et partage",

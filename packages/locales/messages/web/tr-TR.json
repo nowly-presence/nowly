@@ -935,7 +935,7 @@
     "badge": "Gizlilik",
     "title": "Gizlilik Politikası",
     "description": "Nowly'nin verilerini nasıl işlediği, cihazında ne kaldığı ve neyin iznine bağlı olduğu.",
-    "last-updated": "2026-11-29",
+    "last-updated": "2026-12-12",
     "data-region": "Avrupa Birliği (Contabo GmbH tarafından sağlanan VPS, Almanya)",
     "intro": "Bu politika, veri sorumlusu <strong>{publisherName}</strong> tarafından kişisel verilerin işlenmesini açıklar. Rich Presence mesajları masaüstü uygulamasıyla cihazdaki Discord'a ulaşır. Ancak tüm özellikler çevrimdışı değildir: eşitleme, görsel istekleri, talep edilen yüklemeler ve isteğe bağlı istatistikler API veya sağlayıcılarımızı kullanır.",
     "sections": [
@@ -949,7 +949,7 @@
       },
       {
         "title": "Cihazında işlenen veriler (uzantı)",
-        "body": "Yerel depolamada presence'lar, imzalı paketler, ayarlar, kısayollar, kurulum durumu, mevcut etkinlik, desteklenen site URL'lerini içeren günlükler, Discord profil kopyası (ID, ad, avatar), özel etkinlikler ve görseller saklanır. Üretilen cihaz UUID'si, istatistik izninden bağımsız olarak yükleme gibi talep edilen API hizmetlerinde kurulumu tanımlar. Ağ özellikleri aşağıda açıklanır. Sıfırlama veya kaldırma yerel verileri siler, uzak görselleri veya üçüncü taraf kopyalarını hemen silmez."
+        "body": "Yerel depolamada presence'lar, imzalı paketler, ayarlar, kısayollar, kurulum durumu, mevcut etkinlik, desteklenen site URL'lerini içeren günlükler, Discord profil kopyası (ID, ad, avatar), özel etkinlikler ve görseller saklanır. Üretilen cihaz UUID'si, istatistik izninden bağımsız olarak yükleme gibi talep edilen API hizmetlerinde kurulumu tanımlar. Ağ özellikleri aşağıda açıklanır. Sıfırlama veya kaldırma yerel verileri siler, uzak görselleri veya üçüncü taraf kopyalarını hemen silmez.<br/><br/>Yıl sonu özeti: uzantı, Discord'da paylaşılan dakikaları hizmet başına, ayı, günü ve saatiyle birlikte sayabilir. Bu sayaçlarla birlikte yalnızca hizmetin adını, tanımlayıcısını ve rengini saklar; başlıkları, adresleri veya özel etkinlikleri asla saklamaz ve yalnızca içinde bulunulan yılı tutar. Bu veriler tarayıcınızda kalır: bize gönderilmez ve eşitlenmez. Kullanım istatistiklerini kabul ettiyseniz varsayılan olarak açıktır ve uzantı ayarlarından istediğiniz zaman açıp kapatabilirsiniz. Kapatmak saymayı durdurur; cihaz verilerini silmek veya uzantıyı kaldırmak bu verileri siler. Paylaşım görseli cihazınızda oluşturulur ve yalnızca siz paylaşırsanız cihazdan çıkar."
       },
       {
         "title": "Özel etkinlikler, görseller ve paylaşım",

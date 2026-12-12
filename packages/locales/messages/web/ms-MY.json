@@ -935,7 +935,7 @@
     "badge": "Privasi",
     "title": "Dasar Privasi",
     "description": "Cara Nowly mengendalikan data anda, apa yang kekal pada peranti anda, dan apa yang bergantung pada persetujuan anda.",
-    "last-updated": "2026-11-29",
+    "last-updated": "2026-12-12",
     "data-region": "Kesatuan Eropah (VPS disediakan oleh Contabo GmbH, Jerman)",
     "intro": "Dasar ini menerangkan pemprosesan data peribadi oleh <strong>{publisherName}</strong> sebagai pengawal. Mesej Rich Presence sampai ke Discord secara setempat melalui aplikasi desktop. Namun tidak semua fungsi di luar talian: penyegerakan, permintaan imej, muat naik yang diminta dan statistik pilihan melibatkan API atau penyedia kami.",
     "sections": [
@@ -949,7 +949,7 @@
       },
       {
         "title": "Data diproses pada peranti anda (sambungan)",
-        "body": "Storan setempat mengandungi presence dan pakej bertandatangan, tetapan, pintasan, persediaan awal, aktiviti semasa, log dengan URL laman yang disokong, salinan profil Discord (ID, nama, avatar), aktiviti tersuai dan imej. UUID peranti mengenal pasti pemasangan untuk perkhidmatan API yang diminta termasuk muat naik, tanpa bergantung pada persetujuan statistik. Fungsi rangkaian diterangkan di bawah. Tetapan semula atau nyahpasang memadam data setempat, bukan serta-merta imej jauh atau salinan pihak ketiga."
+        "body": "Storan setempat mengandungi presence dan pakej bertandatangan, tetapan, pintasan, persediaan awal, aktiviti semasa, log dengan URL laman yang disokong, salinan profil Discord (ID, nama, avatar), aktiviti tersuai dan imej. UUID peranti mengenal pasti pemasangan untuk perkhidmatan API yang diminta termasuk muat naik, tanpa bergantung pada persetujuan statistik. Fungsi rangkaian diterangkan di bawah. Tetapan semula atau nyahpasang memadam data setempat, bukan serta-merta imej jauh atau salinan pihak ketiga.<br/><br/>Imbasan akhir tahun: sambungan boleh mengira, bagi setiap perkhidmatan, minit yang dikongsi di Discord, bersama bulan, hari dan jamnya. Bersama kiraan ini ia hanya menyimpan nama, pengecam dan warna perkhidmatan, tidak sekali-kali tajuk, alamat atau aktiviti tersuai, dan hanya untuk tahun semasa. Data ini kekal dalam pelayar anda: ia tidak dihantar kepada kami dan tidak disegerakkan. Ia dihidupkan secara lalai jika anda menerima statistik penggunaan, dan anda boleh menghidupkan atau mematikannya pada bila-bila masa dalam tetapan sambungan. Mematikannya menghentikan kiraan; memadam data peranti atau menyahpasang akan membuangnya. Imej perkongsian dicipta pada peranti anda dan hanya keluar daripadanya jika anda berkongsinya."
       },
       {
         "title": "Aktiviti tersuai, imej dan perkongsian",

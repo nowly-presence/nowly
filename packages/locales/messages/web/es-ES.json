@@ -935,7 +935,7 @@
     "badge": "Privacidad",
     "title": "Política de privacidad",
     "description": "Cómo trata Nowly tus datos, qué permanece en tu dispositivo y qué depende de tu consentimiento.",
-    "last-updated": "2026-11-29",
+    "last-updated": "2026-12-12",
     "data-region": "Unión Europea (VPS proporcionado por Contabo GmbH, Alemania)",
     "intro": "Esta política describe el tratamiento de datos personales por <strong>{publisherName}</strong>, responsable del tratamiento. Los mensajes Rich Presence llegan a Discord localmente mediante la aplicación de escritorio. Esto no significa que todas las funciones sean locales: la sincronización, las solicitudes de imágenes, las subidas solicitadas y las estadísticas opcionales utilizan nuestra API o proveedores.",
     "sections": [
@@ -949,7 +949,7 @@
       },
       {
         "title": "Datos en tu dispositivo (extensión)",
-        "body": "El almacenamiento local contiene presencias, paquetes firmados, ajustes, atajos, bienvenida, actividad actual, registros con URL de sitios compatibles, una copia del perfil Discord (ID, nombre, avatar), actividades personalizadas y copias de imágenes. Un UUID generado identifica la instalación para servicios API solicitados, incluidas subidas, independientemente del consentimiento estadístico. Las funciones de red se describen abajo. Restablecer o desinstalar elimina datos locales, no inmediatamente imágenes remotas ni copias de terceros."
+        "body": "El almacenamiento local contiene presencias, paquetes firmados, ajustes, atajos, bienvenida, actividad actual, registros con URL de sitios compatibles, una copia del perfil Discord (ID, nombre, avatar), actividades personalizadas y copias de imágenes. Un UUID generado identifica la instalación para servicios API solicitados, incluidas subidas, independientemente del consentimiento estadístico. Las funciones de red se describen abajo. Restablecer o desinstalar elimina datos locales, no inmediatamente imágenes remotas ni copias de terceros.<br/><br/>Resumen de fin de año: la extensión puede contar, por servicio, los minutos compartidos en Discord, con su mes, día y hora. Junto a estos contadores solo conserva el nombre, el identificador y el color del servicio, nunca títulos, direcciones ni actividades personalizadas, y únicamente del año en curso. Estos datos permanecen en tu navegador: no se nos envían ni se sincronizan. Está activado por defecto si aceptaste las estadísticas de uso, y puedes activarlo o desactivarlo en cualquier momento en los ajustes de la extensión. Desactivarlo detiene el recuento; borrar los datos del dispositivo o desinstalar los elimina. La imagen para compartir se crea en tu dispositivo y solo sale de él si la compartes."
       },
       {
         "title": "Actividades personalizadas, imágenes y archivos compartidos",
