@@ -1,4 +1,5 @@
 import type { AnnouncementsState } from "@/shared/announcements";
+import type { RecapState } from "@/shared/recap";
 import type { ExtensionBlockState } from "@/shared/extension-blocks";
 import type { CosmeticClaimOutcome, OfferStates, RedeemOutcome } from "@/background/services/cosmetics";
 import type { CosmeticGift } from "@/shared/cosmetic-locker";
@@ -356,6 +357,16 @@ export type RouterMessageMap = {
     };
     response: {
       granted: boolean;
+    };
+  };
+  GET_RECAP: {
+    payload: void;
+    response: RecapState;
+  };
+  MARK_RECAP_SEEN: {
+    payload: void;
+    response: {
+      ok: boolean;
     };
   };
   RESET_ONBOARDING_FOR_DEV: {

@@ -2,6 +2,7 @@ import { handleNowlySession, handleResolveSyncChoice, handleSignOutAccount, hand
 import { handleClearActivityMessage, handleDebug, handleActivityUpdateMessage, handleSetPresencePause } from "@/background/router/handlers/activity.handlers";
 import { handleGetAnalyticsConsent, handleSetAnalyticsConsent, handleRecordExtensionActive, handleGetRuntimeLogs, handleClearRuntimeLogs } from "@/background/router/handlers/privacy.handlers";
 import { handleCreatorExtract, handleCreatorFetchSubmissions, handleCreatorGetAccount, handleCreatorHighlight, handleCreatorLoadPublished, handleCreatorPickCancel, handleCreatorPickStart, handleCreatorProbePublished, handleCreatorSubmit, handleCreatorSyncDrafts, handleCreatorTestActivity, handleCreatorActivateLocal, handleTestSubmission } from "@/background/router/handlers/creator.handlers";
+import { handleGetRecap, handleMarkRecapSeen } from "@/background/router/handlers/recap.handlers";
 import { handleGetDiagnostic } from "@/background/router/handlers/diagnostics.handlers";
 import { handleGetUserScriptsStatus } from "@/background/router/handlers/native.handlers";
 import { handleBulkToggle, handleBulkUninstall, handleClearSnooze, handleFetchCatalog, handleGetInstallQueue, handleGetPresenceEngagement, handleGetPresences, handleInstall, handleInstallFromApi, handleInstallLocalZip, handleSetPresenceLike, handleSetPresenceSettings, handleSetSchedule, handleSnooze, handleToggle, handleUninstall, handleUpdate } from "@/background/router/handlers/presences.handlers";
@@ -77,6 +78,8 @@ export const buildHandlerRegistry = (): HandlerRegistry => ({
   SET_SETTINGS: handleSetSettings,
   GET_ANALYTICS_CONSENT: handleGetAnalyticsConsent,
   SET_ANALYTICS_CONSENT: handleSetAnalyticsConsent,
+  GET_RECAP: handleGetRecap,
+  MARK_RECAP_SEEN: handleMarkRecapSeen,
   RESET_ONBOARDING_FOR_DEV: handleResetOnboardingForDev,
   GET_PRESENCE_SETTINGS: getPresenceSettings,
   SET_PRESENCE_SETTINGS: handleSetPresenceSettings,

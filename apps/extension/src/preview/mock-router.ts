@@ -304,6 +304,13 @@ export const createMockRouter = ({ local, session, catalog, installedSlugs, tabA
       await local.set({ presenceSettings: all });
       return all[slug];
     },
+    GET_RECAP: () => ({
+      year: null,
+      enabled: false,
+      seen: false,
+      summary: null
+    }),
+    MARK_RECAP_SEEN: () => ({ ok: true }),
     GET_ANALYTICS_CONSENT: async () => ({ granted: (await local.read<boolean>("analyticsConsent", false)) === true }),
     SET_ANALYTICS_CONSENT: async ({ granted }) => {
       await local.set({ analyticsConsent: granted });

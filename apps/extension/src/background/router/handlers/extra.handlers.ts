@@ -1,3 +1,4 @@
+import { clearStoredRecap } from "@/background/storage/recap.store";
 import { pruneStaleTabPresences } from "@/background/managers/tab-presence-pruning";
 import { syncPresenceScripts } from "@/background/runtime/presence-scripts";
 import { urlMatchesPresence } from "@/shared/url-patterns";
@@ -168,6 +169,7 @@ export const handleExportDeviceData: Handler<"EXPORT_DEVICE_DATA"> = async () =>
 
 export const handleDeleteDeviceData: Handler<"DELETE_DEVICE_DATA"> = async () => {
   try {
+    await clearStoredRecap();
     const response = await deviceRequest("DELETE", "");
 
     if ("error" in response) return {

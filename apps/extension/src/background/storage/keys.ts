@@ -13,5 +13,6 @@ export const STORAGE_KEYS = {
   customActivityImages: "customActivityImages",
   account: "account",
   syncState: "syncState",
+  recap: "recap",
   legal: "legalDocuments"
 } as const;
