@@ -1,15 +1,17 @@
 import { Fragment, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
-import { domMax, LayoutGroup, LazyMotion, m } from "motion/react";
+import { AnimatePresence, domMax, LayoutGroup, LazyMotion, m, MotionConfig } from "motion/react";
 import type { DockLayout } from "@/shared/dock-layout";
 import { cn } from "@/ui/cn";
 import { useDockDrag } from "@/features/layout/use-dock-drag";
+import { DockArtRing, type DockArt } from "@/features/layout/dock-art";
 
 type DockItem<T extends string> = {
   value: T;
   label: string;
   icon: ReactNode;
   activeIcon: ReactNode;
-  badge?: "live" | number;
+  badge?: number;
+  art?: DockArt;
   wrap?: (button: ReactNode) => ReactNode;
 };
 
@@ -40,6 +42,12 @@ const REFLOW = {
   type: "spring",
   stiffness: 520,
   damping: 40
+} as const;
+
+const GLIDE = {
+  type: "spring",
+  bounce: 0.1,
+  duration: 0.4
 } as const;
 
 const HIDE_DELAY_MS = 180;
@@ -92,8 +100,7 @@ const DockDrop = <T extends string>({ action, center, revealed }: { action: Dock
 const ItemContent = <T extends string>({ item, active, showLabel, compact }: { item: DockItem<T>; active: boolean; showLabel: boolean; compact: boolean }) => (
   <>
     <span className="relative flex shrink-0">
-      {active ? item.activeIcon : item.icon}
-      {item.badge === "live" && <span className="absolute -top-0.5 -right-0.5 size-1.5 rounded-full bg-success ring-2 ring-tertiary" />}
+      {item.art ? <DockArtRing art={item.art} /> : active ? item.activeIcon : item.icon}
       {typeof item.badge === "number" && item.badge > 0 && (
         <span className="absolute -top-1.5 -right-2 flex h-3.5 min-w-3.5 items-center justify-center rounded-full bg-tertiary-accent px-1 text-[9px] leading-none font-medium text-tertiary">
           {item.badge}
@@ -115,6 +122,7 @@ export const Dock = <T extends string>({ items, value, onChange, label, layout, 
   const hideTimer = useRef<number | null>(null);
   const [hovered, setHovered] = useState(false);
   const [center, setCenter] = useState(0);
+  const [pointed, setPointed] = useState<T | null>(null);
   const revealed = Boolean(action) && hovered && !drag;
 
   useEffect(() => () => {
@@ -171,86 +179,115 @@ export const Dock = <T extends string>({ items, value, onChange, label, layout, 
           ))}
         </div>
         <LazyMotion features={domMax} strict>
-          <LayoutGroup>
-            <div
-              ref={rowRef}
-              className={cn("pointer-events-auto relative flex w-full items-center justify-center", groupCount > 1 ? "max-w-[372px]" : "max-w-[340px]")}
-              style={{ gap: GROUP_GAP }}
-              onPointerEnter={action ? show : undefined}
-              onPointerLeave={action ? hide : undefined}
-              onFocus={action ? show : undefined}
-              onBlur={action ? (event) => !event.currentTarget.contains(event.relatedTarget) && hide() : undefined}
-            >
-              {action && <DockDrop action={action} center={center} revealed={revealed} />}
-              {preview.map((group, groupIndex) => (
-                <m.div
-                  key={groupIndex}
-                  layout
-                  transition={REFLOW}
-                  data-dock-group={groupIndex}
-                  data-cosmetic="dock"
-                  className={cn(
-                    "flex items-center rounded-xl border border-tertiary-edge bg-tertiary p-1",
-                    compact && group.includes(value) ? "min-w-0" : "min-w-fit"
-                  )}
-                  style={{
-                    gap: ITEM_GAP,
-                    flexGrow: group.length > 1 ? group.length : 0,
-                    flexShrink: 1,
-                    flexBasis: "auto"
-                  }}
-                >
-                  {group.map((tab) => {
-                    const item = byValue.get(tab);
+          <MotionConfig reducedMotion="user">
+            <LayoutGroup>
+              <div
+                ref={rowRef}
+                className={cn("pointer-events-auto relative flex w-full items-center justify-center", groupCount > 1 ? "max-w-[372px]" : "max-w-[340px]")}
+                style={{ gap: GROUP_GAP }}
+                onPointerEnter={action ? show : undefined}
+                onPointerLeave={() => {
+                  setPointed(null);
+                  if (action) hide();
+                }}
+                onFocus={action ? show : undefined}
+                onBlur={(event) => {
+                  if (event.currentTarget.contains(event.relatedTarget)) return;
 
-                    if (!item) return null;
+                  setPointed(null);
+                  if (action) hide();
+                }}
+              >
+                {action && <DockDrop action={action} center={center} revealed={revealed} />}
+                {preview.map((group, groupIndex) => (
+                  <m.div
+                    key={groupIndex}
+                    layout
+                    transition={REFLOW}
+                    data-dock-group={groupIndex}
+                    data-cosmetic="dock"
+                    className={cn(
+                      "flex items-center rounded-xl border border-tertiary-edge bg-tertiary p-1",
+                      pointed !== null && group.includes(pointed) && "z-10",
+                      compact && group.includes(value) ? "min-w-0" : "min-w-fit"
+                    )}
+                    style={{
+                      gap: ITEM_GAP,
+                      flexGrow: group.length > 1 ? group.length : 0,
+                      flexShrink: 1,
+                      flexBasis: "auto"
+                    }}
+                  >
+                    {group.map((tab) => {
+                      const item = byValue.get(tab);
 
-                    const active = item.value === value;
-                    const showLabel = active || !compact;
-                    const placeholder = drag?.tab === tab;
-                    const button = (
-                      <button
-                        type="button"
-                        aria-current={active ? "page" : undefined}
-                        aria-label={item.label}
-                        title={showLabel ? undefined : item.label}
-                        onPointerDown={(event) => onPointerDown(event, item.value)}
-                        onContextMenu={(event) => event.preventDefault()}
-                        onClick={() => {
-                          if (!consumeClick()) onChange(item.value);
-                        }}
-                        className={cn(
-                          "relative flex h-10 w-full min-w-0 touch-none items-center justify-center rounded-md text-label-md font-medium whitespace-nowrap transition-colors duration-300 ease-out-soft select-none",
-                          compact ? (active ? "gap-1.5 px-2.5" : "px-0") : "gap-2 px-3.5",
-                          active ? "bg-tertiary-line text-on-tertiary" : "text-on-tertiary-muted hover:text-on-tertiary",
-                          placeholder && "invisible"
-                        )}
-                      >
-                        <ItemContent item={item} active={active} showLabel={showLabel} compact={compact} />
-                      </button>
-                    );
-                    return (
-                      <m.div
-                        key={item.value}
-                        layoutId={`dock-${item.value}`}
-                        layout="position"
-                        transition={REFLOW}
-                        data-dock-tab={item.value}
-                        className={cn(
-                          "relative min-w-0",
-                          compact && active ? "flex-initial" : "flex-1",
-                          placeholder && "rounded-md border border-dashed border-tertiary-line"
-                        )}
-                        style={compact && !active ? { minWidth: ICON_ITEM_WIDTH } : undefined}
-                      >
-                        {item.wrap ? <Fragment>{item.wrap(button)}</Fragment> : button}
-                      </m.div>
-                    );
-                  })}
-                </m.div>
-              ))}
-            </div>
-          </LayoutGroup>
+                      if (!item) return null;
+
+                      const active = item.value === value;
+                      const showLabel = active || !compact;
+                      const placeholder = drag?.tab === tab;
+                      const button = (
+                        <button
+                          type="button"
+                          aria-current={active ? "page" : undefined}
+                          aria-label={item.label}
+                          title={showLabel ? undefined : item.label}
+                          onPointerDown={(event) => onPointerDown(event, item.value)}
+                          onContextMenu={(event) => event.preventDefault()}
+                          onClick={() => {
+                            if (!consumeClick()) onChange(item.value);
+                          }}
+                          className={cn(
+                            "relative isolate flex h-10 w-full min-w-0 touch-none items-center justify-center rounded-md text-label-md font-medium whitespace-nowrap transition-colors duration-300 ease-out-soft select-none",
+                            compact ? (active ? "gap-1.5 px-2.5" : "px-0") : "gap-2 px-3.5",
+                            active ? "bg-tertiary-line text-on-tertiary" : "text-on-tertiary-muted hover:text-on-tertiary",
+                            placeholder && "invisible"
+                          )}
+                        >
+                          <AnimatePresence>
+                            {pointed === item.value && !drag && (
+                              <m.span
+                                aria-hidden
+                                layoutId="dock-pill"
+                                className="absolute inset-0 -z-10 rounded-md bg-on-tertiary/10"
+                                initial={{ opacity: 0 }}
+                                animate={{ opacity: 1 }}
+                                exit={{ opacity: 0 }}
+                                transition={GLIDE}
+                              />
+                            )}
+                          </AnimatePresence>
+                          <ItemContent item={item} active={active} showLabel={showLabel} compact={compact} />
+                        </button>
+                      );
+                      return (
+                        <m.div
+                          key={item.value}
+                          layoutId={`dock-${item.value}`}
+                          layout="position"
+                          transition={REFLOW}
+                          data-dock-tab={item.value}
+                          onPointerEnter={() => setPointed(item.value)}
+                          onFocus={(event) => {
+                            if (event.target.matches(":focus-visible")) setPointed(item.value);
+                          }}
+                          className={cn(
+                            "relative min-w-0",
+                            pointed === item.value && "z-10",
+                            compact && active ? "flex-initial" : "flex-1",
+                            placeholder && "rounded-md border border-dashed border-tertiary-line"
+                          )}
+                          style={compact && !active ? { minWidth: ICON_ITEM_WIDTH } : undefined}
+                        >
+                          {item.wrap ? <Fragment>{item.wrap(button)}</Fragment> : button}
+                        </m.div>
+                      );
+                    })}
+                  </m.div>
+                ))}
+              </div>
+            </LayoutGroup>
+          </MotionConfig>
         </LazyMotion>
         {drag && draggedItem && (
           <div

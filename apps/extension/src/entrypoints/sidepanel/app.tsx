@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
-import { RiApps2Fill, RiApps2Line, RiQuillPenFill, RiQuillPenLine, RiPulseFill, RiPulseLine, RiSettings3Fill, RiSettings3Line, RiMegaphoneFill, RiMegaphoneLine, RiMagicFill, RiMagicLine, RiGiftFill, RiGiftLine, RiArchiveFill, RiArchiveLine } from "@remixicon/react";
+import { RiStore2Fill, RiStore2Line, RiEditBoxFill, RiEditBoxLine, RiHome5Fill, RiHome5Line, RiSettings4Fill, RiSettings4Line, RiNewspaperFill, RiNewspaperLine, RiPuzzle2Fill, RiPuzzle2Line, RiGiftFill, RiGiftLine, RiTShirtFill, RiTShirtLine } from "@remixicon/react";
 import { AnnouncementsBanner } from "@/features/announcements/announcements-banner";
 import { FeatureReveal } from "@/components/shared/feature-reveal";
 import { AppBackdrop } from "@/features/layout/app-backdrop";
@@ -23,6 +23,7 @@ import { useCosmetics } from "@/hooks/cosmetics-provider";
 import { useEquippedPackages } from "@/hooks/equipped-packages";
 import { useSeason } from "@/hooks/season-provider";
 import { seasonTab } from "@/shared/season-tab";
+import { assetUrl } from "@/shared/presence-assets";
 import { AdventView } from "@/features/advent/advent-view";
 import { OfferedGift } from "@/features/advent/offered-gift";
 import { LockerView } from "@/features/locker/locker-view";
@@ -122,6 +123,15 @@ const AppContent = () => {
   }
 
   const live = Boolean(state.activity) && !state.settings.presencePaused;
+  const cover = state.activity?.presence.largeImage;
+  const activityArt =
+    live && state.activity
+      ? {
+          src: cover?.startsWith("https://") ? cover : assetUrl(state.activity.slug, "logo"),
+          start: state.activity.presence.startTime,
+          end: state.activity.presence.endTime
+        }
+      : undefined;
   const focusedRoute = stack.at(-1)?.name;
   const focused = focusedRoute === "creator" || focusedRoute === "report";
 
@@ -187,23 +197,23 @@ const AppContent = () => {
                       {
                         value: "advent" as const,
                         label: t(season === "calendar" ? "nav.advent" : "locker.title"),
-                        icon: season === "calendar" ? <RiGiftLine className="size-[18px]" /> : <RiArchiveLine className="size-[18px]" />,
-                        activeIcon: season === "calendar" ? <RiGiftFill className="size-[18px]" /> : <RiArchiveFill className="size-[18px]" />
+                        icon: season === "calendar" ? <RiGiftLine className="size-[18px]" /> : <RiTShirtLine className="size-[18px]" />,
+                        activeIcon: season === "calendar" ? <RiGiftFill className="size-[18px]" /> : <RiTShirtFill className="size-[18px]" />
                       }
                     ]
                   : []),
                 {
                   value: "activity",
                   label: t("nav.activity"),
-                  icon: <RiPulseLine className="size-[18px]" />,
-                  activeIcon: <RiPulseFill className="size-[18px]" />,
-                  badge: live ? "live" : undefined
+                  icon: <RiHome5Line className="size-[18px]" />,
+                  activeIcon: <RiHome5Fill className="size-[18px]" />,
+                  art: activityArt
                 },
                 {
                   value: "creator",
                   label: t("nav.creator"),
-                  icon: <RiMagicLine className="size-[18px]" />,
-                  activeIcon: <RiMagicFill className="size-[18px]" />,
+                  icon: <RiPuzzle2Line className="size-[18px]" />,
+                  activeIcon: <RiPuzzle2Fill className="size-[18px]" />,
                   wrap: (button) => (
                     <FeatureReveal
                       {...CREATOR_REVEAL}
@@ -219,14 +229,14 @@ const AppContent = () => {
                 {
                   value: "store",
                   label: t("nav.library"),
-                  icon: <RiApps2Line className="size-[18px]" />,
-                  activeIcon: <RiApps2Fill className="size-[18px]" />
+                  icon: <RiStore2Line className="size-[18px]" />,
+                  activeIcon: <RiStore2Fill className="size-[18px]" />
                 },
                 {
                   value: "custom",
                   label: t("nav.custom"),
-                  icon: <RiQuillPenLine className="size-[18px]" />,
-                  activeIcon: <RiQuillPenFill className="size-[18px]" />,
+                  icon: <RiEditBoxLine className="size-[18px]" />,
+                  activeIcon: <RiEditBoxFill className="size-[18px]" />,
                   wrap: (button) => (
                     <FeatureReveal {...CUSTOM_ACTIVITY_REVEAL} text={t("reveal.customActivity")} hint={t("reveal.customActivityHint")}>
                       {button}
@@ -236,8 +246,8 @@ const AppContent = () => {
                 {
                   value: "announcements",
                   label: t("nav.announcements"),
-                  icon: <RiMegaphoneLine className="size-[18px]" />,
-                  activeIcon: <RiMegaphoneFill className="size-[18px]" />,
+                  icon: <RiNewspaperLine className="size-[18px]" />,
+                  activeIcon: <RiNewspaperFill className="size-[18px]" />,
                   wrap: (button) => (
                     <FeatureReveal id="announcements" version="2.5.0" text={t("reveal.announcements")} hint={t("reveal.announcementsHint")}>
                       {button}
@@ -247,8 +257,8 @@ const AppContent = () => {
                 {
                   value: "settings",
                   label: t("nav.settings"),
-                  icon: <RiSettings3Line className="size-[18px]" />,
-                  activeIcon: <RiSettings3Fill className="size-[18px]" />,
+                  icon: <RiSettings4Line className="size-[18px]" />,
+                  activeIcon: <RiSettings4Fill className="size-[18px]" />,
                   wrap: (button) => (
                     <FeatureReveal {...ACCOUNT_SYNC_REVEAL} text={t("reveal.accountSync")} hint={t("reveal.accountSyncHint")}>
                       {button}
