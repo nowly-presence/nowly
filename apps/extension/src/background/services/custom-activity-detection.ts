@@ -1,4 +1,6 @@
 import { discordAppIdOf } from "@nowly/shared/discord-app";
+import { checkContent } from "@/background/services/content-rules";
+import type { ContentRefusal } from "@nowly/shared/content-rules";
 import { getCustomActivities } from "@/background/storage/custom-activities.store";
 import { buildCustomPresence, customActivitySlug } from "@/shared/custom-activity";
 import { CUSTOM_ACTIVITY_DETECTION_DISMISSED_KEY, CUSTOM_ACTIVITY_DETECTION_KEY, detectionHost, matchesDetectionUrl } from "@/shared/custom-activity-detection";
@@ -171,12 +173,21 @@ export const getEffectiveCustomActivity = async (): Promise<EffectiveCustomActiv
   };
 };
 
+export const checkCustomActivity = (activity: CustomActivity): Promise<ContentRefusal | null> =>
+  checkContent({
+    discordAppId: activity.discordAppId,
+    domains: [
+      detectionHost(activity.detectionUrl),
+      ...activity.buttons.map((button) => detectionHost(button.url))
+    ].filter(Boolean)
+  });
+
 export const getEffectiveCustomPresence = async (): Promise<EffectiveCustomPresence | null> => {
   const active = await getEffectiveCustomActivity();
 
   const appId = active ? discordAppIdOf(active.activity.discordAppId) : null;
 
-  if (!active || !appId) return null;
+  if (!active || !appId || (await checkCustomActivity(active.activity))) return null;
 
   return {
     appId,

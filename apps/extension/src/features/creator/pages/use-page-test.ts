@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { sendMessage } from "@/lib/messages";
+import type { ContentRefusal } from "@nowly/shared/content-rules";
+import { presenceSlug } from "@nowly/presence-creator/creator-draft";
 import { buildPreviewActivity, matchesPage, type CreatorPreview } from "@nowly/presence-creator/creator-activity";
 import type { CreatorDraft, CreatorPage } from "@nowly/presence-creator/creator-types";
 import type { LongLocale } from "@/shared/locales";
@@ -18,7 +20,7 @@ export type PageTestState = {
   url: string;
 };
 
-export type DiscordTestError = "PAUSED" | "NO_HOST" | null;
+export type DiscordTestError = "PAUSED" | "NO_HOST" | ContentRefusal | null;
 
 export const usePageTest = (draft: CreatorDraft, page: CreatorPage, locale: LongLocale) => {
   const [running, setRunning] = useState(false);
@@ -55,7 +57,9 @@ export const usePageTest = (draft: CreatorDraft, page: CreatorPage, locale: Long
 
     const result = await sendMessage("CREATOR_TEST_ACTIVITY", {
       activity: preview.hidden ? null : { ...preview.activity, largeImageKey: preview.largeImage, smallImageKey: preview.smallImage },
-      discordAppId: draft.discordAppId
+      discordAppId: draft.discordAppId,
+      domains: draft.domains,
+      updatedSlug: draft.baseRevision === undefined ? undefined : presenceSlug(draft.name)
     });
     setDiscordError(result.ok ? null : (result.error ?? null));
   }, [draft, page, locale, discord]);

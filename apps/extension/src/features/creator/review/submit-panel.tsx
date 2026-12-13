@@ -26,7 +26,10 @@ const SUBMIT_ERROR_KEYS: Record<CreatorSubmitError, MessageKey> = {
   NAME_TAKEN: "creator.issue.nameTaken",
   STALE_REVISION: "creator.submit.errorOutdated",
   CODE_CHANGED: "creator.submit.errorCodeChanged",
-  SUBMISSION_PENDING: "creator.submit.errorPending"
+  SUBMISSION_PENDING: "creator.submit.errorPending",
+  ADULT_SITE: "content.submitAdult",
+  MALICIOUS_SITE: "content.refusedMalicious",
+  DISCORD_APP_RESERVED: "content.refusedDiscordApp"
 };
 
 export const SubmitPanel = ({ draft, update, blocked }: {
@@ -119,7 +122,7 @@ export const SubmitPanel = ({ draft, update, blocked }: {
       await thread.reload();
     } else {
       if (result.error === "CREATOR_REQUIRED" || result.error === "UNAUTHORIZED") void refresh();
-      if (result.error !== "UNAUTHORIZED") setError(result.message ?? t(SUBMIT_ERROR_KEYS[result.error]));
+      if (result.error !== "UNAUTHORIZED") setError(result.error === "INVALID" && result.message ? result.message : t(SUBMIT_ERROR_KEYS[result.error]));
     }
   };
 

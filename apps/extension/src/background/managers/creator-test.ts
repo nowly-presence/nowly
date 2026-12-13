@@ -1,4 +1,6 @@
 import { supportsMultiActivity } from "@/background/services/host-capabilities";
+import { checkContent } from "@/background/services/content-rules";
+import type { ContentRefusal } from "@nowly/shared/content-rules";
 import { isDiscordAppId } from "@nowly/shared/discord-app";
 import { broadcastActiveTab, normalizeActivity } from "@/background/managers/activity-manager";
 import { mapPresenceData, postNative } from "@/background/services/native";
@@ -9,16 +11,31 @@ let testing = false;
 
 export type CreatorTestResult = {
   ok: boolean;
-  error?: "PAUSED" | "NO_HOST";
+  error?: "PAUSED" | "NO_HOST" | ContentRefusal;
 };
 
-export const publishCreatorTest = async (activity: PresenceData, discordAppId?: string): Promise<CreatorTestResult> => {
+export const publishCreatorTest = async (activity: PresenceData, content: {
+  discordAppId?: string;
+  domains: string[];
+  updatedSlug?: string;
+}): Promise<CreatorTestResult> => {
+  const { discordAppId } = content;
   const settings = await getSettings();
 
   if (settings.presencePaused) return {
     ok: false,
     error: "PAUSED"
   };
+
+  const refused = await checkContent(content);
+
+  if (refused) {
+    await stopCreatorTest();
+    return {
+      ok: false,
+      error: refused
+    };
+  }
 
   const presence = mapPresenceData(normalizeActivity(activity, activity.name ?? "Nowly"));
 

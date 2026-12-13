@@ -1,3 +1,4 @@
+import { checkDraftContent } from "@/background/services/content-rules-draft";
 import { normalizeDraft } from "@nowly/presence-creator/creator-draft";
 import { validateDraft } from "@nowly/presence-creator/creator-validation";
 import type { CreatorDraft } from "@nowly/presence-creator/creator-types";
@@ -103,6 +104,13 @@ export const activateCreatorPresence = (draftId: string): Promise<CreatorActivat
     if (!userScriptsAvailable()) return {
       ok: false,
       error: "USER_SCRIPTS_UNAVAILABLE"
+    };
+
+    const refused = await checkDraftContent(draft);
+
+    if (refused) return {
+      ok: false,
+      error: refused
     };
 
     const existing = (await getPresences())[creatorSlug(draftId)];

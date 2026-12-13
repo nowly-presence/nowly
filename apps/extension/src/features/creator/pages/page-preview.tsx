@@ -1,6 +1,7 @@
+import { CONTENT_REFUSAL_KEYS } from "@/shared/content-refusal";
 import { RiErrorWarningLine, RiPlayLine, RiStopLine } from "@remixicon/react";
 import { LiveCard } from "@/components/shared/live-activity-card";
-import { useI18n } from "@/hooks/i18n-provider";
+import { useI18n, type MessageKey } from "@/hooks/i18n-provider";
 import { writtenLocales } from "@nowly/presence-creator/creator-files";
 import type { CreatorDraft, CreatorPage } from "@nowly/presence-creator/creator-types";
 import type { PresencePayload } from "@/shared/types";
@@ -8,7 +9,7 @@ import { Button } from "@/ui/button";
 import { Frame } from "@/ui/frame";
 import { Switch } from "@/ui/switch";
 import { useEditLocale } from "@/features/creator/creator-locale-tabs";
-import { usePageTest } from "@/features/creator/pages/use-page-test";
+import { usePageTest, type DiscordTestError } from "@/features/creator/pages/use-page-test";
 
 const PREVIEW_SLUG = "creator-draft";
 
@@ -18,6 +19,12 @@ const Warning = ({ children }: { children: string }) => (
     {children}
   </span>
 );
+
+const DISCORD_ERRORS: Record<NonNullable<DiscordTestError>, MessageKey> = {
+  PAUSED: "creator.preview.paused",
+  NO_HOST: "creator.preview.noHost",
+  ...CONTENT_REFUSAL_KEYS
+};
 
 export const PagePreview = ({ draft, page }: {
   draft: CreatorDraft;
@@ -81,7 +88,7 @@ export const PagePreview = ({ draft, page }: {
           <Switch checked={discord} label={t("creator.preview.discord")} onChange={setDiscord} />
         </div>
       )}
-      {discord && discordError && <Warning>{discordError === "PAUSED" ? t("creator.preview.paused") : t("creator.preview.noHost")}</Warning>}
+      {discord && discordError && <Warning>{t(DISCORD_ERRORS[discordError])}</Warning>}
     </Frame>
   );
 };

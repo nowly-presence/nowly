@@ -102,8 +102,8 @@ export const handleCreatorHighlight: Handler<"CREATOR_HIGHLIGHT"> = async ({ sel
   };
 };
 
-export const handleCreatorTestActivity: Handler<"CREATOR_TEST_ACTIVITY"> = ({ activity, discordAppId }) =>
-  activity ? publishCreatorTest(activity, discordAppId) : stopCreatorTest();
+export const handleCreatorTestActivity: Handler<"CREATOR_TEST_ACTIVITY"> = ({ activity, discordAppId, domains = [], updatedSlug }) =>
+  activity ? publishCreatorTest(activity, { discordAppId, domains, updatedSlug }) : stopCreatorTest();
 
 export const handleCreatorGetAccount: Handler<"CREATOR_GET_ACCOUNT"> = () => getCreatorAccount();
 

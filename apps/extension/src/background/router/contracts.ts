@@ -15,6 +15,7 @@ import type { CreatorTestResult } from "@/background/managers/creator-test";
 import type { SubmissionDetail, SubmissionResult } from "@/shared/creator/submission-types";
 import type { CreatorExtraction, CreatorPick, CreatorSubmission, CreatorVariable } from "@nowly/presence-creator/creator-types";
 import type { ReportMessage, ReportResult, ReportSummary } from "@/shared/reports";
+import type { ContentRefusal } from "@nowly/shared/content-rules";
 import type { CreatorAccount, CreatorSubmissionPayload, CreatorSubmitResult, PublishedPresenceResult } from "@nowly/presence-creator/creator-submission";
 
 export type DiagnosticSnapshot = {
@@ -565,6 +566,8 @@ export type RouterMessageMap = {
     payload: {
       activity: PresenceData | null;
       discordAppId?: string;
+      domains?: string[];
+      updatedSlug?: string;
     };
     response: CreatorTestResult;
   };
@@ -639,7 +642,9 @@ export type RouterMessageMap = {
     payload: {
       id: string | null;
     };
-    response: CustomActivitiesState;
+    response: CustomActivitiesState & {
+      refused?: ContentRefusal;
+    };
   };
   UPLOAD_CUSTOM_IMAGE: {
     payload: {

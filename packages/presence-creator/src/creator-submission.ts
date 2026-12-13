@@ -28,7 +28,15 @@ export type CreatorSubmissionPayload = {
   };
 };
 
-export const SUBMISSION_REFUSALS = ["NAME_TAKEN", "STALE_REVISION", "CODE_CHANGED", "SUBMISSION_PENDING"] as const;
+export const SUBMISSION_REFUSALS = [
+  "NAME_TAKEN",
+  "STALE_REVISION",
+  "CODE_CHANGED",
+  "SUBMISSION_PENDING",
+  "ADULT_SITE",
+  "MALICIOUS_SITE",
+  "DISCORD_APP_RESERVED"
+] as const;
 
 export type SubmissionRefusal = (typeof SUBMISSION_REFUSALS)[number];
 

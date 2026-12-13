@@ -1,7 +1,8 @@
+import { CONTENT_REFUSAL_KEYS } from "@/shared/content-refusal";
 import { useState } from "react";
 import { RiPlayLine, RiStopLine } from "@remixicon/react";
 import { useExtensionState } from "@/hooks/extension-state-provider";
-import { useI18n } from "@/hooks/i18n-provider";
+import { useI18n, type MessageKey } from "@/hooks/i18n-provider";
 import { usePresenceActions } from "@/hooks/use-presence-actions";
 import { sendMessage } from "@/lib/messages";
 import { creatorSlug } from "@/shared/creator/creator-presence";
@@ -9,6 +10,11 @@ import type { CreatorDraft } from "@nowly/presence-creator/creator-types";
 import { Button } from "@/ui/button";
 import { Card } from "@/ui/card";
 import { Section } from "@/ui/section";
+
+const LOCAL_ERRORS: Record<string, MessageKey> = {
+  USER_SCRIPTS_UNAVAILABLE: "creator.local.errorUserScripts",
+  ...CONTENT_REFUSAL_KEYS
+};
 
 export const LocalRunPanel = ({ draft, blocked }: {
   draft: CreatorDraft;
@@ -30,7 +36,7 @@ export const LocalRunPanel = ({ draft, blocked }: {
     await refresh.presences();
     setStarting(false);
 
-    if (!result.ok) setError(t(result.error === "USER_SCRIPTS_UNAVAILABLE" ? "creator.local.errorUserScripts" : "creator.local.error"));
+    if (!result.ok) setError(t(LOCAL_ERRORS[result.error ?? ""] ?? "creator.local.error"));
   };
 
   return (

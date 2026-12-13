@@ -10,6 +10,7 @@ import { discordAppIdOf } from "@nowly/shared/discord-app";
 import { mapPresenceData, postNative } from "@/background/services/native";
 import { applySiteTimer } from "@/background/services/site-timers";
 import { verifyPresenceRelease } from "@/background/services/release-security";
+import { checkDraftContent } from "@/background/services/content-rules-draft";
 import { getEffectiveCustomPresence } from "@/background/services/custom-activity-detection";
 import { getCurrentActivity, getPresences, setCurrentActivity, setDebug } from "@/background/storage/presences.store";
 import { getSettings } from "@/background/storage/settings.store";
@@ -356,6 +357,10 @@ export const handleActivityUpdate = async (slug: string, activity: PresenceData,
       ok: false
     };
   }
+
+  if (isCreatorPresence(stored) && (await checkDraftContent(stored.creator.draft))) return {
+    ok: false
+  };
 
   const appId = discordAppIdOf(stored.release.metadata.discordAppId);
 

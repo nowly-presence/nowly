@@ -1,3 +1,4 @@
+import { CONTENT_REFUSAL_KEYS } from "@/shared/content-refusal";
 import { useCallback, useState } from "react";
 import { useExtensionState } from "@/hooks/extension-state-provider";
 import { useI18n, type MessageKey } from "@/hooks/i18n-provider";
@@ -61,12 +62,15 @@ export const useCustomActivityActions = () => {
   }, [refresh, toast, t]);
 
   const setActive = useCallback(async (id: string | null) => {
-    await sendMessage("SET_CUSTOM_ACTIVITY_ACTIVE", { id });
+    const { refused } = await sendMessage("SET_CUSTOM_ACTIVITY_ACTIVE", { id });
+
+    if (refused) toast(t(CONTENT_REFUSAL_KEYS[refused]), "error");
+
     await Promise.all([
       refresh.customActivities(),
       refresh.activity()
     ]);
-  }, [refresh]);
+  }, [refresh, toast, t]);
 
   const upload = useCallback(async (dataUrl: string): Promise<CustomImage | null> => {
     setPending("upload");

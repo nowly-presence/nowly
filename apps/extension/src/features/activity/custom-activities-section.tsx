@@ -1,3 +1,4 @@
+import { CONTENT_REFUSAL_KEYS } from "@/shared/content-refusal";
 import { CustomActivityArtwork } from "@/components/shared/custom-activity-artwork";
 import { useExtensionState } from "@/hooks/extension-state-provider";
 import { useI18n } from "@/hooks/i18n-provider";
@@ -8,6 +9,7 @@ import { Button } from "@/ui/button";
 import { Row } from "@/ui/row";
 import { Section } from "@/ui/section";
 import { Switch } from "@/ui/switch";
+import { useToast } from "@/ui/toast";
 import type { CustomActivity } from "@/shared/types";
 import { DotSeparator } from "@/ui/dot-separator";
 
@@ -15,6 +17,7 @@ export const CustomActivitiesSection = () => {
   const { state, refresh } = useExtensionState();
   const { t } = useI18n();
   const { push, setTab } = useNav();
+  const { toast } = useToast();
   const { items, activeId } = state.customActivities;
 
   if (state.settings.showCustomActivitiesInActivity === false || items.length === 0) return null;
@@ -25,7 +28,10 @@ export const CustomActivitiesSection = () => {
       id: activity.id
     });
   const toggle = async (id: string | null) => {
-    await sendMessage("SET_CUSTOM_ACTIVITY_ACTIVE", { id });
+    const { refused } = await sendMessage("SET_CUSTOM_ACTIVITY_ACTIVE", { id });
+
+    if (refused) toast(t(CONTENT_REFUSAL_KEYS[refused]), "error");
+
     await Promise.all([
       refresh.customActivities(),
       refresh.activity()
