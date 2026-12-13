@@ -30,6 +30,7 @@
     ".": "./src/index.ts",
     "./schemas": "./src/schemas.ts",
     "./discord-app": "./src/discord-app.ts",
+    "./content-rules": "./src/content-rules.ts",
     "./legal": "./src/legal.ts",
     "./announcements": "./src/announcements.ts",
     "./activity-publication": "./src/activity-publication.ts",
