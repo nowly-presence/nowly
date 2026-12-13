@@ -12,6 +12,10 @@ import { createTestDatabase, seedExtensionToken, seedUser, type TestDatabase } f
 import { inject, mount } from "./http";
 import { fakeNoloFolders } from "./nolo-folders.fixture";
 
+vi.mock("@/features/safety/host-lists", () => ({
+  getHostList: async () => new Set<string>()
+}));
+
 const mockSession = vi.hoisted(() => ({ userId: null as string | null }));
 
 vi.mock("@/features/auth/better-auth", () => ({

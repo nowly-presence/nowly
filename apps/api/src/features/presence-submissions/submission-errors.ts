@@ -13,7 +13,10 @@ export type SubmissionErrorCode =
   | "STALE_REVISION"
   | "INVALID_TRANSITION"
   | "OWN_SUBMISSION"
-  | "NOT_PUBLISHING";
+  | "NOT_PUBLISHING"
+  | "ADULT_SITE"
+  | "MALICIOUS_SITE"
+  | "DISCORD_APP_RESERVED";
 
 const STATUS_BY_CODE: Record<SubmissionErrorCode, 403 | 404 | 409 | 422 | 503> = {
   CREATOR_REQUIRED: 403,
@@ -30,7 +33,10 @@ const STATUS_BY_CODE: Record<SubmissionErrorCode, 403 | 404 | 409 | 422 | 503> =
   STALE_REVISION: 409,
   INVALID_TRANSITION: 409,
   OWN_SUBMISSION: 403,
-  NOT_PUBLISHING: 409
+  NOT_PUBLISHING: 409,
+  ADULT_SITE: 409,
+  MALICIOUS_SITE: 409,
+  DISCORD_APP_RESERVED: 409
 };
 
 export class SubmissionError extends Error {

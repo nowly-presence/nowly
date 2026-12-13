@@ -17,6 +17,7 @@ import { imageProxyRoutes } from "@/features/image-proxy/image-proxy.routes";
 import { publicProfileRoutes } from "@/features/public-profile/public-profile.routes";
 import { presenceRoutes } from "@/features/presence/presence.routes";
 import { presenceReportRoutes } from "@/features/presence-reports/presence-reports.routes";
+import { safetyRoutes } from "@/features/safety/safety.routes";
 import { presenceSubmissionRoutes } from "@/features/presence-submissions/presence-submissions.routes";
 import { creatorDraftRoutes } from "@/features/creator-drafts/creator-drafts.routes";
 import { securityRoutes } from "@/features/security/security.routes";
@@ -80,6 +81,7 @@ export const createApp = ({ logRequests = false }: AppOptions = {}) => {
   app.route("/presences", assetsRoutes);
   app.route("/presences", presenceRoutes);
   app.route("/security", securityRoutes);
+  app.route("/safety", safetyRoutes);
   app.route("/cosmetics", cosmeticsRoutes);
   app.route("/cosmetics", redeemRoutes);
   app.route("/admin/cosmetics", cosmeticsAdminRoutes);

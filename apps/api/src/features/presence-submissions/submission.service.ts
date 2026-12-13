@@ -7,7 +7,9 @@ import { buildTextFiles, diffDefinitions, normalizeDraft, parseCreatorDefinition
 import { isEditableSubmissionStatus, OPEN_STATUSES } from "@nowly/presence-creator/creator-submission-policy";
 import { and, desc, eq, inArray, sql } from "drizzle-orm";
 import { randomBytes, randomUUID } from "node:crypto";
+import { getHostList } from "@/features/safety/host-lists";
 import { hasObjectStorage } from "@/shared/object-storage";
+import { contentRefusal } from "@nowly/shared/content-rules";
 import { accountDiscordId } from "./submission-account";
 import { assertCodeUnchanged } from "./submission-code-check";
 import { SubmissionError } from "./submission-errors";
@@ -87,6 +89,51 @@ const publishedPresence = async (slug: string, baseRevision: number | undefined)
   return { ...row, definition };
 };
 
+const officialDiscordApps = async (): Promise<Map<string, string>> => {
+  const rows = await getDb()
+    .select({
+      slug: presence.slug,
+      metadata: presence.metadata
+    })
+    .from(presence);
+
+  return new Map(
+    rows.flatMap((row) => {
+      const id = (
+        row.metadata as {
+          discordAppId?: unknown;
+        } | null
+      )?.discordAppId;
+      return typeof id === "string" ? [[id, row.slug] as const] : [];
+    })
+  );
+};
+
+const assertAllowedContent = async (definition: CreatorDefinition, updatedSlug: string | undefined): Promise<void> => {
+  const [officialApps, adultHosts, maliciousHosts] = await Promise.all([
+    officialDiscordApps(),
+    getHostList("adult"),
+    getHostList("malicious")
+  ]);
+
+  const check = { officialApps, adultHosts, maliciousHosts, updatedSlug };
+
+  if (
+    contentRefusal({
+      ...check,
+      discordAppId: definition.discordAppId,
+      domains: []
+    })
+  ) throw new SubmissionError("DISCORD_APP_RESERVED", "This Discord application belongs to an official Nowly presence.");
+
+  const refused = contentRefusal({
+    ...check,
+    domains: definition.domains
+  });
+
+  if (refused) throw new SubmissionError(refused, "This site cannot be sent for review.");
+};
+
 export const submitPresence = async (input: {
   userId: string;
   definition: unknown;
@@ -123,6 +170,8 @@ export const submitPresence = async (input: {
       discord: discordId
     }
   };
+
+  await assertAllowedContent(definition, base ? slug : undefined);
 
   const images = await verifiedImages(input.assets);
 

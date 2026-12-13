@@ -50,6 +50,10 @@ vi.mock("@/shared/object-storage", () => ({
   publicObjectUrl: (key: string) => `https://cdn.test/${key}`
 }));
 
+vi.mock("@/features/safety/host-lists", () => ({
+  getHostList: async (name: string) => new Set(name === "adult" ? ["adult.example"] : [])
+}));
+
 const AUTHOR = "author-1";
 const OTHER = "author-2";
 const MODERATOR = "moderator-1";
@@ -211,6 +215,22 @@ describe("submitting a presence", () => {
         kind: "added"
       }
     ]);
+  });
+
+  it("refuses adult sites and official Discord applications", async () => {
+    const adult = await submit(creator, {
+      definition: definition({
+        domains: ["www.adult.example"]
+      })
+    });
+    expect(adult.json().error).toBe("ADULT_SITE");
+
+    await database.db.insert(presence).values({
+      slug: "official",
+      metadata: { discordAppId: "111111111111111111" }
+    });
+    const reserved = await submit(creator, { definition: definition({ discordAppId: "111111111111111111" }) });
+    expect(reserved.json().error).toBe("DISCORD_APP_RESERVED");
   });
 
   it("answers 422 with a readable message for an invalid definition", async () => {
