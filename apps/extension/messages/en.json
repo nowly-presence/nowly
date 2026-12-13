@@ -1395,5 +1395,10 @@
   "onboarding.privacyRecap": "Accepting also turns on the year-end recap, which stays on this device. You can change it in Settings.",
   "activity.silentHint": "Nothing sent from this site for 5 minutes. Reload the page, then report it if it goes on.",
   "activity.silentReport": "Report the problem",
-  "report.silentMessage": "The presence is on, but nothing is sent from this site."
+  "report.silentMessage": "The presence is on, but nothing is sent from this site.",
+  "createChoice.title": "What do you want to create for {host}?",
+  "createChoice.custom": "Custom presence",
+  "createChoice.customHint": "Your own text and images, shown on your profile only.",
+  "createChoice.presence": "Presence for everyone",
+  "createChoice.presenceHint": "Reads the site itself. Can be published after review."
 }

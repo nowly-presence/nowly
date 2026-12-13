@@ -9,6 +9,7 @@ import { useResolvedTheme } from "@/hooks/use-theme";
 import { useTextSize } from "@/hooks/use-text-size";
 import { useI18n } from "@/hooks/i18n-provider";
 import { useNav, type Route, type Tab } from "@/hooks/navigation-provider";
+import { CreateChoiceSheet } from "@/features/create-choice/create-choice-sheet";
 import { useExtensionState } from "@/hooks/extension-state-provider";
 import { TEXT_SIZE_REVEAL } from "@/shared/feature-reveal";
 import { FeatureRevealProvider } from "@/hooks/feature-reveal-provider";
@@ -177,9 +178,9 @@ const AppContent = () => {
                 {route.name === "announcement" && <AnnouncementsDetailView id={route.id} />}
                 {route.name === "connection" && <ConnectionView />}
                 {route.name === "logs" && <RuntimeLogsView />}
-                {route.name === "custom-activity" && <CustomActivityEditorView id={route.id} template={route.template} />}
+                {route.name === "custom-activity" && <CustomActivityEditorView id={route.id} template={route.template} seed={route.seed} />}
                 {route.name === "discord-ipc" && <DiscordIpcView />}
-                {route.name === "creator" && <CreatorView presenceSlug={route.presenceSlug} draftId={route.draftId} />}
+                {route.name === "creator" && <CreatorView presenceSlug={route.presenceSlug} draftId={route.draftId} seed={route.seed} />}
                 {route.name === "report" && <ReportChatView id={route.id} />}
                 {route.name === "library-categories" && <LibraryCategoriesView />}
                 {route.name === "locker" && <LockerView onBack={pop} />}
@@ -276,6 +277,7 @@ const AppContent = () => {
           <AccountChoicePrompt />
           <OfferedGift />
           <RecapPrompt />
+          <CreateChoiceSheet />
         </main>
       </div>
     </FeatureRevealProvider>

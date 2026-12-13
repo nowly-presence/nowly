@@ -44,7 +44,7 @@ describe("registerContextMenu", () => {
     expect(chromeMock.contextMenus.onClicked.addListener).toHaveBeenCalledOnce();
     expect(chromeMock.contextMenus.update).toHaveBeenCalledWith("nowly-mute-tab", expect.objectContaining({ enabled: false }));
 
-    expect(create).toHaveBeenCalledTimes(2);
-    expect(create.mock.calls.map(([properties]) => properties.id).sort()).toEqual(["nowly-mute-tab", "nowly-page-presence"]);
+    expect(create).toHaveBeenCalledTimes(3);
+    expect(create.mock.calls.map(([properties]) => properties.id).sort()).toEqual(["nowly-create-presence", "nowly-mute-tab", "nowly-page-presence"]);
   });
 });

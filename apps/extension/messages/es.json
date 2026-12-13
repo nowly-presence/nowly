@@ -1395,5 +1395,10 @@
   "onboarding.privacyRecap": "Al aceptar también se activa el resumen de fin de año, que se queda en este dispositivo. Puedes cambiarlo en Ajustes.",
   "activity.silentHint": "Este sitio lleva 5 minutos sin enviar nada. Recarga la página y avísanos si continúa.",
   "activity.silentReport": "Informar del problema",
-  "report.silentMessage": "La presencia está activada, pero este sitio no envía nada."
+  "report.silentMessage": "La presencia está activada, pero este sitio no envía nada.",
+  "createChoice.title": "¿Qué quieres crear para {host}?",
+  "createChoice.custom": "Presencia personalizada",
+  "createChoice.customHint": "Tus textos e imágenes, solo en tu perfil.",
+  "createChoice.presence": "Presencia para todos",
+  "createChoice.presenceHint": "Lee el sitio sola. Se publica tras la revisión."
 }

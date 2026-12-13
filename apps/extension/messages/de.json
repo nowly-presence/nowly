@@ -1395,5 +1395,10 @@
   "onboarding.privacyRecap": "Mit der Zustimmung wird auch der Jahresrückblick eingeschaltet, der auf diesem Gerät bleibt. In den Einstellungen änderbar.",
   "activity.silentHint": "Seit 5 Minuten wird von dieser Seite nichts gesendet. Lade die Seite neu und melde es, falls es so bleibt.",
   "activity.silentReport": "Problem melden",
-  "report.silentMessage": "Die Präsenz ist aktiv, aber von dieser Seite wird nichts gesendet."
+  "report.silentMessage": "Die Präsenz ist aktiv, aber von dieser Seite wird nichts gesendet.",
+  "createChoice.title": "Was möchtest du für {host} erstellen?",
+  "createChoice.custom": "Eigene Präsenz",
+  "createChoice.customHint": "Deine eigenen Texte und Bilder, nur auf deinem Profil.",
+  "createChoice.presence": "Präsenz für alle",
+  "createChoice.presenceHint": "Liest die Seite selbst. Nach Prüfung veröffentlichbar."
 }

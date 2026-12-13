@@ -16,7 +16,8 @@ import { useCustomActivityShare } from "@/features/custom-activity/use-custom-ac
 import { useExtensionState } from "@/hooks/extension-state-provider";
 import { useI18n } from "@/hooks/i18n-provider";
 import { useNav } from "@/hooks/navigation-provider";
-import { buildCustomPresence, customActivitySlug, emptyCustomActivityDraft, hasCustomActivityErrors, validateCustomActivity } from "@/shared/custom-activity";
+import { buildCustomPresence, CUSTOM_TEXT_MAX_LENGTH, customActivitySlug, emptyCustomActivityDraft, hasCustomActivityErrors, validateCustomActivity } from "@/shared/custom-activity";
+import type { CreatorSeed } from "@/shared/creator/creator-seed";
 import type { CustomActivityDraft } from "@/shared/types";
 import { Button } from "@/ui/button";
 import { Group } from "@/ui/card";
@@ -25,9 +26,10 @@ import { Section } from "@/ui/section";
 import { RiDeleteBinLine, RiDownload2Line } from "@remixicon/react";
 import { useMemo, useState } from "react";
 
-export const CustomActivityEditorView = ({ id, template }: {
+export const CustomActivityEditorView = ({ id, template, seed }: {
   id: string | null;
   template?: string;
+  seed?: CreatorSeed;
 }) => {
   const { state } = useExtensionState();
   const { t } = useI18n();
@@ -47,7 +49,9 @@ export const CustomActivityEditorView = ({ id, template }: {
         ? (({ id: _id, createdAt: _createdAt, updatedAt: _updatedAt, provenance: _provenance, ...activity }) => activity)(duplicateSource)
         : isCustomActivityTemplateId(template)
           ? draftFromTemplate(template, t)
-          : emptyCustomActivityDraft())
+          : seed
+            ? { ...emptyCustomActivityDraft(), name: seed.name.slice(0, CUSTOM_TEXT_MAX_LENGTH), detectionUrl: seed.host }
+            : emptyCustomActivityDraft())
   );
   const [showErrors, setShowErrors] = useState(false);
   const [deleteOpen, setDeleteOpen] = useState(false);

@@ -1395,5 +1395,10 @@
   "onboarding.privacyRecap": "Accepter active aussi le récap de fin d’année, qui reste sur cet appareil. Modifiable dans les réglages.",
   "activity.silentHint": "Rien n’est envoyé depuis ce site depuis 5 minutes. Rechargez la page, puis signalez-le si cela continue.",
   "activity.silentReport": "Signaler le problème",
-  "report.silentMessage": "La présence est activée, mais rien n’est envoyé depuis ce site."
+  "report.silentMessage": "La présence est activée, mais rien n’est envoyé depuis ce site.",
+  "createChoice.title": "Que voulez-vous créer pour {host} ?",
+  "createChoice.custom": "Présence personnalisée",
+  "createChoice.customHint": "Vos propres textes et images, sur votre profil seulement.",
+  "createChoice.presence": "Présence pour tous",
+  "createChoice.presenceHint": "Lit le site toute seule. Publiable après vérification."
 }

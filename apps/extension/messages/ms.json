@@ -1395,5 +1395,10 @@
   "onboarding.privacyRecap": "Persetujuan ini turut menghidupkan rekap hujung tahun, yang kekal pada peranti ini. Boleh diubah dalam Tetapan.",
   "activity.silentHint": "Tiada apa dihantar dari tapak ini selama 5 minit. Muat semula halaman, kemudian laporkan jika berterusan.",
   "activity.silentReport": "Laporkan masalah",
-  "report.silentMessage": "Kehadiran dihidupkan, tetapi tiada apa dihantar dari tapak ini."
+  "report.silentMessage": "Kehadiran dihidupkan, tetapi tiada apa dihantar dari tapak ini.",
+  "createChoice.title": "Apa yang anda mahu cipta untuk {host}?",
+  "createChoice.custom": "Kehadiran tersuai",
+  "createChoice.customHint": "Teks dan imej anda sendiri, pada profil anda sahaja.",
+  "createChoice.presence": "Kehadiran untuk semua",
+  "createChoice.presenceHint": "Membaca tapak sendiri. Boleh terbit selepas semakan."
 }

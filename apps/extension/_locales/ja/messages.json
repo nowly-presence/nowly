@@ -31,5 +31,8 @@
   },
   "reportNotifyFixedTitle": {
     "message": "問題が修正済みになりました"
+  },
+  "contextMenuCreate": {
+    "message": "このサイトのプレゼンスを作成"
   }
 }

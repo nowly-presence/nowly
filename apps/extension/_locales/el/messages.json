@@ -31,5 +31,8 @@
   },
   "reportNotifyFixedTitle": {
     "message": "Το πρόβλημα σημειώθηκε ως διορθωμένο"
+  },
+  "contextMenuCreate": {
+    "message": "Δημιουργία παρουσίας για αυτόν τον ιστότοπο"
   }
 }

@@ -1395,5 +1395,10 @@
   "onboarding.privacyRecap": "Kabul edersen yıl sonu özeti de açılır ve bu cihazda kalır. Ayarlardan değiştirebilirsin.",
   "activity.silentHint": "Bu siteden 5 dakikadır hiçbir şey gönderilmiyor. Sayfayı yenileyin, sürerse bildirin.",
   "activity.silentReport": "Sorunu bildir",
-  "report.silentMessage": "Presence açık, ancak bu siteden hiçbir şey gönderilmiyor."
+  "report.silentMessage": "Presence açık, ancak bu siteden hiçbir şey gönderilmiyor.",
+  "createChoice.title": "{host} için ne oluşturmak istiyorsunuz?",
+  "createChoice.custom": "Özel presence",
+  "createChoice.customHint": "Kendi metin ve görselleriniz, yalnızca profilinizde.",
+  "createChoice.presence": "Herkes için presence",
+  "createChoice.presenceHint": "Siteyi kendi okur. İncelemeden sonra yayınlanabilir."
 }

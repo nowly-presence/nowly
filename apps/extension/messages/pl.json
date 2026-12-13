@@ -1395,5 +1395,10 @@
   "onboarding.privacyRecap": "Wyrażenie zgody włącza też podsumowanie roku, które zostaje na tym urządzeniu. Możesz to zmienić w ustawieniach.",
   "activity.silentHint": "Od 5 minut z tej strony nic nie jest wysyłane. Odśwież stronę i zgłoś problem, jeśli się powtarza.",
   "activity.silentReport": "Zgłoś problem",
-  "report.silentMessage": "Presence jest włączona, ale z tej strony nic nie jest wysyłane."
+  "report.silentMessage": "Presence jest włączona, ale z tej strony nic nie jest wysyłane.",
+  "createChoice.title": "Co chcesz utworzyć dla {host}?",
+  "createChoice.custom": "Własna presence",
+  "createChoice.customHint": "Twoje własne teksty i obrazy, tylko na twoim profilu.",
+  "createChoice.presence": "Presence dla wszystkich",
+  "createChoice.presenceHint": "Sama czyta stronę. Po weryfikacji można ją wydać."
 }

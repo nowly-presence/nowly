@@ -3,11 +3,13 @@ import { fetchPresenceCatalog } from "@/background/managers/presence-manager";
 import { urlMatchesPresence } from "@/shared/url-patterns";
 import { getFocusedTabId, getTabPresence, isTabMuted, onBroadcastStateChanged, removeTabPresence, setTabMuted } from "@/background/services/background-context";
 import { openNowlyPanel } from "@/background/services/open-panel";
+import { nameFromHost, type CreatorSeed, type SiteInfo } from "@/shared/creator/creator-seed";
 import { getPresences } from "@/background/storage/presences.store";
 import { persistAppView, setPendingSidepanelNav } from "@/shared/sidepanel-view";
 
 const MENU_ID = "nowly-page-presence";
 const MUTE_MENU_ID = "nowly-mute-tab";
+const CREATE_MENU_ID = "nowly-create-presence";
 
 const muteTitle = (): string => chrome.i18n.getMessage("contextMenuMuteTab") || "Don't share this tab";
 
@@ -56,15 +58,7 @@ const hostnameQuery = (href: string): string => {
   }
 };
 
-const resolveContextMenuNav = async (info: chrome.contextMenus.OnClickData, tab?: chrome.tabs.Tab): Promise<void> => {
-  const href = tab?.url ?? info.pageUrl;
-
-  if (!href) {
-    await setPendingSidepanelNav({ view: "store" });
-    persistAppView("store");
-    return;
-  }
-
+const openSupportedPresence = async (href: string): Promise<boolean> => {
   const presences = await getPresences();
 
   const installed = Object.entries(presences).find(([, presence]) => urlMatchesPresence(href, presence.metadata.url));
@@ -75,7 +69,7 @@ const resolveContextMenuNav = async (info: chrome.contextMenus.OnClickData, tab?
       slug: installed[0]
     });
     persistAppView("activity");
-    return;
+    return true;
   }
 
   try {
@@ -89,15 +83,55 @@ const resolveContextMenuNav = async (info: chrome.contextMenus.OnClickData, tab?
         slug: catalogMatch.slug
       });
       persistAppView("store");
-      return;
+      return true;
     }
   } catch {}
 
+  return false;
+};
+
+const openLibrary = async (query?: string): Promise<void> => {
   await setPendingSidepanelNav({
     view: "store",
-    query: hostnameQuery(href)
+    query
   });
   persistAppView("store");
+};
+
+const resolveContextMenuNav = async (info: chrome.contextMenus.OnClickData, tab?: chrome.tabs.Tab): Promise<void> => {
+  const href = tab?.url ?? info.pageUrl;
+
+  if (!href) return openLibrary();
+
+  if (await openSupportedPresence(href)) return;
+
+  await openLibrary(hostnameQuery(href));
+};
+
+const readSeed = async (host: string, tab?: chrome.tabs.Tab): Promise<CreatorSeed> => {
+  const info: SiteInfo | undefined = tab?.id == null ? undefined : await chrome.tabs.sendMessage(tab.id, { type: "CREATOR_SITE_INFO" }).catch(() => undefined);
+
+  return {
+    host,
+    name: info?.name ?? nameFromHost(host),
+    color: info?.color,
+    iconUrls: [...(info?.iconUrls ?? []), ...(tab?.favIconUrl ? [tab.favIconUrl] : [])]
+  };
+};
+
+const resolveCreateNav = async (info: chrome.contextMenus.OnClickData, tab?: chrome.tabs.Tab): Promise<void> => {
+  const href = tab?.url ?? info.pageUrl;
+  const host = href?.startsWith("http") ? hostnameQuery(href) : "";
+
+  if (!href || !host) return openLibrary();
+
+  if (await openSupportedPresence(href)) return;
+
+  await setPendingSidepanelNav({
+    view: "activity",
+    seed: await readSeed(host, tab)
+  });
+  persistAppView("activity");
 };
 
 export const requestImmediateTick = async (tabId: number): Promise<void> => {
@@ -153,6 +187,12 @@ const handleContextMenuClick = (info: chrome.contextMenus.OnClickData, tab?: chr
     return;
   }
 
+  if (info.menuItemId === CREATE_MENU_ID) {
+    openNowlyPanel(tab);
+    void resolveCreateNav(info, tab);
+    return;
+  }
+
   if (info.menuItemId !== MENU_ID) return;
 
   openNowlyPanel(tab);
@@ -164,6 +204,11 @@ const registerMenus = async (): Promise<void> => {
   await createContextMenu({
     id: MENU_ID,
     title: chrome.i18n.getMessage("contextMenuPage") || "Nowly",
+    contexts: ["page", "video", "audio"]
+  });
+  await createContextMenu({
+    id: CREATE_MENU_ID,
+    title: chrome.i18n.getMessage("contextMenuCreate") || "Create a presence for this site",
     contexts: ["page", "video", "audio"]
   });
   await createContextMenu({

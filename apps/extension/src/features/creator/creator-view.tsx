@@ -6,11 +6,14 @@ import { CreatorWizard } from "@/features/creator/creator-wizard";
 import { CreatorLoadingPublished } from "@/features/creator/creator-loading-published";
 import { usePublishedPresenceLoader } from "@/features/creator/use-published-presence-loader";
 import { useCreatorDrafts } from "@/features/creator/use-creator-drafts";
+import { useSeededDraft } from "@/features/creator/use-seeded-draft";
+import type { CreatorSeed } from "@/shared/creator/creator-seed";
 import { Skeleton } from "@/ui/skeleton";
 
-export const CreatorView = ({ presenceSlug, draftId }: {
+export const CreatorView = ({ presenceSlug, draftId, seed }: {
   presenceSlug?: string;
   draftId?: string;
+  seed?: CreatorSeed;
 }) => {
   const { state } = useExtensionState();
   const { pop } = useNav();
@@ -24,9 +27,16 @@ export const CreatorView = ({ presenceSlug, draftId }: {
     save,
     onLoaded: setLoadedId
   });
+  useSeededDraft({
+    seed,
+    drafts,
+    ready,
+    save,
+    onLoaded: setLoadedId
+  });
   const targetId = draftId ?? loadedId;
   const active = targetId ? drafts[targetId] : undefined;
-  const missing = ready && !presenceSlug && !active;
+  const missing = ready && !presenceSlug && !seed && !active;
 
   useEffect(() => {
     if (missing) pop();

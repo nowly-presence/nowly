@@ -1395,5 +1395,10 @@
   "onboarding.privacyRecap": "Aceitar também ativa a retrospectiva de fim de ano, que fica neste dispositivo. Você pode mudar isso nas configurações.",
   "activity.silentHint": "Nada é enviado deste site há 5 minutos. Recarregue a página e relate se continuar.",
   "activity.silentReport": "Relatar o problema",
-  "report.silentMessage": "A presença está ativada, mas nada é enviado deste site."
+  "report.silentMessage": "A presença está ativada, mas nada é enviado deste site.",
+  "createChoice.title": "O que você quer criar para {host}?",
+  "createChoice.custom": "Presença personalizada",
+  "createChoice.customHint": "Seus próprios textos e imagens, apenas no seu perfil.",
+  "createChoice.presence": "Presença para todos",
+  "createChoice.presenceHint": "Lê o site sozinha. Pode ser publicada após análise."
 }

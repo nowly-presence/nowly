@@ -31,5 +31,8 @@
   },
   "reportNotifyFixedTitle": {
     "message": "Masalah ditanda sebagai dibaiki"
+  },
+  "contextMenuCreate": {
+    "message": "Cipta kehadiran untuk tapak ini"
   }
 }

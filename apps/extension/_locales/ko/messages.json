@@ -31,5 +31,8 @@
   },
   "reportNotifyFixedTitle": {
     "message": "문제가 해결됨으로 표시되었습니다"
+  },
+  "contextMenuCreate": {
+    "message": "이 사이트의 프레즌스 만들기"
   }
 }

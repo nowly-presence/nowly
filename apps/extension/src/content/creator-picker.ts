@@ -1,3 +1,4 @@
+import { readSiteInfo } from "@/shared/creator/creator-seed";
 import { extractVariables, readElementImage, readElementLink, safeQuery } from "@/shared/creator/creator-dom";
 import { selectorFor } from "@/shared/creator/creator-selector";
 import type { CreatorPick, CreatorVariable } from "@nowly/presence-creator/creator-types";
@@ -257,6 +258,10 @@ export const registerCreatorBridge = (): void => {
     if (message?.type === "CREATOR_PICK_START" && isPickerLabels(message.labels)) {
       void startPicker(message.labels).then(sendResponse);
       return true;
+    }
+    if (message?.type === "CREATOR_SITE_INFO") {
+      sendResponse(readSiteInfo(document));
+      return false;
     }
     if (message?.type === "CREATOR_PICK_CANCEL") {
       active?.cancel();

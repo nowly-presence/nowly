@@ -1,3 +1,4 @@
+import type { CreatorSeed } from "@/shared/creator/creator-seed";
 import type { AppView, PersistedAppView } from "@/shared/types";
 
 export const SIDEPANEL_VIEW_KEY = "sidepanelActiveView";
@@ -8,6 +9,7 @@ export type SidepanelPendingNav = {
   query?: string;
   slug?: string;
   reportId?: string;
+  seed?: CreatorSeed;
   view: PersistedAppView;
 };
 

@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { clearPendingSidepanelNav, loadPendingSidepanelNav, loadPersistedAppView, persistAppView, SIDEPANEL_NAV_KEY } from "@/shared/sidepanel-view";
+import type { CreatorSeed } from "@/shared/creator/creator-seed";
 import type { PersistedAppView, PresenceMetadata } from "@/shared/types";
 
 export type Tab = PersistedAppView;
@@ -19,12 +20,14 @@ export type Route = {
   name: "custom-activity";
   id: string | null;
   template?: string;
+  seed?: CreatorSeed;
 } | {
   name: "discord-ipc";
 } | {
   name: "creator";
   presenceSlug?: string;
   draftId?: string;
+  seed?: CreatorSeed;
 } | {
   name: "report";
   id: string;
@@ -41,6 +44,8 @@ type NavValue = {
   route: Route | null;
   stack: Route[];
   libraryQuery: string;
+  createSeed: CreatorSeed | null;
+  closeCreateChoice: () => void;
   libraryCategory: PresenceMetadata["category"] | "all";
   setTab: (tab: Tab) => void;
   push: (route: Route) => void;
@@ -57,6 +62,8 @@ export const NavigationProvider = ({ children }: {
   const [tab, setTabState] = useState<Tab>("activity");
   const [stack, setStack] = useState<Route[]>([]);
   const [libraryQuery, setLibraryQuery] = useState("");
+  const [createSeed, setCreateSeed] = useState<CreatorSeed | null>(null);
+  const closeCreateChoice = useCallback(() => setCreateSeed(null), []);
   const [libraryCategory, setLibraryCategory] = useState<PresenceMetadata["category"] | "all">("all");
 
   const setTab = useCallback((next: Tab) => {
@@ -82,6 +89,7 @@ export const NavigationProvider = ({ children }: {
       await clearPendingSidepanelNav();
       setTabState(pending.view);
       if (pending.query !== undefined) setLibraryQuery(pending.query);
+      setCreateSeed(pending.seed ?? null);
       setStack(
         pending.reportId
           ? [
@@ -113,13 +121,15 @@ export const NavigationProvider = ({ children }: {
     route: stack.at(-1) ?? null,
     stack,
     libraryQuery,
+    createSeed,
+    closeCreateChoice,
     setTab,
     push,
     pop,
     setLibraryQuery,
     libraryCategory,
     setLibraryCategory
-  }), [tab, stack, libraryQuery, libraryCategory, setTab, push, pop]);
+  }), [tab, stack, libraryQuery, createSeed, closeCreateChoice, libraryCategory, setTab, push, pop]);
   return (
     <NavContext.Provider value={value}>
       {children}

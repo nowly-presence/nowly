@@ -1395,5 +1395,10 @@
   "onboarding.privacyRecap": "同意すると年末のまとめもオンになります。データはこの端末に残ります。設定で変更できます。",
   "activity.silentHint": "このサイトから5分間何も送信されていません。ページを再読み込みし、続く場合は報告してください。",
   "activity.silentReport": "問題を報告",
-  "report.silentMessage": "プレゼンスは有効ですが、このサイトから何も送信されません。"
+  "report.silentMessage": "プレゼンスは有効ですが、このサイトから何も送信されません。",
+  "createChoice.title": "{host} 向けに何を作成しますか？",
+  "createChoice.custom": "カスタムプレゼンス",
+  "createChoice.customHint": "自分の文章と画像を、自分のプロフィールにだけ表示します。",
+  "createChoice.presence": "みんなのプレゼンス",
+  "createChoice.presenceHint": "サイトを自動で読み取ります。審査後に公開できます。"
 }

@@ -31,5 +31,8 @@
   },
   "reportNotifyFixedTitle": {
     "message": "Problem als behoben markiert"
+  },
+  "contextMenuCreate": {
+    "message": "Präsenz für diese Seite erstellen"
   }
 }

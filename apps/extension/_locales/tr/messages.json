@@ -31,5 +31,8 @@
   },
   "reportNotifyFixedTitle": {
     "message": "Sorun düzeltildi olarak işaretlendi"
+  },
+  "contextMenuCreate": {
+    "message": "Bu site için bir presence oluştur"
   }
 }
