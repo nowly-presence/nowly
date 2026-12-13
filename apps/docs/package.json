@@ -39,7 +39,7 @@
     "@remixicon/react": "^4.9.0",
     "@ridemountainpig/svgl-react": "^1.0.20",
     "gray-matter": "^4.0.3",
-    "motion": "^14.14.0",
+    "motion": "^15.0.0",
     "next": "16.4.6",
     "next-intl": "^4.16.2",
     "next-mdx-remote": "^6.0.0",
