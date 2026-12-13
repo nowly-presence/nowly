@@ -62,6 +62,7 @@ const INITIAL: ExtensionState = {
     hostname: null,
     muted: false,
     installedSlug: null,
+    silent: false,
     activities: []
   },
   presenceSettings: {},
@@ -276,7 +277,7 @@ export const ExtensionStateProvider = ({ children }: {
   useEffect(() => {
     const onChanged = (changes: Record<string, chrome.storage.StorageChange>, area: string) => {
       if (area === "session") {
-        if ("tabPresences" in changes || "mutedTabIds" in changes) void refresh.tab();
+        if ("tabPresences" in changes || "mutedTabIds" in changes || "silentPresence" in changes) void refresh.tab();
         if ("customActivityDetection" in changes) void refresh.detection();
         return;
       }

@@ -1392,5 +1392,8 @@
   "recap.noticeDisable": "Turn off",
   "settings.recap": "Year-end recap",
   "settings.recapHint": "Time shared per service, kept on this device. Shown from 10 to 31 December.",
-  "onboarding.privacyRecap": "Accepting also turns on the year-end recap, which stays on this device. You can change it in Settings."
+  "onboarding.privacyRecap": "Accepting also turns on the year-end recap, which stays on this device. You can change it in Settings.",
+  "activity.silentHint": "Nothing sent from this site for 5 minutes. Reload the page, then report it if it goes on.",
+  "activity.silentReport": "Report the problem",
+  "report.silentMessage": "The presence is on, but nothing is sent from this site."
 }

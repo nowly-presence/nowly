@@ -14,16 +14,17 @@ import { useToast } from "@/ui/toast";
 type PresenceReportSheetProps = {
   slug: string;
   name: string;
+  initialMessage?: string;
   open: boolean;
   onClose: () => void;
 };
 
-export const PresenceReportSheet = ({ slug, name, open, onClose }: PresenceReportSheetProps) => {
+export const PresenceReportSheet = ({ slug, name, initialMessage = "", open, onClose }: PresenceReportSheetProps) => {
   const { t, locale } = useI18n();
   const { state } = useExtensionState();
   const { push } = useNav();
   const { toast } = useToast();
-  const [message, setMessage] = useState("");
+  const [message, setMessage] = useState(initialMessage);
   const [anonymous, setAnonymous] = useState(true);
   const [notify, setNotify] = useState(true);
   const [sending, setSending] = useState(false);

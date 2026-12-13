@@ -165,5 +165,6 @@ export type TabState = {
   hostname: string | null;
   muted: boolean;
   installedSlug: string | null;
+  silent: boolean;
   activities: TabActivity[];
 };

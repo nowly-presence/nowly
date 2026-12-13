@@ -1392,5 +1392,8 @@
   "recap.noticeDisable": "Ausschalten",
   "settings.recap": "Jahresrückblick",
   "settings.recapHint": "Geteilte Zeit pro Dienst, bleibt auf diesem Gerät. Sichtbar vom 10. bis 31. Dezember.",
-  "onboarding.privacyRecap": "Mit der Zustimmung wird auch der Jahresrückblick eingeschaltet, der auf diesem Gerät bleibt. In den Einstellungen änderbar."
+  "onboarding.privacyRecap": "Mit der Zustimmung wird auch der Jahresrückblick eingeschaltet, der auf diesem Gerät bleibt. In den Einstellungen änderbar.",
+  "activity.silentHint": "Seit 5 Minuten wird von dieser Seite nichts gesendet. Lade die Seite neu und melde es, falls es so bleibt.",
+  "activity.silentReport": "Problem melden",
+  "report.silentMessage": "Die Präsenz ist aktiv, aber von dieser Seite wird nichts gesendet."
 }

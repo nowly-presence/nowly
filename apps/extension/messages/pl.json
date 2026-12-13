@@ -1392,5 +1392,8 @@
   "recap.noticeDisable": "Wyłącz",
   "settings.recap": "Podsumowanie roku",
   "settings.recapHint": "Czas udostępniania dla każdej usługi, przechowywany na tym urządzeniu. Widoczne od 10 do 31 grudnia.",
-  "onboarding.privacyRecap": "Wyrażenie zgody włącza też podsumowanie roku, które zostaje na tym urządzeniu. Możesz to zmienić w ustawieniach."
+  "onboarding.privacyRecap": "Wyrażenie zgody włącza też podsumowanie roku, które zostaje na tym urządzeniu. Możesz to zmienić w ustawieniach.",
+  "activity.silentHint": "Od 5 minut z tej strony nic nie jest wysyłane. Odśwież stronę i zgłoś problem, jeśli się powtarza.",
+  "activity.silentReport": "Zgłoś problem",
+  "report.silentMessage": "Presence jest włączona, ale z tej strony nic nie jest wysyłane."
 }

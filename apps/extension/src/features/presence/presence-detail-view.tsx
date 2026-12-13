@@ -29,8 +29,9 @@ import { PresenceUninstallSheet } from "@/features/presence/presence-uninstall-s
 import { usePresenceDetails } from "@/features/presence/use-presence-details";
 import { usePresenceEngagement } from "@/features/presence/use-presence-engagement";
 
-export const PresenceDetailView = ({ slug }: {
+export const PresenceDetailView = ({ slug, report = false }: {
   slug: string;
+  report?: boolean;
 }) => {
   const { state, refresh } = useExtensionState();
   const { t } = useI18n();
@@ -42,7 +43,7 @@ export const PresenceDetailView = ({ slug }: {
     activeUsers: view?.activeUsers,
     totalInstalls: view?.totalInstalls
   });
-  const [reportOpen, setReportOpen] = useState(false);
+  const [reportOpen, setReportOpen] = useState(report);
   const [uninstallOpen, setUninstallOpen] = useState(false);
 
   if (!view) {
@@ -164,7 +165,13 @@ export const PresenceDetailView = ({ slug }: {
         </PresenceInfoSection>
       </ScreenBody>
 
-      <PresenceReportSheet slug={slug} name={view.name} open={reportOpen} onClose={() => setReportOpen(false)} />
+      <PresenceReportSheet
+        slug={slug}
+        name={view.name}
+        initialMessage={report ? t("report.silentMessage") : undefined}
+        open={reportOpen}
+        onClose={() => setReportOpen(false)}
+      />
       <PresenceUninstallSheet
         name={view.name}
         open={uninstallOpen}

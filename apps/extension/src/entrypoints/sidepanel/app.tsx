@@ -173,7 +173,7 @@ const AppContent = () => {
           {stack.map((route, depth) => (
             <Layer key={routeKey(route, depth)} active={depth === stack.length - 1} className="animate-push">
               <Suspense fallback={<PanelLoading />}>
-                {route.name === "presence" && <PresenceDetailView slug={route.slug} />}
+                {route.name === "presence" && <PresenceDetailView slug={route.slug} report={route.report} />}
                 {route.name === "announcement" && <AnnouncementsDetailView id={route.id} />}
                 {route.name === "connection" && <ConnectionView />}
                 {route.name === "logs" && <RuntimeLogsView />}

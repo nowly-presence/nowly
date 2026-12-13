@@ -15,6 +15,8 @@ import { getPresences } from "@/background/storage/presences.store";
 import { trackProduct } from "@/background/telemetry";
 import { PRESENCE_REPORT_MAX_LENGTH } from "@/shared/constants";
 import type { TabState } from "@/shared/types";
+import { getSilence } from "@/background/storage/silence.store";
+import { isSilent, silenceKey } from "@/shared/presence-silence";
 
 export const handleGetOnboarding: Handler<"GET_ONBOARDING"> = () => getOnboarding();
 
@@ -60,7 +62,14 @@ const buildTabState = async (): Promise<TabState> => {
   const tabId = tab?.id ?? null;
   const installed = tab?.url ? Object.entries(presences).find(([, presence]) => urlMatchesPresence(tab.url!, presence.metadata.url)) : undefined;
 
+  const silent =
+    tabId != null &&
+    installed !== undefined &&
+    !activities.some((entry) => entry.tabId === tabId) &&
+    isSilent(await getSilence(), silenceKey(tabId, installed[0]));
+
   return {
+    silent,
     tabId,
     hostname: hostnameOf(tab?.url),
     muted: tabId != null && (await isTabMuted(tabId)),

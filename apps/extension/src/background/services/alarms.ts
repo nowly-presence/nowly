@@ -13,6 +13,7 @@ import { refreshExtensionBlock } from "@/background/services/extension-blocks";
 import { refreshFeatureFlags } from "@/background/services/feature-flags";
 import { EXTENSION_BLOCK_ALARM, EXTENSION_BLOCK_PERIOD_MINUTES } from "@/shared/extension-blocks";
 import { refreshCreatorImages } from "@/background/managers/creator-presence";
+import { countSilentMinute, SILENCE_ALARM, SILENCE_PERIOD_MINUTES } from "@/background/services/broken-presence";
 import { countRecapMinute, RECAP_ALARM, RECAP_PERIOD_MINUTES } from "@/background/services/recap";
 
 const CUSTOM_IMAGES_ALARM = "custom-images-keepalive";
@@ -32,6 +33,7 @@ export const registerAlarmHandlers = (): void => {
   void ensureAlarm(ACCOUNT_SYNC_ALARM, ACCOUNT_SYNC_PERIOD_MINUTES);
   void ensureAlarm(REPORT_UPDATES_ALARM, REPORT_UPDATES_PERIOD_MINUTES);
   void ensureAlarm(RECAP_ALARM, RECAP_PERIOD_MINUTES);
+  void ensureAlarm(SILENCE_ALARM, SILENCE_PERIOD_MINUTES);
   registerReportNotificationClicks();
 
   chrome.alarms.onAlarm.addListener((alarm) => {
@@ -44,6 +46,7 @@ export const registerAlarmHandlers = (): void => {
     }
 
     if (alarm.name === RECAP_ALARM) void countRecapMinute().catch(() => {});
+    if (alarm.name === SILENCE_ALARM) void countSilentMinute().catch(() => {});
 
     if (alarm.name === "native-heartbeat") postNative({ type: "PING" });
 

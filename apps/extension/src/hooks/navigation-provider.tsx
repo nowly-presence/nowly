@@ -10,6 +10,7 @@ export type Route = {
 } | {
   name: "presence";
   slug: string;
+  report?: boolean;
 } | {
   name: "connection";
 } | {

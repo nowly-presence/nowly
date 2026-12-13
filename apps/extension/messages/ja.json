@@ -1392,5 +1392,8 @@
   "recap.noticeDisable": "オフにする",
   "settings.recap": "年末のまとめ",
   "settings.recapHint": "サービスごとの共有時間をこの端末に保存します。12月10日から31日まで表示されます。",
-  "onboarding.privacyRecap": "同意すると年末のまとめもオンになります。データはこの端末に残ります。設定で変更できます。"
+  "onboarding.privacyRecap": "同意すると年末のまとめもオンになります。データはこの端末に残ります。設定で変更できます。",
+  "activity.silentHint": "このサイトから5分間何も送信されていません。ページを再読み込みし、続く場合は報告してください。",
+  "activity.silentReport": "問題を報告",
+  "report.silentMessage": "プレゼンスは有効ですが、このサイトから何も送信されません。"
 }

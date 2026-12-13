@@ -1392,5 +1392,8 @@
   "recap.noticeDisable": "Kapat",
   "settings.recap": "Yıl sonu özeti",
   "settings.recapHint": "Hizmet başına paylaşılan süre, bu cihazda tutulur. 10-31 Aralık arasında görünür.",
-  "onboarding.privacyRecap": "Kabul edersen yıl sonu özeti de açılır ve bu cihazda kalır. Ayarlardan değiştirebilirsin."
+  "onboarding.privacyRecap": "Kabul edersen yıl sonu özeti de açılır ve bu cihazda kalır. Ayarlardan değiştirebilirsin.",
+  "activity.silentHint": "Bu siteden 5 dakikadır hiçbir şey gönderilmiyor. Sayfayı yenileyin, sürerse bildirin.",
+  "activity.silentReport": "Sorunu bildir",
+  "report.silentMessage": "Presence açık, ancak bu siteden hiçbir şey gönderilmiyor."
 }

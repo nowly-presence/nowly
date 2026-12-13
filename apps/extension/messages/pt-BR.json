@@ -1392,5 +1392,8 @@
   "recap.noticeDisable": "Desativar",
   "settings.recap": "Retrospectiva de fim de ano",
   "settings.recapHint": "Tempo compartilhado por serviço, guardado neste dispositivo. Visível de 10 a 31 de dezembro.",
-  "onboarding.privacyRecap": "Aceitar também ativa a retrospectiva de fim de ano, que fica neste dispositivo. Você pode mudar isso nas configurações."
+  "onboarding.privacyRecap": "Aceitar também ativa a retrospectiva de fim de ano, que fica neste dispositivo. Você pode mudar isso nas configurações.",
+  "activity.silentHint": "Nada é enviado deste site há 5 minutos. Recarregue a página e relate se continuar.",
+  "activity.silentReport": "Relatar o problema",
+  "report.silentMessage": "A presença está ativada, mas nada é enviado deste site."
 }

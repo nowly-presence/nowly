@@ -1392,5 +1392,8 @@
   "recap.noticeDisable": "Désactiver",
   "settings.recap": "Récap de fin d’année",
   "settings.recapHint": "Temps partagé par service, gardé sur cet appareil. Visible du 10 au 31 décembre.",
-  "onboarding.privacyRecap": "Accepter active aussi le récap de fin d’année, qui reste sur cet appareil. Modifiable dans les réglages."
+  "onboarding.privacyRecap": "Accepter active aussi le récap de fin d’année, qui reste sur cet appareil. Modifiable dans les réglages.",
+  "activity.silentHint": "Rien n’est envoyé depuis ce site depuis 5 minutes. Rechargez la page, puis signalez-le si cela continue.",
+  "activity.silentReport": "Signaler le problème",
+  "report.silentMessage": "La présence est activée, mais rien n’est envoyé depuis ce site."
 }

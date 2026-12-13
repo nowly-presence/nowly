@@ -1392,5 +1392,8 @@
   "recap.noticeDisable": "Matikan",
   "settings.recap": "Rekap hujung tahun",
   "settings.recapHint": "Masa perkongsian bagi setiap perkhidmatan, disimpan pada peranti ini. Dipaparkan dari 10 hingga 31 Disember.",
-  "onboarding.privacyRecap": "Persetujuan ini turut menghidupkan rekap hujung tahun, yang kekal pada peranti ini. Boleh diubah dalam Tetapan."
+  "onboarding.privacyRecap": "Persetujuan ini turut menghidupkan rekap hujung tahun, yang kekal pada peranti ini. Boleh diubah dalam Tetapan.",
+  "activity.silentHint": "Tiada apa dihantar dari tapak ini selama 5 minit. Muat semula halaman, kemudian laporkan jika berterusan.",
+  "activity.silentReport": "Laporkan masalah",
+  "report.silentMessage": "Kehadiran dihidupkan, tetapi tiada apa dihantar dari tapak ini."
 }

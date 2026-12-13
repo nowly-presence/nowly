@@ -161,6 +161,7 @@ export const createMockRouter = ({ local, session, catalog, installedSlugs, tabA
       hostname: host ?? (firstSlug ? (firstUrl ?? null) : FALLBACK_TAB_HOST),
       muted,
       installedSlug: host ? null : (firstSlug ?? null),
+      silent: false,
       activities: muted ? tabActivities.filter((entry) => entry.tabId !== MUTABLE_TAB_ID) : tabActivities
     };
   };

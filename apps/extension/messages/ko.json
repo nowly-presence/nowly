@@ -1392,5 +1392,8 @@
   "recap.noticeDisable": "끄기",
   "settings.recap": "연말 결산",
   "settings.recapHint": "서비스별 공유 시간을 이 기기에만 저장합니다. 12월 10일부터 31일까지 표시됩니다.",
-  "onboarding.privacyRecap": "동의하면 연말 결산도 켜지며, 데이터는 이 기기에 남습니다. 설정에서 바꿀 수 있습니다."
+  "onboarding.privacyRecap": "동의하면 연말 결산도 켜지며, 데이터는 이 기기에 남습니다. 설정에서 바꿀 수 있습니다.",
+  "activity.silentHint": "이 사이트에서 5분 동안 아무것도 전송되지 않았습니다. 페이지를 새로고침한 뒤 계속되면 신고해 주세요.",
+  "activity.silentReport": "문제 신고",
+  "report.silentMessage": "프레즌스가 켜져 있지만 이 사이트에서 아무것도 전송되지 않습니다."
 }

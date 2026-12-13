@@ -68,26 +68,46 @@ export const CurrentTabSection = () => {
     <Section title={t("activity.thisTab")}>
       <Group>
         {tabPresence && installedSlug ? (
-          <Row
-            leading={<PresenceIcon slug={installedSlug} name={tabPresence.metadata.name} color={tabPresence.metadata.color} size={32} />}
-            title={tabPresence.metadata.name}
-            description={presenceDescription()}
-            onClick={() =>
-              push({
-                name: "presence",
-                slug: installedSlug
-              })
-            }
-            trailing={
-              tabPresence.enabled ? (
-                tabId != null && <Switch checked={!tab.muted} label={t("activity.shareThisTab")} onChange={(checked) => void setTabMuted(tabId, !checked)} />
-              ) : (
-                <Button size="sm" variant="secondary" onClick={(event) => (stop(event), void actions.toggle(installedSlug, true))}>
-                  {t("action.enable")}
+          <div>
+            <Row
+              leading={<PresenceIcon slug={installedSlug} name={tabPresence.metadata.name} color={tabPresence.metadata.color} size={32} />}
+              title={tabPresence.metadata.name}
+              description={presenceDescription()}
+              onClick={() =>
+                push({
+                  name: "presence",
+                  slug: installedSlug
+                })
+              }
+              trailing={
+                tabPresence.enabled ? (
+                  tabId != null && <Switch checked={!tab.muted} label={t("activity.shareThisTab")} onChange={(checked) => void setTabMuted(tabId, !checked)} />
+                ) : (
+                  <Button size="sm" variant="secondary" onClick={(event) => (stop(event), void actions.toggle(installedSlug, true))}>
+                    {t("action.enable")}
+                  </Button>
+                )
+              }
+            />
+            {tab.silent && (
+              <div className="-mt-1.5 flex flex-col items-start gap-1 pb-3" style={{ paddingLeft: SUGGESTION_TEXT_INSET }}>
+                <span className="text-label-md text-muted">{t("activity.silentHint")}</span>
+                <Button
+                  variant="link"
+                  className="text-label-md!"
+                  onClick={() =>
+                    push({
+                      name: "presence",
+                      slug: installedSlug,
+                      report: true
+                    })
+                  }
+                >
+                  {t("activity.silentReport")}
                 </Button>
-              )
-            }
-          />
+              </div>
+            )}
+          </div>
         ) : (
           suggestion && (
             <div>
