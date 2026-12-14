@@ -11,7 +11,7 @@ import { DESCRIPTION_MAX_LENGTH, LONG_DESCRIPTION_MAX_LENGTH } from "./creator-v
 
 export const CREATOR_ID_PATTERN = /^[A-Za-z0-9]{8}$/;
 export const PAGES_MAX = 20;
-export const VARIABLES_PER_PAGE_MAX = 12;
+export const VARIABLES_PER_PAGE_MAX = 50;
 export const PAGE_NAME_MAX_LENGTH = 40;
 export const SELECTOR_MAX_LENGTH = 300;
 export const TEMPLATE_MAX_LENGTH = 256;
@@ -92,6 +92,7 @@ const sourceSchema = z.discriminatedUnion("kind", [
     read: z.enum(["text", "image", "link"])
   }),
   z.object({ kind: z.literal("tabTitle") }),
+  z.object({ kind: z.literal("playing") }),
   z.object({ kind: z.literal("url") }),
   z.object({
     kind: z.literal("addressSegment"),
@@ -264,6 +265,7 @@ const pageSchema = z.object({
   details: localized(PAGE_TEXT_MAX_LENGTH),
   state: localized(PAGE_TEXT_MAX_LENGTH),
   largeImage: imageSchema,
+  smallImage: smallImageSchema.optional(),
   timestamps: z.enum(["media", "elapsed"]),
   buttons: z.array(buttonSchema).max(BUTTONS_MAX),
   conditions: z.array(conditionSchema).max(CONDITIONS_PER_PAGE_MAX).default([])

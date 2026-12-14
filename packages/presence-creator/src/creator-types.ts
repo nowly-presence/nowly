@@ -56,6 +56,8 @@ export type CreatorSource = {
 } | {
   kind: "tabTitle";
 } | {
+  kind: "playing";
+} | {
   kind: "addressSegment";
   index: number;
 } | {
@@ -213,6 +215,7 @@ export type CreatorPage = {
   details: LocalizedText;
   state: LocalizedText;
   largeImage: CreatorImage;
+  smallImage?: CreatorSmallImage;
   timestamps: CreatorTimestamps;
   buttons: CreatorButton[];
   conditions: CreatorCondition[];

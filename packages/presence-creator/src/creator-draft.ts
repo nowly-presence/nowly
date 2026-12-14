@@ -272,17 +272,23 @@ const GENERATED_NAME = /^(rule\d+Matches|buttonUrl\d+|textStep[A-Z][a-zA-Z]*)$/;
 
 export const isReservedName = (name: string): boolean => RESERVED_NAMES.has(name) || GENERATED_NAME.test(name);
 
-export const addVariable = (page: CreatorPage, variable: CreatorVariable): {
-  page: CreatorPage;
-  variable: CreatorVariable;
-} => {
-  const taken = new Set(page.variables.map((entry) => entry.name));
-  const base = variable.name || "value";
+const freeName = (others: CreatorVariable[], base: string): string => {
+  const taken = new Set(others.map((entry) => entry.name));
   let name = base;
 
   for (let index = 2; taken.has(name) || isReservedName(name); index++) name = `${base}${index}`;
 
-  const added = { ...variable, name };
+  return name;
+};
+
+export const addVariable = (page: CreatorPage, variable: CreatorVariable): {
+  page: CreatorPage;
+  variable: CreatorVariable;
+} => {
+  const added = {
+    ...variable,
+    name: freeName(page.variables, variable.name || "value")
+  };
   return {
     page: {
       ...page,
@@ -292,9 +298,58 @@ export const addVariable = (page: CreatorPage, variable: CreatorVariable): {
   };
 };
 
+const replaceToken = <T>(value: T, from: string, to: string): T => JSON.parse(JSON.stringify(value).replaceAll(`{${from}}`, `{${to}}`));
+
+export const renameVariable = (page: CreatorPage, id: string, next: string): CreatorPage => {
+  const current = page.variables.find((entry) => entry.id === id);
+
+  if (!current || !next || current.name === next) return page;
+
+  const name = freeName(
+    page.variables.filter((entry) => entry.id !== id),
+    next
+  );
+  const rename = <T>(value: T): T => replaceToken(value, current.name, name);
+
+  return {
+    ...page,
+    variables: page.variables.map((entry) => (entry.id === id ? { ...entry, name } : entry)),
+    details: rename(page.details),
+    state: rename(page.state),
+    largeImage: rename(page.largeImage),
+    smallImage: page.smallImage && rename(page.smallImage),
+    buttons: rename(page.buttons),
+    conditions: rename(page.conditions)
+  };
+};
+
+export const unusedVariables = (page: CreatorPage): CreatorVariable[] => {
+  const { variables, match: _match, name: _name, ...shown } = page;
+  const body = JSON.stringify(shown);
+  const used = new Set<string>();
+  const keep = (variable: CreatorVariable | undefined): void => {
+    if (!variable || used.has(variable.id)) return;
+
+    used.add(variable.id);
+    const { source } = variable;
+    if (source.kind === "derived") keep(variables.find((entry) => entry.id === source.from));
+  };
+
+  for (const variable of variables) if (body.includes(`{${variable.name}}`) || body.includes(`"${variable.id}"`)) keep(variable);
+
+  return variables.filter((variable) => !used.has(variable.id));
+};
+
+export const removeUnusedVariables = (pages: CreatorPage[]): CreatorPage[] =>
+  pages.map((page) => {
+    const unused = new Set(unusedVariables(page).map((variable) => variable.id));
+    return unused.size === 0 ? page : { ...page, variables: page.variables.filter((variable) => !unused.has(variable.id)) };
+  });
+
 export const removeVariable = (page: CreatorPage, id: string): CreatorPage => ({
   ...page,
   variables: page.variables.filter((variable) => variable.id !== id),
   largeImage: page.largeImage.kind === "variable" && page.largeImage.variableId === id ? { kind: "logo" } : page.largeImage,
+  smallImage: page.smallImage?.kind === "variable" && page.smallImage.variableId === id ? undefined : page.smallImage,
   buttons: page.buttons.map((button) => (button.link.kind === "variable" && button.link.variableId === id ? { ...button, link: { kind: "page" } } : button))
 });

@@ -22,7 +22,11 @@ export const useDraftEditor = (initial: CreatorDraft, persist: (draft: CreatorDr
 
   const update = useCallback<DraftUpdate>((change) => {
     setDraft((current) => {
-      const next = touch(typeof change === "function" ? change(current) : { ...current, ...change });
+      const changed = typeof change === "function" ? change(current) : { ...current, ...change };
+
+      if (changed === current) return current;
+
+      const next = touch(changed);
       latest.current = next;
       dirty.current = true;
       persistLater(next);

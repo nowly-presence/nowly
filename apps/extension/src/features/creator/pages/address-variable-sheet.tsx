@@ -45,7 +45,7 @@ export const AddressVariableSheet = ({ open, editing, onClose, onSave }: {
   const source = sourceOf(kind, index, query);
   const valid = addressSourceValid(source);
   const value = valid && href ? readAddressPart(href, source) : undefined;
-  const identifier = editing ? editing.name : toIdentifier(name);
+  const identifier = toIdentifier(name);
 
   return (
     <Sheet
@@ -62,7 +62,9 @@ export const AddressVariableSheet = ({ open, editing, onClose, onSave }: {
           <Button
             className="flex-1"
             disabled={!valid || !identifier}
-            onClick={() => onSave(editing ? { ...editing, source, sample: value ?? editing.sample } : createVariable(identifier, source, value))}
+            onClick={() =>
+              onSave(editing ? { ...editing, name: identifier, source, sample: value ?? editing.sample } : createVariable(identifier, source, value))
+            }
           >
             {t("action.save")}
           </Button>
@@ -99,18 +101,16 @@ export const AddressVariableSheet = ({ open, editing, onClose, onSave }: {
           <span className="text-body-sm break-words">{value ?? t("creator.variables.empty")}</span>
           {href && <span className="truncate font-mono text-label-sm text-muted">{href}</span>}
         </div>
-        {!editing && (
-          <Field
-            label={t("creator.variables.name")}
-            hint={
-              identifier
-                ? t("creator.variables.nameHint", { token: `{${identifier}}` })
-                : t("creator.variables.nameEmpty")
-            }
-          >
-            <Input value={name} onChange={(event) => setName(event.target.value)} placeholder={t("creator.variables.namePlaceholder")} />
-          </Field>
-        )}
+        <Field
+          label={t("creator.variables.name")}
+          hint={
+            identifier
+              ? t("creator.variables.nameHint", { token: `{${identifier}}` })
+              : t("creator.variables.nameEmpty")
+          }
+        >
+          <Input value={name} onChange={(event) => setName(event.target.value)} placeholder={t("creator.variables.namePlaceholder")} />
+        </Field>
       </div>
     </Sheet>
   );

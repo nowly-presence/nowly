@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { CREATOR_BUILTIN_STRINGS } from "./creator-builtin-strings";
+import { generatePresenceSource } from "./creator-codegen";
 import { createCondition, createConditionAction } from "./creator-conditions";
 import { sampleCreatorDraft } from "./creator-fixtures";
 import { creatorSettings, resolveCreatorActivity } from "./creator-runtime";
@@ -148,6 +149,21 @@ describe("resolveCreatorActivity", () => {
 
     expect(activity?.largeImageKey).toBe(ASSETS.logo);
     expect(activity?.smallImageKey).toBeUndefined();
+  });
+
+  it("shows the small image set on the page", () => {
+    const draft = sampleCreatorDraft();
+    const [watch, ...rest] = draft.pages;
+    const pages = [
+      {
+        ...watch,
+        smallImage: { kind: "icon" as const }
+      },
+      ...rest
+    ];
+
+    expect(resolve({ ...draft, pages })?.smallImageKey).toBe(ASSETS.icon);
+    expect(generatePresenceSource({ ...draft, pages })).toContain("smallImageKey: Assets.Icon,");
   });
 
   it("shows the icon for an icon small image action", () => {

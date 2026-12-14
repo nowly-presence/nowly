@@ -19,6 +19,9 @@ export const readElementLink = (element: Element | null): string | undefined => 
 export const resolveSource = (source: CreatorSource, doc: Document): string | undefined => {
   if (source.kind === "tabTitle") return cleanText(doc.title);
   if (source.kind === "url") return doc.location.href;
+  if (source.kind === "playing") return [...doc.querySelectorAll<HTMLMediaElement>("video, audio")].some((media) => !media.paused && !media.muted)
+    ? "true"
+    : undefined;
   if (isAddressSource(source)) return readAddressPart(doc.location.href, source);
   if (source.kind === "derived" || source.kind === "option") return undefined;
   if (source.kind === "meta") return cleanText(doc.querySelector<HTMLMetaElement>(`meta[property="${source.property}"]`)?.content);

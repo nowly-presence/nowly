@@ -149,7 +149,7 @@ export const MenuButton = ({ items, onSelect, label, heading, children, classNam
                 onPointerMove={() => setActive(index)}
                 onMouseDown={(event) => event.preventDefault()}
                 onClick={() => choose(index)}
-                className={cn("flex min-h-8 cursor-pointer flex-col rounded-[8px] px-2.5 py-1.5 select-none", index === active && "bg-hover")}
+                className={cn("flex min-h-8 shrink-0 cursor-pointer flex-col rounded-[8px] px-2.5 py-1.5 select-none", index === active && "bg-hover")}
               >
                 <span className="truncate text-label-md text-ink">{item.label}</span>
                 {item.hint && <span className="truncate text-label-sm text-muted">{item.hint}</span>}

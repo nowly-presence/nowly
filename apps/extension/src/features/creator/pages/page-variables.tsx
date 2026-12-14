@@ -5,7 +5,7 @@ import { sendMessage } from "@/lib/messages";
 import { readableName } from "@/lib/readable-name";
 import { isAddressSource } from "@nowly/presence-creator/creator-address";
 import { isDerived, resolveVariableValues } from "@nowly/presence-creator/creator-derived";
-import { addVariable, createVariable, removeVariable } from "@nowly/presence-creator/creator-draft";
+import { addVariable, createVariable, removeVariable, renameVariable } from "@nowly/presence-creator/creator-draft";
 import type { CreatorPage, CreatorPick, CreatorSource, CreatorVariable } from "@nowly/presence-creator/creator-types";
 import { Button } from "@/ui/button";
 import { DotSeparator } from "@/ui/dot-separator";
@@ -14,9 +14,11 @@ import { Group } from "@/ui/card";
 import { Frame } from "@/ui/frame";
 import { Row } from "@/ui/row";
 import { Sheet } from "@/ui/sheet";
+import { useToast } from "@/ui/toast";
 import { usePicker } from "@/features/creator/pages/use-picker";
 import { AddressVariableSheet } from "@/features/creator/pages/address-variable-sheet";
 import { VariableSheet } from "@/features/creator/pages/variable-sheet";
+import { RenameVariableSheet } from "@/features/creator/pages/rename-variable-sheet";
 import { TransformSheet, type TransformTarget } from "@/features/creator/pages/derive/transform-sheet";
 
 type QuickSource = {
@@ -27,6 +29,12 @@ type QuickSource = {
 };
 
 const QUICK_SOURCES: QuickSource[] = [
+  {
+    key: "creator.variables.playing",
+    hint: "creator.variables.playingHint",
+    name: "isPlaying",
+    source: { kind: "playing" }
+  },
   {
     key: "creator.variables.url",
     hint: "creator.variables.urlHint",
@@ -88,6 +96,8 @@ export const PageVariables = ({ page, onChange }: {
 }) => {
   const { t } = useI18n();
   const sourceLabel = useSourceLabel();
+  const { toast } = useToast();
+  const [renaming, setRenaming] = useState<CreatorVariable | null>(null);
   const { picking, pick: startPick } = usePicker();
   const [pick, setPick] = useState<CreatorPick | null>(null);
   const [quickOpen, setQuickOpen] = useState(false);
@@ -178,6 +188,11 @@ export const PageVariables = ({ page, onChange }: {
                   <RiEditLine className="size-4" />
                 </Button>
               )}
+              {!isDerived(variable) && !isAddressSource(variable.source) && (
+                <Button variant="ghost" size="icon-sm" aria-label={t("creator.derive.edit", { name: variable.name })} onClick={() => setRenaming(variable)}>
+                  <RiEditLine className="size-4" />
+                </Button>
+              )}
               {variable.source.kind === "element" && (
                 <Button
                   variant="ghost"
@@ -204,7 +219,11 @@ export const PageVariables = ({ page, onChange }: {
                 size="icon-sm"
                 className="hover:text-danger"
                 aria-label={t("creator.variables.remove", { name: variable.name })}
-                onClick={() => onChange(removeVariable(page, variable.id))}
+                onClick={() => {
+                  const used = page.variables.some((entry) => isDerived(entry) && entry.source.from === variable.id);
+                  if (used) toast(t("creator.variables.removeLocked", { name: readableName(variable.name) }), "error");
+                  else onChange(removeVariable(page, variable.id));
+                }}
               >
                 <RiDeleteBinLine className="size-4" />
               </Button>
@@ -213,6 +232,14 @@ export const PageVariables = ({ page, onChange }: {
         />
       ))}
       <TransformSheet page={page} target={transform} onClose={() => setTransform(null)} onChange={onChange} />
+      <RenameVariableSheet
+        variable={renaming}
+        onClose={() => setRenaming(null)}
+        onSave={(id, name) => {
+          onChange(renameVariable(page, id, name));
+          setRenaming(null);
+        }}
+      />
       <VariableSheet
         pick={pick}
         onClose={() => setPick(null)}
@@ -226,9 +253,17 @@ export const PageVariables = ({ page, onChange }: {
         editing={addressSheet?.editing ?? null}
         onClose={() => setAddressSheet(null)}
         onSave={(variable) => {
+          const editing = addressSheet?.editing;
           onChange(
-            addressSheet?.editing
-              ? { ...page, variables: page.variables.map((entry) => (entry.id === variable.id ? variable : entry)) }
+            editing
+              ? renameVariable(
+                  {
+                    ...page,
+                    variables: page.variables.map((entry) => (entry.id === variable.id ? { ...variable, name: editing.name } : entry))
+                  },
+                  variable.id,
+                  variable.name
+                )
               : addVariable(page, variable).page
           );
           setAddressSheet(null);

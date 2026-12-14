@@ -1,7 +1,7 @@
 import { addressSourceValid, isAddressSource } from "./creator-address";
 import { isDiscordAppId } from "@nowly/shared/discord-app";
 import type { LocaleString as LongLocale } from "@nowly/locales";
-import { imageVariableOf, isCatchAllPage, isUrlTemplate, linkVariableOf, matchPaths, missingVariables } from "./creator-activity";
+import { isCatchAllPage, isUrlTemplate, linkVariableOf, matchPaths, missingVariables } from "./creator-activity";
 import { derivedProblem } from "./creator-derived";
 import { conditionActionValid, conditionChecksValid, conditionTexts } from "./creator-conditions";
 import { FEATURE_MAX_LENGTH, isValidDomain, isValidPresenceName, presenceSlug, textIn } from "./creator-draft";
@@ -214,9 +214,14 @@ const pageIssues = (draft: CreatorDraft): CreatorIssue[] => {
       }
     }
 
-    const image = page.largeImage;
+    const images = [page.largeImage, ...(page.smallImage ? [page.smallImage] : [])];
+    const broken = images.some((image) =>
+      image.kind === "custom"
+        ? !isUrlTemplate(image.template)
+        : image.kind === "variable" && !page.variables.some((variable) => variable.id === image.variableId)
+    );
 
-    if (image.kind === "custom" ? !isUrlTemplate(image.template) : image.kind === "variable" && !imageVariableOf(page)) {
+    if (broken) {
       issues.push({
         step: "pages",
         code: "pageImageUrlInvalid",
@@ -226,7 +231,7 @@ const pageIssues = (draft: CreatorDraft): CreatorIssue[] => {
 
     const urlTemplates = [
       ...page.buttons.map((button) => (button.link.kind === "custom" ? button.link.template : "")),
-      image.kind === "custom" ? image.template : ""
+      ...images.map((image) => (image.kind === "custom" ? image.template : ""))
     ];
 
     for (const name of new Set(urlTemplates.flatMap((template) => missingVariables(template, page.variables)))) {

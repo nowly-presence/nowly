@@ -4,6 +4,7 @@ import { useI18n, type MessageKey } from "@/hooks/i18n-provider";
 import { sendMessage } from "@/lib/messages";
 import { openUrl } from "@/shared/browser-links";
 import { buildTextFiles, creatorDefinition } from "@nowly/presence-creator/creator-export";
+import { removeUnusedVariables, unusedVariables } from "@nowly/presence-creator/creator-draft";
 import { authorFromAccount, canEditSubmission, sameAuthor, type CreatorSubmitError } from "@nowly/presence-creator/creator-submission";
 import type { CreatorDraft, SubmissionStatus } from "@nowly/presence-creator/creator-types";
 import { useSubmissionDetail } from "@/hooks/use-submission-detail";
@@ -11,6 +12,7 @@ import { Button } from "@/ui/button";
 import { Card } from "@/ui/card";
 import { creatorSignature } from "@/shared/creator/creator-signature";
 import { SubmissionFeedback } from "@/features/creator/review/submission-feedback";
+import { UnusedElementsSheet } from "@/features/creator/review/unused-elements-sheet";
 import { AccountConnectButton } from "@/components/shared/account-connect-button";
 import { useCreatorAccount } from "@/hooks/use-creator-account";
 import type { DraftUpdate } from "@/features/creator/use-draft-editor";
@@ -44,6 +46,12 @@ export const SubmitPanel = ({ draft, update, blocked }: {
   const submission = draft.submission;
   const isUpdate = draft.baseRevision !== undefined;
   const thread = useSubmissionDetail(submission?.id ?? null);
+  const [confirming, setConfirming] = useState(false);
+  const unused = useMemo(() =>
+    draft.pages.flatMap((page) => {
+      const variables = unusedVariables(page);
+      return variables.length > 0 ? [{ page, variables }] : [];
+    }), [draft.pages]);
 
   const ready = Boolean(account?.creator);
   const pending = submission ? PENDING_STATUSES.includes(submission.status) : false;
@@ -93,23 +101,23 @@ export const SubmitPanel = ({ draft, update, blocked }: {
     await thread.reload();
   };
 
-  const submit = async () => {
-    const { logo, icon, thumbnail } = draft.assets;
+  const submit = async (sent: CreatorDraft) => {
+    const { logo, icon, thumbnail } = sent.assets;
 
     if (!logo || !icon || !thumbnail) return;
 
     setSending(true);
     setError(null);
     const result = await sendMessage("CREATOR_SUBMIT", {
-      definition: creatorDefinition(draft),
-      translate: draft.translationMode === "auto",
-      baseRevision: draft.baseRevision,
-      files: buildTextFiles(draft),
+      definition: creatorDefinition(sent),
+      translate: sent.translationMode === "auto",
+      baseRevision: sent.baseRevision,
+      files: buildTextFiles(sent),
       assets: {
         logo,
         icon,
         thumbnail,
-        thumbnailRightsConfirmed: draft.assets.thumbnailRightsConfirmed
+        thumbnailRightsConfirmed: sent.assets.thumbnailRightsConfirmed
       }
     });
     setSending(false);
@@ -117,13 +125,20 @@ export const SubmitPanel = ({ draft, update, blocked }: {
     if (result.ok) {
       update({
         submission: result.submission,
-        sentSignature: signature
+        sentSignature: creatorSignature(sent)
       });
       await thread.reload();
     } else {
       if (result.error === "CREATOR_REQUIRED" || result.error === "UNAUTHORIZED") void refresh();
       if (result.error !== "UNAUTHORIZED") setError(result.error === "INVALID" && result.message ? result.message : t(SUBMIT_ERROR_KEYS[result.error]));
     }
+  };
+
+  const removeAndSubmit = () => {
+    const pages = removeUnusedVariables(draft.pages);
+    setConfirming(false);
+    update({ pages });
+    void submit({ ...draft, pages });
   };
 
   if (!ready && canEditSubmission(submission)) {
@@ -192,9 +207,15 @@ export const SubmitPanel = ({ draft, update, blocked }: {
           {isUpdate && <p className="text-label-sm text-muted">{t("creator.submit.keepsAuthor", { name: draft.author.name })}</p>}
           {error && <p className="text-label-md text-danger">{error}</p>}
           {unchanged && !blocked && <p className="text-label-md text-muted">{t("creator.submit.unchanged")}</p>}
-          <Button icon={<RiSendPlaneLine className="size-4" />} loading={sending} disabled={blocked || unchanged} onClick={() => void submit()}>
+          <Button
+            icon={<RiSendPlaneLine className="size-4" />}
+            loading={sending}
+            disabled={blocked || unchanged}
+            onClick={() => (unused.length > 0 ? setConfirming(true) : void submit(draft))}
+          >
             {t(sendLabel)}
           </Button>
+          <UnusedElementsSheet open={confirming} unused={unused} onClose={() => setConfirming(false)} onConfirm={removeAndSubmit} />
         </>
       )}
     </Card>

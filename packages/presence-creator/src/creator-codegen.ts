@@ -1,5 +1,5 @@
 import { CREATOR_BUILTIN_STRINGS } from "./creator-builtin-strings";
-import { imageVariableOf, linkVariableOf, matchPaths, templateTokens, withLeadingSlash, withoutTrailingSlash } from "./creator-activity";
+import { linkVariableOf, matchPaths, templateTokens, withLeadingSlash, withoutTrailingSlash } from "./creator-activity";
 import { pathMatcher } from "./creator-path-pattern";
 import { derivesImage, isDerived, orderedVariables, rootVariable } from "./creator-derived";
 import { textStepExpression, textStepHelper, textStepHelperSource, type TextStepHelper } from "./creator-text-steps-code";
@@ -9,7 +9,7 @@ import { pageStringKeys, writtenLocales, type StringKeys } from "./creator-files
 import { optionSetting, usableOptions, withOptionVariables } from "./creator-options";
 import type { CreatorActivityType, CreatorButton, CreatorOption, CreatorConditionAction, CreatorDraft, CreatorImage, CreatorLink, CreatorPage, CreatorSmallImage, CreatorSource, CreatorTimestamps, CreatorVariable } from "./creator-types";
 
-type Helper = "text" | "image" | "link" | "meta" | "title" | "url" | "addressSegment" | "addressQuery";
+type Helper = "text" | "image" | "link" | "meta" | "title" | "url" | "playing" | "addressSegment" | "addressQuery";
 
 const ACTIVITY_TYPE_NAMES: Record<CreatorActivityType, string> = {
   watching: "Watching",
@@ -53,6 +53,9 @@ export const HELPER_SOURCES: Record<Helper, string[]> = {
     "  }",
     "}"
   ],
+  playing: [
+    'const readPlaying = (): string | undefined => ([...document.querySelectorAll<HTMLMediaElement>("video, audio")].some((media) => !media.paused && !media.muted) ? "true" : undefined)'
+  ],
   addressQuery: ["const readAddressQuery = (name: string): string | undefined => new URLSearchParams(window.location.search).get(name) || undefined"]
 };
 
@@ -61,6 +64,7 @@ const quote = (value: string): string => JSON.stringify(value);
 const helperFor = (source: CreatorSource): Helper | null => {
   if (source.kind === "derived" || source.kind === "option") return null;
   if (source.kind === "tabTitle") return "title";
+  if (source.kind === "playing") return "playing";
   if (source.kind === "url") return "url";
   if (source.kind === "addressSegment" || source.kind === "addressQuery") return source.kind;
   if (source.kind === "meta") return "meta";
@@ -75,6 +79,7 @@ const sourceExpression = (source: Exclude<
   }
 >): string => {
   if (source.kind === "tabTitle") return "readTabTitle()";
+  if (source.kind === "playing") return "readPlaying()";
   if (source.kind === "url") return "readPageUrl()";
   if (source.kind === "addressSegment") return `readAddressSegment(${source.index})`;
   if (source.kind === "addressQuery") return `readAddressQuery(${quote(source.name)})`;
@@ -158,17 +163,22 @@ const urlLiteral = (template: string, names: Set<string>): string => {
 
 const urlVariables = (template: string, names: Set<string>): string[] => [...new Set(templateTokens(template))].filter((name) => names.has(name));
 
-const imageExpression = (page: CreatorPage, names: Set<string>): string => {
-  const image = page.largeImage;
-
+const imageExpression = (page: CreatorPage, image: CreatorImage | CreatorSmallImage, names: Set<string>, fallback: string): string => {
   if (image.kind === "custom") {
     const used = urlVariables(image.template, names);
     const literal = urlLiteral(image.template, names);
-    return used.length > 0 ? `${used.join(" && ")} ? ${literal} : Assets.Logo` : literal;
+    return used.length > 0 ? `${used.join(" && ")} ? ${literal} : ${fallback}` : literal;
   }
 
-  const variable = imageVariableOf(page);
-  return variable ? `${variable.name} ?? Assets.Logo` : "Assets.Logo";
+  if (image.kind === "variable") {
+    const variable = page.variables.find((entry) => entry.id === image.variableId);
+
+    if (!variable) return fallback;
+
+    return fallback === "undefined" ? variable.name : `${variable.name} ?? ${fallback}`;
+  }
+
+  return image.kind === "icon" ? "Assets.Icon" : "Assets.Logo";
 };
 
 const buttonTarget = (page: CreatorPage, button: CreatorButton, names: Set<string>): {
@@ -408,9 +418,11 @@ const pageBlock = (draft: CreatorDraft, page: CreatorPage, keys: StringKeys, has
     ...(keys.state || stateOverrides.length > 0
       ? [`  state: ${fold(keys.state ? formatCall(keys.state, page.state[base] ?? "", names, required) : "undefined", stateOverrides)},`]
       : []),
-    `  largeImageKey: ${fold(imageExpression(page, names), largeImages)},`,
+    `  largeImageKey: ${fold(imageExpression(page, page.largeImage, names, "Assets.Logo"), largeImages)},`,
     `  largeImageText: ${fold(quote(draft.name.trim()), textOverrides(context, "imageText"))},`,
-    ...(smallImages.length > 0 ? [`  smallImageKey: ${fold("undefined", smallImages)},`] : []),
+    ...(page.smallImage || smallImages.length > 0
+      ? [`  smallImageKey: ${fold(page.smallImage ? imageExpression(page, page.smallImage, names, "undefined") : "undefined", smallImages)},`]
+      : []),
     `  type: ${fold(`PresenceType.${ACTIVITY_TYPE_NAMES[page.activityType]}`, types)},`,
     "}"
   );

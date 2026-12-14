@@ -128,8 +128,11 @@ const previewLink = (page: CreatorPage, button: CreatorButton, values: Record<st
 
 export const valuesByName = (page: CreatorPage, extraction: CreatorExtraction): Record<string, string | undefined> =>
   resolveVariableValues(page, (variable) => {
-    const value = extraction.values.find((entry) => entry.variableId === variable.id)?.value;
-    return value ?? (variable.source.kind === "option" ? variable.sample : undefined);
+    const read = extraction.values.find((entry) => entry.variableId === variable.id);
+
+    if (read) return read.value;
+
+    return variable.source.kind === "option" ? variable.sample : undefined;
   });
 
 export type CreatorPreviewActivity = {
@@ -296,6 +299,7 @@ export const buildPreviewActivity = (draft: CreatorDraft, page: CreatorPage, ext
   const base: PreviewState = {
     details: read(page.details),
     state: read(page.state),
+    smallImage: page.smallImage && overrideImage(context, page.smallImage, undefined),
     largeImage: previewImage(page, values) ?? assets.logo,
     largeImageText: draft.name,
     type: page.activityType,
