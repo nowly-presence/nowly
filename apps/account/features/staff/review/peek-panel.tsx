@@ -3,7 +3,7 @@
 import { SubmissionStatusBadge } from "@/features/account/components/submission-status-badge";
 import { fetchSubmission, sendReview, type QueueItem, type ReviewVerdict, type SubmissionDetail } from "@/features/account/lib/submission-api";
 import { Frame } from "@/features/shell/components/frame";
-import { allowedVerdicts } from "@nowly/presence-creator/creator-submission-policy";
+import { REVIEW_MESSAGE_MAX_LENGTH, allowedVerdicts } from "@nowly/presence-creator/creator-submission-policy";
 import { submissionHref } from "@/features/staff/shell/navigation";
 import { Link } from "@/i18n/navigation";
 import { Badge, Button, Textarea } from "@nowly/ui";
@@ -170,6 +170,7 @@ export const PeekPanel = ({ item, onChanged }: {
       {staged ? (
         <Textarea
           value={message}
+          maxLength={REVIEW_MESSAGE_MAX_LENGTH}
           placeholder={t("peek-message-placeholder")}
           aria-label={t("peek-message-placeholder")}
           onChange={(event) => setMessage(event.target.value)}

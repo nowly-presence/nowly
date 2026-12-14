@@ -1,5 +1,6 @@
 "use client";
 
+import { REVIEW_MESSAGE_MAX_LENGTH } from "@nowly/presence-creator/creator-submission-policy";
 import { SubmissionChanges } from "@/features/account/components/submission-changes";
 import { SubmissionFiles } from "@/features/account/components/submission-files";
 import { SubmissionStatusBadge } from "@/features/account/components/submission-status-badge";
@@ -205,6 +206,7 @@ export const ReviewDetail = ({ id }: {
                 <Textarea
                   value={message}
                   disabled={busy}
+                  maxLength={REVIEW_MESSAGE_MAX_LENGTH}
                   placeholder={t("peek-message-placeholder")}
                   aria-label={t("peek-message-placeholder")}
                   onChange={(event) => setMessage(event.target.value)}

@@ -3,7 +3,7 @@ import type { SubmissionStatus } from "./creator-types";
 export const OPEN_STATUSES: readonly SubmissionStatus[] = ["submitted", "changes_requested", "approved", "in_progress"];
 const PUBLISHABLE_STATUSES: readonly SubmissionStatus[] = ["submitted", "approved"];
 export const REVIEW_VERDICTS = ["approve", "comment", "request_changes", "reject"] as const;
-export const REVIEW_MESSAGE_MAX_LENGTH = 2_000;
+export const REVIEW_MESSAGE_MAX_LENGTH = 8_000;
 export const FIELD_COMMENT_MAX_LENGTH = 1_000;
 export const FIELD_COMMENT_FIELD_MAX_LENGTH = 64;
 export const FIELD_COMMENT_PAGE_MAX_LENGTH = 40;
