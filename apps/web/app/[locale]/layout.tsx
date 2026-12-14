@@ -1,6 +1,7 @@
 import { Footer } from "@/features/layout/components/footer";
 import { Navbar } from "@/features/layout/components/navbar";
 import { AnnouncementBar } from "@/features/layout/components/announcement-bar";
+import { toClientMessages } from "@/i18n/client-messages";
 import { routing } from "@/i18n/routing";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages } from "next-intl/server";
@@ -26,7 +27,7 @@ const Layout = async ({ children, params }: LayoutProps) => {
   ]);
 
   return (
-    <NextIntlClientProvider locale={locale} messages={messages}>
+    <NextIntlClientProvider locale={locale} messages={toClientMessages(messages)}>
       <div className="relative flex min-h-dvh flex-col">
         <a href="#main-content" className="skip-link">
           {t("skip-content")}

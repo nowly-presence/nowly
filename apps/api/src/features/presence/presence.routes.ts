@@ -15,6 +15,28 @@ import { describeSyncIssues, PresenceAliasConflictError, processPresenceSync, ty
 const STATS_CACHE = "public, max-age=5, stale-while-revalidate=10";
 const REPORT_WINDOW_MS = 10 * MINUTE_MS;
 
+// The catalog is large and read on every library visit; changes may take up to this long to show.
+const LIST_TTL_MS = MINUTE_MS;
+let listCache:
+  | {
+      expiresAt: number;
+      data: ReturnType<typeof getPresenceListData>;
+    }
+  | undefined;
+
+const cachedPresenceList = () => {
+  if (!listCache || listCache.expiresAt <= Date.now()) {
+    const data = getPresenceListData();
+    listCache = {
+      expiresAt: Date.now() + LIST_TTL_MS,
+      data
+    };
+    data.catch(() => (listCache = undefined));
+  }
+
+  return listCache.data;
+};
+
 const isHiddenArchive = async (slug: string, c: Context): Promise<boolean> => {
   const stats = await getPresenceStats(slug);
   return Boolean(stats?.archived) && !hasAdminAuth(c);
@@ -25,7 +47,7 @@ const presenceNotFound = (c: Context) => c.json({ error: "PRESENCE_NOT_FOUND" },
 const slugOf = (c: Context): string => (c.req.param("slug") ?? "").toLowerCase();
 
 export const presenceRoutes = new Hono()
-  .get("/", async (c) => c.json(await getPresenceListData()))
+  .get("/", async (c) => c.json(await cachedPresenceList()))
   .get("/stats", async (c) => {
     c.header("Cache-Control", STATS_CACHE);
     return c.json(await getGlobalPresenceStats());
