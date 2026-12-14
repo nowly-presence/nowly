@@ -120,7 +120,7 @@ export const LiveCard =
       ) : null;
 
     return (
-      <div className={cn("relative", className)}>
+      <div data-cosmetic="card" className={cn("relative rounded-lg", className)}>
         <article
           data-activity-type={presence.type ?? 0}
           className={cn(

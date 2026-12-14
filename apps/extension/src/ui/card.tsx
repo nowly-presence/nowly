@@ -10,5 +10,7 @@ export const Card = ({ className, ...props }: HTMLAttributes<HTMLDivElement>) =>
 );
 
 export const Group = ({ className, hideSeparator = false, ...props }: GroupProps) => (
-  <Card className={cn(hideSeparator ? "divide-y-0 overflow-hidden" : "divide-y divide-line overflow-hidden", className)} {...props} />
+  <Card>
+    <div className={cn("overflow-hidden rounded-[inherit]", hideSeparator ? "divide-y-0" : "divide-y divide-line", className)} {...props} />
+  </Card>
 );

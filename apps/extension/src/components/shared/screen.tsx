@@ -9,17 +9,16 @@ export const ScreenTitle = ({ title, badge, subtitle, action, children }: {
   action?: ReactNode;
   children?: ReactNode;
 }) => (
-  <div
-    data-cosmetic="card"
-    className="relative flex flex-col gap-1 rounded-lg bg-linear-to-b from-surface to-transparent px-3.5 py-3 before:pointer-events-none before:absolute before:inset-0 before:rounded-lg before:bg-linear-to-t before:from-line before:to-transparent before:p-px before:[mask-image:linear-gradient(#000,#000),linear-gradient(#000,#000)] before:[mask-clip:content-box,border-box] before:[mask-composite:exclude] before:content-['']"
-  >
-    <h1 className="flex flex-wrap items-center gap-x-2.5 text-headline-sm font-medium tracking-[-0.3px] text-ink">
-      {title}
-      {badge}
-    </h1>
-    {subtitle && <p className="text-body-sm text-muted">{subtitle}</p>}
-    {action && <div className="mt-2 flex">{action}</div>}
-    {children && <div className="mt-3">{children}</div>}
+  <div data-cosmetic="card" className="relative rounded-lg">
+    <div className="relative flex flex-col gap-1 rounded-lg bg-linear-to-b from-surface to-transparent px-3.5 py-3 before:pointer-events-none before:absolute before:inset-0 before:rounded-lg before:bg-linear-to-t before:from-line before:to-transparent before:p-px before:[mask-image:linear-gradient(#000,#000),linear-gradient(#000,#000)] before:[mask-clip:content-box,border-box] before:[mask-composite:exclude] before:content-['']">
+      <h1 className="flex flex-wrap items-center gap-x-2.5 text-headline-sm font-medium tracking-[-0.3px] text-ink">
+        {title}
+        {badge}
+      </h1>
+      {subtitle && <p className="text-body-sm text-muted">{subtitle}</p>}
+      {action && <div className="mt-2 flex">{action}</div>}
+      {children && <div className="mt-3">{children}</div>}
+    </div>
   </div>
 );
 
