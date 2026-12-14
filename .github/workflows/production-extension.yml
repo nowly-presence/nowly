@@ -61,43 +61,9 @@ jobs:
           echo "version=$version" >> "$GITHUB_OUTPUT"
           echo "output_dir=$output_dir" >> "$GITHUB_OUTPUT"
 
-      - name: Upload production archives to CDN
-        env:
-          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
-          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
-          AWS_DEFAULT_REGION: auto
-          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
-          R2_BUCKET: ${{ secrets.R2_BUCKET || 'nowly' }}
-          R2_PUBLIC_URL: ${{ secrets.R2_PUBLIC_URL || 'https://cdn.nowly.me' }}
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ZONE_ID: ${{ secrets.CLOUDFLARE_ZONE_ID }}
-        shell: bash
-        run: |
-          set -euo pipefail
-
-          endpoint="https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com"
-          cdn_base="${R2_PUBLIC_URL%/}"
-          files=()
-
-          for archive in "${{ steps.package.outputs.output_dir }}"/*.zip; do
-            filename=$(basename "$archive")
-            aws s3 cp "$archive" "s3://${R2_BUCKET}/extension/${filename}" \
-              --endpoint-url "$endpoint" \
-              --cache-control "public, max-age=31536000, immutable" \
-              --content-type "application/zip"
-            files+=("${cdn_base}/extension/${filename}")
-            echo "Uploaded ${cdn_base}/extension/${filename}"
-          done
-
-          if [[ -n "${CLOUDFLARE_API_TOKEN:-}" && -n "${CLOUDFLARE_ZONE_ID:-}" ]]; then
-            payload=$(printf '%s\n' "${files[@]}" | jq -Rsc '{files: split("\n") | map(select(length > 0))}')
-            curl --fail-with-body --silent --show-error \
-              -X POST "https://api.cloudflare.com/client/v4/zones/${CLOUDFLARE_ZONE_ID}/purge_cache" \
-              -H "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}" \
-              -H "Content-Type: application/json" \
-              --data "$payload" \
-              | jq -e '.success == true' >/dev/null
-            echo "Cloudflare cache purged"
-          else
-            echo "Cloudflare cache purge skipped"
-          fi
+      - name: Upload production archives as run artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: nowly-extension-${{ steps.package.outputs.version }}
+          path: ${{ steps.package.outputs.output_dir }}/*.zip
+          if-no-files-found: error
