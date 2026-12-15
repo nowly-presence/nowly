@@ -1,7 +1,8 @@
-import { translateHtml } from "./azure";
+import { translateHtml, type TranslationTrace } from "./azure";
 import { fromTranslationHtml, toTranslationHtml } from "./protect";
 
 export { hasTranslator } from "./azure";
+export type { TranslationTrace } from "./azure";
 export { splitMarkdown } from "./markdown";
 
 /**
@@ -17,17 +18,20 @@ type TranslateOptions<Locale extends string> = {
   terms?: string[];
   /** Fails instead of queuing longer than this behind other translations. */
   maxWaitMs?: number;
+  /** Adds a correlation label to detailed server logs. */
+  trace?: TranslationTrace;
 };
 
 /** Translates plain texts into several languages. Each locale gets its translations in the order of `texts`. */
-export const translateTexts = async <Locale extends string>(texts: string[], { from, to, terms, maxWaitMs }: TranslateOptions<Locale>): Promise<
+export const translateTexts = async <Locale extends string>(texts: string[], { from, to, terms, maxWaitMs, trace }: TranslateOptions<Locale>): Promise<
   Map<Locale, string[]>
 > => {
   const results = await translateHtml(
     texts.map((text) => toTranslationHtml(text, terms)),
     languageCode(from),
     to.map(languageCode),
-    maxWaitMs
+    maxWaitMs,
+    trace
   );
 
   return new Map(

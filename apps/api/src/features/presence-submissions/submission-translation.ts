@@ -1,4 +1,4 @@
-import { translateTexts } from "@/shared/translation";
+import { translateTexts, type TranslationTrace } from "@/shared/translation";
 import { SUPPORTED_LOCALES, type LocaleString } from "@nowly/locales";
 import { BUTTON_LABEL_MAX_LENGTH, DESCRIPTION_MAX_LENGTH, FEATURE_MAX_LENGTH, LONG_DESCRIPTION_MAX_LENGTH, PAGE_TEXT_MAX_LENGTH, templateTokens, type CreatorConditionAction, type CreatorDefinition, type LocalizedText } from "@nowly/presence-creator";
 
@@ -104,15 +104,49 @@ const applyTranslations = (definition: CreatorDefinition, translations: Map<Loca
   };
 };
 
-export const translateDefinition = async (definition: CreatorDefinition): Promise<CreatorDefinition> => {
+export const translateDefinition = async (definition: CreatorDefinition, trace: TranslationTrace = {
+  source: "presence-submission",
+  id: "unlabeled"
+}): Promise<CreatorDefinition> => {
   const items = collect(definition);
+  const targets = TRANSLATION_LOCALES.filter((locale) => locale !== definition.baseLocale);
+  console.info(
+    `[translation] ${JSON.stringify({
+      event: "submission-start",
+      trace,
+      from: definition.baseLocale,
+      to: targets,
+      itemCount: items.length,
+      targetCount: targets.length,
+      sourceCharacters: items.reduce((total, item) => total + item.text.length, 0),
+      billableCharacters: items.reduce((total, item) => total + item.text.length, 0) * targets.length,
+      items: items.map((item, index) => ({
+        index,
+        key: item.key,
+        maxCharacters: item.max,
+        characters: item.text.length,
+        words: item.text.trim().split(/\s+/u).filter(Boolean).length,
+        text: item.text
+      }))
+    })}`
+  );
   const translated = await translateTexts(
     items.map((item) => item.text),
     {
       from: definition.baseLocale,
-      to: TRANSLATION_LOCALES.filter((locale) => locale !== definition.baseLocale),
-      terms: [definition.name]
+      to: targets,
+      terms: [definition.name],
+      trace
     }
+  );
+
+  console.info(
+    `[translation] ${JSON.stringify({
+      event: "submission-complete",
+      trace,
+      itemCount: items.length,
+      targetCount: targets.length
+    })}`
   );
 
   const translations = new Map(

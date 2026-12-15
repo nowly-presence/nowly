@@ -118,7 +118,13 @@ const buildPullRequest = async (row: typeof presenceSubmission.$inferSelect): Pr
   if (!revision || !definition || !assets.success) throw new Error("The revision has no valid definition or images.");
   if (row.translate && !hasTranslator()) throw new Error("Automatic translation is not configured.");
 
-  const prepared = row.translate ? await translateDefinition(definition) : definition;
+  const prepared = row.translate
+    ? await translateDefinition(definition, {
+        source: "presence-submission",
+        id: row.id,
+        name: definition.name
+      })
+    : definition;
 
   const draft = normalizeDraft({
     ...prepared,
