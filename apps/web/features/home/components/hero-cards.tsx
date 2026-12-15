@@ -12,6 +12,7 @@ const SCALE_ARC = STEP * 2.35;
 const GHOST_ARC = STEP * 2.7;
 const HIDE_ARC = STEP * 3.55;
 const DESKTOP_QUERY = "(min-width: 1024px)";
+const WHEEL_RESUME_DELAY_MS = 650;
 
 const shortest = (delta: number) => {
   const wrapped = ((((delta + Math.PI) % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2)) - Math.PI;
@@ -39,6 +40,7 @@ export const HeroCards = () => {
     let height = 0;
     let roomRight = 0;
     let frame = 0;
+    let resumeTimer: number | undefined;
     let origin = 0;
     let spin = Math.PI;
     let dragging = false;
@@ -97,6 +99,13 @@ export const HeroCards = () => {
       frame = 0;
     };
 
+    const clearResumeTimer = () => {
+      if (resumeTimer === undefined) return;
+
+      window.clearTimeout(resumeTimer);
+      resumeTimer = undefined;
+    };
+
     const render = () => {
       layout(spin);
     };
@@ -131,7 +140,7 @@ export const HeroCards = () => {
       if (!desktop.matches || event.button !== 0 || !(event.target instanceof Element) || event.target.closest("a, button")) return;
 
       dragging = true;
-      isPaused = true;
+      clearResumeTimer();
       pointerId = event.pointerId;
       dragStartY = event.clientY;
       dragStartSpin = spin;
@@ -152,6 +161,7 @@ export const HeroCards = () => {
 
       dragging = false;
       pointerId = null;
+      isPaused = false;
       stage.releasePointerCapture(event.pointerId);
       stage.classList.remove("cursor-grabbing");
       start();
@@ -164,6 +174,12 @@ export const HeroCards = () => {
       stop();
       spin += event.deltaY / 900;
       render();
+      clearResumeTimer();
+      resumeTimer = window.setTimeout(() => {
+        resumeTimer = undefined;
+        isPaused = false;
+        start();
+      }, WHEEL_RESUME_DELAY_MS);
     };
 
     const observer = new ResizeObserver(() => {
@@ -188,7 +204,7 @@ export const HeroCards = () => {
     stage.addEventListener("pointermove", onPointerMove);
     stage.addEventListener("pointerup", onPointerUp);
     stage.addEventListener("pointercancel", onPointerUp);
-    stage.addEventListener("wheel", onWheel);
+    window.addEventListener("wheel", onWheel, { passive: true });
     stage.addEventListener("focusin", onFocusIn);
     stage.addEventListener("focusout", onFocusOut);
     stage.classList.add("cursor-grab", "touch-none", "select-none");
@@ -212,6 +228,7 @@ export const HeroCards = () => {
 
     return () => {
       stop();
+      clearResumeTimer();
       observer.disconnect();
       window.removeEventListener("resize", measure);
       desktop.removeEventListener("change", start);
@@ -221,7 +238,7 @@ export const HeroCards = () => {
       stage.removeEventListener("pointermove", onPointerMove);
       stage.removeEventListener("pointerup", onPointerUp);
       stage.removeEventListener("pointercancel", onPointerUp);
-      stage.removeEventListener("wheel", onWheel);
+      window.removeEventListener("wheel", onWheel);
       stage.removeEventListener("focusin", onFocusIn);
       stage.removeEventListener("focusout", onFocusOut);
     };
