@@ -1,5 +1,5 @@
 import { shorten } from "@/features/presence-submissions/submission-translation";
-import { hasTranslator, splitMarkdown, translateTexts } from "@/shared/translation";
+import { hasTranslator, MAX_TRANSLATION_BATCH_CHARACTERS, splitMarkdown, translateTexts } from "@/shared/translation";
 import type { AnnouncementLocale } from "@nowly/shared/announcements";
 
 const TITLE_MAX = 160;
@@ -18,7 +18,8 @@ export const translateAnnouncementLocale =
     const translations = await translateTexts([source.title, source.description, ...markdown.segments], {
       from: "en",
       to: [locale],
-      maxWaitMs
+      maxWaitMs,
+      maxBatchCharacters: MAX_TRANSLATION_BATCH_CHARACTERS
     });
 
     const [title = "", description = "", ...segments] = translations.get(locale) ?? [];

@@ -8,8 +8,8 @@ const MAX_REQUEST_CHARACTERS = 50_000;
 const MAX_REQUEST_ELEMENTS = 1_000;
 const TIMEOUT_MS = 15_000;
 const ATTEMPTS = 4;
-const RETRY_DELAY_MS = 2_000;
-const MAX_RETRY_AFTER_MS = 60_000;
+const RETRY_DELAY_MS = 30_000;
+const MAX_RETRY_AFTER_MS = 120_000;
 
 const ResultSchema = z.array(z.object({ translations: z.array(z.object({ text: z.string() })) }));
 
@@ -25,13 +25,13 @@ const log = (event: string, details: Record<string, unknown>): void => {
 
 export const hasTranslator = (): boolean => Boolean(serverEnv.AZURE_TRANSLATOR_KEY);
 
-const chunk = (texts: string[], targets: number): string[][] => {
-  const limit = Math.floor(MAX_REQUEST_CHARACTERS / targets);
+const chunk = (texts: string[], targets: number, maxBatchCharacters: number): string[][] => {
+  const limit = Math.floor(Math.min(MAX_REQUEST_CHARACTERS, maxBatchCharacters) / targets);
   const chunks: string[][] = [];
   let size = 0;
 
   for (const text of texts) {
-    if (text.length > limit) throw new Error("A text is too long to be translated.");
+    if (text.length > limit) throw new Error("A text is too long to fit the translation request budget.");
 
     if (!chunks.length || size + text.length > limit || chunks[chunks.length - 1].length === MAX_REQUEST_ELEMENTS) {
       chunks.push([]);
@@ -46,8 +46,13 @@ const chunk = (texts: string[], targets: number): string[][] => {
 };
 
 const retryDelay = (response: Response, attempt: number): number => {
-  const seconds = Number(response.headers.get("retry-after"));
-  return seconds > 0 ? Math.min(seconds * 1_000, MAX_RETRY_AFTER_MS) : RETRY_DELAY_MS * attempt;
+  const retryAfter = response.headers.get("retry-after");
+  const seconds = Number(retryAfter);
+  const retryAt = retryAfter && !Number.isNaN(Date.parse(retryAfter)) ? Date.parse(retryAfter) : 0;
+  const retryAfterMs = seconds > 0 ? seconds * 1_000 : retryAt > 0 ? retryAt - Date.now() : 0;
+  const backoffMs = RETRY_DELAY_MS * 2 ** (attempt - 1);
+
+  return Math.min(retryAfterMs > 0 ? retryAfterMs : backoffMs, MAX_RETRY_AFTER_MS);
 };
 
 const send = async (url: string, texts: string[], context: {
@@ -57,9 +62,45 @@ const send = async (url: string, texts: string[], context: {
   batch: number;
   batches: number;
   firstTextIndex: number;
+  billableCharacters: number;
+  maxWaitMs?: number;
 }): Promise<unknown> => {
   for (let attempt = 1; ; attempt += 1) {
     const payload = texts.map((text) => ({ Text: text }));
+
+    const queuedAt = Date.now();
+    log("queued", {
+      trace: context.trace,
+      batch: context.batch,
+      batches: context.batches,
+      attempt,
+      firstTextIndex: context.firstTextIndex,
+      itemCount: texts.length,
+      billableCharacters: context.billableCharacters,
+      maxWaitMs: context.maxWaitMs ?? null
+    });
+
+    try {
+      await waitForTurn(context.billableCharacters, context.maxWaitMs);
+    } catch (error) {
+      log("queue-error", {
+        trace: context.trace,
+        batch: context.batch,
+        batches: context.batches,
+        attempt,
+        waitMs: Date.now() - queuedAt,
+        error: error instanceof Error ? { name: error.name, message: error.message } : String(error)
+      });
+      throw error;
+    }
+
+    log("queue-released", {
+      trace: context.trace,
+      batch: context.batch,
+      batches: context.batches,
+      attempt,
+      waitMs: Date.now() - queuedAt
+    });
 
     const startedAt = Date.now();
     log("request", {
@@ -160,93 +201,64 @@ const send = async (url: string, texts: string[], context: {
 };
 
 /** Translates HTML fragments. The result holds, for each text, one translation per target in the order of `to`. */
-export const translateHtml = async (texts: string[], from: string, to: string[], maxWaitMs?: number, trace?: TranslationTrace): Promise<string[][]> => {
-  if (!texts.length || !to.length) return texts.map(() => []);
+export const translateHtml =
+  async (texts: string[], from: string, to: string[], maxWaitMs?: number, trace?: TranslationTrace, maxBatchCharacters = MAX_REQUEST_CHARACTERS): Promise<
+    string[][]
+  > => {
+    if (!texts.length || !to.length) return texts.map(() => []);
 
-  const url = `${TRANSLATE_URL}&${new URLSearchParams([
-    ["from", from],
-    ...to.map((language) => ["to", language])
-  ])}`;
-  const results: string[][] = [];
+    const url = `${TRANSLATE_URL}&${new URLSearchParams([
+      ["from", from],
+      ...to.map((language) => ["to", language])
+    ])}`;
+    const results: string[][] = [];
 
-  const batches = chunk(texts, to.length);
+    const batches = chunk(texts, to.length, maxBatchCharacters);
 
-  let firstTextIndex = 0;
+    let firstTextIndex = 0;
 
-  for (const [index, batch] of batches.entries()) {
-    const queuedCharacters = batch.join("").length * to.length;
-    const waitStartedAt = Date.now();
-    log("queued", {
-      trace,
-      from,
-      to,
-      batch: index + 1,
-      batches: batches.length,
-      firstTextIndex,
-      itemCount: batch.length,
-      charactersPerTarget: batch.join("").length,
-      billableCharacters: queuedCharacters,
-      maxWaitMs: maxWaitMs ?? null
-    });
+    for (const [index, batch] of batches.entries()) {
+      const queuedCharacters = batch.join("").length * to.length;
+      const parsed = ResultSchema.safeParse(
+        await send(url, batch, {
+          trace,
+          from,
+          to,
+          batch: index + 1,
+          batches: batches.length,
+          firstTextIndex,
+          billableCharacters: queuedCharacters,
+          maxWaitMs
+        })
+      );
 
-    try {
-      await waitForTurn(queuedCharacters, maxWaitMs);
-    } catch (error) {
-      log("queue-error", {
+      if (!parsed.success || parsed.data.length !== batch.length || parsed.data.some((item) => item.translations.length !== to.length)) {
+        log("incomplete-answer", {
+          trace,
+          batch: index + 1,
+          expectedTexts: batch.length,
+          actualTexts: parsed.success ? parsed.data.length : null,
+          expectedTargets: to.length,
+          validationError: parsed.success ? null : parsed.error.message
+        });
+        throw new Error("Azure Translator returned an incomplete answer");
+      }
+
+      log("batch-translated", {
         trace,
         batch: index + 1,
-        batches: batches.length,
-        waitMs: Date.now() - waitStartedAt,
-        error: error instanceof Error ? { name: error.name, message: error.message } : String(error)
-      });
-      throw error;
-    }
-
-    log("queue-released", {
-      trace,
-      batch: index + 1,
-      batches: batches.length,
-      waitMs: Date.now() - waitStartedAt
-    });
-
-    const parsed = ResultSchema.safeParse(
-      await send(url, batch, {
-        trace,
-        from,
-        to,
-        batch: index + 1,
-        batches: batches.length,
-        firstTextIndex
-      })
-    );
-
-    if (!parsed.success || parsed.data.length !== batch.length || parsed.data.some((item) => item.translations.length !== to.length)) {
-      log("incomplete-answer", {
-        trace,
-        batch: index + 1,
-        expectedTexts: batch.length,
-        actualTexts: parsed.success ? parsed.data.length : null,
-        expectedTargets: to.length,
-        validationError: parsed.success ? null : parsed.error.message
-      });
-      throw new Error("Azure Translator returned an incomplete answer");
-    }
-
-    log("batch-translated", {
-      trace,
-      batch: index + 1,
-      firstTextIndex,
-      items: parsed.data.map((item, itemIndex) => ({
-        index: itemIndex,
-        translations: item.translations.map((translation, targetIndex) => ({
-          locale: to[targetIndex],
-          text: translation.text
+        firstTextIndex,
+        items: parsed.data.map((item, itemIndex) => ({
+          index: itemIndex,
+          translations: item.translations.map((translation, targetIndex) => ({
+            locale: to[targetIndex],
+            text: translation.text
+          }))
         }))
-      }))
-    });
-    results.push(...parsed.data.map((item) => item.translations.map((translation) => translation.text)));
-    firstTextIndex += batch.length;
-  }
+      });
+      results.push(...parsed.data.map((item) => item.translations.map((translation) => translation.text)));
+      firstTextIndex += batch.length;
+    }
 
-  return results;
-};
+    return results;
+  };

@@ -135,10 +135,10 @@ describe("translateTexts", () => {
     ).rejects.toThrow("too long");
   });
 
-  it("paces requests near 33000 characters per minute", async () => {
+  it("paces requests at the free-tier allocation reserved for Nowly", async () => {
     const azure = fakeAzure();
     vi.stubGlobal("fetch", azure.fetch);
-    await translateTexts(["a".repeat(33_000)], {
+    await translateTexts(["a".repeat(19_000)], {
       from: "en",
       to: ["fr"]
     });

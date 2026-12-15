@@ -1,6 +1,6 @@
 import { getDb } from "@/db/client";
 import { recordAdminAction, type AuditActor } from "@/features/admin/audit.service";
-import { hasTranslator, translateTexts } from "@/shared/translation";
+import { hasTranslator, MAX_TRANSLATION_BATCH_CHARACTERS, translateTexts } from "@/shared/translation";
 import { extensionBlock } from "@nowly/database/schema/extension-block";
 import { ANNOUNCEMENT_LOCALES } from "@nowly/shared/announcements";
 import { blockMatches, blockReachesLegacyVersions, EXTENSION_BLOCK_MIN_VERSION, type ExtensionBlock, type ExtensionBlockPublic, type ExtensionStore } from "@nowly/shared/extension-blocks";
@@ -56,7 +56,8 @@ const withTranslations = async (message: Record<string, string>, translate: bool
       from: "en",
       to: [...missing],
       terms: ["Nowly"],
-      maxWaitMs: TRANSLATION_WAIT_MS
+      maxWaitMs: TRANSLATION_WAIT_MS,
+      maxBatchCharacters: MAX_TRANSLATION_BATCH_CHARACTERS
     });
 
     const result = { ...message };

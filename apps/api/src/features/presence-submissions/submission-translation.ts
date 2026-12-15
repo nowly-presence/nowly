@@ -1,4 +1,4 @@
-import { translateTexts, type TranslationTrace } from "@/shared/translation";
+import { MAX_TRANSLATION_BATCH_CHARACTERS, translateTexts, type TranslationTrace } from "@/shared/translation";
 import { SUPPORTED_LOCALES, type LocaleString } from "@nowly/locales";
 import { BUTTON_LABEL_MAX_LENGTH, DESCRIPTION_MAX_LENGTH, FEATURE_MAX_LENGTH, LONG_DESCRIPTION_MAX_LENGTH, PAGE_TEXT_MAX_LENGTH, templateTokens, type CreatorConditionAction, type CreatorDefinition, type LocalizedText } from "@nowly/presence-creator";
 
@@ -136,7 +136,8 @@ export const translateDefinition = async (definition: CreatorDefinition, trace: 
       from: definition.baseLocale,
       to: targets,
       terms: [definition.name],
-      trace
+      trace,
+      maxBatchCharacters: MAX_TRANSLATION_BATCH_CHARACTERS
     }
   );
 

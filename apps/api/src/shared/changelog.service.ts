@@ -1,5 +1,5 @@
 import { noteFromTitles, releaseTitles, writeReleaseNote } from "@/shared/release-note";
-import { hasTranslator, translateTexts } from "@/shared/translation";
+import { hasTranslator, MAX_TRANSLATION_BATCH_CHARACTERS, translateTexts } from "@/shared/translation";
 import { buildLocalizedValue, buildLocaleObject, FALLBACK_LOCALE, LocaleRecordSchema, SUPPORTED_LOCALES, type LocaleString } from "@nowly/locales";
 import { z } from "zod";
 
@@ -177,7 +177,8 @@ const translateNote = async (note: string, name: string): Promise<Changelog> => 
     from: FALLBACK_LOCALE,
     to: SUPPORTED_LOCALES.filter((locale) => locale !== FALLBACK_LOCALE),
     terms: [name],
-    maxWaitMs: MAX_WAIT_MS
+    maxWaitMs: MAX_WAIT_MS,
+    maxBatchCharacters: MAX_TRANSLATION_BATCH_CHARACTERS
   });
 
   return ChangelogSchema.parse({

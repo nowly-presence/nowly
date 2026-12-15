@@ -1,7 +1,7 @@
 import { getDb } from "@/db/client";
 import { recordAdminAction, type AuditActor } from "@/features/admin/audit.service";
 import { canonicalJson, sha256Base64Url, signPresenceRelease } from "@/shared/crypto.service";
-import { hasTranslator, translateTexts } from "@/shared/translation";
+import { hasTranslator, MAX_TRANSLATION_BATCH_CHARACTERS, translateTexts } from "@/shared/translation";
 import { cosmeticClaim, cosmeticItem, cosmeticOffer, type CosmeticLegacyPackage as CosmeticLegacy } from "@nowly/database/schema/cosmetic";
 import { ANNOUNCEMENT_LOCALES } from "@nowly/shared/announcements";
 import { cosmeticPackageSchema, type CosmeticPackage } from "@nowly/shared/cosmetic-packages";
@@ -88,7 +88,8 @@ const translated = async (texts: string[], translate: boolean): Promise<Record<s
         from: "en",
         to: [...targets],
         terms: ["Nowly"],
-        maxWaitMs: TRANSLATION_WAIT_MS
+        maxWaitMs: TRANSLATION_WAIT_MS,
+        maxBatchCharacters: MAX_TRANSLATION_BATCH_CHARACTERS
       }
     );
 
