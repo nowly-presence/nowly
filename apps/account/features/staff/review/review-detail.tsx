@@ -5,7 +5,7 @@ import { SubmissionChanges } from "@/features/account/components/submission-chan
 import { SubmissionFiles } from "@/features/account/components/submission-files";
 import { SubmissionStatusBadge } from "@/features/account/components/submission-status-badge";
 import { SubmissionThread } from "@/features/account/components/submission-thread";
-import { publishSubmission, sendReview, verifyPublication, type PublicationCheck, type FieldComment, type ReviewVerdict } from "@/features/account/lib/submission-api";
+import { publishSubmission, retrySubmissionPullRequest, sendReview, verifyPublication, type PublicationCheck, type PullRequestOutcome, type FieldComment, type ReviewVerdict } from "@/features/account/lib/submission-api";
 import { submissionSubtitle } from "@/features/account/lib/submission-text";
 import { useSubmission } from "@/features/account/lib/use-submission";
 import { Frame } from "@/features/shell/components/frame";
@@ -43,6 +43,7 @@ export const ReviewDetail = ({ id }: {
   const [confirmPublish, setConfirmPublish] = useState(false);
   const [verdict, setVerdict] = useState<DecisionVerdict | null>(null);
   const [checked, setChecked] = useState<PublicationCheck | null>(null);
+  const [retryLog, setRetryLog] = useState<PullRequestOutcome | "running" | null>(null);
 
   const act = async (action: () => Promise<void>): Promise<void> => {
     if (!(await runAction(action))) return;
@@ -241,24 +242,69 @@ export const ReviewDetail = ({ id }: {
               </Frame>
             ) : null}
             {publisher && detail.status === "in_progress" ? (
-              <Frame
-                title={t("verify-title")}
-                description={t("verify-description")}
-                action={
-                  <Button
-                    variant="secondary"
-                    disabled={busy}
-                    onClick={() => {
-                      setChecked(null);
-                      void act(async () => setChecked(await verifyPublication(id)));
-                    }}
-                  >
-                    {t("verify-action")}
-                  </Button>
-                }
-              >
-                {checked ? <p className="text-sm text-muted-foreground">{t(`verify-${checked}`)}</p> : null}
-              </Frame>
+              <>
+                <Frame
+                  title={t("verify-title")}
+                  description={t("verify-description")}
+                  action={
+                    <Button
+                      variant="secondary"
+                      disabled={busy}
+                      onClick={() => {
+                        setChecked(null);
+                        void act(async () => setChecked(await verifyPublication(id)));
+                      }}
+                    >
+                      {t("verify-action")}
+                    </Button>
+                  }
+                >
+                  {checked ? <p className="text-sm text-muted-foreground">{t(`verify-${checked}`)}</p> : null}
+                </Frame>
+                <Frame
+                  title={t("retry-pr-title")}
+                  description={t("retry-pr-description")}
+                  action={
+                    <Button
+                      variant="secondary"
+                      disabled={busy}
+                      onClick={() => {
+                        setRetryLog("running");
+                        void act(async () => {
+                          try {
+                            setRetryLog(await retrySubmissionPullRequest(id));
+                          } catch (failure) {
+                            setRetryLog("failed");
+                            throw failure;
+                          }
+                        });
+                      }}
+                    >
+                      {t("retry-pr-action")}
+                    </Button>
+                  }
+                >
+                  <div className="max-h-40 overflow-auto rounded-md border bg-muted/30 p-3 font-mono text-xs" role="log" aria-live="polite">
+                    <p>
+                      {t("retry-pr-last-error")} {detail.pullRequest.error ?? t("retry-pr-no-error")}
+                    </p>
+                    {retryLog ? (
+                      <p className="mt-1">
+                        {t("retry-pr-result")} {t(`retry-pr-${retryLog}`)}
+                      </p>
+                    ) : null}
+                    {detail.history
+                      .slice(-5)
+                      .reverse()
+                      .map((entry, index) => (
+                        <p key={`${entry.createdAt}-${index}`} className="mt-1 break-words">
+                          {new Date(entry.createdAt).toLocaleString()} · {entry.type}
+                          {entry.note ? ` · ${entry.note}` : ""}
+                        </p>
+                      ))}
+                  </div>
+                </Frame>
+              </>
             ) : null}
             {reviewer && definition ? <TestInExtension id={id} /> : null}
             <SubmissionThread detail={detail} />

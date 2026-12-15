@@ -197,6 +197,15 @@ export const verifyPublication = async (id: string): Promise<PublicationCheck> =
     }>(await request(`/presence-submissions/${encodeURIComponent(id)}/verify`, { method: "POST" }))
   ).outcome;
 
+export type PullRequestOutcome = "opened" | "collision" | "skipped" | "failed";
+
+export const retrySubmissionPullRequest = async (id: string): Promise<PullRequestOutcome> =>
+  (
+    await readJson<{
+      outcome: PullRequestOutcome;
+    }>(await request(`/presence-submissions/${encodeURIComponent(id)}/pull-request`, { method: "POST" }))
+  ).outcome;
+
 export const publishSubmission = async (id: string, revision: number): Promise<void> => {
   await readJson<unknown>(
     await request(`/presence-submissions/${encodeURIComponent(id)}/publish`, {
