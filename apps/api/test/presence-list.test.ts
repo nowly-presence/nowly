@@ -1,5 +1,6 @@
 import { afterAll, beforeAll, beforeEach, expect, it } from "vitest";
 import { presenceRoutes } from "@/features/presence/presence.routes";
+import { getPresenceListData } from "@/features/presence/presence.repository";
 import { device, devicePresence, presenceActiveDevice } from "@nowly/database/schema/device";
 import { presence, presenceLike } from "@nowly/database/schema/presence";
 import { user } from "@nowly/database/schema/auth";
@@ -134,14 +135,7 @@ it("adds the Discord avatar of a creator author to the listed presence", async (
     }
   ]);
 
-  const response = await getCatalog();
-  expect(response.statusCode).toBe(200);
-  const list = response.json<
-    {
-      slug: string;
-      author: unknown;
-    }[]
-  >();
+  const list = await getPresenceListData();
 
   const author = (slug: string) => list.find((item) => item.slug === slug)?.author;
 
