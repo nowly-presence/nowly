@@ -1,5 +1,6 @@
 import { MAX_TRANSLATION_BATCH_CHARACTERS, translateTexts, type TranslationTrace } from "@/shared/translation";
 import { SUPPORTED_LOCALES, type LocaleString } from "@nowly/locales";
+import { OPTION_TEXT_MAX_LENGTH } from "@nowly/presence-creator/creator-options";
 import { BUTTON_LABEL_MAX_LENGTH, DESCRIPTION_MAX_LENGTH, FEATURE_MAX_LENGTH, LONG_DESCRIPTION_MAX_LENGTH, PAGE_TEXT_MAX_LENGTH, templateTokens, type CreatorConditionAction, type CreatorDefinition, type LocalizedText } from "@nowly/presence-creator";
 
 const TRANSLATION_LOCALES: readonly LocaleString[] = SUPPORTED_LOCALES;
@@ -31,6 +32,11 @@ const collect = (definition: CreatorDefinition): SourceItem[] => {
     ...item("description", definition.description, DESCRIPTION_MAX_LENGTH),
     ...item("longDescription", definition.longDescription, LONG_DESCRIPTION_MAX_LENGTH),
     ...definition.features.flatMap((feature, index) => item(`features.${index}`, feature, FEATURE_MAX_LENGTH)),
+    ...definition.options.flatMap((option) => [
+      ...item(`options.${option.id}.label`, option.label, OPTION_TEXT_MAX_LENGTH),
+      ...item(`options.${option.id}.description`, option.description, PAGE_TEXT_MAX_LENGTH),
+      ...option.choices.flatMap((choice) => item(`options.${option.id}.choices.${choice.id}.label`, choice.label, OPTION_TEXT_MAX_LENGTH))
+    ]),
     ...definition.pages.flatMap((page) => [
       ...item(`pages.${page.id}.details`, page.details, PAGE_TEXT_MAX_LENGTH),
       ...item(`pages.${page.id}.state`, page.state, PAGE_TEXT_MAX_LENGTH),
@@ -76,6 +82,15 @@ const applyTranslations = (definition: CreatorDefinition, translations: Map<Loca
       description: withLocale(next.description, locale, values.get("description")),
       longDescription: withLocale(next.longDescription, locale, values.get("longDescription")),
       features: next.features.map((feature, index) => withLocale(feature, locale, values.get(`features.${index}`))),
+      options: next.options.map((option) => ({
+        ...option,
+        label: withLocale(option.label, locale, values.get(`options.${option.id}.label`)),
+        description: withLocale(option.description, locale, values.get(`options.${option.id}.description`)),
+        choices: option.choices.map((choice) => ({
+          ...choice,
+          label: withLocale(choice.label, locale, values.get(`options.${option.id}.choices.${choice.id}.label`))
+        }))
+      })),
       pages: next.pages.map((page) => ({
         ...page,
         details: withLocale(page.details, locale, values.get(`pages.${page.id}.details`)),
