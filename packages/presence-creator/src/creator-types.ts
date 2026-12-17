@@ -263,6 +263,8 @@ export type CreatorSubmission = {
   updatedAt: number;
   prUrl?: string;
   note?: string;
+  lastReviewId?: string;
+  lastReviewVerdict?: string;
 };
 
 export type CreatorAuthor = {

@@ -7,6 +7,13 @@ export type SubmissionSummary = {
   updatedAt: string;
   prUrl?: string;
   note?: string;
+  lastReview?: SubmissionLastReview;
+};
+
+export type SubmissionLastReview = {
+  id: string;
+  verdict: string;
+  createdAt: string;
 };
 
 export const toSummary = (row: typeof presenceSubmission.$inferSelect): SubmissionSummary => ({

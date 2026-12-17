@@ -1,7 +1,7 @@
 import { getDb } from "@/db/client";
 import type { Executor } from "@nowly/database/client";
 import { user } from "@nowly/database/schema/auth";
-import { creatorPresence, presenceSubmission, presenceSubmissionEvent, presenceSubmissionRevision } from "@nowly/database/schema/creator";
+import { creatorPresence, presenceSubmission, presenceSubmissionEvent, presenceSubmissionReview, presenceSubmissionRevision } from "@nowly/database/schema/creator";
 import { presence } from "@nowly/database/schema/presence";
 import { buildTextFiles, diffDefinitions, normalizeDraft, parseCreatorDefinition, presenceSlug, validateDraft, type CreatorDefinition, type CreatorDraft } from "@nowly/presence-creator";
 import type { CreatorTestReport } from "@nowly/presence-creator/creator-types";
@@ -304,5 +304,37 @@ export const listOwnSubmissions = async (userId: string, ids: string[]): Promise
     .select()
     .from(presenceSubmission)
     .where(and(eq(presenceSubmission.authorId, userId), inArray(presenceSubmission.id, ids)));
-  return rows.map(toSummary);
+
+  const reviews = rows.length
+    ? await getDb()
+        .selectDistinctOn([presenceSubmissionReview.submissionId], {
+          id: presenceSubmissionReview.id,
+          submissionId: presenceSubmissionReview.submissionId,
+          verdict: presenceSubmissionReview.verdict,
+          createdAt: presenceSubmissionReview.createdAt
+        })
+        .from(presenceSubmissionReview)
+        .where(
+          inArray(
+            presenceSubmissionReview.submissionId,
+            rows.map((row) => row.id)
+          )
+        )
+        .orderBy(presenceSubmissionReview.submissionId, desc(presenceSubmissionReview.createdAt))
+    : [];
+  const lastReviews = new Map(reviews.map((entry) => [entry.submissionId, entry]));
+
+  return rows.map((row) => {
+    const last = lastReviews.get(row.id);
+    return last
+      ? {
+          ...toSummary(row),
+          lastReview: {
+            id: last.id,
+            verdict: last.verdict,
+            createdAt: last.createdAt.toISOString()
+          }
+        }
+      : toSummary(row);
+  });
 };

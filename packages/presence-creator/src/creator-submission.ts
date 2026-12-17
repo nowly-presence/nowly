@@ -84,13 +84,17 @@ export const parseSubmission = (value: unknown): CreatorSubmission | null => {
 
   if (typeof record.id !== "string" || !isSubmissionStatus(record.status)) return null;
 
+  const lastReview = record.lastReview && typeof record.lastReview === "object" ? (record.lastReview as Record<string, unknown>) : null;
+
   return {
     id: record.id,
     status: record.status,
     revision: typeof record.revision === "number" ? record.revision : undefined,
     updatedAt: typeof record.updatedAt === "string" ? Date.parse(record.updatedAt) || Date.now() : Date.now(),
     prUrl: typeof record.prUrl === "string" ? record.prUrl : undefined,
-    note: typeof record.note === "string" ? record.note : undefined
+    note: typeof record.note === "string" ? record.note : undefined,
+    lastReviewId: typeof lastReview?.id === "string" ? lastReview.id : undefined,
+    lastReviewVerdict: typeof lastReview?.verdict === "string" ? lastReview.verdict : undefined
   };
 };
 

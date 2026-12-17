@@ -373,6 +373,57 @@ describe("submitting a presence", () => {
   });
 });
 
+describe("own submission statuses", () => {
+  const statuses = async (ids: string, headers = creator) =>
+    (
+      await inject(await app(), {
+        url: `/me/presence-submissions?ids=${ids}`,
+        headers
+      })
+    ).json();
+
+  it("reports the latest review without changing the status for a comment", async () => {
+    const { id } = (await submit()).json();
+    expect((await statuses(id))[0].lastReview).toBeUndefined();
+
+    await review(MODERATOR, id, {
+      revision: 1,
+      verdict: "comment",
+      message: "Looks promising"
+    });
+    const [first] = await statuses(id);
+    expect(first).toMatchObject({
+      status: "submitted",
+      lastReview: { verdict: "comment" }
+    });
+
+    await review(MODERATOR, id, {
+      revision: 1,
+      verdict: "approve"
+    });
+    const [second] = await statuses(id);
+    expect(second.status).toBe("approved");
+    expect(second.lastReview.verdict).toBe("approve");
+    expect(second.lastReview.id).not.toBe(first.lastReview.id);
+  });
+
+  it("never lists another author's submission", async () => {
+    const { id } = (await submit()).json();
+    await review(MODERATOR, id, {
+      revision: 1,
+      verdict: "comment",
+      message: "Note"
+    });
+    const other = {
+      authorization: `Bearer ${await seedExtensionToken({
+        userId: OTHER,
+        scopes: ["creator"]
+      })}`
+    };
+    expect(await statuses(id, other)).toEqual([]);
+  });
+});
+
 describe("submission files", () => {
   it("lists the files the current generator produces, even for older revisions", async () => {
     const id = (await submit(creator, { definition: definition() })).json().id;
