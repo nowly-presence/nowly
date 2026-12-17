@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
-import { RiExternalLinkLine, RiRefreshLine, RiSendPlaneLine } from "@remixicon/react";
+import { RiApps2Line, RiRefreshLine, RiSendPlaneLine } from "@remixicon/react";
 import { useI18n, type MessageKey } from "@/hooks/i18n-provider";
 import { sendMessage } from "@/lib/messages";
-import { openUrl } from "@/shared/browser-links";
+import { useNav } from "@/hooks/navigation-provider";
+import { presenceSlug } from "@nowly/presence-creator/creator-draft";
 import { buildTextFiles, creatorDefinition } from "@nowly/presence-creator/creator-export";
 import { removeUnusedVariables, unusedVariables } from "@nowly/presence-creator/creator-draft";
 import { authorFromAccount, canEditSubmission, sameAuthor, type CreatorSubmitError } from "@nowly/presence-creator/creator-submission";
@@ -43,6 +44,7 @@ export const SubmitPanel = ({ draft, update, blocked }: {
   blocked: boolean;
 }) => {
   const { t } = useI18n();
+  const { push } = useNav();
   const { account, refresh } = useCreatorAccount();
   const [sending, setSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -202,21 +204,25 @@ export const SubmitPanel = ({ draft, update, blocked }: {
         <div className="flex flex-col gap-3 px-4 pb-4">
           <SubmissionFeedback submission={submission} reviews={thread.detail?.reviews ?? []} actionable={editable} />
           {proposed && editable && <ReceivedProposal definition={proposed} update={update} />}
-          {(pending || submission.prUrl) && (
+          {(pending || submission.status === "published") && (
             <div className="flex flex-wrap gap-2">
               {pending && (
                 <Button size="sm" variant="secondary" icon={<RiRefreshLine className="size-4" />} onClick={() => void refreshStatus()}>
                   {t("creator.submit.refresh")}
                 </Button>
               )}
-              {submission.prUrl && (
+              {submission.status === "published" && (
                 <Button
                   size="sm"
-                  variant="secondary"
-                  icon={<RiExternalLinkLine className="size-4" />}
-                  onClick={() => submission.prUrl && openUrl(submission.prUrl)}
+                  icon={<RiApps2Line className="size-4" />}
+                  onClick={() =>
+                    push({
+                      name: "presence",
+                      slug: presenceSlug(draft.name)
+                    })
+                  }
                 >
-                  {t("creator.submit.pullRequest")}
+                  {t("creator.submit.viewInLibrary")}
                 </Button>
               )}
             </div>

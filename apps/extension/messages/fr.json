@@ -880,6 +880,7 @@
   "creator.submit.autoTranslate": "Les autres langues sont traduites automatiquement une fois la présence approuvée.",
   "creator.submit.manualTranslate": "Vos traductions sont publiées telles quelles.",
   "creator.submit.refresh": "Actualiser le statut",
+  "creator.submit.viewInLibrary": "Voir dans la bibliothèque",
   "creator.submit.pullRequest": "Voir sur GitHub",
   "creator.submit.errorUnauthorized": "Votre session a expiré. Reconnectez-vous.",
   "creator.submit.errorUnavailable": "L'envoi n'est pas encore disponible. Téléchargez le dossier en attendant.",

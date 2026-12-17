@@ -880,6 +880,7 @@
   "creator.submit.autoTranslate": "Diğer diller onaydan sonra otomatik olarak çevrilir.",
   "creator.submit.manualTranslate": "Çevirilerin olduğu gibi yayınlanır.",
   "creator.submit.refresh": "Durumu yenile",
+  "creator.submit.viewInLibrary": "Kütüphanede gör",
   "creator.submit.pullRequest": "GitHub'da gör",
   "creator.submit.errorUnauthorized": "Oturumunun süresi doldu. Yeniden giriş yap.",
   "creator.submit.errorUnavailable": "Gönderme henüz kullanılamıyor. Bu arada klasörü indir.",

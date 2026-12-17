@@ -880,6 +880,7 @@
   "creator.submit.autoTranslate": "Οι άλλες γλώσσες μεταφράζονται αυτόματα μετά την έγκριση.",
   "creator.submit.manualTranslate": "Οι μεταφράσεις σου δημοσιεύονται όπως είναι.",
   "creator.submit.refresh": "Ανανέωση κατάστασης",
+  "creator.submit.viewInLibrary": "Προβολή στη βιβλιοθήκη",
   "creator.submit.pullRequest": "Προβολή στο GitHub",
   "creator.submit.errorUnauthorized": "Η συνεδρία σου έληξε. Συνδέσου ξανά.",
   "creator.submit.errorUnavailable": "Η αποστολή δεν είναι ακόμη διαθέσιμη. Στο μεταξύ, κατέβασε τον φάκελο.",

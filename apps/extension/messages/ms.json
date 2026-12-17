@@ -880,6 +880,7 @@
   "creator.submit.autoTranslate": "Bahasa lain diterjemah secara automatik setelah diluluskan.",
   "creator.submit.manualTranslate": "Terjemahan anda diterbitkan seperti yang ditulis.",
   "creator.submit.refresh": "Muat semula status",
+  "creator.submit.viewInLibrary": "Lihat dalam pustaka",
   "creator.submit.pullRequest": "Lihat di GitHub",
   "creator.submit.errorUnauthorized": "Sesi anda telah tamat. Log masuk semula.",
   "creator.submit.errorUnavailable": "Penghantaran belum tersedia. Muat turun folder buat masa ini.",

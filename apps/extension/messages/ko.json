@@ -880,6 +880,7 @@
   "creator.submit.autoTranslate": "다른 언어는 승인 후 자동으로 번역돼요.",
   "creator.submit.manualTranslate": "번역한 내용이 그대로 게시돼요.",
   "creator.submit.refresh": "상태 새로고침",
+  "creator.submit.viewInLibrary": "라이브러리에서 보기",
   "creator.submit.pullRequest": "GitHub에서 보기",
   "creator.submit.errorUnauthorized": "세션이 만료되었어요. 다시 로그인하세요.",
   "creator.submit.errorUnavailable": "아직 보내기를 사용할 수 없어요. 그동안 폴더를 다운로드하세요.",

@@ -880,6 +880,7 @@
   "creator.submit.autoTranslate": "ほかの言語は承認後に自動で翻訳されます。",
   "creator.submit.manualTranslate": "あなたの翻訳がそのまま公開されます。",
   "creator.submit.refresh": "ステータスを更新",
+  "creator.submit.viewInLibrary": "ライブラリで見る",
   "creator.submit.pullRequest": "GitHub で見る",
   "creator.submit.errorUnauthorized": "セッションの有効期限が切れました。もう一度サインインしてください。",
   "creator.submit.errorUnavailable": "送信はまだ利用できません。それまではフォルダをダウンロードしてください。",

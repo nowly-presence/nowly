@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
-import { RiArrowDownSLine, RiDownloadLine } from "@remixicon/react";
+import { RiArrowDownSLine, RiDownloadLine, RiExternalLinkLine } from "@remixicon/react";
 import { useI18n } from "@/hooks/i18n-provider";
+import { openUrl } from "@/shared/browser-links";
 import { codeLanguageOf, highlightCode } from "@/lib/highlight";
 import { presenceFolder, presenceSlug } from "@nowly/presence-creator/creator-draft";
 import { buildTextFiles } from "@nowly/presence-creator/creator-export";
@@ -30,6 +31,7 @@ export const GeneratedFiles = ({ draft, blocked }: {
   const [selected, setSelected] = useState(0);
   const file = files[Math.min(selected, files.length - 1)];
   const folder = `${presenceFolder(draft.name)}/`;
+  const prUrl = draft.submission?.prUrl;
 
   return (
     <Section title={t("creator.review.developers")}>
@@ -69,6 +71,11 @@ export const GeneratedFiles = ({ draft, blocked }: {
           </Button>
         </div>
       </details>
+      {prUrl && (
+        <Button variant="secondary" size="sm" className="mt-2" icon={<RiExternalLinkLine className="size-4" />} onClick={() => openUrl(prUrl)}>
+          {t("creator.submit.pullRequest")}
+        </Button>
+      )}
     </Section>
   );
 };
