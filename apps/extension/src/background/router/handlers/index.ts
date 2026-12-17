@@ -26,7 +26,7 @@ import { getAnnouncementsSnapshot } from "@/background/services/announcements";
 import { getExtensionBlockSnapshot } from "@/background/services/extension-blocks";
 import { getCustomActivities } from "@/background/storage/custom-activities.store";
 import { resolveCustomActivityDetection } from "@/background/services/custom-activity-detection";
-import { acknowledgeDiscordIpcIssue, reconnectNative, refreshNativeStatus, restartNative } from "@/background/services/native";
+import { acknowledgeDiscordIpcIssue, reconnectNative, refreshNativeStatus, restartNative, selectNativeAccount } from "@/background/services/native";
 import { checkUpdates, drainInstallQueue } from "@/background/managers/presence-manager";
 
 export const buildHandlerRegistry = (): HandlerRegistry => ({
@@ -49,6 +49,7 @@ export const buildHandlerRegistry = (): HandlerRegistry => ({
   CHECK_LEGAL_DOCUMENTS: handleCheckLegalDocuments,
   ACCEPT_LEGAL_DOCUMENTS: handleAcceptLegalDocuments,
   GET_PRESENCES: handleGetPresences,
+  SET_NATIVE_ACCOUNT: ({ account }) => selectNativeAccount(account),
   GET_NATIVE_STATUS: refreshNativeStatus,
   GET_USER_SCRIPTS_STATUS: handleGetUserScriptsStatus,
   GET_DIAGNOSTIC: handleGetDiagnostic,

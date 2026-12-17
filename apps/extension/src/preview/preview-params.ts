@@ -32,6 +32,7 @@ export const previewParams = {
   customActivityId: params.get("customActivity"),
   host: params.get("host"),
   onboarding: params.get("onboarding") === "1",
+  accounts: params.get("accounts") === "1",
   scriptsDenied: params.get("scripts") === "0",
   developer: params.get("dev") === "1",
   review: params.get("review") === "1",

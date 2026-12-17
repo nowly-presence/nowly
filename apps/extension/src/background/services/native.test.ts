@@ -9,7 +9,8 @@ vi.mock("@/background/storage/discord-ipc-issue.store", () => ({
   setDiscordIpcIssue: async () => undefined
 }));
 vi.mock("@/background/storage/onboarding.store", () => ({
-  setNativeProfile: vi.fn(),
+  setOnboarding: vi.fn(),
+  getOnboarding: vi.fn(async () => ({ nativeAccount: "" })),
   setNativeSeenConnectedOnce: vi.fn()
 }));
 vi.mock("@/background/services/host-updates", () => ({

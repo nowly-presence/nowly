@@ -191,6 +191,12 @@ export type RouterMessageMap = {
     payload: void;
     response: InstalledPresences;
   };
+  SET_NATIVE_ACCOUNT: {
+    payload: {
+      account: string;
+    };
+    response: void;
+  };
   GET_NATIVE_STATUS: {
     payload: void;
     response: NativeStatus;

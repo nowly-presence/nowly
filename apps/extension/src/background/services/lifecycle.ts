@@ -16,7 +16,7 @@ import { refreshCustomActivityDetection } from "@/background/services/custom-act
 import { registerContextMenu } from "@/background/services/context-menu";
 import { syncDeviceState, syncUninstallUrl } from "@/background/services/device-sync";
 import { resolveFocusedTab } from "@/background/services/focused-tab";
-import { connectNative, onNativeResponse } from "@/background/services/native";
+import { connectNative, hydrateNativeAccount, onNativeResponse } from "@/background/services/native";
 import { onMultiActivitySupport } from "@/background/services/host-capabilities";
 import { getPresences, setDebug } from "@/background/storage/presences.store";
 import { IS_CANARY } from "@/shared/brand";
@@ -163,6 +163,7 @@ const runBootBackground = async (options: {
 }): Promise<InstalledPresences> => {
   await detectFocusedTab();
   await handleClearActivity();
+  await hydrateNativeAccount();
   connectNative();
   await initializeCustomApiUrl();
   void refreshAnnouncements().catch(() => {});

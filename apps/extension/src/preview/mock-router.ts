@@ -144,7 +144,9 @@ export const createMockRouter = ({ local, session, catalog, installedSlugs, tabA
     local.read<OnboardingState>("onboarding", {
       devReplayOnboarding: false,
       onboardingCompleted: true,
-      nativeSeenConnectedOnce: true
+      nativeSeenConnectedOnce: true,
+      nativeAccounts: [],
+      nativeAccount: ""
     });
 
   const updatePresence = async (slug: string, update: (presences: InstalledPresences) => void) => {
@@ -263,6 +265,15 @@ export const createMockRouter = ({ local, session, catalog, installedSlugs, tabA
       return next;
     },
     GET_CURRENT_ACTIVITY: () => local.read<CurrentActivity | null>("currentActivity", null),
+    SET_NATIVE_ACCOUNT: async ({ account }) => {
+      const stored = await local.get("onboarding");
+      await local.set({
+        onboarding: {
+          ...(stored.onboarding as object),
+          nativeAccount: account
+        }
+      });
+    },
     GET_NATIVE_STATUS: nativeStatus,
     CONNECT_NATIVE: reconnectNative,
     RESTART_NATIVE: () => {

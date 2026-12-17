@@ -35,16 +35,23 @@ export type NativeActivity = {
 };
 
 export type NativeMessage = {
-  type: "PING";
-} | {
-  type: "SET_ACTIVITY";
-  presence: PresencePayload;
-} | {
-  type: "SET_ACTIVITIES";
-  activities: NativeActivity[];
-} | {
-  type: "CLEAR_ACTIVITY";
-};
+  account?: string;
+} & (
+  | {
+      type: "PING";
+    }
+  | {
+      type: "SET_ACTIVITY";
+      presence: PresencePayload;
+    }
+  | {
+      type: "SET_ACTIVITIES";
+      activities: NativeActivity[];
+    }
+  | {
+      type: "CLEAR_ACTIVITY";
+    }
+);
 
 export type NativeResponse = {
   type: "PONG";
@@ -56,6 +63,7 @@ export type NativeResponse = {
   discordConnected?: boolean;
   code?: NativeErrorCode;
   profile?: DiscordProfileSnapshot | null;
+  accounts?: DiscordProfileSnapshot[];
   multiActivity?: boolean;
 } | {
   type: "CONNECTED";

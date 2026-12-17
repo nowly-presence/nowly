@@ -6,6 +6,7 @@ import { HOST_DOWNLOAD_URL } from "@/shared/constants";
 import { Button } from "@/ui/button";
 import { LiveDot } from "@/ui/live-dot";
 import { AccountIdentityRow } from "@/components/shared/account-identity-row";
+import { DiscordAccountPicker } from "@/components/shared/discord-account-picker";
 import { DiscordAvatar } from "@/components/shared/discord-avatar";
 import { BackHeader, ScreenBody } from "@/components/shared/screen";
 import { Card, Group } from "@/ui/card";
@@ -146,6 +147,12 @@ export const ConnectionView = () => {
             </Button>
           </Card>
         </Section>
+
+        {connection === "discord" && state.onboarding.nativeAccounts.length > 1 && (
+          <Section title={t("discordAccounts.title")}>
+            <DiscordAccountPicker />
+          </Section>
+        )}
 
         {state.account.signedIn && (
           <Section title={t("link.accountTitle")}>

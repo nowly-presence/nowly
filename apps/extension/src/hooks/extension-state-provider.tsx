@@ -55,7 +55,9 @@ const INITIAL: ExtensionState = {
     devReplayOnboarding: false,
     onboardingCompleted: true,
     nativeSeenConnectedOnce: false,
-    nativeProfile: null
+    nativeProfile: null,
+    nativeAccounts: [],
+    nativeAccount: ""
   },
   tab: {
     tabId: null,

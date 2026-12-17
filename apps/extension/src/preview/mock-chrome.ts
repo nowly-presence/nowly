@@ -106,7 +106,22 @@ export const installMockChrome = async (): Promise<void> => {
         id: "1",
         username: "gaetan",
         globalName: "Gaëtan"
-      }
+      },
+      nativeAccounts: previewParams.accounts
+        ? [
+            {
+              id: "1",
+              username: "gaetan",
+              globalName: "Gaëtan"
+            },
+            {
+              id: "2",
+              username: "gaetan2",
+              globalName: "Gaëtan²"
+            }
+          ]
+        : [],
+      nativeAccount: previewParams.accounts ? "1" : ""
     },
     analyticsConsent: false,
     localePreference: previewParams.lang ?? "browser",

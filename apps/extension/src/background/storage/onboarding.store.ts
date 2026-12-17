@@ -6,13 +6,17 @@ export type OnboardingState = {
   onboardingCompleted: boolean;
   nativeSeenConnectedOnce: boolean;
   nativeProfile?: DiscordProfileSnapshot | null;
+  nativeAccounts: DiscordProfileSnapshot[];
+  nativeAccount: string;
 };
 
 export const DEFAULT_ONBOARDING: OnboardingState = {
   devReplayOnboarding: false,
   onboardingCompleted: false,
   nativeSeenConnectedOnce: false,
-  nativeProfile: null
+  nativeProfile: null,
+  nativeAccounts: [],
+  nativeAccount: ""
 };
 
 export const getOnboarding = async (): Promise<OnboardingState> => {
@@ -28,5 +32,3 @@ export const setOnboarding = async (partial: Partial<OnboardingState>): Promise<
 };
 
 export const setNativeSeenConnectedOnce = (seen: boolean): Promise<void> => setOnboarding({ nativeSeenConnectedOnce: seen });
-
-export const setNativeProfile = (profile: DiscordProfileSnapshot | null): Promise<void> => setOnboarding({ nativeProfile: profile });

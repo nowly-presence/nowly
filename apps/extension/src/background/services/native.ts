@@ -3,7 +3,7 @@ import { setMultiActivitySupport } from "@/background/services/host-capabilities
 import { withSharedIcons } from "@/shared/shared-icons";
 import { NOWLY_DISCORD_APP_ID } from "@nowly/shared/discord-app";
 import { getDiscordIpcIssue, setDiscordIpcIssue } from "@/background/storage/discord-ipc-issue.store";
-import { setNativeProfile, setNativeSeenConnectedOnce } from "@/background/storage/onboarding.store";
+import { getOnboarding, setNativeSeenConnectedOnce, setOnboarding } from "@/background/storage/onboarding.store";
 import { getHostUpdateVersion, refreshHostUpdate } from "@/background/services/host-updates";
 import { NATIVE_HOST } from "@/shared/constants";
 import { discordIpcIssueCode, markDiscordIpcIssuePrompted, NO_DISCORD_IPC_ISSUE, trackDiscordIpcIssue, type DiscordIpcIssue } from "@/shared/discord-ipc-prompt";
@@ -24,6 +24,42 @@ const statusWaiters = new Set<() => void>();
 const responseListeners = new Set<(message: NativeResponse) => void>();
 let discordIpcIssue: DiscordIpcIssue = NO_DISCORD_IPC_ISSUE;
 let discordIpcIssueQueue: Promise<void> | null = null;
+let account: string | undefined;
+let accountHydration: Promise<void> | null = null;
+
+export const hydrateNativeAccount = (): Promise<void> =>
+  (accountHydration ??= getOnboarding()
+    .then((stored) => {
+      account ??= stored.nativeAccount;
+    })
+    .catch(() => {
+      account ??= "";
+    }));
+
+export const selectNativeAccount = async (next: string): Promise<void> => {
+  account = next;
+  lastActivity = null;
+  await setOnboarding({ nativeAccount: next });
+  postNative({ type: "PING" });
+};
+
+const storeDiscordAccounts = (message: Extract<
+  NativeResponse,
+  {
+    type: "PONG";
+  }
+>): void => {
+  const accounts = message.accounts ?? [];
+  const pin = accounts.length > 1 && account === "" ? message.profile?.id : undefined;
+
+  if (pin) account = pin;
+
+  void setOnboarding({
+    nativeAccounts: accounts,
+    ...(message.profile || accounts.length > 1 ? { nativeProfile: message.profile ?? null } : {}),
+    ...(pin ? { nativeAccount: pin } : {})
+  });
+};
 
 const hydrateDiscordIpcIssue = (): Promise<void> =>
   (discordIpcIssueQueue ??= getDiscordIpcIssue()
@@ -201,7 +237,7 @@ export const connectNative = (options: {
 
       discordConnected = Boolean(message.discordConnected);
       if (discordConnected) void setNativeSeenConnectedOnce(true);
-      if (message.profile) void setNativeProfile(message.profile);
+      if (discordConnected) storeDiscordAccounts(message);
 
       const waiters = [...statusWaiters];
       await issueUpdated;
@@ -224,6 +260,9 @@ export const connectNative = (options: {
   });
 
   postNative({ type: "PING" });
+  void hydrateNativeAccount().then(() => {
+    if (nativePort === port && account) postNative({ type: "PING" });
+  });
 };
 
 const withIcons = (message: NativeMessage): NativeMessage => {
@@ -265,7 +304,7 @@ export const postNative = (request: NativeMessage): boolean => {
   if (activities && isRepeatedActivity(lastActivity, activities, now)) return true;
 
   try {
-    nativePort.postMessage(message);
+    nativePort.postMessage(!account ? message : { ...message, account });
     if (activities) lastActivity = {
       activities,
       sentAt: now

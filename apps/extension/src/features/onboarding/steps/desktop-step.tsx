@@ -3,6 +3,7 @@ import { openUrl } from "@/shared/browser-links";
 import { HOST_DOWNLOAD_URL } from "@/shared/constants";
 import { Button, Spinner } from "@/ui/button";
 import { LiveDot } from "@/ui/live-dot";
+import { DiscordAccountPicker } from "@/components/shared/discord-account-picker";
 import { DiscordAvatar } from "@/components/shared/discord-avatar";
 import { Card, Group } from "@/ui/card";
 import { Row } from "@/ui/row";
@@ -20,6 +21,7 @@ export const DesktopStep = ({ onNext }: {
   const connection = connectionOf(state.native);
   const profile = state.onboarding.nativeProfile;
   const ok = connection === "discord";
+  const choosing = ok && state.onboarding.nativeAccounts.length > 1;
   const versionLabel = state.native.version
     ? t("connection.version", { version: state.native.version })
     : t("connection.detected");
@@ -27,15 +29,17 @@ export const DesktopStep = ({ onNext }: {
   return (
     <StepLayout
       icon={<RiDiscordLine className="size-5" />}
-      title={t("onboarding.desktopTitle")}
-      description={t("onboarding.desktopDescription")}
+      title={t(choosing ? "discordAccounts.title" : "onboarding.desktopTitle")}
+      description={t(choosing ? "discordAccounts.onboardingDescription" : "onboarding.desktopDescription")}
       footer={
         <Button onClick={onNext} className="w-full" variant={ok ? "primary" : "secondary"}>
           {ok ? t("action.continue") : t("onboarding.later")}
         </Button>
       }
     >
-      {ok ? (
+      {choosing ? (
+        <DiscordAccountPicker />
+      ) : ok ? (
         <Card className="flex items-center gap-3 p-4">
           <DiscordAvatar profile={profile} size={44} />
           <div className="flex min-w-0 flex-1 flex-col">

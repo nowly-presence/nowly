@@ -1,10 +1,17 @@
+import { useState } from "react";
 import { RiPauseLine, RiPlayFill } from "@remixicon/react";
+import { DiscordAccountPicker, DiscordAvatarStack } from "@/components/shared/discord-account-picker";
+import { DiscordAvatar } from "@/components/shared/discord-avatar";
+import { ALL_DISCORD_ACCOUNTS } from "@/shared/discord-accounts";
+import { Sheet } from "@/ui/sheet";
 import { Wordmark } from "@/components/shared/wordmark";
 import { cn } from "@/ui/cn";
 import { useI18n } from "@/hooks/i18n-provider";
 import { useNav } from "@/hooks/navigation-provider";
 import { connectionOf } from "@/lib/presence-status";
 import { useExtensionState } from "@/hooks/extension-state-provider";
+
+const ACCOUNT_AVATAR_SIZE = 30;
 
 const dotClass = {
   discord: "bg-success",
@@ -21,12 +28,31 @@ export const Header = ({ theme }: {
   const { push } = useNav();
   const connection = connectionOf(state.native);
   const paused = state.settings.presencePaused === true;
+  const [picking, setPicking] = useState(false);
+  const { nativeAccounts: accounts, nativeAccount: selected } = state.onboarding;
+  const close = () => setPicking(false);
 
   return (
     <header data-cosmetic="header" className="sticky top-0 z-20 h-14 bg-bar backdrop-blur-md">
       <div className="mx-auto flex h-full w-full max-w-xl items-center justify-between gap-3 px-4">
         <Wordmark theme={theme} />
         <div className="flex items-center gap-1.5">
+          {connection === "discord" && accounts.length > 1 && (
+            <button
+              type="button"
+              data-cosmetic="button"
+              onClick={() => setPicking(true)}
+              aria-label={t("discordAccounts.switch")}
+              title={t("discordAccounts.switch")}
+              className="flex size-8 items-center justify-center rounded-full border border-line bg-surface transition-colors hover:border-line-strong"
+            >
+              {selected === ALL_DISCORD_ACCOUNTS ? (
+                <DiscordAvatarStack accounts={accounts} size={ACCOUNT_AVATAR_SIZE} />
+              ) : (
+                <DiscordAvatar profile={accounts.find(({ id }) => id === selected)} size={ACCOUNT_AVATAR_SIZE} />
+              )}
+            </button>
+          )}
           <button
             type="button"
             data-cosmetic="button"
@@ -52,6 +78,9 @@ export const Header = ({ theme }: {
           </button>
         </div>
       </div>
+      <Sheet open={picking} onClose={close} title={t("discordAccounts.title")} closeLabel={t("discordAccounts.close")}>
+        <DiscordAccountPicker onSelected={close} />
+      </Sheet>
     </header>
   );
 };
