@@ -36,6 +36,9 @@ type NativeMessage struct {
 	Type       MessageType      `json:"type"`
 	Presence   *PresencePayload `json:"presence,omitempty"`
 	Activities []ActivityEntry  `json:"activities,omitempty"`
+	// Account is the Discord user id to show activities on, "all", or "" for
+	// no preference. Absent keeps the current selection.
+	Account *string `json:"account,omitempty"`
 }
 
 // ActivityEntry is one activity of SET_ACTIVITIES, shown under its application.
@@ -80,6 +83,8 @@ type NativeResponse struct {
 	// MultiActivity tells the extension that SET_ACTIVITIES is understood.
 	MultiActivity bool     `json:"multiActivity,omitempty"`
 	FailedAppIDs  []string `json:"failedAppIds,omitempty"`
+	// Accounts lists the Discord accounts signed in on this device.
+	Accounts []DiscordProfile `json:"accounts,omitempty"`
 }
 
 type DiscordProfile struct {

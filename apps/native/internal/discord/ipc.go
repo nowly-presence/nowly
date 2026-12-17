@@ -18,6 +18,8 @@ import (
 const (
 	opHandshake uint32 = 0
 	opFrame     uint32 = 1
+	opPing      uint32 = 3
+	opPong      uint32 = 4
 
 	// Discord can accept the pipe connection while it is still starting and
 	// never answer; without a bound the single-threaded host would freeze.
@@ -29,10 +31,13 @@ var errReadTimeout = errors.New("discord ipc read timed out")
 
 type Client struct {
 	clientID string
-	conn     io.ReadWriteCloser
-	ready    bool
-	profile  *Profile
-	logf     func(string, ...any)
+	// account restricts the client to the endpoint of one Discord user id.
+	account string
+	path    string
+	conn    io.ReadWriteCloser
+	ready   bool
+	profile *Profile
+	logf    func(string, ...any)
 }
 
 type Profile struct {
@@ -67,11 +72,52 @@ func (c *Client) Connect() error {
 	c.Close()
 	c.log("discord connect: scanning for discord-ipc socket")
 
-	conn, err := dialIPC()
+	if c.account == "" {
+		conn, err := dialIPC()
+		if err != nil {
+			c.log("discord connect open failed: %v", err)
+			return err
+		}
+		return c.handshake(conn)
+	}
+
+	conn, err := dialPath(c.path)
 	if err != nil {
-		c.log("discord connect open failed: %v", err)
 		return err
 	}
+	if err := c.handshake(conn); err != nil {
+		return err
+	}
+	if c.profile == nil || c.profile.ID != c.account {
+		c.Close()
+		return fmt.Errorf("discord account %s is not connected", c.account)
+	}
+	return nil
+}
+
+// alive checks an open connection without a new handshake: Discord stops
+// answering handshakes when they come too often.
+func (c *Client) alive() bool {
+	if !c.Connected() {
+		return false
+	}
+	if _, err := c.conn.Write(encode(opPing, map[string]any{})); err != nil {
+		c.Close()
+		return false
+	}
+	packet, err := readPacketTimeout(c.conn, readTimeout)
+	if err != nil {
+		c.drop(err)
+		return false
+	}
+	if packet.Op != opPong {
+		c.Close()
+		return false
+	}
+	return true
+}
+
+func (c *Client) handshake(conn io.ReadWriteCloser) error {
 	c.conn = conn
 
 	if _, err := c.conn.Write(encode(opHandshake, map[string]any{
@@ -103,6 +149,102 @@ func (c *Client) Connect() error {
 	c.ready = true
 	c.log("discord connected")
 	return nil
+}
+
+// pool keeps one open connection per Discord endpoint under the default
+// application. It is both how accounts are discovered and the connection the
+// default application uses, so a scan costs a PING and not a handshake.
+type pool struct {
+	clientID string
+	logf     func(string, ...any)
+	clients  map[string]*Client
+}
+
+func (p *pool) scan() []Profile {
+	var accounts []Profile
+	seen := map[string]bool{}
+	for _, path := range ipcPaths() {
+		client := p.clients[path]
+		if client != nil && !client.alive() {
+			delete(p.clients, path)
+			client = nil
+		}
+		if client == nil {
+			conn, err := dialPath(path)
+			if err != nil {
+				continue
+			}
+			client = NewClient(p.clientID, p.logf)
+			if client.handshake(conn) != nil || client.profile == nil {
+				client.Close()
+				continue
+			}
+			client.account, client.path = client.profile.ID, path
+			p.clients[path] = client
+		}
+		if !seen[client.account] {
+			seen[client.account] = true
+			accounts = append(accounts, *client.profile)
+		}
+	}
+	return accounts
+}
+
+func (p *pool) client(account string) *Client {
+	for _, path := range ipcPaths() {
+		if client := p.clients[path]; client != nil && client.account == account {
+			return client
+		}
+	}
+	return nil
+}
+
+func (p *pool) app(account, clientID string) application {
+	shared := p.client(account)
+	if shared == nil {
+		return NewClient(clientID, p.logf)
+	}
+	if clientID == p.clientID {
+		return pooledApp{shared}
+	}
+	client := NewClient(clientID, p.logf)
+	client.account, client.path = account, shared.path
+	return client
+}
+
+func (p *pool) close() {
+	for path, client := range p.clients {
+		client.Close()
+		delete(p.clients, path)
+	}
+}
+
+// pooledApp leaves its connection to the pool.
+type pooledApp struct{ *Client }
+
+func (pooledApp) Close() {}
+
+func ipcPaths() []string {
+	var paths []string
+	if runtime.GOOS == "windows" {
+		for i := 0; i < ipcSlots; i++ {
+			paths = append(paths, fmt.Sprintf(`\\.\pipe\discord-ipc-%d`, i))
+		}
+		return paths
+	}
+	for _, base := range ipcBases() {
+		for i := 0; i < ipcSlots; i++ {
+			paths = append(paths, filepath.Join(base, fmt.Sprintf("discord-ipc-%d", i)))
+		}
+	}
+	return paths
+}
+
+func dialPath(path string) (io.ReadWriteCloser, error) {
+	if runtime.GOOS == "windows" {
+		return os.OpenFile(path, os.O_RDWR, 0)
+	}
+	return net.Dial("unix", path)
 }
 
 func (c *Client) SetActivity(activity Activity) error {

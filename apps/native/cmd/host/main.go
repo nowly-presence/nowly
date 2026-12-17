@@ -61,7 +61,7 @@ func main() {
 	installManifests(logger)
 
 	protocol := nativeprotocol.NewProtocol(os.Stdin, os.Stdout)
-	client := discord.NewManager(contract.DiscordClientID, logger.Printf)
+	client := discord.NewRouter(contract.DiscordClientID, logger.Printf)
 	defer client.Close()
 
 	updates := update.NewChecker(contract.HostVersion, logger)
@@ -85,6 +85,10 @@ func main() {
 			continue
 		}
 
+		if message.Account != nil {
+			client.Select(*message.Account)
+		}
+
 		switch message.Type {
 		case contract.MessagePing:
 			// Best-effort attempt to connect to Discord so the extension can detect
@@ -103,10 +107,14 @@ func main() {
 
 			var profile *contract.DiscordProfile
 			if p := client.Profile(); discordConnected && p != nil {
-				profile = &contract.DiscordProfile{ID: p.ID, Username: p.Username, GlobalName: p.GlobalName, Avatar: p.Avatar}
+				converted := contract.DiscordProfile(*p)
+				profile = &converted
 			}
 
 			pong := contract.Pong(true, discordConnected, status, profile)
+			for _, account := range client.Accounts() {
+				pong.Accounts = append(pong.Accounts, contract.DiscordProfile(account))
+			}
 			pong.Code = discordErrorCode(connectErr)
 			if latest, newer := updates.Latest(); newer {
 				pong.Latest = latest
