@@ -17,7 +17,7 @@ type FrameProps = {
 export const Frame = ({ title, leading, description, action, footer, padded = true, empty = false, className, children }: FrameProps) => (
   <section className={cn("@container flex flex-col gap-1 rounded-lg border border-line bg-hover p-1", className)}>
     {!empty && (
-      <div className="flex items-start justify-between gap-3 px-3 pt-2 pb-1.5">
+      <div className={cn("flex items-center justify-between gap-3 px-3 pt-2", children || footer ? "pb-1.5" : "pb-2")}>
         {leading}
         <div className="flex min-w-0 flex-1 flex-col gap-0.5">
           <h3 className="text-label-lg font-medium text-ink">{title}</h3>
