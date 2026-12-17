@@ -34,5 +34,35 @@
   },
   "contextMenuCreate": {
     "message": "Create a presence for this site"
+  },
+  "creatorNotifyChangesTitle": {
+    "message": "A reviewer asked for changes"
+  },
+  "creatorNotifyRejectedTitle": {
+    "message": "Your presence was not accepted"
+  },
+  "creatorNotifyApprovedTitle": {
+    "message": "Your presence was approved"
+  },
+  "creatorNotifyApprovedBody": {
+    "message": "It will be added to the library soon."
+  },
+  "creatorNotifyInProgressTitle": {
+    "message": "Your presence is being added"
+  },
+  "creatorNotifyInProgressBody": {
+    "message": "It is being added to the library."
+  },
+  "creatorNotifyPublishedTitle": {
+    "message": "Your presence is published"
+  },
+  "creatorNotifyPublishedBody": {
+    "message": "It is now available in the library."
+  },
+  "creatorNotifyCommentTitle": {
+    "message": "A reviewer commented on your presence"
+  },
+  "creatorNotifyCommentBody": {
+    "message": "Open the review to read the comment."
   }
 }

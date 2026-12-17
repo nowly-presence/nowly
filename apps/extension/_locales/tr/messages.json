@@ -34,5 +34,35 @@
   },
   "contextMenuCreate": {
     "message": "Bu site için bir presence oluştur"
+  },
+  "creatorNotifyChangesTitle": {
+    "message": "Bir inceleyici değişiklik istedi"
+  },
+  "creatorNotifyRejectedTitle": {
+    "message": "Presence'ınız kabul edilmedi"
+  },
+  "creatorNotifyApprovedTitle": {
+    "message": "Presence'ınız onaylandı"
+  },
+  "creatorNotifyApprovedBody": {
+    "message": "Yakında kütüphaneye eklenecek."
+  },
+  "creatorNotifyInProgressTitle": {
+    "message": "Presence'ınız ekleniyor"
+  },
+  "creatorNotifyInProgressBody": {
+    "message": "Kütüphaneye ekleniyor."
+  },
+  "creatorNotifyPublishedTitle": {
+    "message": "Presence'ınız yayınlandı"
+  },
+  "creatorNotifyPublishedBody": {
+    "message": "Artık kütüphanede kullanılabilir."
+  },
+  "creatorNotifyCommentTitle": {
+    "message": "Bir inceleyici Presence'ınız hakkında yorum yaptı"
+  },
+  "creatorNotifyCommentBody": {
+    "message": "Yorumu okumak için incelemeyi açın."
   }
 }

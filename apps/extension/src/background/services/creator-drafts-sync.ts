@@ -1,6 +1,7 @@
 import { signOutLocally } from "@/background/services/account-sync";
 import { getEffectiveApiUrl } from "@/background/services/api-state";
 import { createDebouncedTask } from "@/background/services/debounced-task";
+import { notifySubmissionChanges } from "@/background/services/creator-notifications";
 import { getAccount } from "@/background/storage/account.store";
 import { planDraftSync, type RemoteDraftEntry } from "@/shared/creator/creator-draft-sync-plan";
 import { CREATOR_DRAFTS_KEY, CREATOR_TOMBSTONES_KEY, loadDrafts, loadTombstones, saveTombstones } from "@/shared/creator/creator-storage";
@@ -72,6 +73,7 @@ const refreshStatuses = async (token: string): Promise<void> => {
   const body: unknown = await response.json().catch(() => null);
 
   const latest = Array.isArray(body) ? body.flatMap((entry) => parseSubmission(entry) ?? []) : [];
+  await notifySubmissionChanges(latest).catch(() => undefined);
   const fresh = await loadDrafts();
 
   let changed = false;

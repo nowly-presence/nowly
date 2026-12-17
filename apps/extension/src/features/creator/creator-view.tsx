@@ -8,11 +8,13 @@ import { usePublishedPresenceLoader } from "@/features/creator/use-published-pre
 import { useCreatorDrafts } from "@/hooks/use-creator-drafts";
 import { useSeededDraft } from "@/features/creator/use-seeded-draft";
 import type { CreatorSeed } from "@/shared/creator/creator-seed";
+import type { CreatorStep } from "@nowly/presence-creator/creator-types";
 import { Skeleton } from "@/ui/skeleton";
 
-export const CreatorView = ({ presenceSlug, draftId, seed }: {
+export const CreatorView = ({ presenceSlug, draftId, step, seed }: {
   presenceSlug?: string;
   draftId?: string;
+  step?: CreatorStep;
   seed?: CreatorSeed;
 }) => {
   const { state } = useExtensionState();
@@ -35,7 +37,8 @@ export const CreatorView = ({ presenceSlug, draftId, seed }: {
     onLoaded: setLoadedId
   });
   const targetId = draftId ?? loadedId;
-  const active = targetId ? drafts[targetId] : undefined;
+  const stored = targetId ? drafts[targetId] : undefined;
+  const active = stored && step ? { ...stored, step } : stored;
   const missing = ready && !presenceSlug && !seed && !active;
 
   useEffect(() => {

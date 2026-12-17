@@ -34,5 +34,35 @@
   },
   "contextMenuCreate": {
     "message": "Utwórz presence dla tej strony"
+  },
+  "creatorNotifyChangesTitle": {
+    "message": "Recenzent poprosił o zmiany"
+  },
+  "creatorNotifyRejectedTitle": {
+    "message": "Twoja prezencja nie została przyjęta"
+  },
+  "creatorNotifyApprovedTitle": {
+    "message": "Twoja prezencja została zatwierdzona"
+  },
+  "creatorNotifyApprovedBody": {
+    "message": "Wkrótce trafi do biblioteki."
+  },
+  "creatorNotifyInProgressTitle": {
+    "message": "Twoja prezencja jest dodawana"
+  },
+  "creatorNotifyInProgressBody": {
+    "message": "Trwa dodawanie do biblioteki."
+  },
+  "creatorNotifyPublishedTitle": {
+    "message": "Twoja prezencja została opublikowana"
+  },
+  "creatorNotifyPublishedBody": {
+    "message": "Jest już dostępna w bibliotece."
+  },
+  "creatorNotifyCommentTitle": {
+    "message": "Recenzent skomentował Twoją prezencję"
+  },
+  "creatorNotifyCommentBody": {
+    "message": "Otwórz recenzję, aby przeczytać komentarz."
   }
 }

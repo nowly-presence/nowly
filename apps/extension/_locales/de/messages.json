@@ -34,5 +34,35 @@
   },
   "contextMenuCreate": {
     "message": "Präsenz für diese Seite erstellen"
+  },
+  "creatorNotifyChangesTitle": {
+    "message": "Ein Prüfer hat Änderungen angefordert"
+  },
+  "creatorNotifyRejectedTitle": {
+    "message": "Deine Presence wurde nicht angenommen"
+  },
+  "creatorNotifyApprovedTitle": {
+    "message": "Deine Presence wurde genehmigt"
+  },
+  "creatorNotifyApprovedBody": {
+    "message": "Sie wird bald zur Bibliothek hinzugefügt."
+  },
+  "creatorNotifyInProgressTitle": {
+    "message": "Deine Presence wird hinzugefügt"
+  },
+  "creatorNotifyInProgressBody": {
+    "message": "Sie wird gerade zur Bibliothek hinzugefügt."
+  },
+  "creatorNotifyPublishedTitle": {
+    "message": "Deine Presence ist veröffentlicht"
+  },
+  "creatorNotifyPublishedBody": {
+    "message": "Sie ist jetzt in der Bibliothek verfügbar."
+  },
+  "creatorNotifyCommentTitle": {
+    "message": "Ein Prüfer hat deine Presence kommentiert"
+  },
+  "creatorNotifyCommentBody": {
+    "message": "Öffne die Prüfung, um den Kommentar zu lesen."
   }
 }

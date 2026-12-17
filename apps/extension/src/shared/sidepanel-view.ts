@@ -9,6 +9,7 @@ export type SidepanelPendingNav = {
   query?: string;
   slug?: string;
   reportId?: string;
+  draftId?: string;
   seed?: CreatorSeed;
   view: PersistedAppView;
 };

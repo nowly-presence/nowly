@@ -34,5 +34,35 @@
   },
   "contextMenuCreate": {
     "message": "このサイトのプレゼンスを作成"
+  },
+  "creatorNotifyChangesTitle": {
+    "message": "レビュアーが変更を依頼しました"
+  },
+  "creatorNotifyRejectedTitle": {
+    "message": "プレゼンスは採用されませんでした"
+  },
+  "creatorNotifyApprovedTitle": {
+    "message": "プレゼンスが承認されました"
+  },
+  "creatorNotifyApprovedBody": {
+    "message": "まもなくライブラリに追加されます。"
+  },
+  "creatorNotifyInProgressTitle": {
+    "message": "プレゼンスを追加しています"
+  },
+  "creatorNotifyInProgressBody": {
+    "message": "ライブラリに追加中です。"
+  },
+  "creatorNotifyPublishedTitle": {
+    "message": "プレゼンスが公開されました"
+  },
+  "creatorNotifyPublishedBody": {
+    "message": "ライブラリで利用できるようになりました。"
+  },
+  "creatorNotifyCommentTitle": {
+    "message": "レビュアーがプレゼンスにコメントしました"
+  },
+  "creatorNotifyCommentBody": {
+    "message": "レビューを開いてコメントを確認してください。"
   }
 }

@@ -34,5 +34,35 @@
   },
   "contextMenuCreate": {
     "message": "Δημιουργία παρουσίας για αυτόν τον ιστότοπο"
+  },
+  "creatorNotifyChangesTitle": {
+    "message": "Ένας ελεγκτής ζήτησε αλλαγές"
+  },
+  "creatorNotifyRejectedTitle": {
+    "message": "Η παρουσία σας δεν έγινε δεκτή"
+  },
+  "creatorNotifyApprovedTitle": {
+    "message": "Η παρουσία σας εγκρίθηκε"
+  },
+  "creatorNotifyApprovedBody": {
+    "message": "Θα προστεθεί σύντομα στη βιβλιοθήκη."
+  },
+  "creatorNotifyInProgressTitle": {
+    "message": "Η παρουσία σας προστίθεται"
+  },
+  "creatorNotifyInProgressBody": {
+    "message": "Προστίθεται στη βιβλιοθήκη."
+  },
+  "creatorNotifyPublishedTitle": {
+    "message": "Η παρουσία σας δημοσιεύτηκε"
+  },
+  "creatorNotifyPublishedBody": {
+    "message": "Είναι πλέον διαθέσιμη στη βιβλιοθήκη."
+  },
+  "creatorNotifyCommentTitle": {
+    "message": "Ένας ελεγκτής σχολίασε την παρουσία σας"
+  },
+  "creatorNotifyCommentBody": {
+    "message": "Ανοίξτε τον έλεγχο για να διαβάσετε το σχόλιο."
   }
 }

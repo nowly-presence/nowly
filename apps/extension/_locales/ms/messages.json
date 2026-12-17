@@ -34,5 +34,35 @@
   },
   "contextMenuCreate": {
     "message": "Cipta kehadiran untuk tapak ini"
+  },
+  "creatorNotifyChangesTitle": {
+    "message": "Penyemak meminta perubahan"
+  },
+  "creatorNotifyRejectedTitle": {
+    "message": "Presence anda tidak diterima"
+  },
+  "creatorNotifyApprovedTitle": {
+    "message": "Presence anda telah diluluskan"
+  },
+  "creatorNotifyApprovedBody": {
+    "message": "Ia akan ditambah ke pustaka tidak lama lagi."
+  },
+  "creatorNotifyInProgressTitle": {
+    "message": "Presence anda sedang ditambah"
+  },
+  "creatorNotifyInProgressBody": {
+    "message": "Ia sedang ditambah ke pustaka."
+  },
+  "creatorNotifyPublishedTitle": {
+    "message": "Presence anda telah diterbitkan"
+  },
+  "creatorNotifyPublishedBody": {
+    "message": "Ia kini tersedia di pustaka."
+  },
+  "creatorNotifyCommentTitle": {
+    "message": "Penyemak mengulas presence anda"
+  },
+  "creatorNotifyCommentBody": {
+    "message": "Buka semakan untuk membaca ulasan."
   }
 }

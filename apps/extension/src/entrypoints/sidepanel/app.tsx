@@ -180,7 +180,7 @@ const AppContent = () => {
                 {route.name === "logs" && <RuntimeLogsView />}
                 {route.name === "custom-activity" && <CustomActivityEditorView id={route.id} template={route.template} seed={route.seed} />}
                 {route.name === "discord-ipc" && <DiscordIpcView />}
-                {route.name === "creator" && <CreatorView presenceSlug={route.presenceSlug} draftId={route.draftId} seed={route.seed} />}
+                {route.name === "creator" && <CreatorView presenceSlug={route.presenceSlug} draftId={route.draftId} step={route.step} seed={route.seed} />}
                 {route.name === "report" && <ReportChatView id={route.id} />}
                 {route.name === "library-categories" && <LibraryCategoriesView />}
                 {route.name === "locker" && <LockerView onBack={pop} />}

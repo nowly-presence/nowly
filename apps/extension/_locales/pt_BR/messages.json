@@ -34,5 +34,35 @@
   },
   "contextMenuCreate": {
     "message": "Criar uma presença para este site"
+  },
+  "creatorNotifyChangesTitle": {
+    "message": "Um revisor pediu alterações"
+  },
+  "creatorNotifyRejectedTitle": {
+    "message": "Sua presença não foi aceita"
+  },
+  "creatorNotifyApprovedTitle": {
+    "message": "Sua presença foi aprovada"
+  },
+  "creatorNotifyApprovedBody": {
+    "message": "Ela será adicionada à biblioteca em breve."
+  },
+  "creatorNotifyInProgressTitle": {
+    "message": "Sua presença está sendo adicionada"
+  },
+  "creatorNotifyInProgressBody": {
+    "message": "Ela está sendo adicionada à biblioteca."
+  },
+  "creatorNotifyPublishedTitle": {
+    "message": "Sua presença foi publicada"
+  },
+  "creatorNotifyPublishedBody": {
+    "message": "Ela já está disponível na biblioteca."
+  },
+  "creatorNotifyCommentTitle": {
+    "message": "Um revisor comentou sua presença"
+  },
+  "creatorNotifyCommentBody": {
+    "message": "Abra a revisão para ler o comentário."
   }
 }

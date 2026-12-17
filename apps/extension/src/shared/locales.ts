@@ -50,3 +50,5 @@ export const loadLocale = async (): Promise<Locale> => {
   const value = stored[LOCALE_PREFERENCE_KEY];
   return resolveLocale(isLocale(value) ? value : "browser");
 };
+
+export const localeFolder = (locale: Locale): string => locale.replace("-", "_");

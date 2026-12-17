@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { clearPendingSidepanelNav, loadPendingSidepanelNav, loadPersistedAppView, persistAppView, SIDEPANEL_NAV_KEY } from "@/shared/sidepanel-view";
 import type { CreatorSeed } from "@/shared/creator/creator-seed";
+import type { CreatorStep } from "@nowly/presence-creator/creator-types";
 import type { PersistedAppView, PresenceMetadata } from "@/shared/types";
 
 export type Tab = PersistedAppView;
@@ -27,6 +28,7 @@ export type Route = {
   name: "creator";
   presenceSlug?: string;
   draftId?: string;
+  step?: CreatorStep;
   seed?: CreatorSeed;
 } | {
   name: "report";
@@ -91,21 +93,29 @@ export const NavigationProvider = ({ children }: {
       if (pending.query !== undefined) setLibraryQuery(pending.query);
       setCreateSeed(pending.seed ?? null);
       setStack(
-        pending.reportId
+        pending.draftId
           ? [
               {
-                name: "report",
-                id: pending.reportId
+                name: "creator",
+                draftId: pending.draftId,
+                step: "review"
               }
             ]
-          : pending.slug
+          : pending.reportId
             ? [
                 {
-                  name: "presence",
-                  slug: pending.slug
+                  name: "report",
+                  id: pending.reportId
                 }
               ]
-            : []
+            : pending.slug
+              ? [
+                  {
+                    name: "presence",
+                    slug: pending.slug
+                  }
+                ]
+              : []
       );
     };
     void loadPersistedAppView().then(setTabState).then(applyPending);

@@ -14,6 +14,7 @@ import { Row } from "@/ui/row";
 import { TicketPart } from "@/features/creator/review/ticket-part";
 import { creatorSignature } from "@/shared/creator/creator-signature";
 import { SubmissionFeedback } from "@/features/creator/review/submission-feedback";
+import { NotifyRow } from "@/features/creator/review/notify-row";
 import { ReceivedProposal } from "@/features/creator/review/received-proposal";
 import { testReport } from "@/features/creator/review/page-test";
 import { UnusedElementsSheet } from "@/features/creator/review/unused-elements-sheet";
@@ -204,6 +205,7 @@ export const SubmitPanel = ({ draft, update, blocked }: {
         <div className="flex flex-col gap-3 px-4 pb-4">
           <SubmissionFeedback submission={submission} reviews={thread.detail?.reviews ?? []} actionable={editable} />
           {proposed && editable && <ReceivedProposal definition={proposed} update={update} />}
+          {submission.status !== "published" && <NotifyRow />}
           {(pending || submission.status === "published") && (
             <div className="flex flex-wrap gap-2">
               {pending && (

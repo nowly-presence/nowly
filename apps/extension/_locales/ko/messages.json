@@ -34,5 +34,35 @@
   },
   "contextMenuCreate": {
     "message": "이 사이트의 프레즌스 만들기"
+  },
+  "creatorNotifyChangesTitle": {
+    "message": "검토자가 수정을 요청했습니다"
+  },
+  "creatorNotifyRejectedTitle": {
+    "message": "프레즌스가 채택되지 않았습니다"
+  },
+  "creatorNotifyApprovedTitle": {
+    "message": "프레즌스가 승인되었습니다"
+  },
+  "creatorNotifyApprovedBody": {
+    "message": "곧 라이브러리에 추가됩니다."
+  },
+  "creatorNotifyInProgressTitle": {
+    "message": "프레즌스를 추가하는 중입니다"
+  },
+  "creatorNotifyInProgressBody": {
+    "message": "라이브러리에 추가하고 있습니다."
+  },
+  "creatorNotifyPublishedTitle": {
+    "message": "프레즌스가 게시되었습니다"
+  },
+  "creatorNotifyPublishedBody": {
+    "message": "이제 라이브러리에서 사용할 수 있습니다."
+  },
+  "creatorNotifyCommentTitle": {
+    "message": "검토자가 프레즌스에 댓글을 남겼습니다"
+  },
+  "creatorNotifyCommentBody": {
+    "message": "검토를 열어 댓글을 확인하세요."
   }
 }

@@ -4,6 +4,7 @@ import { drainInstallQueue } from "@/background/managers/presence-manager";
 import { sendActiveHeartbeat } from "@/background/services/active-heartbeat";
 import { getActiveSlugsSnapshot, hasActiveSlugs } from "@/background/services/background-context";
 import { ACCOUNT_SYNC_ALARM, ACCOUNT_SYNC_PERIOD_MINUTES, runAccountSync } from "@/background/services/account-sync";
+import { registerCreatorNotificationClicks } from "@/background/services/creator-notifications";
 import { syncCreatorDrafts } from "@/background/services/creator-drafts-sync";
 import { checkReportUpdates, REPORT_UPDATES_ALARM, REPORT_UPDATES_PERIOD_MINUTES, registerReportNotificationClicks } from "@/background/services/report-notifications";
 import { postNative } from "@/background/services/native";
@@ -35,6 +36,7 @@ export const registerAlarmHandlers = (): void => {
   void ensureAlarm(RECAP_ALARM, RECAP_PERIOD_MINUTES);
   void ensureAlarm(SILENCE_ALARM, SILENCE_PERIOD_MINUTES);
   registerReportNotificationClicks();
+  registerCreatorNotificationClicks();
 
   chrome.alarms.onAlarm.addListener((alarm) => {
     if (alarm.name === REPORT_UPDATES_ALARM) void checkReportUpdates().catch(() => {});
