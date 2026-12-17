@@ -74,7 +74,7 @@ export const ReviewStep = ({ draft, update, issues, onGoTo }: ReviewStepProps) =
 
       {draft.review && <ProposalPanel draft={draft} review={draft.review} />}
 
-      <GeneratedFiles draft={draft} blocked={issues.length > 0} />
+      <GeneratedFiles draft={draft} />
     </div>
   );
 };

@@ -3,6 +3,7 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { BlockGate } from "@/entrypoints/sidepanel/block-gate";
 import { UnavailableView } from "@/features/unavailable/unavailable-view";
+import { FilesPage } from "@/features/creator/review/files-page";
 import { isFirefoxMobile } from "@/shared/platform";
 import { ToastProvider } from "@/ui/toast";
 import { I18nProvider } from "@/hooks/i18n-provider";
@@ -18,8 +19,19 @@ const rootElement = document.getElementById("root");
 if (!rootElement) throw new Error("Missing #root element");
 
 const root = createRoot(rootElement);
+const filesDraftId = new URLSearchParams(window.location.search).get("files");
 
-if (isFirefoxMobile()) {
+if (filesDraftId) {
+  root.render(
+    <StrictMode>
+      <I18nProvider>
+        <ExtensionStateProvider>
+          <FilesPage id={filesDraftId} />
+        </ExtensionStateProvider>
+      </I18nProvider>
+    </StrictMode>
+  );
+} else if (isFirefoxMobile()) {
   root.render(
     <StrictMode>
       <I18nProvider>

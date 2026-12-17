@@ -1,7 +1,7 @@
 import type { CodeToken, CodeTokenKind } from "@/lib/highlight";
 import { cn } from "@/ui/cn";
 
-const TOKEN_CLASSES: Record<CodeTokenKind, string> = {
+export const TOKEN_CLASSES: Record<CodeTokenKind, string> = {
   keyword: "text-primary",
   literal: "text-primary",
   name: "text-ink",
