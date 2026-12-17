@@ -13,6 +13,7 @@ import { cosmeticsAdminRoutes, cosmeticsRoutes } from "@/features/cosmetics/cosm
 import { redeemCodesAdminRoutes, redeemRoutes } from "@/features/redeem-codes/redeem-codes.routes";
 import { customAssetsCronRoutes, customAssetsRoutes } from "@/features/custom-assets/custom-assets.routes";
 import { deviceRoutes } from "@/features/device/device.routes";
+import { discordCommunityRoutes } from "@/features/discord-community/discord-community.routes";
 import { imageProxyRoutes } from "@/features/image-proxy/image-proxy.routes";
 import { publicProfileRoutes } from "@/features/public-profile/public-profile.routes";
 import { presenceRoutes } from "@/features/presence/presence.routes";
@@ -70,6 +71,7 @@ export const createApp = ({ logRequests = false }: AppOptions = {}) => {
   app.route("/contact", contactRoutes);
   app.route("/devices", deviceRoutes);
   app.route("/devices", customAssetsRoutes);
+  app.route("/devices", discordCommunityRoutes);
   app.route("/", customAssetsCronRoutes);
   app.route("/", accountRoutes);
   app.route("/", publicProfileRoutes);

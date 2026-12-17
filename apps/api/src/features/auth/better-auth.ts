@@ -1,4 +1,5 @@
 import { getDb } from "@/db/client";
+import { joinCommunity } from "@/features/discord-community/discord-community.service";
 import { authTrustedOrigins as trustedOrigins, createAuth } from "@nowly/auth/server";
 import { serverEnv } from "@nowly/env/server";
 
@@ -18,7 +19,8 @@ export const getAuth = () => {
     discord: {
       clientId: serverEnv.DISCORD_CLIENT_ID,
       clientSecret: serverEnv.DISCORD_CLIENT_SECRET
-    }
+    },
+    onDiscordAccount: serverEnv.DISCORD_BOT_TOKEN ? joinCommunity : undefined
   });
   return instance;
 };

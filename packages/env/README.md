@@ -29,6 +29,8 @@ Typed environment access for the Nowly monorepo.
 | `API_SECRET_KEY` | Contextual | - |
 | `DEVICE_TOKEN_SECRET` | No | - |
 | `DISCORD_WEBHOOK_REPORT_URL` | No | - |
+| `DISCORD_BOT_TOKEN` | No | - |
+| `DISCORD_GUILD_ID` | No | `1512181310633021681` |
 | `STATUS_CRON_SECRET` | No | - |
 | `STATUS_CHECK_INTERVAL_HOURS` | No | `1` |
 | `STATUS_SAMPLE_LIMIT` | No | `168` |

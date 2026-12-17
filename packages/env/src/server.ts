@@ -19,6 +19,8 @@ export const serverEnv = createEnv({
     API_SECRET_KEY: required.optional(),
     DEVICE_TOKEN_SECRET: required.optional(),
     DISCORD_WEBHOOK_REPORT_URL: z.string().trim().url().optional(),
+    DISCORD_BOT_TOKEN: required.optional(),
+    DISCORD_GUILD_ID: required.default("1512181310633021681"),
     R2_BUCKET: required.default("nowly"),
     R2_ACCOUNT_ID: required.optional(),
     R2_ACCESS_KEY_ID: required.optional(),

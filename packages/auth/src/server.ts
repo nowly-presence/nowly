@@ -17,11 +17,24 @@ export type AuthOptions = {
     clientId: string;
     clientSecret: string;
   };
+  onDiscordAccount?: (discordId: string, accessToken: string) => Promise<void>;
 };
+
+const DISCORD_JOIN_SCOPE = "guilds.join";
 
 export const authTrustedOrigins = (frontendUrl: string, accountUrl: string, production: boolean): string[] => [
   ...new Set([frontendUrl, accountUrl, ...(production ? [] : DEV_WEB_ORIGINS)])
 ];
+
+const notifyDiscordAccount = async (account: {
+  providerId?: string;
+  accountId?: string;
+  accessToken?: string | null;
+}, onDiscordAccount: AuthOptions["onDiscordAccount"]): Promise<void> => {
+  if (!onDiscordAccount || account.providerId !== "discord" || !account.accountId || !account.accessToken) return;
+
+  await onDiscordAccount(account.accountId, account.accessToken).catch(() => undefined);
+};
 
 export const createAuth = (db: Database, options: AuthOptions) =>
   betterAuth({
@@ -43,12 +56,23 @@ export const createAuth = (db: Database, options: AuthOptions) =>
       discord: {
         clientId: options.discord.clientId,
         clientSecret: options.discord.clientSecret,
+        scope: options.onDiscordAccount ? [DISCORD_JOIN_SCOPE] : [],
         overrideUserInfoOnSignIn: true,
         mapProfileToUser: (profile) => ({
           discordId: profile.id,
           discordUsername: profile.username,
           discordBanner: profile.banner ?? null
         })
+      }
+    },
+    databaseHooks: {
+      account: {
+        create: {
+          after: (account) => notifyDiscordAccount(account, options.onDiscordAccount)
+        },
+        update: {
+          after: (account) => notifyDiscordAccount(account, options.onDiscordAccount)
+        }
       }
     },
     user: {
