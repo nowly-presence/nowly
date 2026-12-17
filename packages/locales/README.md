@@ -25,7 +25,6 @@ When adding a locale, update the locale definitions and all three `src/catalogs-
 ```sh
 pnpm --filter @nowly/locales typecheck
 node --experimental-strip-types scripts/check-i18n-unused.ts
-pnpm --filter @nowly/web exec vitest run i18n/messages.test.ts
 ```
 
-The unused-key checker accounts for shared keys used by either app. Tests verify locale key parity, shared namespace deduplication, app isolation and recursive fallback.
+The unused-key checker accounts for shared keys used by either app.

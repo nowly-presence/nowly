@@ -1,6 +1,6 @@
 # @nowly/locales
 
-Single next-intl config for web, docs, API, extension and `packages/ui`. `SUPPORTED_LOCALES` (`src/index.ts`) is the source of truth. Check with `pnpm --filter @nowly/locales typecheck` (no tests).
+`SUPPORTED_LOCALES` (`src/index.ts`) is the source of truth. Check: `pnpm --filter @nowly/locales typecheck`.
 
 ## Add a locale
 
@@ -12,7 +12,7 @@ Single next-intl config for web, docs, API, extension and `packages/ui`. `SUPPOR
 
 ## Rules
 
-- New strings of the `staff` namespace of `messages/account` (moderation area) are added in all 11 locales like any other; older keys exist only in `en-US` and `fr-FR` and fall back to English.
+- Add new strings in all 11 locales, including the `staff` namespace. Some old keys exist only in `en-US` and `fr-FR` and fall back to English.
 - `messages/shared` owns navbar, footer, theme and store strings; app catalogs never duplicate those namespaces. App catalogs merge recursively over English and replace arrays whole.
 - Apps call `createRequestConfig` with `loadWebMessages` or `loadDocsMessages` imported from their direct subpath, so one app never loads the other's catalog.
 - Dynamic imports only as lazy loader functions with literal paths in the catalog registries, never eagerly created promises.

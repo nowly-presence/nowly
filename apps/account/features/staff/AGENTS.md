@@ -1,20 +1,18 @@
 # Staff area
 
-Moderation and administration UI at `/moderation/*`, in the `(staff)` route group with its own sidebar shell (`shell/moderation-shell.tsx`), separate from the account navbar. The layout redirects anonymous users to `/sign-in` and users without any capability to `/profile`.
+## How to
 
-- Sidebar entries and their capability live in `shell/navigation.ts` (overview and review: `review`, presences: `publish`, users, version blocks and audit: `manage`, announcements: `announce`, cosmetics: `cosmetics`). Add a page there and under `app/[locale]/(staff)/moderation/`.
-- Review page: admins see a Verify button on an `in_progress` submission (calls `/presence-submissions/:id/verify`) to resync it with its pull request when the publish webhook was missed.
-- Review board: kanban by submission status with a column selector (default Submitted, Changes requested, Approved) and a peek panel with quick request-changes and reject. The full review is `/moderation/review/[id]`: five checklist sections (identity, images, texts, pages, domains), sections marked "To fix" are sent as field comments with the verdict.
-- Users page is a rights matrix built from `ROLE_CAPABILITIES`; the staff list comes from `GET /admin/users/staff`. Audit events carry `actorName` from the API.
-- Add and update `staff` messages in all 11 supported locales; do not treat moderation text as an English/French-only exception.
-- Audit labels are keyed `audit-<action with dots replaced by dashes>` in the `staff` messages.
-- Presences page: each creator presence has a Lock code / Unlock code button (`/admin/presences/code-locks`, `PUT /admin/presences/:slug/code-lock`). Locking clears `published_commit` so the creator refuses edits; unlocking stores the current base commit, accepting the script code as it is (the next creator update regenerates it).
-- Review page also has a "Test in my extension" card (`review/test-in-extension.tsx`, reviewers): it sends `TEST_SUBMISSION` with the submission id through the web bridge (`requestExtension`); the extension fetches the submission with the moderator's own account token and runs it as a local creator presence. The site never sends code. A timeout means no extension (or an older one).
-- Authors still use `/creations/[id]` for their own submissions.
-- One folder per page (`overview`, `review`, `presences`, `users`, `announcements`, `audit`, `cosmetics`) plus `shell` (sidebar and `navigation.ts`) and `api.ts` (shared API calls). File and component names never repeat "staff": the folder already says it.
-- Cosmetics (`/moderation/cosmetics`): one list of cosmetics, each with its status (`itemStatus`) and how people get it. "Create" opens a three-step wizard (type, package and texts, how to get it); clicking a row opens its sheet to change how people get it, publish, end it or remove it. The sheet also edits texts per language, rarity and the package, and manages `variants` (colour bubbles, re-uploaded through the manifest): while the item is not `released` the server replaces the package in place (same version, say so in the UI), otherwise it creates version + 1 and the UI asks for confirmation. The offer's cosmetic can be swapped while the offer has no claim. Groups and series are written in the manifests of the cosmetics kit and published with `pnpm cosmetic publish`. Dates are checked by the API clock, never this page.
-- Previews are the package's `preview.png`, a real capture of the extension made by `pnpm cosmetic preview`; there is no mock panel.
-- Redeem codes (`/moderation/redeem-codes`, folder `redeem-codes`, `manage`): list from `/admin/redeem-codes` (label, last 4 characters, uses x of max, window, status computed by `codeStatus` from the dates and counters), a create dialog (label, optional custom code, max uses, start and end, one or several non retired cosmetics from `fetchCosmeticItems`, several make a pack) and enable, disable and delete (confirmed) in the row menu. The clear code comes back once in the create response and is shown in `CodeRevealDialog` with a copy button; it can never be shown again. Audit labels are `audit-redeem-code-*`. No edit dialog yet: the API already accepts label, uses, window and items on `PATCH`. A fingerprint card (`fingerprint-card.tsx`) turns a typed code into the `redeem_code_used` statistics value (`redeemFingerprint`, `@nowly/shared/redeem-codes`), computed in the browser: the code is never sent.
-- Version blocks (`/moderation/blocks`, folder `blocks`): list of extension version blocks (`/admin/extension-blocks`) with a create/edit dialog (exact versions and/or "below X", store, English message plus optional languages, translate switch, internal note), lift / re-activate / delete with confirmation. Only versions >= `EXTENSION_BLOCK_MIN_VERSION` can react: the dialog warns when a targeted version is older (the API still saves it).
-- Reports (`/moderation/reports` and `/moderation/reports/[id]`, folder `reports`, `review`): the only place staff handle user reports, the extension has no staff screens. List from `/admin/presence-reports` with filters To handle (`status=new`), Waiting (`info_requested`), Mine (`mine=1`) and All, polled every 30 s. The conversation page shows the thread (internal notes attach under a message through `noteOn`), a composer (public reply with up to 2 PNG or JPEG images sent as data URLs, internal note, status change, Ask for details with 2 to 6 choices), assign to me or unassign (`PUT .../assignee`) and delete (`manage` only, confirmed). Users still write their reports from the extension.
-- Review page "Edit in my extension" card (same component, `kind="edit"`): sends `EDIT_SUBMISSION`; the extension opens the submission as a creator draft carrying `draft.review`, and its review step posts the edited definition to `POST /presence-submissions/:id/proposals` as a `request_changes` review.
+- Add a page: a folder here, a route under `app/[locale]/(staff)/moderation/`, and an entry with its capability in `shell/navigation.ts`. API calls shared by pages go in `api.ts`. File and component names never repeat "staff".
+- Add text: `staff` messages in all 11 locales.
+- Add an audited action: add its label as `audit-<action with dots replaced by dashes>` in the `staff` messages.
+
+## Rules
+
+- The API decides rights, statuses and dates. This UI only displays them; never compute access or offer dates from the browser.
+- Destructive actions (delete, lift, end, publish a new version of a released cosmetic) ask for confirmation.
+- A generated redeem code is shown once, from the create response. Its fingerprint is computed in the browser: never send the code.
+- Cosmetic previews are the package's `preview.png`. Do not build a mock of the extension.
+
+## Never
+
+- Send code or a definition to the extension. "Test in my extension" and "Edit in my extension" send a submission id only; the extension fetches it with the moderator's own token.

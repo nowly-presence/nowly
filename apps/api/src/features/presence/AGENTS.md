@@ -1,9 +1,11 @@
 # Presence
 
-- `getPresenceListData` must stay a fixed number of bulk queries (one select plus one `count()` with `groupBy` per stat): never query per slug inside it (that N+1 degraded the `library` status check). Add a list stat as another bulk query merged by slug. Single-slug routes are a separate code path.
-- Archived presences answer `404 PRESENCE_NOT_FOUND` unless the request has admin access (`hasAdminAuth`).
-- Never change the canonical JSON or signed release payload fields (`buildRelease`) without coordinating with the extension verifier.
-- Publishing (`PUT /:slug`, `POST /sync`, both `requireAuth`): `savePresenceRelease` commits each catalog update and version history together. A supplied `addedAt` applies on the first insert and later releases preserve it. Sync supplies the publication timestamp for the current release.
-- Release notes of `POST /sync` without an explicit `changelog` come from `@/shared/changelog.service`: Workers AI writes one English note from the commit titles scoped to the presence (never a diff), Azure translates it, and `ai_generated_changelog` marks it. Fallbacks are the commit titles, then the file category template; publishing never fails on them. New presences keep the "Add ..." template.
-- `POST /sync` validates its body first (`presenceSyncBodySchema`, `400 INVALID_REQUEST_BODY` with `issues`) and writes nothing when one entry is invalid. `metadata.discordAppId` is optional: 17 to 20 digits (`discordAppIdOf`, `@nowly/shared`); without it the presence uses the Nowly application.
-- `metadata.aliases` are resolved only by the website; API routes use the canonical slug. `POST /sync` rejects the whole batch (`400 PRESENCE_ALIAS_CONFLICT`) before any write when an alias is invalid or already used by another non-archived presence (`getPresenceAliasIssues`, `@nowly/shared`).
+## Rules
+
+- `getPresenceListData` stays a fixed number of bulk queries: never query per slug inside it. Add a list stat as another bulk query merged by slug.
+- Archived presences answer `404 PRESENCE_NOT_FOUND` unless `hasAdminAuth`.
+- Never change the canonical JSON or the signed release fields (`buildRelease`) without coordinating with the extension verifier.
+- `savePresenceRelease` commits each catalog update and its version history together. `addedAt` applies on the first insert only.
+- `POST /sync` validates its whole body first (`presenceSyncBodySchema`) and writes nothing when one entry is invalid. It rejects the whole batch on an alias conflict (`PRESENCE_ALIAS_CONFLICT`).
+- Publishing never fails because of release-note generation (`@/shared/changelog.service`): fall back to commit titles, then the category template.
+- Aliases are resolved only by the website. API routes use the canonical slug.

@@ -49,6 +49,21 @@ Discord Rich Presence manager: the extension runs presence scripts and the nativ
 
 - Staff-only features (`(staff)` routes, `features/staff` in the apps, `/admin/*` API routes, moderation and test tools such as "Test in my extension") never appear in public text: changelog, store listings, announcements, Discord posts, docs. Describe only what users can do.
 
+## Writing AGENTS.md
+
+An AGENTS.md says how to work in its directory. It is not documentation of what the code does.
+
+- Add a line only if an agent would make a mistake without it and the code does not already say it.
+- Allowed: commands, recipes ("Add an X: 1, 2, 3"), invariants, security rules, contracts with another app.
+- Not allowed: UI descriptions, feature walkthroughs, lists of fields, routes or files, history, TODOs, known gaps.
+- Finishing a feature is not a reason to edit an AGENTS.md. Edit one only when a rule or recipe changed, and replace the old line instead of appending.
+- Stay under about 40 lines.
+
+## Tests
+
+- Test backend logic only: API, native host, extension background, shared protocol, security and data rules, `packages/*` logic.
+- No tests for UI: components, views, hooks, layout or display logic. Exception: a test guarding a security boundary (XSS, message origin).
+
 ## Vendored skills
 
 Skills listed in `skills-lock.json` are vendored under `.agents/skills/`: never edit them. `nowly-web-page` is a local skill outside the lockfile.

@@ -1,5 +1,5 @@
 // Namespaces only read by Server Components: kept out of the HTML sent to the browser.
-// client-messages.test.ts fails if a useTranslations() call needs one of them.
+// A useTranslations() call in a Client Component must not need one of them.
 export const SERVER_ONLY_NAMESPACES = [
   "account-section",
   "custom-activity-section",
