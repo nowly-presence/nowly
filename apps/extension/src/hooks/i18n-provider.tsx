@@ -1,31 +1,27 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
-import de from "@messages/de.json";
-import el from "@messages/el.json";
 import en from "@messages/en.json";
-import es from "@messages/es.json";
-import fr from "@messages/fr.json";
-import ja from "@messages/ja.json";
-import ko from "@messages/ko.json";
-import ms from "@messages/ms.json";
-import pl from "@messages/pl.json";
-import ptBR from "@messages/pt-BR.json";
-import tr from "@messages/tr.json";
 import { isLocale, LOCALE_PREFERENCE_KEY, resolveLocale, type Locale, type LocalePreference } from "@/shared/locales";
 
 export type MessageKey = keyof typeof en;
 
-const dictionaries: Record<Locale, Record<MessageKey, string>> = {
-  en,
-  fr,
-  es,
-  de,
-  "pt-BR": ptBR,
-  pl,
-  ja,
-  ko,
-  tr,
-  ms,
-  el
+type Dictionary = Record<MessageKey, string>;
+
+const loaders: Record<
+  Exclude<Locale, "en">,
+  () => Promise<{
+    default: Dictionary;
+  }>
+> = {
+  fr: () => import("@messages/fr.json"),
+  es: () => import("@messages/es.json"),
+  de: () => import("@messages/de.json"),
+  "pt-BR": () => import("@messages/pt-BR.json"),
+  pl: () => import("@messages/pl.json"),
+  ja: () => import("@messages/ja.json"),
+  ko: () => import("@messages/ko.json"),
+  tr: () => import("@messages/tr.json"),
+  ms: () => import("@messages/ms.json"),
+  el: () => import("@messages/el.json")
 };
 
 export type Translate = (key: MessageKey, params?: Record<string, string | number>) => string;
@@ -52,6 +48,35 @@ export const I18nProvider = ({ children }: {
   }, []);
 
   const locale = resolveLocale(preference);
+  const [loaded, setLoaded] = useState<{
+    locale: Locale;
+    dictionary: Dictionary;
+  }>({
+    locale: "en",
+    dictionary: en
+  });
+
+  useEffect(() => {
+    if (locale === "en") {
+      setLoaded({
+        locale,
+        dictionary: en
+      });
+      return;
+    }
+
+    let cancelled = false;
+    void loaders[locale]().then((module) => {
+      if (!cancelled) setLoaded({
+        locale,
+        dictionary: module.default
+      });
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [locale]);
 
   useEffect(() => {
     document.documentElement.lang = locale;
@@ -63,10 +88,10 @@ export const I18nProvider = ({ children }: {
   }, []);
 
   const t = useCallback<Translate>((key, params) => {
-    let value = dictionaries[locale][key] ?? en[key] ?? key;
+    let value = loaded.dictionary[key] ?? en[key] ?? key;
     if (params) for (const [name, replacement] of Object.entries(params)) value = value.replaceAll(`{${name}}`, String(replacement));
     return value;
-  }, [locale]);
+  }, [loaded]);
 
   const value = useMemo(() => ({ locale, preference, setPreference, t }), [locale, preference, setPreference, t]);
   return (
