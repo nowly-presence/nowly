@@ -297,6 +297,7 @@ export const createMockRouter = ({ local, session, catalog, installedSlugs, tabA
     },
     GET_TAB_STATE: tabState,
     RECORD_USAGE_DAY: () => ({ ok: true }),
+    CHECK_DISCORD_MEMBER: () => ({ member: false }),
     SNOOZE_SUPPORT_PROMPT: async ({ action }) => {
       const next = withSnooze(await local.read<SupportPromptState>(SUPPORT_PROMPT_KEY, DEFAULT_SUPPORT_PROMPT), action, Date.now());
       await local.set({ [SUPPORT_PROMPT_KEY]: next });

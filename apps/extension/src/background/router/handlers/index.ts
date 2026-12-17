@@ -10,7 +10,7 @@ import { handleGetSettings, handleResetOnboardingForDev, handleSetSettings } fro
 import { handleReportCreate, handleReportIdentity, handleReportList, handleReportReply, handleReportSetClosed, handleReportThread } from "@/background/router/handlers/reports.handlers";
 import { handleDeleteDeviceData, handleExportDeviceData, handleGetOnboarding, handleGetTabState, handleReportPresence, handleSetOnboarding, handleSetTabMuted, handleSyncPresenceScripts } from "@/background/router/handlers/extra.handlers";
 import { handleDeleteCustomActivity, handleGetCustomImages, handleSaveCustomActivity, handleSetCustomActivityActive, handleUploadCustomImage } from "@/background/router/handlers/custom-activity.handlers";
-import { handleRecordUsageDay, handleSnoozeSupportPrompt } from "@/background/router/handlers/support.handlers";
+import { handleCheckDiscordMember, handleRecordUsageDay, handleSnoozeSupportPrompt } from "@/background/router/handlers/support.handlers";
 import type { HandlerRegistry } from "@/background/router/router";
 import { handleRefreshAnnouncements, handleMarkAnnouncement } from "@/background/router/handlers/announcements.handlers";
 import { handleAcceptLegalDocuments, handleCheckLegalDocuments, handleGetLegalState } from "@/background/router/handlers/legal.handlers";
@@ -135,5 +135,6 @@ export const buildHandlerRegistry = (): HandlerRegistry => ({
   SIGN_OUT_ACCOUNT: handleSignOutAccount,
   STOP_ACCOUNT_SYNC: handleStopAccountSync,
   RECORD_USAGE_DAY: handleRecordUsageDay,
-  SNOOZE_SUPPORT_PROMPT: handleSnoozeSupportPrompt
+  SNOOZE_SUPPORT_PROMPT: handleSnoozeSupportPrompt,
+  CHECK_DISCORD_MEMBER: handleCheckDiscordMember
 });

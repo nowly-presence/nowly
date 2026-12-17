@@ -126,7 +126,7 @@ export const installMockChrome = async (): Promise<void> => {
     analyticsConsent: false,
     localePreference: previewParams.lang ?? "browser",
     sidepanelActiveView: previewParams.view,
-    reviewPrompt: { firstSeenAt: previewParams.review ? 0 : now },
+    reviewPrompt: previewParams.discord ? { firstSeenAt: 0, dismissedAt: 1 } : { firstSeenAt: previewParams.review ? 0 : now },
     supportPrompt: { usageDays: previewParams.support ? SUPPORT_PROMPT_MIN_USAGE_DAYS : 0 },
     ...(previewParams.season ? { seasonOverride: previewParams.season } : {}),
     ...(previewParams.customActivityId

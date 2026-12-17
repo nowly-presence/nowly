@@ -734,6 +734,14 @@ export type RouterMessageMap = {
     };
     response: SupportPromptState;
   };
+  CHECK_DISCORD_MEMBER: {
+    payload: {
+      discordId: string;
+    };
+    response: {
+      member: boolean | null;
+    };
+  };
 };
 
 export type RouterMessageType = keyof RouterMessageMap;

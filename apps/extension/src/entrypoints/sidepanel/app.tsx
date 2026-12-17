@@ -19,6 +19,7 @@ import { AccountChoicePrompt } from "@/features/settings/account-choice-sheet";
 import { Header } from "@/features/layout/header";
 import { Layer } from "@/features/layout/layer";
 import { ReviewPrompt } from "@/features/review/review-prompt";
+import { DiscordPrompt } from "@/features/discord-prompt/discord-prompt";
 import { LegalGate } from "@/features/legal/legal-gate";
 import { useCosmetics } from "@/hooks/cosmetics-provider";
 import { useEquippedPackages } from "@/hooks/equipped-packages";
@@ -273,6 +274,7 @@ const AppContent = () => {
             />
           )}
           <ReviewPrompt />
+          <DiscordPrompt />
           <DiscordIpcPrompt />
           <AccountChoicePrompt />
           <OfferedGift />

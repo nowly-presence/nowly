@@ -8,6 +8,7 @@ import { useSeason } from "@/hooks/season-provider";
 import { sendMessage } from "@/lib/messages";
 import { IS_CANARY } from "@/shared/brand";
 import { API_BASE_URL } from "@/shared/constants";
+import { DISCORD_PROMPT_KEY } from "@/shared/discord-prompt";
 import { saveReviewPrompt } from "@/shared/review-prompt";
 import { isSeasonOverride, saveSeasonOverride } from "@/shared/seasonal-themes";
 import { bytesToBase64 } from "@/shared/zip-bytes";
@@ -160,6 +161,25 @@ export const DeveloperTools = () => {
         title={t("settings.replayReview")}
         trailing={
           <Button size="sm" variant="secondary" onClick={() => void saveReviewPrompt({ firstSeenAt: 0 })}>
+            {t("action.replay")}
+          </Button>
+        }
+      />
+      <Row
+        title={t("settings.replayDiscord")}
+        trailing={
+          <Button
+            size="sm"
+            variant="secondary"
+            onClick={() =>
+              void chrome.storage.local.set({ [DISCORD_PROMPT_KEY]: null }).then(() =>
+                saveReviewPrompt({
+                  firstSeenAt: 0,
+                  dismissedAt: 1
+                })
+              )
+            }
+          >
             {t("action.replay")}
           </Button>
         }
