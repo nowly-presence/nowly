@@ -8,7 +8,8 @@ import (
 // AllAccounts is the selection that shows the activities on every account.
 const AllAccounts = "all"
 
-const accountScanInterval = 10 * time.Second
+// Discord ignores handshakes that come too often, so scans stay rare.
+const accountScanInterval = 60 * time.Second
 
 // Router sends the activities to the selected Discord accounts. Discord exposes
 // one IPC endpoint per signed-in account, in no stable order, so accounts are
@@ -71,7 +72,11 @@ func targetsFor(selected string, accounts []Profile) []string {
 
 func (r *Router) targets() []string {
 	if r.scannedAt.IsZero() || r.now().Sub(r.scannedAt) >= accountScanInterval {
-		r.accounts = r.discover()
+		// A scan that finds nothing keeps the last known accounts: it is more
+		// often a handshake Discord did not answer than a closed Discord.
+		if found := r.discover(); len(found) > 0 || len(r.managers) == 0 {
+			r.accounts = found
+		}
 		r.scannedAt = r.now()
 	}
 
@@ -120,29 +125,23 @@ func (r *Router) Connect() error {
 }
 
 func (r *Router) Connected() bool {
-	if len(r.accounts) > 0 {
-		return true
+	for _, manager := range r.managers {
+		if manager.Connected() {
+			return true
+		}
 	}
-	manager := r.managers[""]
-	return manager != nil && manager.Connected()
+	return false
 }
 
-// Profile is the first targeted account, or nil when the selection is signed out.
+// Profile is the default account: the first signed-in account, whatever the
+// selection. Extensions before 2.9.0 only read this one, as they did when the
+// host used the first endpoint that answered.
 func (r *Router) Profile() *Profile {
-	targets := targetsFor(r.selected, r.accounts)
-	if len(targets) == 0 {
-		return nil
+	if len(r.accounts) > 0 {
+		return &r.accounts[0]
 	}
-	if targets[0] == "" {
-		if manager := r.managers[""]; manager != nil {
-			return manager.Profile()
-		}
-		return nil
-	}
-	for _, account := range r.accounts {
-		if account.ID == targets[0] {
-			return &account
-		}
+	if manager := r.managers[""]; manager != nil {
+		return manager.Profile()
 	}
 	return nil
 }

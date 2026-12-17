@@ -57,3 +57,16 @@ func TestSelectMovesTheActivitiesToTheNewAccount(t *testing.T) {
 	}
 	expectCalls(t, calls, "clear "+otherAccount, "clear "+mainAccount)
 }
+
+func TestProfileIsTheFirstAccountWhateverTheSelection(t *testing.T) {
+	router := newRouter(defaultApp,
+		func() []Profile { return []Profile{{ID: otherAccount}, {ID: mainAccount}} },
+		func(account string) *Manager {
+			return newManager(defaultApp, func(id string) application { return &fakeApp{id: account, calls: &[]string{}} })
+		})
+	router.Select(mainAccount)
+	router.Connect()
+	if p := router.Profile(); p == nil || p.ID != otherAccount {
+		t.Fatalf("got %v, want the first account", p)
+	}
+}
