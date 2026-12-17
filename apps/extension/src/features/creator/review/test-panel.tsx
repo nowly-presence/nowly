@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { RiCheckboxBlankCircleLine, RiCheckboxCircleFill, RiCloseCircleFill, RiCursorLine, RiFlaskLine, RiHand, RiMagicLine, RiStopLine } from "@remixicon/react";
-import { useExtensionState } from "@/hooks/extension-state-provider";
 import { useI18n, type MessageKey } from "@/hooks/i18n-provider";
 import { sendMessage } from "@/lib/messages";
 import { findPage } from "@nowly/presence-creator/creator-activity";
@@ -8,11 +7,11 @@ import type { CreatorDraft, CreatorTestRecord } from "@nowly/presence-creator/cr
 import { pagePasses, pageTestStatus, testableUrl, type PageTestStatus } from "@/features/creator/review/page-test";
 import type { DraftUpdate } from "@/features/creator/use-draft-editor";
 import { Button, Spinner } from "@/ui/button";
-import { Card, Group } from "@/ui/card";
+import { Group } from "@/ui/card";
 import { ChoiceCard } from "@/ui/choice-card";
 import { Row } from "@/ui/row";
-import { Section } from "@/ui/section";
 import { Sheet } from "@/ui/sheet";
+import { TicketPart } from "@/features/creator/review/ticket-part";
 
 const MANUAL_TICK_MS = 2000;
 
@@ -55,14 +54,14 @@ type Mode = {
   pageId?: string;
 };
 
-export const TestPanel = ({ draft, update, blocked }: {
+export const TestRow = ({ draft, update, blocked }: {
   draft: CreatorDraft;
   update: DraftUpdate;
   blocked: boolean;
 }) => {
   const { t } = useI18n();
-  const { refresh } = useExtensionState();
   const [choosing, setChoosing] = useState(false);
+  const [details, setDetails] = useState(false);
   const [mode, setMode] = useState<Mode>({ kind: "idle" });
   const run = useRef(0);
   const latest = useRef(draft);
@@ -116,7 +115,6 @@ export const TestPanel = ({ draft, update, blocked }: {
     setChoosing(false);
     addRun();
     setMode({ kind: "manual" });
-    void sendMessage("CREATOR_ACTIVATE_LOCAL", { draftId: draft.id }).then(() => refresh.presences());
   };
 
   const startAuto = async () => {
@@ -159,11 +157,60 @@ export const TestPanel = ({ draft, update, blocked }: {
   };
 
   const runs = draft.test?.runs ?? 0;
+  const passed = draft.pages.filter((page) => pageTestStatus(draft, page) === "passed").length;
+  const openChoice = () => {
+    setDetails(false);
+    setChoosing(true);
+  };
 
   return (
-    <Section title={t("creator.test.title")}>
-      <div className="flex flex-col gap-2">
-        {runs > 0 && (
+    <TicketPart>
+      <Row
+        leading={
+          <span className="flex size-8 items-center justify-center rounded-md bg-hover text-muted [&>svg]:size-4">
+            {mode.kind === "auto" ? <Spinner /> : <RiFlaskLine />}
+          </span>
+        }
+        title={t("creator.test.title")}
+        description={
+          mode.kind === "manual" ? (
+            t("creator.test.manualRunning")
+          ) : mode.kind === "auto" ? (
+            t("creator.test.autoRunning")
+          ) : runs > 0 ? (
+            <span className={passed === draft.pages.length ? "text-success" : undefined}>
+              {t("creator.test.result", {
+                passed,
+                total: draft.pages.length
+              })}
+            </span>
+          ) : (
+            t("creator.test.never")
+          )
+        }
+        trailing={
+          mode.kind !== "idle" ? (
+            <Button size="sm" variant="secondary" icon={<RiStopLine className="size-4" />} onClick={stop}>
+              {t("creator.test.stop")}
+            </Button>
+          ) : runs > 0 ? (
+            <span className="text-label-md font-medium text-primary">{t("creator.test.details")}</span>
+          ) : (
+            <Button size="sm" disabled={blocked || draft.pages.length === 0} onClick={openChoice}>
+              {t("creator.test.start")}
+            </Button>
+          )
+        }
+        onClick={mode.kind === "idle" && runs > 0 ? () => setDetails(true) : undefined}
+      />
+      <Sheet
+        open={details}
+        onClose={() => setDetails(false)}
+        title={t("creator.test.title")}
+        description={t("creator.test.runs", { count: runs })}
+        closeLabel={t("action.close")}
+      >
+        <div className="flex flex-col gap-3">
           <Group>
             {draft.pages.map((page) => {
               const { label, className, icon: Icon } = STATUS[pageTestStatus(draft, page)];
@@ -172,38 +219,16 @@ export const TestPanel = ({ draft, update, blocked }: {
                   key={page.id}
                   title={page.name}
                   description={<span className={className}>{t(label)}</span>}
-                  trailing={mode.kind === "auto" && mode.pageId === page.id ? <Spinner /> : <Icon className={`size-4 ${className}`} />}
+                  trailing={<Icon className={`size-4 ${className}`} />}
                 />
               );
             })}
           </Group>
-        )}
-        <Card className="flex flex-col gap-3 p-4">
-          <p className="text-label-md text-muted">
-            {mode.kind === "manual"
-              ? t("creator.test.manualRunning")
-              : mode.kind === "auto"
-                ? t("creator.test.autoRunning")
-                : runs > 0
-                  ? t("creator.test.runs", { count: runs })
-                  : t("creator.test.hint")}
-          </p>
-          {mode.kind === "idle" ? (
-            <Button
-              variant={runs > 0 ? "secondary" : "solid"}
-              icon={<RiFlaskLine className="size-4" />}
-              disabled={blocked || draft.pages.length === 0}
-              onClick={() => setChoosing(true)}
-            >
-              {t(runs > 0 ? "creator.test.again" : "creator.test.start")}
-            </Button>
-          ) : (
-            <Button variant="secondary" icon={<RiStopLine className="size-4" />} onClick={stop}>
-              {t("creator.test.stop")}
-            </Button>
-          )}
-        </Card>
-      </div>
+          <Button variant="secondary" icon={<RiFlaskLine className="size-4" />} disabled={blocked || draft.pages.length === 0} onClick={openChoice}>
+            {t("creator.test.again")}
+          </Button>
+        </div>
+      </Sheet>
       <Sheet
         open={choosing}
         onClose={() => setChoosing(false)}
@@ -221,6 +246,6 @@ export const TestPanel = ({ draft, update, blocked }: {
           <ChoiceCard onSelect={startManual} icon={<RiHand className="size-4" />} title={t("creator.test.manual")} description={t("creator.test.manualHint")} />
         </div>
       </Sheet>
-    </Section>
+    </TicketPart>
   );
 };

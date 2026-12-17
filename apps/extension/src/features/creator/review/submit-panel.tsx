@@ -9,7 +9,8 @@ import { authorFromAccount, canEditSubmission, sameAuthor, type CreatorSubmitErr
 import type { CreatorDraft, SubmissionStatus } from "@nowly/presence-creator/creator-types";
 import { useSubmissionDetail } from "@/hooks/use-submission-detail";
 import { Button } from "@/ui/button";
-import { Card } from "@/ui/card";
+import { Row } from "@/ui/row";
+import { TicketPart } from "@/features/creator/review/ticket-part";
 import { creatorSignature } from "@/shared/creator/creator-signature";
 import { SubmissionFeedback } from "@/features/creator/review/submission-feedback";
 import { ReceivedProposal } from "@/features/creator/review/received-proposal";
@@ -145,42 +146,62 @@ export const SubmitPanel = ({ draft, update, blocked }: {
     void submit({ ...draft, pages });
   };
 
+  const leading = (
+    <span className="flex size-8 items-center justify-center rounded-md bg-hover text-muted [&>svg]:size-4">
+      <RiSendPlaneLine />
+    </span>
+  );
+
   if (!ready && canEditSubmission(submission)) {
     return (
-      <Card className="flex flex-col gap-3 p-4">
-        <div className="flex flex-col gap-0.5">
-          <span className="text-label-lg font-medium">{t(account ? "creator.submit.permissionTitle" : "creator.submit.signInTitle")}</span>
-          <span className="text-label-md text-muted">{t(account ? "creator.submit.permissionHint" : "creator.submit.signInHint")}</span>
-        </div>
-        <AccountConnectButton variant="solid" permission="creator" />
-      </Card>
+      <TicketPart>
+        <Row
+          leading={leading}
+          title={t("creator.submit.title")}
+          description={t(account ? "creator.submit.permissionTitle" : "creator.submit.signInTitle")}
+          trailing={<AccountConnectButton size="sm" variant="solid" permission="creator" />}
+        />
+      </TicketPart>
     );
   }
 
   const proposed = thread.detail?.reviews.filter((review) => review.revision === thread.detail?.revision && review.definition).at(-1)?.definition;
 
   const sendLabel: MessageKey = isUpdate ? "creator.submit.propose" : submission ? "creator.submit.resend" : "creator.submit.send";
+  const editable = canEditSubmission(submission);
+  const hint = blocked
+    ? t("creator.submit.blocked")
+    : unchanged
+      ? t("creator.submit.unchanged")
+      : untested
+        ? t("creator.test.required")
+        : isUpdate
+          ? t("creator.submit.keepsAuthor", { name: draft.author.name })
+          : t(draft.translationMode === "auto" ? "creator.submit.autoTranslate" : "creator.submit.manualTranslate");
 
   return (
-    <Card className="flex flex-col gap-4 p-4">
-      {account && (
-        <div className="flex items-center gap-3">
-          {account.user.image ? (
-            <img src={account.user.image} alt="" className="size-9 rounded-full" />
-          ) : (
-            <span className="flex size-9 items-center justify-center rounded-full bg-hover text-label-lg">{account.user.name.charAt(0)}</span>
-          )}
-          <div className="flex min-w-0 flex-1 flex-col">
-            <span className="truncate text-label-lg font-medium">{account.user.name}</span>
-            <span className="text-label-md text-muted">{t("creator.submit.viaDiscord")}</span>
-          </div>
-        </div>
-      )}
-
+    <TicketPart>
+      <Row
+        leading={leading}
+        title={t("creator.submit.title")}
+        description={error ? <span className="text-danger">{error}</span> : editable ? hint : undefined}
+        trailing={
+          editable ? (
+            <Button
+              size="sm"
+              loading={sending}
+              disabled={blocked || unchanged || untested}
+              onClick={() => (unused.length > 0 ? setConfirming(true) : void submit(draft))}
+            >
+              {t(sendLabel)}
+            </Button>
+          ) : undefined
+        }
+      />
       {submission && (
-        <div className="flex flex-col gap-3 border-t border-line pt-3">
-          <SubmissionFeedback submission={submission} reviews={thread.detail?.reviews ?? []} actionable={canEditSubmission(submission)} />
-          {proposed && canEditSubmission(submission) && <ReceivedProposal definition={proposed} update={update} />}
+        <div className="flex flex-col gap-3 px-4 pb-4">
+          <SubmissionFeedback submission={submission} reviews={thread.detail?.reviews ?? []} actionable={editable} />
+          {proposed && editable && <ReceivedProposal definition={proposed} update={update} />}
           {(pending || submission.prUrl) && (
             <div className="flex flex-wrap gap-2">
               {pending && (
@@ -202,30 +223,7 @@ export const SubmitPanel = ({ draft, update, blocked }: {
           )}
         </div>
       )}
-
-      {canEditSubmission(submission) && (
-        <>
-          {blocked && <p className="text-label-md text-muted">{t("creator.submit.blocked")}</p>}
-          <p className="text-label-sm text-muted">
-            {draft.translationMode === "auto"
-              ? t("creator.submit.autoTranslate")
-              : t("creator.submit.manualTranslate")}
-          </p>
-          {isUpdate && <p className="text-label-sm text-muted">{t("creator.submit.keepsAuthor", { name: draft.author.name })}</p>}
-          {untested && !blocked && !unchanged && <p className="text-label-md text-muted">{t("creator.test.required")}</p>}
-          {error && <p className="text-label-md text-danger">{error}</p>}
-          {unchanged && !blocked && <p className="text-label-md text-muted">{t("creator.submit.unchanged")}</p>}
-          <Button
-            icon={<RiSendPlaneLine className="size-4" />}
-            loading={sending}
-            disabled={blocked || unchanged || untested}
-            onClick={() => (unused.length > 0 ? setConfirming(true) : void submit(draft))}
-          >
-            {t(sendLabel)}
-          </Button>
-          <UnusedElementsSheet open={confirming} unused={unused} onClose={() => setConfirming(false)} onConfirm={removeAndSubmit} />
-        </>
-      )}
-    </Card>
+      <UnusedElementsSheet open={confirming} unused={unused} onClose={() => setConfirming(false)} onConfirm={removeAndSubmit} />
+    </TicketPart>
   );
 };
