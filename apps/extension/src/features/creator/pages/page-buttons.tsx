@@ -6,6 +6,7 @@ import { BUTTONS_MAX, createButton, textIn } from "@nowly/presence-creator/creat
 import { writtenLocales } from "@nowly/presence-creator/creator-files";
 import type { CreatorButton, CreatorDraft, CreatorLink, CreatorPage } from "@nowly/presence-creator/creator-types";
 import { Button } from "@/ui/button";
+
 import { Frame } from "@/ui/frame";
 import { IconTile } from "@/ui/icon-tile";
 import { Row } from "@/ui/row";
@@ -78,18 +79,20 @@ export const PageButtons = ({ draft, page: saved, onChange: commit }: {
   const linkLabel = (button: CreatorButton): string =>
     button.link.kind === "page" ? t("creator.source.currentPage") : button.link.kind === "custom" ? button.link.template : t("creator.source.page");
 
+  const add = (
+    <Button size="sm" icon={<RiAddLine className="size-3.5" />} disabled={saved.buttons.length >= BUTTONS_MAX} onClick={addButton}>
+      {t("creator.buttons.addAction")}
+    </Button>
+  );
+
   return (
     <Frame
       title={t("creator.buttons.title")}
       description={t("creator.buttons.description", { max: BUTTONS_MAX })}
       padded={false}
-      action={
-        <Button size="sm" icon={<RiAddLine className="size-3.5" />} disabled={saved.buttons.length >= BUTTONS_MAX} onClick={addButton}>
-          {t("creator.buttons.addAction")}
-        </Button>
-      }
+      empty={saved.buttons.length === 0}
+      action={add}
     >
-      {saved.buttons.length === 0 && <p className="px-4 py-5 text-center text-label-md text-muted">{t("creator.buttons.none")}</p>}
       {saved.buttons.map((button, index) => (
         <Row
           key={button.id}

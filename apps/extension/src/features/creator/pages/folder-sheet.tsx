@@ -7,11 +7,10 @@ import { Field } from "@/ui/field";
 import { Input } from "@/ui/input";
 import { Sheet } from "@/ui/sheet";
 
-export const FolderSheet = ({ open, folder, onSave, onDelete, onClose }: {
+export const FolderSheet = ({ open, folder, onSave, onClose }: {
   open: boolean;
   folder: CreatorFolder | null;
   onSave: (name: string) => void;
-  onDelete: () => void;
   onClose: () => void;
 }) => {
   const { t } = useI18n();
@@ -33,26 +32,12 @@ export const FolderSheet = ({ open, folder, onSave, onDelete, onClose }: {
       open={open}
       onClose={onClose}
       title={folder ? t("creator.folders.sheetEdit") : t("creator.folders.sheetNew")}
-      description={folder ? t("creator.folders.deleteHint") : undefined}
       closeLabel={t("action.close")}
       footer={
         <>
-          {folder ? (
-            <Button
-              variant="danger"
-              className="flex-1"
-              onClick={() => {
-                onDelete();
-                onClose();
-              }}
-            >
-              {t("creator.folders.delete")}
-            </Button>
-          ) : (
-            <Button variant="secondary" className="flex-1" onClick={onClose}>
-              {t("action.cancel")}
-            </Button>
-          )}
+          <Button variant="secondary" className="flex-1" onClick={onClose}>
+            {t("action.cancel")}
+          </Button>
           <Button className="flex-1" disabled={!name.trim()} onClick={save}>
             {t("action.save")}
           </Button>

@@ -1,4 +1,4 @@
-import { RiDeleteBinLine } from "@remixicon/react";
+import { RiArrowDownSLine, RiArrowRightSLine, RiDeleteBinLine } from "@remixicon/react";
 import type { ReactNode } from "react";
 import { useI18n } from "@/hooks/i18n-provider";
 import { isImageVariable, isLinkVariable } from "@nowly/presence-creator/creator-activity";
@@ -13,7 +13,7 @@ import { Select } from "@/ui/select";
 import { ACTIVITY_META, ACTIVITY_TYPES } from "@/features/creator/pages/activity-type-meta";
 import { TemplateInput } from "@/features/creator/pages/template-input";
 import { UrlSourceField } from "@/features/creator/pages/url-source-field";
-import { ACTION_META, buttonOptions } from "@/components/shared/condition-action-meta";
+import { ACTION_META, actionSummary, buttonOptions } from "@/components/shared/condition-action-meta";
 
 const TIMESTAMPS: CreatorTimestamps[] = ["elapsed", "media"];
 
@@ -191,24 +191,42 @@ const ActionBody = ({ page, action, locale, base, onChange }: ActionBodyProps) =
   }
 };
 
-export const ConditionActionCard = ({ onRemove, footer, ...props }: ActionBodyProps & {
+export const ConditionActionCard = ({ open = true, onToggle, onRemove, footer, ...props }: ActionBodyProps & {
+  open?: boolean;
+  onToggle?: () => void;
   onRemove: () => void;
   footer?: ReactNode;
 }) => {
   const { t } = useI18n();
+  const summary = actionSummary(props.action, props.page, props.base, t).filter(Boolean).join(" ");
 
   return (
     <div className="flex flex-col overflow-hidden rounded-md border border-line bg-surface">
       <div className="flex items-center gap-2.5 py-2 pr-2 pl-3">
-        {ACTION_META[props.action.kind].icon}
-        <span className="min-w-0 flex-1 truncate text-label-lg font-medium text-ink">{t(`creator.conditions.action.${props.action.kind}.label`)}</span>
-        <Button variant="ghost" size="icon-sm" className="hover:text-danger" aria-label={t("creator.conditions.removeAction")} onClick={onRemove}>
+        {onToggle ? (
+          <button type="button" aria-expanded={open} onClick={onToggle} className="flex min-w-0 flex-1 items-center gap-2 text-left">
+            {open ? <RiArrowDownSLine className="size-4 shrink-0 text-muted" /> : <RiArrowRightSLine className="size-4 shrink-0 text-muted" />}
+            <span className="shrink-0">{ACTION_META[props.action.kind].icon}</span>
+            <span className="min-w-0 flex-1 truncate text-label-lg font-medium text-ink">
+              {t(`creator.conditions.action.${props.action.kind}.label`)}
+              {!open && summary ? <span className="ml-1.5 font-normal text-muted">{summary}</span> : null}
+            </span>
+          </button>
+        ) : (
+          <>
+            {ACTION_META[props.action.kind].icon}
+            <span className="min-w-0 flex-1 truncate text-label-lg font-medium text-ink">{t(`creator.conditions.action.${props.action.kind}.label`)}</span>
+          </>
+        )}
+        <Button variant="ghost" size="icon-sm" className="shrink-0 hover:text-danger" aria-label={t("creator.conditions.removeAction")} onClick={onRemove}>
           <RiDeleteBinLine className="size-4" />
         </Button>
       </div>
-      <div className="border-t border-line p-3">
-        <ActionBody {...props} />
-      </div>
+      {open && (
+        <div className="border-t border-line p-3">
+          <ActionBody {...props} />
+        </div>
+      )}
       {footer && <div className="border-t border-line">{footer}</div>}
     </div>
   );

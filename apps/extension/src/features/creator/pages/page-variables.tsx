@@ -11,6 +11,7 @@ import { Button } from "@/ui/button";
 import { DotSeparator } from "@/ui/dot-separator";
 import { ButtonGroup } from "@/ui/button-group";
 import { Group } from "@/ui/card";
+
 import { Frame } from "@/ui/frame";
 import { Row } from "@/ui/row";
 import { Sheet } from "@/ui/sheet";
@@ -107,26 +108,29 @@ export const PageVariables = ({ page, onChange }: {
   } | null>(null);
   const samples = resolveVariableValues(page, (variable) => variable.sample);
 
+  const add = (
+    <Button
+      size="sm"
+      icon={<RiCursorLine className="size-3.5" />}
+      loading={picking}
+      onClick={() =>
+        void startPick().then((picked) => {
+          if (picked) setPick(picked);
+        })
+      }
+    >
+      <span className="@sm:hidden">{t("creator.variables.add")}</span>
+      <span className="hidden @sm:inline">{t("creator.variables.addLong")}</span>
+    </Button>
+  );
+
   return (
     <Frame
       title={t("creator.variables.title")}
       description={t("creator.variables.hint")}
       padded={false}
-      action={
-        <Button
-          size="sm"
-          icon={<RiCursorLine className="size-3.5" />}
-          loading={picking}
-          onClick={() =>
-            void startPick().then((picked) => {
-              if (picked) setPick(picked);
-            })
-          }
-        >
-          <span className="@sm:hidden">{t("creator.variables.add")}</span>
-          <span className="hidden @sm:inline">{t("creator.variables.addLong")}</span>
-        </Button>
-      }
+      empty={page.variables.length === 0}
+      action={add}
       footer={
         <>
           <span className="text-label-md text-muted">{t("creator.variables.notFound")}</span>
@@ -136,7 +140,6 @@ export const PageVariables = ({ page, onChange }: {
         </>
       }
     >
-      {page.variables.length === 0 && <p className="px-4 py-5 text-center text-label-md text-muted">{t("creator.variables.none")}</p>}
       {page.variables.map((variable) => (
         <Row
           key={variable.id}
@@ -235,8 +238,19 @@ export const PageVariables = ({ page, onChange }: {
       <RenameVariableSheet
         variable={renaming}
         onClose={() => setRenaming(null)}
-        onSave={(id, name) => {
-          onChange(renameVariable(page, id, name));
+        onSave={(id, name, selector) => {
+          onChange(
+            renameVariable(
+              {
+                ...page,
+                variables: page.variables.map((entry) =>
+                  entry.id === id && selector && entry.source.kind === "element" ? { ...entry, source: { ...entry.source, selector } } : entry
+                )
+              },
+              id,
+              name
+            )
+          );
           setRenaming(null);
         }}
       />

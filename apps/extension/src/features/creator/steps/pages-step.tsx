@@ -1,21 +1,20 @@
 import { useState } from "react";
-import { RiAddLine, RiArrowDownSLine, RiArrowRightSLine, RiDeleteBinLine, RiEditLine, RiFolderLine, RiPagesLine } from "@remixicon/react";
+import { RiAddLine } from "@remixicon/react";
 import { useI18n } from "@/hooks/i18n-provider";
-import { arrangePages, createFolder, createPage, FOLDERS_MAX, movePageToFolder, pageSegments, type PageSegment } from "@nowly/presence-creator/creator-draft";
+import { arrangePages, createFolder, createPage, isBlankPage, moveInPageTree, movePageToFolder } from "@nowly/presence-creator/creator-draft";
 import type { CreatorDraft, CreatorFolder, CreatorPage } from "@nowly/presence-creator/creator-types";
 import { Button } from "@/ui/button";
-import { cn } from "@/ui/cn";
 import { Group } from "@/ui/card";
-import { EmptyState } from "@/ui/empty-state";
+import { Frame } from "@/ui/frame";
 import { SwitchRow } from "@/ui/row";
-import { SortableList, type DragPoint } from "@/ui/sortable-list";
 import { FolderSheet } from "@/features/creator/pages/folder-sheet";
 import { MoveToFolderSheet } from "@/features/creator/pages/move-to-folder-sheet";
 import { PageEditor } from "@/features/creator/pages/page-editor";
-import { useMatchLabel } from "@/features/creator/pages/page-match-label";
+import { PageTree } from "@/features/creator/pages/page-tree";
+import { AddPageSheet } from "@/features/creator/pages/add-page-sheet";
+import { ConfirmDeleteSheet } from "@/features/creator/pages/confirm-delete-sheet";
+import { DuplicatePageSheet } from "@/features/creator/pages/duplicate-page-sheet";
 import type { DraftUpdate } from "@/features/creator/use-draft-editor";
-
-const NO_FOLDER = "none";
 
 type PagesStepProps = {
   draft: CreatorDraft;
@@ -26,42 +25,69 @@ type PagesStepProps = {
 
 export const PagesStep = ({ draft, update, editingId, onEdit }: PagesStepProps) => {
   const { t } = useI18n();
-  const matchLabel = useMatchLabel();
   const editing = draft.pages.find((page) => page.id === editingId);
   const siteName = draft.name.trim() || t("creator.untitled");
-  const [collapsed, setCollapsed] = useState<Set<string>>(new Set());
+  const [duplicating, setDuplicating] = useState<CreatorPage | null>(null);
   const [folderSheet, setFolderSheet] = useState<{
     folder: CreatorFolder | null;
   } | null>(null);
   const [moving, setMoving] = useState<string | null>(null);
-  const [dropZone, setDropZone] = useState<string | null>(null);
+  const [adding, setAdding] = useState<CreatorPage | null>(null);
+  const [deleting, setDeleting] = useState<CreatorPage | null>(null);
 
   const setPage = (page: CreatorPage) =>
     update((current) => ({
       ...current,
-      pages: current.pages.map((item) => (item.id === page.id ? page : item))
+      pages: arrangePages(
+        current.pages.map((item) => (item.id === page.id ? page : item)),
+        current.folders
+      )
     }));
 
-  const addPage = () => {
-    const page = createPage(t("creator.pages.defaultName", { index: draft.pages.length + 1 }));
+  const addPage = (folderId?: string) => setAdding({ ...createPage(t("creator.pages.defaultName", { index: draft.pages.length + 1 })), folderId });
+
+  const createAdded = (page: CreatorPage) => {
     update((current) => ({
       ...current,
-      pages: [...current.pages, page]
+      pages: arrangePages([...current.pages, page], current.folders)
     }));
+    setAdding(null);
     onEdit(page.id);
+  };
+
+  const deletePage = (id: string) =>
+    update((current) => ({
+      ...current,
+      pages: current.pages.filter((item) => item.id !== id)
+    }));
+
+  const requestDelete = (id: string) => {
+    const page = draft.pages.find((item) => item.id === id);
+
+    if (page && !isBlankPage(page)) setDeleting(page);
+    else deletePage(id);
   };
 
   if (editing) return <PageEditor draft={draft} page={editing} onChange={setPage} />;
 
-  const segments = pageSegments(draft);
+  const duplicate = (name: string) => {
+    if (!duplicating) return;
 
-  const reorder = (segment: PageSegment, next: CreatorPage[]) =>
+    const copy = {
+      ...structuredClone(duplicating),
+      id: createPage(name).id,
+      name
+    };
     update((current) => ({
       ...current,
-      pages: pageSegments(current).flatMap((entry) =>
-        entry.folder?.id === segment.folder?.id && entry.pages[0]?.id === segment.pages[0]?.id ? next : entry.pages
+      pages: arrangePages(
+        current.pages.flatMap((page) => (page.id === duplicating.id ? [page, copy] : [page])),
+        current.folders
       )
     }));
+    setDuplicating(null);
+    onEdit(copy.id);
+  };
 
   const moveTo = (id: string, folderId: string | undefined) =>
     update((current) => ({
@@ -90,146 +116,35 @@ export const PagesStep = ({ draft, update, editingId, onEdit }: PagesStepProps) 
       )
     }));
 
-  const toggle = (id: string) =>
-    setCollapsed((current) => {
-      const next = new Set(current);
-      if (!next.delete(id)) next.add(id);
-      return next;
-    });
-
-  const zoneAt = (point: DragPoint): string | null => {
-    const hit = document.elementsFromPoint(point.x, point.y).find((element) => !element.closest("[data-dragging]") && element.closest("[data-folder-drop]"));
-    return hit?.closest<HTMLElement>("[data-folder-drop]")?.dataset.folderDrop ?? null;
-  };
-
-  const list = (segment: PageSegment) => (
-    <SortableList
-      items={segment.pages}
-      getKey={(page) => page.id}
-      label={t("creator.pages.listLabel")}
-      itemLabel={(page) => page.name || t("creator.untitled")}
-      onReorder={(next) => reorder(segment, next)}
-      onActivate={(page) => onEdit(page.id)}
-      onDragPoint={(_, point) => setDropZone(point ? zoneAt(point) : null)}
-      onDropOutside={(page, point) => {
-        const zone = zoneAt(point);
-
-        if (!zone || zone === (page.folderId ?? NO_FOLDER)) return false;
-
-        moveTo(page.id, zone === NO_FOLDER ? undefined : zone);
-        return true;
-      }}
-      renderItem={(page) => (
-        <>
-          <span className="flex min-w-0 flex-1 flex-col py-1">
-            <span className="truncate text-label-lg font-medium">{page.name || t("creator.untitled")}</span>
-            <span className="truncate text-label-md text-muted">
-              {t("creator.pages.summary", {
-                match: matchLabel(page),
-                count: page.variables.length
-              })}
-            </span>
-          </span>
-          <Button
-            variant="ghost"
-            size="icon"
-            aria-label={t("creator.folders.move", { name: page.name || t("creator.untitled") })}
-            onClick={() => setMoving(page.id)}
-          >
-            <RiFolderLine className="size-4" />
-          </Button>
-          <Button
-            variant="ghost"
-            size="icon"
-            aria-label={t("creator.pages.delete", { name: page.name || t("creator.untitled") })}
-            onClick={() =>
-              update((current) => ({
-                ...current,
-                pages: current.pages.filter((item) => item.id !== page.id)
-              }))
-            }
-          >
-            <RiDeleteBinLine className="size-4" />
-          </Button>
-        </>
-      )}
-    />
-  );
-
   return (
-    <div data-folder-drop={NO_FOLDER} className="flex flex-col gap-4">
+    <div className="flex flex-col gap-4">
       {draft.pages.length === 0 && draft.folders.length === 0 ? (
-        <Group>
-          <EmptyState
-            icon={<RiPagesLine className="size-5" />}
-            title={t("creator.pages.emptyTitle")}
-            description={t("creator.pages.emptyDescription")}
-            action={
-              <Button icon={<RiAddLine className="size-4" />} onClick={addPage}>
-                {t("creator.pages.add")}
-              </Button>
-            }
-          />
-        </Group>
+        <Frame
+          empty
+          padded={false}
+          title={t("creator.pages.emptyTitle")}
+          description={t("creator.pages.emptyDescription")}
+          action={
+            <Button size="sm" icon={<RiAddLine className="size-3.5" />} onClick={() => addPage()}>
+              {t("creator.pages.add")}
+            </Button>
+          }
+        />
       ) : (
-        segments.map((segment) => {
-          const { folder } = segment;
-
-          if (!folder) return (
-            <div key={`pages:${segment.pages[0].id}`}>
-              {list(segment)}
-            </div>
-          );
-
-          const closed = collapsed.has(folder.id);
-          return (
-            <div
-              key={folder.id}
-              data-folder-drop={folder.id}
-              className={cn("flex flex-col gap-2 rounded-lg transition-colors", dropZone === folder.id && "bg-primary-soft ring-1 ring-primary")}
-            >
-              <div className="flex items-center gap-1">
-                <button
-                  type="button"
-                  aria-expanded={!closed}
-                  aria-label={t("creator.folders.toggle", { name: folder.name })}
-                  onClick={() => toggle(folder.id)}
-                  className="flex min-h-9 min-w-0 flex-1 items-center gap-2 rounded-md px-1 text-left hover:bg-hover"
-                >
-                  {closed ? <RiArrowRightSLine className="size-4 shrink-0 text-muted" /> : <RiArrowDownSLine className="size-4 shrink-0 text-muted" />}
-                  <RiFolderLine className="size-4 shrink-0 text-muted" />
-                  <span className="truncate text-label-lg font-medium">{folder.name}</span>
-                  <span className="text-label-md text-muted">{segment.pages.length}</span>
-                </button>
-                <Button variant="ghost" size="icon" aria-label={t("creator.folders.edit", { name: folder.name })} onClick={() => setFolderSheet({ folder })}>
-                  <RiEditLine className="size-4" />
-                </Button>
-              </div>
-              {!closed && (
-                <div className="ml-2 border-l-2 border-line pl-3">
-                  {segment.pages.length === 0 ? <p className="py-2 text-label-md text-muted">{t("creator.folders.empty")}</p> : list(segment)}
-                </div>
-              )}
-            </div>
-          );
-        })
+        <PageTree
+          draft={draft}
+          onMove={(dragged, target, place) => update((current) => ({ ...current, ...moveInPageTree(current, dragged, target, place) }))}
+          onMoveToRoot={(id) => moveTo(id, undefined)}
+          onAddPage={addPage}
+          onAddFolder={() => setFolderSheet({ folder: null })}
+          onOpen={onEdit}
+          onMoveToFolder={setMoving}
+          onDuplicate={setDuplicating}
+          onDelete={requestDelete}
+          onEditFolder={(folder) => setFolderSheet({ folder })}
+          onDeleteFolder={deleteFolder}
+        />
       )}
-      {(draft.pages.length > 0 || draft.folders.length > 0) && (
-        <div className="grid grid-cols-2 gap-2">
-          <Button variant="secondary" icon={<RiAddLine className="size-4" />} onClick={addPage}>
-            {t("creator.pages.add")}
-          </Button>
-          <Button
-            variant="secondary"
-            icon={<RiFolderLine className="size-4" />}
-            disabled={draft.folders.length >= FOLDERS_MAX}
-            onClick={() => setFolderSheet({ folder: null })}
-          >
-            {t("creator.folders.add")}
-          </Button>
-        </div>
-      )}
-      {draft.pages.length > 1 && <p className="px-1 text-label-md text-muted">{t("creator.pages.orderHint")}</p>}
       <Group>
         <SwitchRow
           title={t("creator.pages.browsing")}
@@ -239,13 +154,16 @@ export const PagesStep = ({ draft, update, editingId, onEdit }: PagesStepProps) 
           onChange={(checked) => update({ browsingFallback: checked })}
         />
       </Group>
-      <FolderSheet
-        open={folderSheet !== null}
-        folder={folderSheet?.folder ?? null}
-        onSave={saveFolder}
-        onDelete={() => folderSheet?.folder && deleteFolder(folderSheet.folder.id)}
-        onClose={() => setFolderSheet(null)}
+      <FolderSheet open={folderSheet !== null} folder={folderSheet?.folder ?? null} onSave={saveFolder} onClose={() => setFolderSheet(null)} />
+      <AddPageSheet draft={draft} page={adding} onChange={setAdding} onCreate={createAdded} onClose={() => setAdding(null)} />
+      <ConfirmDeleteSheet
+        open={deleting !== null}
+        title={t("creator.pages.deleteTitle", { name: deleting?.name || t("creator.untitled") })}
+        description={t("creator.pages.deleteDescription")}
+        onConfirm={() => deleting && deletePage(deleting.id)}
+        onClose={() => setDeleting(null)}
       />
+      <DuplicatePageSheet page={duplicating} onConfirm={duplicate} onClose={() => setDuplicating(null)} />
       <MoveToFolderSheet
         page={draft.pages.find((page) => page.id === moving) ?? null}
         folders={draft.folders}

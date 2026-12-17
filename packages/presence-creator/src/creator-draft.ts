@@ -1,3 +1,4 @@
+import { isCatchAllPage } from "./creator-activity";
 import type { LocaleString as LongLocale } from "@nowly/locales";
 import type { CreatorDefinition } from "./creator-schema";
 import type { CreatorAssets, CreatorButton, CreatorDraft, CreatorFolder, CreatorLink, CreatorPage, CreatorSource, CreatorVariable, LocalizedText } from "./creator-types";
@@ -54,6 +55,15 @@ export const createPage = (name: string, path = ""): CreatorPage => ({
   buttons: [],
   conditions: []
 });
+
+export const isBlankPage = (page: CreatorPage): boolean => {
+  const blank = {
+    ...createPage(page.name),
+    id: page.id,
+    folderId: page.folderId
+  };
+  return JSON.stringify({ ...blank, ...page }) === JSON.stringify(blank);
+};
 
 export const createButton = (): CreatorButton => ({
   id: creatorId(),
@@ -113,19 +123,19 @@ export const createFolder = (name: string): CreatorFolder => ({
   name
 });
 
+type PageTree = Pick<CreatorDraft, "pages" | "folders">;
+
 export const arrangePages = (pages: CreatorPage[], folders: CreatorFolder[]): CreatorPage[] => {
   const known = new Set(folders.map((folder) => folder.id));
   const owned = pages.map((page) => (page.folderId && known.has(page.folderId) ? page : { ...page, folderId: undefined }));
 
-  const placed = new Set<string>();
+  const loose = owned.filter((page) => !page.folderId);
 
-  return owned.flatMap((page) => {
-    if (!page.folderId) return [page];
-    if (placed.has(page.folderId)) return [];
-
-    placed.add(page.folderId);
-    return owned.filter((entry) => entry.folderId === page.folderId);
-  });
+  return [
+    ...loose.filter((page) => !isCatchAllPage(page)),
+    ...folders.flatMap((folder) => owned.filter((page) => page.folderId === folder.id)),
+    ...loose.filter(isCatchAllPage)
+  ];
 };
 
 export const movePageToFolder = (pages: CreatorPage[], folders: CreatorFolder[], id: string, folderId: string | undefined): CreatorPage[] => {
@@ -133,15 +143,13 @@ export const movePageToFolder = (pages: CreatorPage[], folders: CreatorFolder[],
 
   if (!page) return pages;
 
-  const previous = page.folderId;
-  const rest = pages.filter((entry) => entry.id !== id);
-
-  const anchor = folderId ?? previous;
-  const last = anchor ? rest.map((entry) => entry.folderId).lastIndexOf(anchor) : -1;
-  const at = last === -1 ? rest.length : last + 1;
-  const moved = { ...page, folderId };
-
-  return arrangePages([...rest.slice(0, at), moved, ...rest.slice(at)], folders);
+  return arrangePages(
+    [
+      ...pages.filter((entry) => entry.id !== id),
+      { ...page, folderId }
+    ],
+    folders
+  );
 };
 
 export type PageSegment = {
@@ -149,30 +157,93 @@ export type PageSegment = {
   pages: CreatorPage[];
 };
 
-export const pageSegments = (draft: Pick<CreatorDraft, "pages" | "folders">): PageSegment[] => {
-  const segments: PageSegment[] = [];
-
-  for (const page of arrangePages(draft.pages, draft.folders)) {
-    const folder = draft.folders.find((entry) => entry.id === page.folderId) ?? null;
-    const last = segments.at(-1);
-
-    if (last && last.folder?.id === folder?.id) last.pages.push(page);
-    else
-      segments.push({
-        folder,
-        pages: [page]
-      });
-  }
+export const pageSegments = (draft: PageTree): PageSegment[] => {
+  const pages = arrangePages(draft.pages, draft.folders);
+  const loose = pages.filter((page) => !page.folderId);
 
   return [
-    ...segments,
-    ...draft.folders
-      .filter((folder) => !segments.some((segment) => segment.folder?.id === folder.id))
-      .map((folder) => ({
-        folder,
-        pages: []
-      }))
+    ...(loose.length > 0
+      ? [
+          {
+            folder: null,
+            pages: loose
+          }
+        ]
+      : []),
+    ...draft.folders.map((folder) => ({
+      folder,
+      pages: pages.filter((page) => page.folderId === folder.id)
+    }))
   ];
+};
+
+export type PageTreeRef = {
+  kind: "page" | "folder";
+  id: string;
+};
+
+export type PageDropPlace = "before" | "after" | "into";
+
+const insertBeside = <
+  T extends {
+    id: string;
+  }
+>(items: T[], item: T, targetId: string, place: PageDropPlace): T[] => {
+  const rest = items.filter((entry) => entry.id !== item.id);
+
+  const at = rest.findIndex((entry) => entry.id === targetId) + (place === "before" ? 0 : 1);
+
+  return [...rest.slice(0, at), item, ...rest.slice(at)];
+};
+
+export const moveInPageTree = (draft: PageTree, dragged: PageTreeRef, target: PageTreeRef, place: PageDropPlace): PageTree => {
+  const unchanged = {
+    pages: draft.pages,
+    folders: draft.folders
+  };
+
+  if (dragged.kind === target.kind && dragged.id === target.id) return unchanged;
+
+  if (dragged.kind === "folder") {
+    const folder = draft.folders.find((entry) => entry.id === dragged.id);
+
+    if (!folder || target.kind !== "folder") return unchanged;
+
+    const folders = insertBeside(draft.folders, folder, target.id, place);
+    return {
+      pages: arrangePages(draft.pages, folders),
+      folders
+    };
+  }
+
+  const page = draft.pages.find((entry) => entry.id === dragged.id);
+
+  if (!page) return unchanged;
+
+  if (target.kind === "folder") return {
+    pages: movePageToFolder(draft.pages, draft.folders, page.id, target.id),
+    folders: draft.folders
+  };
+
+  const sibling = draft.pages.find((entry) => entry.id === target.id);
+
+  if (!sibling) return unchanged;
+
+  return {
+    pages: arrangePages(
+      insertBeside(
+        draft.pages,
+        {
+          ...page,
+          folderId: sibling.folderId
+        },
+        sibling.id,
+        place
+      ),
+      draft.folders
+    ),
+    folders: draft.folders
+  };
 };
 
 export const normalizeDraft = (draft: CreatorDraft): CreatorDraft => {

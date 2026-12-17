@@ -7,16 +7,28 @@ import { OptionCards } from "@/ui/option-cards";
 import { ACTIVITY_META, ACTIVITY_TYPES } from "@/features/creator/pages/activity-type-meta";
 import { PageAddressField } from "@/features/creator/pages/page-address-field";
 
-export const PageIdentityFrame = ({ draft, page, onChange }: {
+type PageIdentityProps = {
   draft: CreatorDraft;
   page: CreatorPage;
   onChange: (page: CreatorPage) => void;
-}) => {
+};
+
+export const PageIdentityFrame = (props: PageIdentityProps) => {
+  const { t } = useI18n();
+
+  return (
+    <Frame title={t("creator.page.frameTitle")} description={t("creator.page.frameDescription")}>
+      <PageIdentityFields {...props} />
+    </Frame>
+  );
+};
+
+export const PageIdentityFields = ({ draft, page, onChange }: PageIdentityProps) => {
   const { t } = useI18n();
   const set = (partial: Partial<CreatorPage>) => onChange({ ...page, ...partial });
 
   return (
-    <Frame title={t("creator.page.frameTitle")} description={t("creator.page.frameDescription")}>
+    <>
       <Field label={t("creator.page.name")}>
         <Input value={page.name} onChange={(event) => set({ name: event.target.value })} placeholder={t("creator.page.namePlaceholder")} maxLength={40} />
       </Field>
@@ -36,6 +48,6 @@ export const PageIdentityFrame = ({ draft, page, onChange }: {
           }))}
         />
       </Field>
-    </Frame>
+    </>
   );
 };

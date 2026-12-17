@@ -8,6 +8,7 @@ import { buildCreatorZip } from "@/shared/creator/creator-zip";
 import type { CreatorDraft } from "@nowly/presence-creator/creator-types";
 import { Button } from "@/ui/button";
 import { Chip } from "@/ui/chip";
+import { Section } from "@/ui/section";
 import { CodeBlock } from "@/ui/code-block";
 
 const downloadZip = (draft: CreatorDraft) => {
@@ -31,41 +32,43 @@ export const GeneratedFiles = ({ draft, blocked }: {
   const folder = `${presenceFolder(draft.name)}/`;
 
   return (
-    <details className="group rounded-sm border border-line bg-surface">
-      <summary className="flex cursor-pointer list-none items-center gap-3 px-4 py-3 [&::-webkit-details-marker]:hidden">
-        <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-          <span className="text-label-lg font-medium">{t("creator.review.files")}</span>
-          <span className="text-label-md text-muted">{t("creator.review.filesHint")}</span>
-        </span>
-        <RiArrowDownSLine className="size-4 shrink-0 text-muted transition-transform duration-200 group-open:rotate-180" />
-      </summary>
-      <div className="flex flex-col gap-3 border-t border-line p-4">
-        <div className="flex flex-wrap gap-2" role="tablist" aria-label={t("creator.review.files")}>
-          {files.map((entry, index) => (
-            <Chip
-              key={entry.path}
-              role="tab"
-              aria-selected={index === selected}
-              active={index === selected}
-              onClick={() => setSelected(index)}
-              className="font-mono text-label-sm"
-            >
-              {entry.path.replace(folder, "")}
-            </Chip>
-          ))}
+    <Section title={t("creator.review.developers")}>
+      <details className="group rounded-sm border border-line bg-surface">
+        <summary className="flex cursor-pointer list-none items-center gap-3 px-4 py-3 [&::-webkit-details-marker]:hidden">
+          <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+            <span className="text-label-lg font-medium">{t("creator.review.files")}</span>
+            <span className="text-label-md text-muted">{t("creator.review.filesHint")}</span>
+          </span>
+          <RiArrowDownSLine className="size-4 shrink-0 text-muted transition-transform duration-200 group-open:rotate-180" />
+        </summary>
+        <div className="flex flex-col gap-3 border-t border-line p-4">
+          <div className="flex flex-wrap gap-2" role="tablist" aria-label={t("creator.review.files")}>
+            {files.map((entry, index) => (
+              <Chip
+                key={entry.path}
+                role="tab"
+                aria-selected={index === selected}
+                active={index === selected}
+                onClick={() => setSelected(index)}
+                className="font-mono text-label-sm"
+              >
+                {entry.path.replace(folder, "")}
+              </Chip>
+            ))}
+          </div>
+          {file && <CodeBlock title={file.path.replace(folder, "")} tokens={highlightCode(file.content, codeLanguageOf(file.path))} />}
+          <Button
+            variant="secondary"
+            size="sm"
+            className="self-start"
+            icon={<RiDownloadLine className="size-4" />}
+            disabled={blocked}
+            onClick={() => downloadZip(draft)}
+          >
+            {t("creator.review.export")}
+          </Button>
         </div>
-        {file && <CodeBlock title={file.path.replace(folder, "")} tokens={highlightCode(file.content, codeLanguageOf(file.path))} />}
-        <Button
-          variant="secondary"
-          size="sm"
-          className="self-start"
-          icon={<RiDownloadLine className="size-4" />}
-          disabled={blocked}
-          onClick={() => downloadZip(draft)}
-        >
-          {t("creator.review.export")}
-        </Button>
-      </div>
-    </details>
+      </details>
+    </Section>
   );
 };

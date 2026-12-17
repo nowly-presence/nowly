@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode, type RefObject } from "react";
 import { createPortal } from "react-dom";
 import { cn } from "@/ui/cn";
 
@@ -15,13 +15,18 @@ type MenuButtonProps = {
   heading?: string;
   children: ReactNode;
   className?: string;
+  openAtRef?: RefObject<((x: number, y: number) => void) | null>;
 };
 
 const GAP = 6;
 const MENU_WIDTH = 224;
 const MENU_MAX_HEIGHT = 260;
 
-export const MenuButton = ({ items, onSelect, label, heading, children, className }: MenuButtonProps) => {
+export const MenuButton = ({ items, onSelect, label, heading, children, className, openAtRef }: MenuButtonProps) => {
+  const point = useRef<{
+    x: number;
+    y: number;
+  } | null>(null);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
   const [position, setPosition] = useState<{
@@ -35,7 +40,9 @@ export const MenuButton = ({ items, onSelect, label, heading, children, classNam
   const listId = useId();
 
   const place = useCallback(() => {
-    const rect = triggerRef.current?.getBoundingClientRect();
+    const rect = point.current
+      ? { top: point.current.y, bottom: point.current.y, right: point.current.x + MENU_WIDTH }
+      : triggerRef.current?.getBoundingClientRect();
 
     if (!rect) return;
 
@@ -48,6 +55,20 @@ export const MenuButton = ({ items, onSelect, label, heading, children, classNam
         : { left, top: rect.bottom + GAP, maxHeight: Math.min(MENU_MAX_HEIGHT, below) }
     );
   }, []);
+
+  useEffect(() => {
+    if (!openAtRef) return;
+
+    openAtRef.current = (x, y) => {
+      point.current = { x, y };
+      setActive(0);
+      place();
+      setOpen(true);
+    };
+    return () => {
+      openAtRef.current = null;
+    };
+  }, [openAtRef, place]);
 
   const close = useCallback((focusTrigger = true) => {
     setOpen(false);
@@ -112,6 +133,7 @@ export const MenuButton = ({ items, onSelect, label, heading, children, classNam
         onClick={() => {
           if (open) return close();
 
+          point.current = null;
           setActive(0);
           place();
           setOpen(true);

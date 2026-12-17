@@ -13,13 +13,6 @@ type SortableListProps<T> = {
   appearance?: "plain" | "block";
   rowClassName?: (item: T) => string;
   handleLabel?: string;
-  onDragPoint?: (item: T, point: DragPoint | null) => void;
-  onDropOutside?: (item: T, point: DragPoint) => boolean;
-};
-
-export type DragPoint = {
-  x: number;
-  y: number;
 };
 
 type DragState = {
@@ -40,7 +33,7 @@ const move = <T,>(list: T[], from: number, to: number): T[] => {
 
 export const SortableList = <
   T,
->({ items, getKey, renderItem, onReorder, label, itemLabel, onActivate, appearance = "plain", rowClassName, handleLabel, onDragPoint, onDropOutside }: SortableListProps<T>) => {
+>({ items, getKey, renderItem, onReorder, label, itemLabel, onActivate, appearance = "plain", rowClassName, handleLabel }: SortableListProps<T>) => {
   const block = appearance === "block";
   const [drag, setDrag] = useState<DragState | null>(null);
   const rows = useRef<(HTMLLIElement | null)[]>([]);
@@ -92,29 +85,12 @@ export const SortableList = <
     const center = geometry.current.mids[drag.index] + offset;
     const over = geometry.current.mids.filter((mid, i) => i !== drag.index && mid < center).length;
     setDrag({ ...drag, offset, over });
-    onDragPoint?.(items[drag.index], {
-      x: event.clientX,
-      y: event.clientY
-    });
   };
 
-  const endDrag = () => {
-    if (drag) onDragPoint?.(items[drag.index], null);
-    setDrag(null);
-  };
+  const endDrag = () => setDrag(null);
 
-  const onPointerUp = (event: PointerEvent<HTMLLIElement>) => {
+  const onPointerUp = () => {
     if (!drag) return;
-
-    if (
-      onDropOutside?.(items[drag.index], {
-        x: event.clientX,
-        y: event.clientY
-      })
-    ) {
-      endDrag();
-      return;
-    }
 
     if (drag.over !== drag.index) onReorder(move(items, drag.index, drag.over));
     else if (Math.abs(drag.offset) < TAP_TOLERANCE_PX) onActivate?.(items[drag.index]);

@@ -63,32 +63,37 @@ export const PagePreview = ({ draft, page }: {
         </Button>
       }
     >
-      {!running && <p className="text-label-md text-muted">{t("creator.preview.idle")}</p>}
-      {running && state.status === "error" && <Warning>{state.error === "NO_TAB" ? t("creator.variables.noTab") : t("creator.variables.unreachable")}</Warning>}
-      {ready && !ready.matches && <Warning>{t("creator.preview.noMatch")}</Warning>}
-      {ready && ready.preview.missing.map((name) => <Warning key={name}>{t("creator.preview.missing", { name: `{${name}}` })}</Warning>)}
-      {ready?.preview.hidden && <p className="text-label-md text-muted">{t("creator.conditions.hidden")}</p>}
-      {running && payload && !ready?.preview.hidden && (
-        <LiveCard
-          slug={PREVIEW_SLUG}
-          presence={payload}
-          presenceName={draft.name.trim() || t("creator.untitled")}
-          t={t}
-          compact
-          fallbackImage={draft.assets.logo}
-        />
-      )}
-
       {running && (
-        <div className="flex items-center justify-between gap-3 border-t border-line pt-3">
-          <div className="flex flex-col">
-            <span className="text-label-lg font-medium">{t("creator.preview.discord")}</span>
-            <span className="text-label-md text-muted">{t("creator.preview.discordHint")}</span>
-          </div>
-          <Switch checked={discord} label={t("creator.preview.discord")} onChange={setDiscord} />
-        </div>
+        <>
+          {running && state.status === "error" && (
+            <Warning>{state.error === "NO_TAB" ? t("creator.variables.noTab") : t("creator.variables.unreachable")}</Warning>
+          )}
+          {ready && !ready.matches && <Warning>{t("creator.preview.noMatch")}</Warning>}
+          {ready && ready.preview.missing.map((name) => <Warning key={name}>{t("creator.preview.missing", { name: `{${name}}` })}</Warning>)}
+          {ready?.preview.hidden && <p className="text-label-md text-muted">{t("creator.conditions.hidden")}</p>}
+          {running && payload && !ready?.preview.hidden && (
+            <LiveCard
+              slug={PREVIEW_SLUG}
+              presence={payload}
+              presenceName={draft.name.trim() || t("creator.untitled")}
+              t={t}
+              compact
+              fallbackImage={draft.assets.logo}
+            />
+          )}
+
+          {running && (
+            <div className="flex items-center justify-between gap-3 border-t border-line pt-3">
+              <div className="flex flex-col">
+                <span className="text-label-lg font-medium">{t("creator.preview.discord")}</span>
+                <span className="text-label-md text-muted">{t("creator.preview.discordHint")}</span>
+              </div>
+              <Switch checked={discord} label={t("creator.preview.discord")} onChange={setDiscord} />
+            </div>
+          )}
+          {discord && discordError && <Warning>{t(DISCORD_ERRORS[discordError])}</Warning>}
+        </>
       )}
-      {discord && discordError && <Warning>{t(DISCORD_ERRORS[discordError])}</Warning>}
     </Frame>
   );
 };
