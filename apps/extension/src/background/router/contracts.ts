@@ -556,16 +556,6 @@ export type RouterMessageMap = {
       ok: boolean;
     };
   };
-  CREATOR_ACTIVATE_LOCAL: {
-    payload: {
-      draftId: string;
-    };
-    response: {
-      ok: boolean;
-      error?: string;
-      imagesPending?: boolean;
-    };
-  };
   TEST_SUBMISSION: {
     payload: {
       id: string;

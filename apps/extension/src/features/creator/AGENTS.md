@@ -85,3 +85,4 @@ Drafts follow the account across devices (token scope `creator`). The background
 
 - `review/test-panel.tsx` gates the send button on `draft.test.runs`; review drafts (`draft.review`) are exempt. Automatic runs open only addresses without a variable part (`review/page-test.ts`), in a background tab closed after the read; nothing goes to Discord.
 - `draft.test` never enters the definition. Only run count, page names and statuses are sent (`testReport`), stored on the submission revision; never add URLs or read values.
+- A valid draft runs as a local presence on its own (`followCreatorDrafts`), no activation step. `shared/creator/creator-lifecycle.ts` is the single rule: never while the store presence of the same slug is installed; not after publication until the store version has been installed once and removed. Logo and icon upload only when the presence first shows on Discord (`showCreatorImages`).

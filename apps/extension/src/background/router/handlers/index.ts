@@ -1,7 +1,7 @@
 import { handleNowlySession, handleResolveSyncChoice, handleSignOutAccount, handleStartAccountConnect, handleStopAccountSync, handleSyncAccount } from "@/background/router/handlers/account.handlers";
 import { handleClearActivityMessage, handleDebug, handleActivityUpdateMessage, handleSetPresencePause } from "@/background/router/handlers/activity.handlers";
 import { handleGetAnalyticsConsent, handleSetAnalyticsConsent, handleRecordExtensionActive, handleGetRuntimeLogs, handleClearRuntimeLogs } from "@/background/router/handlers/privacy.handlers";
-import { handleCreatorExtract, handleCreatorFetchSubmissions, handleCreatorGetAccount, handleCreatorHighlight, handleCreatorLoadPublished, handleCreatorPickCancel, handleCreatorPickStart, handleCreatorProbePublished, handleCreatorProbePage, handleCreatorSubmit, handleCreatorSyncDrafts, handleCreatorTestActivity, handleCreatorActivateLocal, handleTestSubmission, handleEditSubmission, handleCreatorSendProposal } from "@/background/router/handlers/creator.handlers";
+import { handleCreatorExtract, handleCreatorFetchSubmissions, handleCreatorGetAccount, handleCreatorHighlight, handleCreatorLoadPublished, handleCreatorPickCancel, handleCreatorPickStart, handleCreatorProbePublished, handleCreatorProbePage, handleCreatorSubmit, handleCreatorSyncDrafts, handleCreatorTestActivity, handleTestSubmission, handleEditSubmission, handleCreatorSendProposal } from "@/background/router/handlers/creator.handlers";
 import { handleGetRecap, handleMarkRecapSeen } from "@/background/router/handlers/recap.handlers";
 import { handleGetDiagnostic } from "@/background/router/handlers/diagnostics.handlers";
 import { handleGetUserScriptsStatus } from "@/background/router/handlers/native.handlers";
@@ -109,7 +109,6 @@ export const buildHandlerRegistry = (): HandlerRegistry => ({
   CREATOR_PROBE_PAGE: handleCreatorProbePage,
   CREATOR_HIGHLIGHT: handleCreatorHighlight,
   CREATOR_TEST_ACTIVITY: handleCreatorTestActivity,
-  CREATOR_ACTIVATE_LOCAL: handleCreatorActivateLocal,
   TEST_SUBMISSION: handleTestSubmission,
   EDIT_SUBMISSION: handleEditSubmission,
   CREATOR_SEND_PROPOSAL: handleCreatorSendProposal,

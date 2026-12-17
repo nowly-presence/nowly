@@ -11,6 +11,8 @@ import { legalDocumentsPending } from "@/background/services/legal-documents";
 import { getPresences, mutatePresences } from "@/background/storage/presences.store";
 import { createSerialQueue } from "@/background/storage/serial-queue";
 import { buildCreatorPresence, creatorSlug, isCreatorPresence, type CreatorImages } from "@/shared/creator/creator-presence";
+import { STORAGE_KEYS } from "@/background/storage/keys";
+import { CREATOR_STORE_SEEN_KEY, hasStoreRelease, loadStoreSeen, runsLocally } from "@/shared/creator/creator-lifecycle";
 import { CREATOR_DRAFTS_KEY, loadDrafts } from "@/shared/creator/creator-storage";
 import { decodeImageDataUrl, sha256Hex } from "@/shared/custom-image";
 import type { StoredPresence } from "@/shared/types";
@@ -26,7 +28,10 @@ export type CreatorActivationResult = {
 
 const serialize = createSerialQueue();
 
-const hasImages = (draft: CreatorDraft, images: CreatorImages): boolean => IMAGE_SLOTS.every((slot) => !draft.assets[slot] || Boolean(images[`${slot}Url`]));
+const IMAGE_RETRY_MS = 60_000;
+const imageAttempts = new Map<string, number>();
+
+const shownBefore = (images: CreatorImages): boolean => IMAGE_SLOTS.some((slot) => Boolean(images[`${slot}Hash`]));
 
 const uploadImages = async (draft: CreatorDraft, previous: CreatorImages = {}): Promise<CreatorImages> => {
   const images: CreatorImages = {};
@@ -86,50 +91,6 @@ const storePresence = (presence: StoredPresence, requireExisting: boolean): Prom
     return {
       changed: result.ok,
       value: result
-    };
-  });
-
-export const activateCreatorPresence = (draftId: string): Promise<CreatorActivationResult> =>
-  serialize(async () => {
-    const draft = (await loadDrafts())[draftId];
-
-    if (!draft) return {
-      ok: false,
-      error: "DRAFT_NOT_FOUND"
-    };
-    if (validateDraft(draft).length > 0) return {
-      ok: false,
-      error: "DRAFT_INVALID"
-    };
-    if (!userScriptsAvailable()) return {
-      ok: false,
-      error: "USER_SCRIPTS_UNAVAILABLE"
-    };
-
-    const refused = await checkDraftContent(draft);
-
-    if (refused) return {
-      ok: false,
-      error: refused
-    };
-
-    const existing = (await getPresences())[creatorSlug(draftId)];
-    const images = await uploadImages(draft, existing?.creator);
-
-    const result = await storePresence(
-      {
-        ...buildCreatorPresence(draft, images, existing),
-        enabled: true
-      },
-      false
-    );
-
-    if (!result.ok) return result;
-
-    broadcastPresencesChanged();
-    return {
-      ok: true,
-      imagesPending: !hasImages(draft, images)
     };
   });
 
@@ -210,25 +171,65 @@ const rebuild = async (draft: CreatorDraft, existing: StoredPresence, images: Cr
 
 export const followCreatorDrafts = (): Promise<void> =>
   serialize(async () => {
-    const [drafts, presences] = await Promise.all([
+    const [drafts, presences, seen] = await Promise.all([
       loadDrafts(),
-      getPresences()
+      getPresences(),
+      loadStoreSeen()
     ]);
+
+    const newlySeen = Object.values(drafts)
+      .filter((draft) => !seen.includes(draft.id) && hasStoreRelease(draft, presences))
+      .map((draft) => draft.id);
+
+    const storeSeen = [...seen, ...newlySeen];
+
+    if (newlySeen.length > 0) await chrome.storage.local.set({ [CREATOR_STORE_SEEN_KEY]: storeSeen });
 
     for (const [slug, presence] of Object.entries(presences)) {
       if (!isCreatorPresence(presence) || presence.creator.submissionId) continue;
 
       const draft = drafts[presence.creator.draftId];
 
-      if (!draft) {
-        await uninstallPresence({ slug });
+      if (!draft || !runsLocally(draft, presences, storeSeen)) await uninstallPresence({ slug });
+    }
+
+    for (const draft of Object.values(drafts)) {
+      if (!runsLocally(draft, presences, storeSeen) || validateDraft(draft).length > 0) continue;
+
+      const existing = presences[creatorSlug(draft.id)];
+
+      if (existing?.creator) {
+        if (draft.updatedAt <= existing.creator.updatedAt) continue;
+
+        await rebuild(draft, existing, shownBefore(existing.creator) ? await uploadImages(draft, existing.creator) : {});
         continue;
       }
-      if (draft.updatedAt <= presence.creator.updatedAt || validateDraft(draft).length > 0) continue;
+      if (!userScriptsAvailable() || (await checkDraftContent(draft))) continue;
 
-      await rebuild(draft, presence, await uploadImages(draft, presence.creator));
+      const result = await storePresence(buildCreatorPresence(draft, {}), false);
+
+      if (result.ok) broadcastPresencesChanged();
     }
   });
+
+export const showCreatorImages = (slug: string, now = Date.now()): Promise<void> => {
+  if (now - (imageAttempts.get(slug) ?? -IMAGE_RETRY_MS) < IMAGE_RETRY_MS) return Promise.resolve();
+
+  return serialize(async () => {
+    const presence = (await getPresences())[slug];
+
+    if (!presence || !isCreatorPresence(presence) || presence.creator.submissionId || shownBefore(presence.creator)) return;
+
+    const draft = (await loadDrafts())[presence.creator.draftId];
+
+    if (!draft || validateDraft(draft).length > 0) return;
+
+    imageAttempts.set(slug, now);
+    const images = await uploadImages(draft);
+
+    if (shownBefore(images)) await rebuild(draft, presence, images);
+  });
+};
 
 const keptAlive = async (images: CreatorImages): Promise<CreatorImages> => {
   const kept: CreatorImages = { ...images };
@@ -261,7 +262,7 @@ export const refreshCreatorImages = (): Promise<void> =>
 
       const draft = drafts[presence.creator.draftId];
 
-      if (!draft || draft.updatedAt !== presence.creator.updatedAt) continue;
+      if (!draft || draft.updatedAt !== presence.creator.updatedAt || !shownBefore(presence.creator)) continue;
 
       const images = await uploadImages(draft, await keptAlive(presence.creator));
 
@@ -273,6 +274,6 @@ export const refreshCreatorImages = (): Promise<void> =>
 
 export const registerCreatorPresenceFollow = (): void => {
   chrome.storage.onChanged.addListener((changes, area) => {
-    if (area === "local" && CREATOR_DRAFTS_KEY in changes) void followCreatorDrafts().catch(() => {});
+    if (area === "local" && (CREATOR_DRAFTS_KEY in changes || STORAGE_KEYS.presences in changes)) void followCreatorDrafts().catch(() => {});
   });
 };

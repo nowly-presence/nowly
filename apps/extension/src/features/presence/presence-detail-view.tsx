@@ -155,7 +155,7 @@ export const PresenceDetailView = ({ slug, report = false }: {
             />
           )}
           {!local && <Row title={t("detail.report")} leading={<RiFlagLine className="size-4.5" />} chevron onClick={() => setReportOpen(true)} />}
-          {stored && (
+          {stored && !draftId && (
             <Row
               title={<span className="text-danger">{t("detail.uninstall")}</span>}
               leading={<RiDeleteBinLine className="size-4.5 text-danger" />}

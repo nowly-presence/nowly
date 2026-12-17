@@ -6,7 +6,7 @@ import { loadPublishedPresence, probePublishedPresence } from "@/background/serv
 import { openSubmissionForReview, sendProposal } from "@/background/services/creator-proposals";
 import { resolveFocusedTab } from "@/background/services/focused-tab";
 import type { CreatorExtraction, CreatorPick } from "@nowly/presence-creator/creator-types";
-import { activateCreatorPresence, activateSubmissionTest } from "@/background/managers/creator-presence";
+import { activateSubmissionTest } from "@/background/managers/creator-presence";
 
 const isHttpTab = (
   tab: chrome.tabs.Tab | undefined
@@ -19,12 +19,6 @@ const isPick = (value: unknown): value is CreatorPick => Boolean(value) && typeo
 
 const isExtraction = (value: unknown): value is CreatorExtraction =>
   Boolean(value) && typeof value === "object" && Array.isArray((value as CreatorExtraction).values);
-
-export const handleCreatorActivateLocal: Handler<"CREATOR_ACTIVATE_LOCAL"> = ({ draftId }) =>
-  activateCreatorPresence(draftId).catch((error) => ({
-    ok: false,
-    error: error instanceof Error ? error.message : "CREATOR_ACTIVATION_FAILED"
-  }));
 
 export const handleTestSubmission: Handler<"TEST_SUBMISSION"> = ({ id }) =>
   activateSubmissionTest(id).catch((error) => ({

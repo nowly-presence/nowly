@@ -11,6 +11,7 @@ import { QueuedActivitiesSection } from "@/features/activity/queued-activities-s
 import { ReportsSection } from "@/features/activity/reports-section";
 import { SupportCard } from "@/features/activity/support-card";
 import { useActivityOverview } from "@/features/activity/use-activity-overview";
+import { isCreatorPresence } from "@/shared/creator/creator-presence";
 
 export const ActivityView = () => {
   const { state } = useExtensionState();
@@ -35,8 +36,12 @@ export const ActivityView = () => {
       <ReportsSection />
       <CurrentTabSection />
       <QueuedActivitiesSection activities={otherActivities} />
-      <InstalledPresencesSection presences={sortedPresences} detectedSlugs={detectedSlugs} now={now} />
-      <CustomActivitiesSection />
+      <InstalledPresencesSection
+        presences={sortedPresences.filter(([, stored]) => !isCreatorPresence(stored) || Boolean(stored.creator.submissionId))}
+        detectedSlugs={detectedSlugs}
+        now={now}
+      />
+      <CustomActivitiesSection detectedSlugs={detectedSlugs} now={now} />
       <SupportCard />
     </ScreenBody>
   );

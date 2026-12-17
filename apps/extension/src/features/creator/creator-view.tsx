@@ -5,7 +5,7 @@ import { EditLocaleProvider } from "@/features/creator/creator-locale-tabs";
 import { CreatorWizard } from "@/features/creator/creator-wizard";
 import { CreatorLoadingPublished } from "@/features/creator/creator-loading-published";
 import { usePublishedPresenceLoader } from "@/features/creator/use-published-presence-loader";
-import { useCreatorDrafts } from "@/features/creator/use-creator-drafts";
+import { useCreatorDrafts } from "@/hooks/use-creator-drafts";
 import { useSeededDraft } from "@/features/creator/use-seeded-draft";
 import type { CreatorSeed } from "@/shared/creator/creator-seed";
 import { Skeleton } from "@/ui/skeleton";

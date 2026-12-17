@@ -19,6 +19,7 @@ import { legalDocumentsPending } from "@/background/services/legal-documents";
 import { CDN_BASE_URL } from "@/shared/constants";
 import { customActivityIdOf } from "@/shared/custom-activity";
 import type { BroadcastActivity, ExtensionSettings, PresenceData, StoredPresence } from "@/shared/types";
+import { showCreatorImages } from "@/background/managers/creator-presence";
 import { isCreatorPresence } from "@/shared/creator/creator-presence";
 
 const clampText = (value: string | undefined, maxLength: number): string | undefined => {
@@ -358,9 +359,13 @@ export const handleActivityUpdate = async (slug: string, activity: PresenceData,
     };
   }
 
-  if (isCreatorPresence(stored) && (await checkDraftContent(stored.creator.draft))) return {
-    ok: false
-  };
+  if (isCreatorPresence(stored)) {
+    if (await checkDraftContent(stored.creator.draft)) return {
+      ok: false
+    };
+
+    void showCreatorImages(slug).catch(() => {});
+  }
 
   const appId = discordAppIdOf(stored.release.metadata.discordAppId);
 

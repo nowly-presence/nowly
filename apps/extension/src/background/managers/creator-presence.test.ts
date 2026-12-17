@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { activateCreatorPresence, followCreatorDrafts, refreshCreatorImages } from "@/background/managers/creator-presence";
+import { followCreatorDrafts, refreshCreatorImages, showCreatorImages } from "@/background/managers/creator-presence";
 import { uninstallPresence } from "@/background/managers/presence-manager";
 import { registerPresenceScript, unregisterPresenceScript } from "@/background/runtime/presence-scripts";
 import { touchCustomAsset, uploadCustomAsset } from "@/background/services/custom-assets-api";
@@ -7,6 +7,7 @@ import { legalDocumentsPending } from "@/background/services/legal-documents";
 import { STORAGE_KEYS } from "@/background/storage/keys";
 import { CREATOR_DRAFTS_KEY } from "@/shared/creator/creator-storage";
 import type { InstalledPresences } from "@/shared/types";
+import { presenceSlug } from "@nowly/presence-creator/creator-draft";
 import { sampleCreatorDraft } from "@nowly/presence-creator/creator-fixtures";
 import type { CreatorDraft } from "@nowly/presence-creator/creator-types";
 
@@ -79,35 +80,37 @@ beforeEach(() => {
   });
 });
 
-describe("activateCreatorPresence", () => {
-  it("uploads the images, stores and registers the presence", async () => {
-    expect(await activateCreatorPresence("0a1b2c3d")).toEqual({
-      ok: true,
-      imagesPending: false
-    });
+let clock = 0;
+
+const show = () => {
+  clock += 120_000;
+  return showCreatorImages(SLUG, clock);
+};
+
+const activate = async () => {
+  await followCreatorDrafts();
+  await show();
+};
+
+describe("automatic local presence", () => {
+  it("stores and registers a valid draft without uploading anything", async () => {
+    await followCreatorDrafts();
+
     expect(installed()[SLUG]).toMatchObject({
       source: "creator",
       enabled: true,
       creator: {
         draftId: "0a1b2c3d",
-        updatedAt: 10,
-        logoUrl: "https://assets.example/a.png",
-        iconUrl: "https://assets.example/a.png"
+        updatedAt: 10
       }
     });
-    expect(registerPresenceScript).toHaveBeenCalledWith(SLUG, expect.objectContaining({ source: "creator" }));
+    expect(uploadCustomAsset).not.toHaveBeenCalled();
   });
 
-  it("refuses an unknown or invalid draft", async () => {
-    expect(await activateCreatorPresence("missing")).toEqual({
-      ok: false,
-      error: "DRAFT_NOT_FOUND"
-    });
+  it("skips an invalid draft", async () => {
     saveDrafts(draft({ name: "" }));
-    expect(await activateCreatorPresence("0a1b2c3d")).toEqual({
-      ok: false,
-      error: "DRAFT_INVALID"
-    });
+    await followCreatorDrafts();
+
     expect(installed()).toEqual({});
   });
 
@@ -116,13 +119,9 @@ describe("activateCreatorPresence", () => {
       ...chrome,
       userScripts: undefined
     });
+    await followCreatorDrafts();
 
-    expect(await activateCreatorPresence("0a1b2c3d")).toEqual({
-      ok: false,
-      error: "USER_SCRIPTS_UNAVAILABLE"
-    });
     expect(installed()).toEqual({});
-    expect(uploadCustomAsset).not.toHaveBeenCalled();
   });
 
   it("stores nothing when registration fails", async () => {
@@ -130,41 +129,39 @@ describe("activateCreatorPresence", () => {
       ok: false,
       error: "BLOCKED"
     });
+    await followCreatorDrafts();
 
-    expect(await activateCreatorPresence("0a1b2c3d")).toEqual({
-      ok: false,
-      error: "BLOCKED"
-    });
     expect(installed()).toEqual({});
   });
 
-  it("runs without images when the upload fails", async () => {
-    vi.mocked(uploadCustomAsset).mockResolvedValue({
-      ok: false,
-      error: "NETWORK_ERROR"
-    });
+  it("uploads the images the first time the presence shows", async () => {
+    await activate();
 
-    expect(await activateCreatorPresence("0a1b2c3d")).toEqual({
-      ok: true,
-      imagesPending: true
-    });
-    expect(installed()[SLUG].creator?.logoUrl).toBeUndefined();
+    expect(installed()[SLUG].creator?.logoUrl).toBe("https://assets.example/a.png");
   });
 
   it("uploads nothing while legal documents are pending", async () => {
     vi.mocked(legalDocumentsPending).mockResolvedValue(true);
+    await activate();
 
-    expect(await activateCreatorPresence("0a1b2c3d")).toEqual({
-      ok: true,
-      imagesPending: true
-    });
     expect(uploadCustomAsset).not.toHaveBeenCalled();
+  });
+
+  it("removes the local presence once the store version is installed", async () => {
+    await followCreatorDrafts();
+    storage.set(STORAGE_KEYS.presences, {
+      ...installed(),
+      [presenceSlug(draft().name)]: { source: "store" }
+    });
+    await followCreatorDrafts();
+
+    expect(uninstallPresence).toHaveBeenCalledWith({ slug: SLUG });
   });
 });
 
 describe("followCreatorDrafts", () => {
   beforeEach(async () => {
-    await activateCreatorPresence("0a1b2c3d");
+    await activate();
     vi.clearAllMocks();
   });
 
@@ -229,7 +226,7 @@ describe("followCreatorDrafts", () => {
 
 describe("refreshCreatorImages", () => {
   it("keeps uploaded images alive without registering again", async () => {
-    await activateCreatorPresence("0a1b2c3d");
+    await activate();
     vi.clearAllMocks();
     await refreshCreatorImages();
 
@@ -242,14 +239,14 @@ describe("refreshCreatorImages", () => {
       ok: false,
       error: "NETWORK_ERROR"
     });
-    await activateCreatorPresence("0a1b2c3d");
+    await activate();
     vi.mocked(uploadCustomAsset).mockResolvedValue({
       ok: true,
       url: "https://assets.example/b.png",
       id: "b"
     });
     vi.mocked(registerPresenceScript).mockClear();
-    await refreshCreatorImages();
+    await show();
 
     expect(installed()[SLUG].creator?.logoUrl).toBe("https://assets.example/b.png");
     expect(registerPresenceScript).toHaveBeenCalledTimes(1);

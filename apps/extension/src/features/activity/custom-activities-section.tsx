@@ -12,15 +12,22 @@ import { Switch } from "@/ui/switch";
 import { useToast } from "@/ui/toast";
 import type { CustomActivity } from "@/shared/types";
 import { DotSeparator } from "@/ui/dot-separator";
+import { CreatorDraftRows } from "@/features/activity/creator-draft-rows";
+import { useHomeCreatorDrafts } from "@/hooks/use-home-creator-drafts";
 
-export const CustomActivitiesSection = () => {
+export const CustomActivitiesSection = ({ detectedSlugs, now }: {
+  detectedSlugs: Set<string>;
+  now: number;
+}) => {
+  const drafts = useHomeCreatorDrafts();
   const { state, refresh } = useExtensionState();
   const { t } = useI18n();
   const { push, setTab } = useNav();
   const { toast } = useToast();
-  const { items, activeId } = state.customActivities;
+  const { activeId } = state.customActivities;
+  const items = state.settings.showCustomActivitiesInActivity === false ? [] : state.customActivities.items;
 
-  if (state.settings.showCustomActivitiesInActivity === false || items.length === 0) return null;
+  if (items.length === 0 && drafts.length === 0) return null;
 
   const open = (activity: CustomActivity) =>
     push({
@@ -48,6 +55,7 @@ export const CustomActivitiesSection = () => {
       }
     >
       <Group>
+        <CreatorDraftRows drafts={drafts} detectedSlugs={detectedSlugs} now={now} />
         {items.map((activity) => {
           const detectedHost = state.detection?.activityId === activity.id ? state.detection.host : undefined;
           const active = activeId === activity.id || Boolean(detectedHost);
