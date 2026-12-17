@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from "fs";
 import { join } from "path";
 import { z } from "zod";
-import { offerConditionSchema, offerDaySchema, offerKeySchema, offerTimeZoneSchema, OFFER_KINDS } from "@nowly/shared/cosmetic-offers";
+import { COSMETIC_RARITIES, offerConditionSchema, offerDaySchema, offerKeySchema, offerTimeZoneSchema, OFFER_KINDS } from "@nowly/shared/cosmetic-offers";
 
 const ENGINE_KEYS = ["id", "type", "slot", "library", "layer", "order", "appearance", "variables", "variants"] as const;
 const texts = z.record(z.string(), z.string().trim().min(1).max(300));
@@ -10,6 +10,7 @@ export const releaseSchema = z.strictObject({
   name: texts.refine((value) => Boolean(value.en), "name.en is required"),
   description: texts.default({}),
   legendary: z.boolean().default(false),
+  rarity: z.enum(COSMETIC_RARITIES).optional(),
   offers: z
     .array(
       z

@@ -47,6 +47,7 @@ for (const folder of findCosmetics(join(COSMETICS_DIR, "src"))) {
       description: release.description.en ?? "",
       ...(translate ? {} : { names: release.name, descriptions: release.description }),
       legendary: release.legendary,
+      ...(release.rarity ? { rarity: release.rarity } : {}),
       translate
     })) as {
       item: {

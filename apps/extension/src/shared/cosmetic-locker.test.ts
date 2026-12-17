@@ -1,13 +1,15 @@
 import { describe, expect, it } from "vitest";
+import type { CosmeticItem } from "@nowly/shared/cosmetic-offers";
 import { cosmeticPackageSchema } from "@nowly/shared/cosmetic-packages";
 import { addOwned, chooseVariant, isPackageCurrent, mergeServerLocker, openedKeys, ownedItems, parseLocker, receiptsOf, textIn, toggleEquipped } from "@/shared/cosmetic-locker";
 
-const item = (slug: string, version = 1) => ({
+const item = (slug: string, version = 1): CosmeticItem => ({
   id: `id-${slug}`,
   slug,
   type: "cosmetic",
   slot: "theme",
   legendary: false,
+  rarity: "common",
   name: { en: slug },
   description: {},
   version,

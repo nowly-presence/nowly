@@ -59,6 +59,7 @@ export const buildMockOwnedItem = (pack: CosmeticPackage): CosmeticItem => ({
   slot: pack.manifest.slot ?? null,
   type: pack.manifest.type,
   legendary: false,
+  rarity: "common",
   name: { en: pack.manifest.id === VARIANT_DEMO_ID ? "Paint pot" : readableId(pack.manifest.id) },
   description: {},
   version: 1,

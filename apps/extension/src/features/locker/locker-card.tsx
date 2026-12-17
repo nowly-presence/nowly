@@ -1,12 +1,28 @@
 import { RiCheckLine, RiInformationLine } from "@remixicon/react";
+import type { CosmeticRarity } from "@nowly/shared/cosmetic-offers";
 import type { CosmeticPackage } from "@nowly/shared/cosmetic-packages";
 import { PackagePreview } from "@/components/shared/package-preview";
 import { VariantSwatches } from "@/components/shared/variant-swatches";
 import { useI18n } from "@/hooks/i18n-provider";
 import { cn } from "@/ui/cn";
 
-export const LockerCard = ({ name, pack, active, variant, onToggle, onVariant, onInfo }: {
+const RARITY_BACKGROUNDS: Record<CosmeticRarity, string> = {
+  common: "from-slate-400/15",
+  uncommon: "from-emerald-500/20",
+  rare: "from-sky-500/25",
+  epic: "from-violet-500/30",
+  legendary: "from-amber-400/30",
+  mythic: "from-rose-500/30",
+  exalted: "from-cyan-400/30",
+  exotic: "from-orange-500/30",
+  transcendent: "from-fuchsia-500/35",
+  unique: "from-yellow-300/35",
+  exclusive: "from-red-500/35"
+};
+
+export const LockerCard = ({ name, rarity, pack, active, variant, onToggle, onVariant, onInfo }: {
   name: string;
+  rarity: CosmeticRarity;
   pack: CosmeticPackage | undefined;
   active: boolean;
   variant: string | undefined;
@@ -19,7 +35,8 @@ export const LockerCard = ({ name, pack, active, variant, onToggle, onVariant, o
   return (
     <div
       className={cn(
-        "group relative flex h-full w-full flex-col overflow-hidden rounded-lg border-2 bg-surface text-left",
+        "group relative flex h-full w-full flex-col overflow-hidden rounded-lg border-2 bg-surface bg-linear-to-b to-surface text-left",
+        RARITY_BACKGROUNDS[rarity],
         active ? "border-primary" : "border-line"
       )}
     >

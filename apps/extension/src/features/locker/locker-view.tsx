@@ -62,6 +62,7 @@ export const LockerView = ({ onBack }: {
                   <li key={item.slug}>
                     <LockerCard
                       name={textIn(item.name, locale)}
+                      rarity={item.rarity}
                       pack={packages[item.slug]}
                       active={equipped.includes(item.slug)}
                       variant={variants[item.slug]}
