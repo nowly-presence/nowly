@@ -194,5 +194,19 @@
     "account-badge": "계정",
     "account-nav-label": "계정 내비게이션",
     "staff-link": "팀 공간"
+  },
+  "staff": {
+    "cosmetics-rarity": "희귀도",
+    "cosmetics-rarity-common": "일반",
+    "cosmetics-rarity-uncommon": "고급",
+    "cosmetics-rarity-rare": "희귀",
+    "cosmetics-rarity-epic": "에픽",
+    "cosmetics-rarity-legendary": "전설",
+    "cosmetics-rarity-mythic": "신화",
+    "cosmetics-rarity-exalted": "초월",
+    "cosmetics-rarity-exotic": "이국적",
+    "cosmetics-rarity-transcendent": "초월적",
+    "cosmetics-rarity-unique": "고유",
+    "cosmetics-rarity-exclusive": "한정"
   }
 }

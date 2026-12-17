@@ -194,5 +194,19 @@
     "account-badge": "アカウント",
     "account-nav-label": "アカウントナビゲーション",
     "staff-link": "チームスペース"
+  },
+  "staff": {
+    "cosmetics-rarity": "レア度",
+    "cosmetics-rarity-common": "コモン",
+    "cosmetics-rarity-uncommon": "アンコモン",
+    "cosmetics-rarity-rare": "レア",
+    "cosmetics-rarity-epic": "エピック",
+    "cosmetics-rarity-legendary": "レジェンダリー",
+    "cosmetics-rarity-mythic": "ミシック",
+    "cosmetics-rarity-exalted": "エグザルテッド",
+    "cosmetics-rarity-exotic": "エキゾチック",
+    "cosmetics-rarity-transcendent": "トランセンデント",
+    "cosmetics-rarity-unique": "ユニーク",
+    "cosmetics-rarity-exclusive": "限定"
   }
 }

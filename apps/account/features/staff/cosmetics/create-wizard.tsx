@@ -3,9 +3,9 @@
 import { saveOffers, uploadCosmeticItem, type ApiFailure } from "@/features/staff/cosmetics/api";
 import { ChoiceCards, ObtentionFields, type Obtention } from "@/features/staff/cosmetics/obtention-fields";
 import { readPackageFiles, type PackageReading } from "@/features/staff/cosmetics/package-files";
-import { DEFAULT_OFFER_TIME_ZONE, localDay } from "@nowly/shared/cosmetic-offers";
+import { COSMETIC_RARITIES, DEFAULT_OFFER_TIME_ZONE, localDay, type CosmeticRarity } from "@nowly/shared/cosmetic-offers";
 import type { CosmeticPackage } from "@nowly/shared/cosmetic-packages";
-import { Button, Checkbox, Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, Field, FieldLabel, Input, Spinner } from "@nowly/ui";
+import { Button, Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, Field, FieldLabel, Input, Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue, Spinner } from "@nowly/ui";
 import { RiFileUploadLine, RiFolderUploadLine, RiGhostLine, RiMagicLine, RiPaletteLine, RiSnowflakeLine, RiSparklingLine } from "@nowly/ui/icons";
 import { cn } from "@nowly/ui/utils";
 import { useTranslations } from "next-intl";
@@ -45,7 +45,7 @@ export const CreateWizard = ({ onClose, onCreated }: {
   const [reading, setReading] = useState<PackageReading | null>(null);
   const [name, setName] = useState("");
   const [description, setDescription] = useState("");
-  const [legendary, setLegendary] = useState(false);
+  const [rarity, setRarity] = useState<CosmeticRarity>("common");
   const [obtention, setObtention] = useState<Obtention>({
     key: "",
     kind: "gift",
@@ -90,7 +90,8 @@ export const CreateWizard = ({ onClose, onCreated }: {
         package: pack,
         name: name.trim(),
         description: description.trim(),
-        legendary,
+        legendary: rarity === "legendary",
+        rarity,
         translate: true
       });
       await saveOffers([
@@ -199,10 +200,30 @@ export const CreateWizard = ({ onClose, onCreated }: {
                   onChange={(event) => setDescription(event.target.value)}
                 />
               </Field>
-              <label className="flex items-center gap-2 text-sm">
-                <Checkbox checked={legendary} onCheckedChange={(value) => setLegendary(value === true)} />
-                {t("cosmetics-legendary")}
-              </label>
+              <Field>
+                <FieldLabel>{t("cosmetics-rarity")}</FieldLabel>
+                <Select
+                  items={COSMETIC_RARITIES.map((value) => ({
+                    value,
+                    label: t(`cosmetics-rarity-${value}`)
+                  }))}
+                  value={rarity}
+                  onValueChange={(next) => next && setRarity(next as CosmeticRarity)}
+                >
+                  <SelectTrigger className="w-full">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent alignItemWithTrigger={false}>
+                    <SelectGroup>
+                      {COSMETIC_RARITIES.map((value) => (
+                        <SelectItem key={value} value={value}>
+                          {t(`cosmetics-rarity-${value}`)}
+                        </SelectItem>
+                      ))}
+                    </SelectGroup>
+                  </SelectContent>
+                </Select>
+              </Field>
               <p className="text-xs text-muted-foreground">{t("cosmetics-translate-hint")}</p>
             </div>
           </div>

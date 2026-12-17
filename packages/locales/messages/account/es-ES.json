@@ -194,5 +194,19 @@
     "account-badge": "Cuenta",
     "account-nav-label": "Navegación de la cuenta",
     "staff-link": "Espacio del equipo"
+  },
+  "staff": {
+    "cosmetics-rarity": "Rareza",
+    "cosmetics-rarity-common": "Común",
+    "cosmetics-rarity-uncommon": "Poco común",
+    "cosmetics-rarity-rare": "Raro",
+    "cosmetics-rarity-epic": "Épico",
+    "cosmetics-rarity-legendary": "Legendario",
+    "cosmetics-rarity-mythic": "Mítico",
+    "cosmetics-rarity-exalted": "Exaltado",
+    "cosmetics-rarity-exotic": "Exótico",
+    "cosmetics-rarity-transcendent": "Trascendente",
+    "cosmetics-rarity-unique": "Único",
+    "cosmetics-rarity-exclusive": "Exclusivo"
   }
 }

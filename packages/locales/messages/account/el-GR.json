@@ -194,5 +194,19 @@
     "account-badge": "Λογαριασμός",
     "account-nav-label": "Πλοήγηση λογαριασμού",
     "staff-link": "Χώρος ομάδας"
+  },
+  "staff": {
+    "cosmetics-rarity": "Σπανιότητα",
+    "cosmetics-rarity-common": "Κοινό",
+    "cosmetics-rarity-uncommon": "Ασυνήθιστο",
+    "cosmetics-rarity-rare": "Σπάνιο",
+    "cosmetics-rarity-epic": "Επικό",
+    "cosmetics-rarity-legendary": "Θρυλικό",
+    "cosmetics-rarity-mythic": "Μυθικό",
+    "cosmetics-rarity-exalted": "Εξυψωμένο",
+    "cosmetics-rarity-exotic": "Εξωτικό",
+    "cosmetics-rarity-transcendent": "Υπερβατικό",
+    "cosmetics-rarity-unique": "Μοναδικό",
+    "cosmetics-rarity-exclusive": "Αποκλειστικό"
   }
 }

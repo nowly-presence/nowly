@@ -1,5 +1,5 @@
 import { apiFetch as request } from "@/lib/api-client";
-import type { CosmeticItem, OfferCondition, OfferKind } from "@nowly/shared/cosmetic-offers";
+import type { CosmeticItem, CosmeticRarity, OfferCondition, OfferKind } from "@nowly/shared/cosmetic-offers";
 import type { CosmeticManifest, CosmeticPackage } from "@nowly/shared/cosmetic-packages";
 
 export type AdminCosmeticItem = CosmeticItem & {
@@ -71,6 +71,7 @@ type UploadInput = {
   name: string;
   description: string;
   legendary: boolean;
+  rarity: CosmeticRarity;
   translate: boolean;
   names?: Record<string, string>;
   descriptions?: Record<string, string>;
@@ -107,6 +108,7 @@ export const replaceCosmeticPackage = (item: AdminCosmeticItem, pack: CosmeticPa
   name: Record<string, string>;
   description: Record<string, string>;
   legendary: boolean;
+  rarity: CosmeticRarity;
 }) => {
   const name = texts?.name ?? item.name;
   const description = texts?.description ?? item.description;
@@ -118,6 +120,7 @@ export const replaceCosmeticPackage = (item: AdminCosmeticItem, pack: CosmeticPa
     names: name,
     descriptions: description,
     legendary: texts?.legendary ?? item.legendary,
+    rarity: texts?.rarity ?? item.rarity,
     translate: true
   });
 };
@@ -127,6 +130,7 @@ export const patchCosmeticItem = async (
   patch: {
     retired?: boolean;
     legendary?: boolean;
+    rarity?: CosmeticRarity;
     name?: Record<string, string>;
     description?: Record<string, string>;
   }

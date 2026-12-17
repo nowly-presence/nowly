@@ -194,5 +194,19 @@
     "account-badge": "Hesap",
     "account-nav-label": "Hesap gezintisi",
     "staff-link": "Ekip alanı"
+  },
+  "staff": {
+    "cosmetics-rarity": "Nadirlik",
+    "cosmetics-rarity-common": "Yaygın",
+    "cosmetics-rarity-uncommon": "Sıradışı",
+    "cosmetics-rarity-rare": "Nadir",
+    "cosmetics-rarity-epic": "Epik",
+    "cosmetics-rarity-legendary": "Efsanevi",
+    "cosmetics-rarity-mythic": "Mitik",
+    "cosmetics-rarity-exalted": "Yüce",
+    "cosmetics-rarity-exotic": "Egzotik",
+    "cosmetics-rarity-transcendent": "Aşkın",
+    "cosmetics-rarity-unique": "Benzersiz",
+    "cosmetics-rarity-exclusive": "Özel"
   }
 }

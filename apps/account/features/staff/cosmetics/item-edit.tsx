@@ -4,7 +4,8 @@ import { patchCosmeticItem, replaceCosmeticPackage, savedNotice, type AdminCosme
 import { LocaleTexts } from "@/features/staff/cosmetics/locale-texts";
 import { readPackageFiles, type PackageReading } from "@/features/staff/cosmetics/package-files";
 import type { CosmeticPackage } from "@nowly/shared/cosmetic-packages";
-import { Button, Checkbox, Spinner } from "@nowly/ui";
+import { Button, Field, FieldLabel, Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue, Spinner } from "@nowly/ui";
+import { COSMETIC_RARITIES, type CosmeticRarity } from "@nowly/shared/cosmetic-offers";
 import { RiFileUploadLine, RiFolderUploadLine } from "@nowly/ui/icons";
 import { useTranslations } from "next-intl";
 import { useRef, useState, type ChangeEvent } from "react";
@@ -18,7 +19,7 @@ export const ItemEdit = ({ item, onSaved }: {
   const folderInput = useRef<HTMLInputElement>(null);
   const [name, setName] = useState<Record<string, string>>(item.name);
   const [description, setDescription] = useState<Record<string, string>>(item.description);
-  const [legendary, setLegendary] = useState(item.legendary);
+  const [rarity, setRarity] = useState<CosmeticRarity>(item.rarity);
   const [reading, setReading] = useState<PackageReading | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -48,15 +49,33 @@ export const ItemEdit = ({ item, onSaved }: {
 
   const saveTexts = () =>
     run(async () => {
-      await patchCosmeticItem(item.id, { name, description, legendary });
+      await patchCosmeticItem(item.id, {
+        name,
+        description,
+        rarity,
+        legendary: rarity === "legendary"
+      });
       return t("cosmetics-saved");
     });
   const savePackage = () => {
     if (!pack || (item.released && !window.confirm(t("cosmetics-update-confirm", { version: item.version + 1 })))) return;
 
     void run(async () => {
-      await patchCosmeticItem(item.id, { name, description, legendary });
-      return savedNotice(t, await replaceCosmeticPackage(item, pack, { name, description, legendary }));
+      await patchCosmeticItem(item.id, {
+        name,
+        description,
+        rarity,
+        legendary: rarity === "legendary"
+      });
+      return savedNotice(
+        t,
+        await replaceCosmeticPackage(item, pack, {
+          name,
+          description,
+          rarity,
+          legendary: rarity === "legendary"
+        })
+      );
     });
   };
 
@@ -65,10 +84,30 @@ export const ItemEdit = ({ item, onSaved }: {
       <h3 className="text-sm font-medium text-foreground">{t("cosmetics-edit-title")}</h3>
       <LocaleTexts value={name} maxLength={80} label={(language) => t("cosmetics-name-in", { language })} onChange={setName} />
       <LocaleTexts value={description} maxLength={300} label={(language) => t("cosmetics-description-in", { language })} onChange={setDescription} />
-      <label className="flex items-center gap-2 text-sm">
-        <Checkbox checked={legendary} onCheckedChange={(value) => setLegendary(value === true)} />
-        {t("cosmetics-legendary")}
-      </label>
+      <Field>
+        <FieldLabel>{t("cosmetics-rarity")}</FieldLabel>
+        <Select
+          items={COSMETIC_RARITIES.map((value) => ({
+            value,
+            label: t(`cosmetics-rarity-${value}`)
+          }))}
+          value={rarity}
+          onValueChange={(next) => next && setRarity(next as CosmeticRarity)}
+        >
+          <SelectTrigger className="w-full">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent alignItemWithTrigger={false}>
+            <SelectGroup>
+              {COSMETIC_RARITIES.map((value) => (
+                <SelectItem key={value} value={value}>
+                  {t(`cosmetics-rarity-${value}`)}
+                </SelectItem>
+              ))}
+            </SelectGroup>
+          </SelectContent>
+        </Select>
+      </Field>
       <div className="flex flex-wrap items-center gap-2">
         <input ref={fileInput} type="file" accept=".json,application/json" hidden onChange={(event) => void onFiles(event)} />
         <input ref={folderInput} type="file" hidden multiple {...{ webkitdirectory: "" }} onChange={(event) => void onFiles(event)} />

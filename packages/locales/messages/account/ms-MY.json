@@ -194,5 +194,19 @@
     "account-badge": "Akaun",
     "account-nav-label": "Navigasi akaun",
     "staff-link": "Ruang pasukan"
+  },
+  "staff": {
+    "cosmetics-rarity": "Kelangkaan",
+    "cosmetics-rarity-common": "Biasa",
+    "cosmetics-rarity-uncommon": "Luar biasa",
+    "cosmetics-rarity-rare": "Jarang",
+    "cosmetics-rarity-epic": "Epik",
+    "cosmetics-rarity-legendary": "Legenda",
+    "cosmetics-rarity-mythic": "Mistik",
+    "cosmetics-rarity-exalted": "Agung",
+    "cosmetics-rarity-exotic": "Eksotik",
+    "cosmetics-rarity-transcendent": "Transenden",
+    "cosmetics-rarity-unique": "Unik",
+    "cosmetics-rarity-exclusive": "Eksklusif"
   }
 }
