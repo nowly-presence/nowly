@@ -1,4 +1,4 @@
-const STABLE_ATTRIBUTES = ["data-testid", "data-test", "data-qa", "data-cy", "itemprop", "aria-label", "name", "title"] as const;
+const STABLE_ATTRIBUTES = ["data-testid", "data-test", "data-qa", "data-cy", "itemprop", "name"] as const;
 const MAX_DEPTH = 6;
 const MAX_CLASSES = 2;
 const ATTRIBUTE_VALUE_MAX_LENGTH = 60;
@@ -20,13 +20,26 @@ const attributeSelector = (element: Element): string | null => {
   for (const attribute of STABLE_ATTRIBUTES) {
     const value = element.getAttribute(attribute);
 
-    if (value && value.length <= ATTRIBUTE_VALUE_MAX_LENGTH && !looksGenerated(value)) return `${tag}[${attribute}="${CSS.escape(value)}"]`;
+    if (
+      value &&
+      value.length <= ATTRIBUTE_VALUE_MAX_LENGTH &&
+      !looksGenerated(value) &&
+      !comesFromText(value, element)
+    ) return `${tag}[${attribute}="${CSS.escape(value)}"]`;
   }
 
   return null;
 };
 
-const idSelector = (element: Element): string | null => (element.id && !looksGenerated(element.id) ? `#${CSS.escape(element.id)}` : null);
+const comparable = (value: string): string => value.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
+
+const comesFromText = (value: string, element: Element): boolean => {
+  const needle = comparable(value);
+  return needle.length > 0 && comparable(element.textContent ?? "").includes(needle);
+};
+
+const idSelector = (element: Element): string | null =>
+  element.id && !looksGenerated(element.id) && !comesFromText(element.id, element) ? `#${CSS.escape(element.id)}` : null;
 
 const stepFor = (element: Element): string => {
   const tag = element.tagName.toLowerCase();
