@@ -820,4 +820,57 @@ describe("claims", () => {
       ).statusCode
     ).toBe(409);
   });
+
+  it("derives rarity from legendary when omitted and keeps both synced on patch", async () => {
+    const first = (await upload("bat", { legendary: true })).json().item;
+    expect(first).toMatchObject({
+      legendary: true,
+      rarity: "legendary"
+    });
+
+    asAdmin();
+    const patched = await inject(await app(), {
+      method: "PATCH",
+      url: `/admin/cosmetics/items/${first.id}`,
+      payload: { rarity: "exclusive" }
+    });
+    expect(patched.statusCode).toBe(200);
+    asVisitor();
+
+    asAdmin();
+    const items = (await inject(await app(), { url: "/admin/cosmetics/items" })).json().items as {
+      id: string;
+      legendary: boolean;
+      rarity: string;
+    }[];
+    asVisitor();
+    expect(items.find(({ id }) => id === first.id)).toMatchObject({
+      legendary: false,
+      rarity: "exclusive"
+    });
+
+    expect((await upload("bat")).json().item).toMatchObject({
+      legendary: false,
+      rarity: "exclusive"
+    });
+
+    asAdmin();
+    const stale = await inject(await app(), {
+      method: "PATCH",
+      url: `/admin/cosmetics/items/${first.id}`,
+      payload: { legendary: false }
+    });
+    expect(stale.statusCode).toBe(200);
+    expect(
+      (
+        (await inject(await app(), { url: "/admin/cosmetics/items" })).json().items as {
+          id: string;
+        }[]
+      ).find(({ id }) => id === first.id)
+    ).toMatchObject({
+      legendary: false,
+      rarity: "exclusive"
+    });
+    asVisitor();
+  });
 });

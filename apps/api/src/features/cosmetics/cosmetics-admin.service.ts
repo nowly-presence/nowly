@@ -5,7 +5,7 @@ import { hasTranslator, MAX_TRANSLATION_BATCH_CHARACTERS, translateTexts } from 
 import { cosmeticClaim, cosmeticItem, cosmeticOffer, type CosmeticLegacyPackage as CosmeticLegacy } from "@nowly/database/schema/cosmetic";
 import { ANNOUNCEMENT_LOCALES } from "@nowly/shared/announcements";
 import { cosmeticPackageSchema, type CosmeticPackage } from "@nowly/shared/cosmetic-packages";
-import { cosmeticSignedPayload, itemStatus, offerConditionSchema, offerDaySchema, offerKeySchema, offerTimeZoneSchema, OFFER_KINDS, OFFER_STATUSES } from "@nowly/shared/cosmetic-offers";
+import { cosmeticSignedPayload, COSMETIC_RARITIES, itemStatus, offerConditionSchema, offerDaySchema, offerKeySchema, offerTimeZoneSchema, OFFER_KINDS, OFFER_STATUSES } from "@nowly/shared/cosmetic-offers";
 import { count, desc, eq, notLike } from "drizzle-orm";
 import { randomBytes } from "node:crypto";
 import { z } from "zod";
@@ -34,6 +34,7 @@ export const ItemUploadSchema = z.strictObject({
   names: z.partialRecord(z.enum(ANNOUNCEMENT_LOCALES), nameSchema).optional(),
   descriptions: z.partialRecord(z.enum(ANNOUNCEMENT_LOCALES), z.string().trim().min(1).max(300)).optional(),
   legendary: z.boolean().default(false),
+  rarity: z.enum(COSMETIC_RARITIES).optional(),
   translate: z.boolean().default(true)
 });
 
@@ -41,6 +42,7 @@ export const ItemPatchSchema = z.strictObject({
   name: z.partialRecord(z.enum(ANNOUNCEMENT_LOCALES), nameSchema).optional(),
   description: z.partialRecord(z.enum(ANNOUNCEMENT_LOCALES), z.string().trim().min(1).max(300)).optional(),
   legendary: z.boolean().optional(),
+  rarity: z.enum(COSMETIC_RARITIES).optional(),
   retired: z.boolean().optional()
 });
 
@@ -248,6 +250,9 @@ export const uploadItem = async (actor: AuditActor, input: z.infer<typeof ItemUp
 
   const legacy = await legacyPackage({ pack, id, version, signedAt, now });
 
+  const keptRarity = existing && existing.rarity !== "legendary" ? existing.rarity : "common";
+  const rarity = input.rarity ?? (input.legendary ? "legendary" : keptRarity);
+
   await putCosmeticPackage(key, body);
 
   const values = {
@@ -256,7 +261,8 @@ export const uploadItem = async (actor: AuditActor, input: z.infer<typeof ItemUp
     slot: pack.manifest.slot ?? null,
     name,
     description,
-    legendary: input.legendary,
+    legendary: rarity === "legendary",
+    rarity,
     version,
     manifest: pack.manifest,
     storageKey: key,
@@ -313,12 +319,17 @@ export const patchItem = async (actor: AuditActor, id: string, patch: z.infer<ty
 
     if (!current) return null;
 
+    const flipped = patch.legendary !== undefined && patch.legendary !== (current.rarity === "legendary");
+    const rarity = patch.rarity ?? (flipped ? (patch.legendary ? "legendary" : "common") : undefined);
+    const legendary = patch.rarity === undefined && patch.legendary === undefined ? undefined : (rarity ?? current.rarity) === "legendary";
+
     const [row] = await tx
       .update(cosmeticItem)
       .set({
         ...(patch.name ? { name: { ...(current.name as Record<string, string>), ...patch.name } } : {}),
         ...(patch.description ? { description: { ...(current.description as Record<string, string>), ...patch.description } } : {}),
-        ...(patch.legendary === undefined ? {} : { legendary: patch.legendary }),
+        ...(legendary === undefined ? {} : { legendary }),
+        ...(rarity === undefined ? {} : { rarity }),
         ...(patch.retired === undefined ? {} : { retiredAt: patch.retired ? (current.retiredAt ?? new Date()) : null })
       })
       .where(eq(cosmeticItem.id, id))

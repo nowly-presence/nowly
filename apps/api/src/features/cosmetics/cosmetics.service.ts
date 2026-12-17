@@ -33,6 +33,7 @@ export const publicItem = (row: ItemRow): CosmeticItem => ({
   type: row.type,
   slot: row.slot,
   legendary: row.legendary,
+  rarity: row.rarity as CosmeticItem["rarity"],
   name: isRecord(row.name) ? row.name : {},
   description: isRecord(row.description) ? row.description : {},
   version: row.version,

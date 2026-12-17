@@ -134,6 +134,20 @@
       "when": 1796478136970,
       "tag": "0018_complex_richard_fisk",
       "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1797432906008,
+      "tag": "0019_stiff_agent_zero",
+      "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "7",
+      "when": 1797432933510,
+      "tag": "0020_backfill_cosmetic_rarity",
+      "breakpoints": true
     }
   ]
 }

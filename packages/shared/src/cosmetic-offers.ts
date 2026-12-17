@@ -9,6 +9,21 @@ export const OFFER_STATUSES = ["draft", "published", "closed"] as const;
 export const CLAIM_ERRORS = ["UNKNOWN_OFFER", "NOT_OPEN", "SIGN_IN_REQUIRED", "CONDITION_NOT_MET", "RETIRED"] as const;
 export const MAX_OFFER_KEYS = 64;
 export const MAX_RECEIPTS = 200;
+export const COSMETIC_RARITIES = [
+  "common",
+  "uncommon",
+  "rare",
+  "epic",
+  "legendary",
+  "mythic",
+  "exalted",
+  "exotic",
+  "transcendent",
+  "unique",
+  "exclusive"
+] as const;
+
+export type CosmeticRarity = (typeof COSMETIC_RARITIES)[number];
 
 export type OfferKind = (typeof OFFER_KINDS)[number];
 export type OfferState = "upcoming" | "open" | "closed";
@@ -105,6 +120,7 @@ export const cosmeticItemSchema = z.object({
   slot: z.string().nullable(),
   type: z.string(),
   legendary: z.boolean(),
+  rarity: z.enum(COSMETIC_RARITIES).default("common"),
   name: cosmeticNameSchema,
   description: cosmeticNameSchema.default({}),
   version: z.number().int().positive(),

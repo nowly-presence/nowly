@@ -1,0 +1,2 @@
+ALTER TABLE "cosmetic_items" ADD COLUMN "rarity" text DEFAULT 'common' NOT NULL;--> statement-breakpoint
+ALTER TABLE "cosmetic_items" ADD CONSTRAINT "cosmetic_items_rarity_check" CHECK ("cosmetic_items"."rarity" IN ('common', 'uncommon', 'rare', 'epic', 'legendary', 'mythic', 'exalted', 'exotic', 'transcendent', 'unique', 'exclusive'));

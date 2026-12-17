@@ -20,6 +20,7 @@ export const cosmeticItem = pgTable(
       .default(sql`'{}'::jsonb`)
       .notNull(),
     legendary: boolean("legendary").default(false).notNull(),
+    rarity: text("rarity").default("common").notNull(),
     version: integer("version").notNull(),
     manifest: jsonb("manifest").notNull(),
     storageKey: text("storage_key").notNull(),
@@ -50,6 +51,10 @@ export const cosmeticItem = pgTable(
   },
   (table) => [
     uniqueIndex("cosmetic_items_slug_key").on(table.slug),
-    check("cosmetic_items_type_check", sql`${table.type} IN ('cosmetic', 'calendar-style', 'decor')`)
+    check("cosmetic_items_type_check", sql`${table.type} IN ('cosmetic', 'calendar-style', 'decor')`),
+    check(
+      "cosmetic_items_rarity_check",
+      sql`${table.rarity} IN ('common', 'uncommon', 'rare', 'epic', 'legendary', 'mythic', 'exalted', 'exotic', 'transcendent', 'unique', 'exclusive')`
+    )
   ]
 );
