@@ -24,6 +24,7 @@ vi.mock("@/background/services/custom-assets-api", () => ({
 }));
 vi.mock("@/background/services/legal-documents", () => ({ legalDocumentsPending: vi.fn(async () => false) }));
 vi.mock("@/background/runtime-logs", () => ({ addRuntimeLog: vi.fn() }));
+vi.mock("@/background/services/content-rules-draft", () => ({ checkDraftContent: vi.fn(async () => null) }));
 
 const storage = new Map<string, unknown>();
 
