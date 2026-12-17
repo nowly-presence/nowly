@@ -39,6 +39,16 @@ MinVersion=10.0
 [Languages]
 Name: "en"; MessagesFile: "compiler:Default.isl"
 Name: "fr"; MessagesFile: "compiler:Languages\French.isl"
+Name: "de"; MessagesFile: "compiler:Languages\German.isl"
+Name: "es"; MessagesFile: "compiler:Languages\Spanish.isl"
+Name: "ja"; MessagesFile: "compiler:Languages\Japanese.isl"
+Name: "ko"; MessagesFile: "compiler:Languages\Korean.isl"
+Name: "pl"; MessagesFile: "compiler:Languages\Polish.isl"
+Name: "ptbr"; MessagesFile: "compiler:Languages\BrazilianPortuguese.isl"
+Name: "tr"; MessagesFile: "compiler:Languages\Turkish.isl"
+; Unofficial translations (jrsoftware/issrc, Files/Languages/Unofficial), not shipped with Inno Setup
+Name: "el"; MessagesFile: "languages\Greek.isl"
+Name: "ms"; MessagesFile: "languages\Malaysian.isl"
 
 [Files]
 Source: "dist\nowly-host.exe"; DestDir: "{app}"; Flags: ignoreversion
