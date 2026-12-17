@@ -7,7 +7,8 @@ import { buildTextFiles, normalizeDraft, parseCreatorDefinition, presenceFolder,
 import { and, asc, eq, isNull, lt, or } from "drizzle-orm";
 import { randomUUID } from "node:crypto";
 import { z } from "zod";
-import { commitOnBase, deletedEntry, fileExists, listFolderFiles, createPullRequest, findReusablePullRequest, pullRequestBody, pushBranch, refreshPullRequest, textEntry, uploadBlob } from "./nolo-repository";
+import { withContributors } from "./submission-contributors";
+import { baseContributors, commitOnBase, deletedEntry, fileExists, listFolderFiles, createPullRequest, findReusablePullRequest, pullRequestBody, pushBranch, refreshPullRequest, textEntry, uploadBlob } from "./nolo-repository";
 import { CREATOR_IMAGE_KINDS, IMAGE_SPECS } from "./submission-images";
 import { accountDiscordId } from "./submission-account";
 import { assertCodeUnchanged } from "./submission-code-check";
@@ -158,7 +159,17 @@ const buildPullRequest = async (row: typeof presenceSubmission.$inferSelect): Pr
 
   if (row.kind === "create" && (await fileExists(github, `${folder}/metadata.json`))) return markCollision(row, folder);
 
-  const files = buildTextFiles(draft);
+  const submitter = {
+    name: author?.name ?? draft.author.name,
+    discordId: await accountDiscordId(row.authorId, author?.discordId ?? null)
+  };
+  const proposedByOther = row.kind === "update" && Boolean(draft.author.discord) && draft.author.discord !== submitter.discordId;
+  const proposer = proposedByOther ? { name: submitter.name, ...(submitter.discordId ? { discord: submitter.discordId } : {}) } : null;
+  const existing = row.kind === "update" ? await baseContributors(github, folder) : [];
+  const files = buildTextFiles(draft).map((file) =>
+    file.path.endsWith("/metadata.json") ? { ...file, content: withContributors(file.content, existing, proposer) } : file
+  );
+
   const images = await Promise.all(
     CREATOR_IMAGE_KINDS.map(async (kind) => uploadBlob(github, `${folder}/assets/${IMAGE_SPECS[kind].fileName}`, await readCreatorImage(assets.data[kind])))
   );
@@ -171,12 +182,6 @@ const buildPullRequest = async (row: typeof presenceSubmission.$inferSelect): Pr
   const branch = `creator/${row.slug}-${row.id.slice(0, SHORT_ID_LENGTH)}`;
   const reusable = await findReusablePullRequest(github, branch);
   await pushBranch(github, branch, commitSha);
-
-  const submitter = {
-    name: author?.name ?? draft.author.name,
-    discordId: await accountDiscordId(row.authorId, author?.discordId ?? null)
-  };
-  const proposedByOther = row.kind === "update" && Boolean(draft.author.discord) && draft.author.discord !== submitter.discordId;
 
   const content = {
     title: message,

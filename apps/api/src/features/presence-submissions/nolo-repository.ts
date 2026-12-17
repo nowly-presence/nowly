@@ -48,7 +48,11 @@ const TreeSchema = z.object({
   )
 });
 const PRESENCE_METADATA = /^(src\/[^/]+\/([^/]+))\/metadata\.json$/;
-const CODE_FILE = /\.(?:[cm]?js|[cm]?ts|jsx|tsx)$/i;
+const GENERATED_FILE = /\.(?:[cm]?js|[cm]?ts|jsx|tsx)$|\/locales\/[^/]+\.json$/i;
+const METADATA_FILE = "metadata.json";
+const FileSchema = z.object({ content: z.string() });
+
+const decodeBase64 = (value: string): string => Buffer.from(value.replace(/\s/g, ""), "base64").toString("utf8");
 
 const repoPath = (path: string): string => `/repos/${serverEnv.NOLO_REPOSITORY}${path}`;
 
@@ -117,7 +121,7 @@ export const presenceCodeFiles = async (github: GithubClient, folder: string, re
   if (tree.truncated) throw new Error("The presence code tree is incomplete.");
 
   const prefix = `${folder}/`;
-  const entries = tree.tree.filter((entry) => entry.type === "blob" && entry.path.startsWith(prefix) && CODE_FILE.test(entry.path));
+  const entries = tree.tree.filter((entry) => entry.type === "blob" && entry.path.startsWith(prefix) && GENERATED_FILE.test(entry.path));
 
   const exists = tree.tree.some((entry) => entry.type === "tree" && entry.path === folder) || entries.length > 0;
 
@@ -129,6 +133,21 @@ export const presenceCodeFiles = async (github: GithubClient, folder: string, re
       entry.sha ?? ""
     ])
   );
+};
+
+export const baseContributors = async (github: GithubClient, folder: string): Promise<unknown[]> => {
+  const file = await github("GET", onBase(`${folder}/${METADATA_FILE}`)).then((body) => FileSchema.parse(body), notFoundAs(null));
+
+  if (!file) return [];
+
+  try {
+    const { contributors } = JSON.parse(decodeBase64(file.content)) as {
+      contributors?: unknown;
+    };
+    return Array.isArray(contributors) ? contributors : [];
+  } catch {
+    return [];
+  }
 };
 
 export const uploadBlob = async (github: GithubClient, path: string, bytes: Buffer): Promise<TreeEntry> => {

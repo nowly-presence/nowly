@@ -1,6 +1,8 @@
 import { getEffectiveApiUrl } from "@/background/services/api-state";
 import { getAccount } from "@/background/storage/account.store";
 import { parsePublishedCreatorPresence, type PublishedCreatorPresence } from "@/shared/creator/submission-types";
+import { overlayPublishedMetadata } from "@/shared/creator/published-metadata";
+import { CDN_BASE_URL } from "@/shared/constants";
 import { assetUrl } from "@/shared/presence-assets";
 import { updateDraft } from "@nowly/presence-creator/creator-draft";
 import type { PublishedPresenceError, PublishedPresenceResult } from "@nowly/presence-creator/creator-submission";
@@ -74,6 +76,14 @@ const fetchImage = async (slug: string, kind: (typeof IMAGE_KINDS)[number]): Pro
 
     const type = response.headers.get("Content-Type")?.split(";")[0] || (kind === "thumbnail" ? "image/jpeg" : "image/png");
     return `data:${type};base64,${toBase64(new Uint8Array(await response.arrayBuffer()))}`;
+    const fetchPublishedMetadata = async (slug: string): Promise<unknown> => {
+      try {
+        const response = await fetch(`${CDN_BASE_URL.replace(/\/+$/, "")}/presences/${encodeURIComponent(slug)}/metadata.json`, { cache: "no-store" });
+        return response.ok ? await response.json() : null;
+      } catch {
+        return null;
+      }
+    };
   } catch {
     return undefined;
   }
@@ -89,7 +99,10 @@ export const loadPublishedPresence = async (slug: string): Promise<PublishedPres
 
   if (!result.ok) return result;
 
-  const [thumbnail, logo, icon] = await Promise.all(IMAGE_KINDS.map((kind) => fetchImage(slug, kind)));
+  const [metadata, thumbnail, logo, icon] = await Promise.all([
+    fetchPublishedMetadata(slug),
+    ...IMAGE_KINDS.map((kind) => fetchImage(slug, kind))
+  ]);
 
   if (!thumbnail || !logo || !icon) return {
     ok: false,
@@ -100,7 +113,7 @@ export const loadPublishedPresence = async (slug: string): Promise<PublishedPres
   return {
     ok: true,
     revision,
-    draft: updateDraft(definition, revision, {
+    draft: updateDraft(overlayPublishedMetadata(definition, metadata), revision, {
       thumbnail,
       logo,
       icon,
