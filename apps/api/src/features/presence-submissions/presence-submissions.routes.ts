@@ -8,6 +8,7 @@ import { limitBody } from "@/middleware/body-limit";
 import { HOUR_MS, rateLimit } from "@/middleware/rate-limit";
 import { jsonBody } from "@/shared/request-body";
 import { serverEnv } from "@nowly/env/server";
+import { parseCreatorDefinition } from "@nowly/presence-creator";
 import { hasCapability } from "@nowly/shared/roles";
 import { Hono, type Context, type MiddlewareHandler } from "hono";
 import { assertCodeUnchanged } from "./submission-code-check";
@@ -16,7 +17,7 @@ import { getCreatorPresence, getSubmissionAuthorId, getSubmissionDetail, countRe
 import { openPendingPullRequests, openSubmissionPullRequest } from "./submission-pull-request";
 import { verifyPublication } from "./submission-verify";
 import { markPullRequestClosed, markSubmissionPublished, publishSubmission, reviewSubmission } from "./submission-review.service";
-import { PUBLISHED_DRAFTS_PER_HOUR, PublishBodySchema, PublishedWebhookSchema, QueueFilterSchema, PullRequestClosedWebhookSchema, ReviewBodySchema, SubmitBodySchema, SUBMISSION_BODY_LIMIT, SUBMISSIONS_PER_HOUR, SubmissionIdsSchema } from "./submission.schemas";
+import { PUBLISHED_DRAFTS_PER_HOUR, ProposalBodySchema, PublishBodySchema, PublishedWebhookSchema, QueueFilterSchema, PullRequestClosedWebhookSchema, ReviewBodySchema, SubmitBodySchema, SUBMISSION_BODY_LIMIT, SUBMISSIONS_PER_HOUR, SubmissionIdsSchema } from "./submission.schemas";
 import { listOwnSubmissions, submitPresence } from "./submission.service";
 
 const SUBMIT_RATE_LIMIT = rateLimit({
@@ -190,6 +191,32 @@ export const presenceSubmissionRoutes = new Hono<AppEnv>()
           ...body.data,
           reviewerId: accountOf(c).userId,
           submissionId: c.req.param("id")
+        })
+      );
+    } catch (error) {
+      return failure(c, error);
+    }
+  })
+  .post("/presence-submissions/:id/proposals", requireExtensionToken("creator"), limitBody(SUBMISSION_BODY_LIMIT), async (c) => {
+    const reviewerId = accountOf(c).userId;
+
+    if (!hasCapability(await getUserRole(reviewerId), "review")) return c.json({ error: "FORBIDDEN" }, 403);
+
+    const body = ProposalBodySchema.safeParse(await jsonBody(c));
+    const definition = body.success ? parseCreatorDefinition(body.data.definition) : null;
+
+    if (!body.success || !definition) return c.json({ error: "INVALID_REVIEW" }, 400);
+
+    try {
+      return c.json(
+        await reviewSubmission({
+          reviewerId,
+          submissionId: c.req.param("id"),
+          revision: body.data.revision,
+          verdict: "request_changes",
+          message: body.data.message,
+          comments: [],
+          definition
         })
       );
     } catch (error) {

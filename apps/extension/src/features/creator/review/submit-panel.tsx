@@ -12,6 +12,7 @@ import { Button } from "@/ui/button";
 import { Card } from "@/ui/card";
 import { creatorSignature } from "@/shared/creator/creator-signature";
 import { SubmissionFeedback } from "@/features/creator/review/submission-feedback";
+import { ReceivedProposal } from "@/features/creator/review/received-proposal";
 import { UnusedElementsSheet } from "@/features/creator/review/unused-elements-sheet";
 import { AccountConnectButton } from "@/components/shared/account-connect-button";
 import { useCreatorAccount } from "@/hooks/use-creator-account";
@@ -153,6 +154,8 @@ export const SubmitPanel = ({ draft, update, blocked }: {
     );
   }
 
+  const proposed = thread.detail?.reviews.filter((review) => review.revision === thread.detail?.revision && review.definition).at(-1)?.definition;
+
   const sendLabel: MessageKey = isUpdate ? "creator.submit.propose" : submission ? "creator.submit.resend" : "creator.submit.send";
 
   return (
@@ -174,6 +177,7 @@ export const SubmitPanel = ({ draft, update, blocked }: {
       {submission && (
         <div className="flex flex-col gap-3 border-t border-line pt-3">
           <SubmissionFeedback submission={submission} reviews={thread.detail?.reviews ?? []} actionable={canEditSubmission(submission)} />
+          {proposed && canEditSubmission(submission) && <ReceivedProposal definition={proposed} update={update} />}
           {(pending || submission.prUrl) && (
             <div className="flex flex-wrap gap-2">
               {pending && (

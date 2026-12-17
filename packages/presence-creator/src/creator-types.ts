@@ -296,6 +296,10 @@ export type CreatorDraft = {
   submission?: CreatorSubmission;
   sentSignature?: string;
   baseRevision?: number;
+  review?: {
+    submissionId: string;
+    revision: number;
+  };
 };
 
 export type CreatorExtractedValue = {

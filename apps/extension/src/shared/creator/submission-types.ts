@@ -35,6 +35,7 @@ export type SubmissionReview = {
   verdict: ReviewVerdict;
   message: string;
   comments: FieldComment[];
+  definition: CreatorDefinition | null;
   createdAt: number;
 };
 
@@ -59,6 +60,7 @@ export type SubmissionDetail = {
   kind: "create" | "update";
   status: SubmissionStatus;
   revision: number;
+  baseRevision?: number;
   author: SubmissionPerson | null;
   originalAuthor?: string;
   definition: CreatorDefinition | null;
@@ -146,6 +148,7 @@ export const parseSubmissionDetail = (body: unknown): SubmissionDetail | null =>
     kind: kind(body.kind),
     status: body.status,
     revision: typeof body.revision === "number" ? body.revision : 1,
+    baseRevision: typeof body.baseRevision === "number" ? body.baseRevision : undefined,
     author: person(body.author),
     originalAuthor: text(body.originalAuthor),
     definition: parseCreatorDefinition(body.definition),
@@ -177,6 +180,7 @@ export const parseSubmissionDetail = (body: unknown): SubmissionDetail | null =>
                   verdict: entry.verdict,
                   message: typeof entry.message === "string" ? entry.message : "",
                   comments: parseComments(entry.comments),
+                  definition: entry.definition ? parseCreatorDefinition(entry.definition) : null,
                   createdAt: time(entry.createdAt)
                 }
               ]

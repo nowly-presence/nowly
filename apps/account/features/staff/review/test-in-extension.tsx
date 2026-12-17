@@ -14,9 +14,22 @@ type TestResult = {
 const REQUEST_TIMEOUT_MS = 20_000;
 const SIGN_IN_ERRORS = ["UNAUTHORIZED", "FORBIDDEN"];
 
-export const TestInExtension = ({ id }: {
+const REQUESTS = {
+  test: {
+    type: "TEST_SUBMISSION",
+    prefix: "test"
+  },
+  edit: {
+    type: "EDIT_SUBMISSION",
+    prefix: "edit"
+  }
+} as const;
+
+export const TestInExtension = ({ id, kind = "test" }: {
   id: string;
+  kind?: keyof typeof REQUESTS;
 }) => {
+  const { type, prefix } = REQUESTS[kind];
   const t = useTranslations("staff");
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
@@ -26,9 +39,9 @@ export const TestInExtension = ({ id }: {
     setMessage(null);
 
     try {
-      const result = await requestExtension<TestResult>("TEST_SUBMISSION", { id }, REQUEST_TIMEOUT_MS);
+      const result = await requestExtension<TestResult>(type, { id }, REQUEST_TIMEOUT_MS);
 
-      if (result?.ok) setMessage(t("test-started"));
+      if (result?.ok) setMessage(t(`${prefix}-started`));
       else if (result?.error === "USER_SCRIPTS_UNAVAILABLE") setMessage(t("test-user-scripts"));
       else if (result?.error && SIGN_IN_ERRORS.includes(result.error)) setMessage(t("test-sign-in"));
       else setMessage(t("test-error"));
@@ -41,11 +54,11 @@ export const TestInExtension = ({ id }: {
 
   return (
     <Frame
-      title={t("test-title")}
-      description={t("test-description")}
+      title={t(`${prefix}-title`)}
+      description={t(`${prefix}-description`)}
       action={
         <Button variant="secondary" disabled={busy} onClick={() => void start()}>
-          {t("test-action")}
+          {t(`${prefix}-action`)}
         </Button>
       }
     >

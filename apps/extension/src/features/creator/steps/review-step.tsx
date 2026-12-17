@@ -9,6 +9,7 @@ import { STEP_META } from "@/features/creator/creator-steps";
 import { stepStatus } from "@/features/creator/creator-step-status";
 import { DraftHero } from "@/features/creator/review/draft-preview";
 import { GeneratedFiles } from "@/features/creator/review/generated-files";
+import { ProposalPanel } from "@/features/creator/review/proposal-panel";
 import { SubmitPanel } from "@/features/creator/review/submit-panel";
 import type { DraftUpdate } from "@/features/creator/use-draft-editor";
 import { LocalRunPanel } from "@/features/creator/review/local-run-panel";
@@ -71,9 +72,13 @@ export const ReviewStep = ({ draft, update, issues, onGoTo }: ReviewStepProps) =
 
       <LocalRunPanel draft={draft} blocked={issues.length > 0} />
 
-      <Section title={t("creator.local.publish")}>
-        <SubmitPanel draft={draft} update={update} blocked={issues.length > 0} />
-      </Section>
+      {draft.review ? (
+        <ProposalPanel draft={draft} review={draft.review} />
+      ) : (
+        <Section title={t("creator.local.publish")}>
+          <SubmitPanel draft={draft} update={update} blocked={issues.length > 0} />
+        </Section>
+      )}
 
       <GeneratedFiles draft={draft} blocked={issues.length > 0} />
     </div>

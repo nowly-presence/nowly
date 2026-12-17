@@ -148,6 +148,13 @@
       "when": 1797432933510,
       "tag": "0020_backfill_cosmetic_rarity",
       "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "7",
+      "when": 1797533341549,
+      "tag": "0021_flippant_peter_quill",
+      "breakpoints": true
     }
   ]
 }

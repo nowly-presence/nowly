@@ -3,6 +3,7 @@ import { publishCreatorTest, stopCreatorTest } from "@/background/managers/creat
 import type { Handler } from "@/background/router/router";
 import { fetchSubmissions, getCreatorAccount, submitPresence } from "@/background/services/creator-api";
 import { loadPublishedPresence, probePublishedPresence } from "@/background/services/creator-published";
+import { openSubmissionForReview, sendProposal } from "@/background/services/creator-proposals";
 import { resolveFocusedTab } from "@/background/services/focused-tab";
 import type { CreatorExtraction, CreatorPick } from "@nowly/presence-creator/creator-types";
 import { activateCreatorPresence, activateSubmissionTest } from "@/background/managers/creator-presence";
@@ -30,6 +31,10 @@ export const handleTestSubmission: Handler<"TEST_SUBMISSION"> = ({ id }) =>
     ok: false,
     error: error instanceof Error ? error.message : "CREATOR_ACTIVATION_FAILED"
   }));
+
+export const handleEditSubmission: Handler<"EDIT_SUBMISSION"> = ({ id }) => openSubmissionForReview(id);
+
+export const handleCreatorSendProposal: Handler<"CREATOR_SEND_PROPOSAL"> = (payload) => sendProposal(payload);
 
 export const handleCreatorPickStart: Handler<"CREATOR_PICK_START"> = async ({ labels }) => {
   const tab = await resolveFocusedTab();

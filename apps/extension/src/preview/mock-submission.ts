@@ -61,6 +61,7 @@ const previewDetail = (): SubmissionDetail => {
             message: "Keep it under 40 characters."
           }
         ],
+        definition: null,
         createdAt: Date.now() - 2 * DAY_MS
       }
     ],

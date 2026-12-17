@@ -139,6 +139,7 @@ export const getSubmissionDetail = async (id: string) => {
       verdict: item.verdict,
       message: item.message,
       comments: item.comments,
+      definition: item.definition,
       createdAt: item.createdAt.toISOString()
     })),
     history: events.map((item) => ({

@@ -1,3 +1,4 @@
+import type { CreatorDefinition } from "@nowly/presence-creator/creator-schema";
 import type { AnnouncementsState } from "@/shared/announcements";
 import type { RecapState } from "@/shared/recap";
 import type { ExtensionBlockState } from "@/shared/extension-blocks";
@@ -566,6 +567,26 @@ export type RouterMessageMap = {
       ok: boolean;
       error?: string;
       slug?: string;
+    };
+  };
+  EDIT_SUBMISSION: {
+    payload: {
+      id: string;
+    };
+    response: {
+      ok: boolean;
+      error?: string;
+    };
+  };
+  CREATOR_SEND_PROPOSAL: {
+    payload: {
+      submissionId: string;
+      revision: number;
+      message: string;
+      definition: CreatorDefinition;
+    };
+    response: {
+      ok: boolean;
     };
   };
   CREATOR_TEST_ACTIVITY: {

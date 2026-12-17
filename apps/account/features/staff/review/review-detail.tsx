@@ -307,6 +307,7 @@ export const ReviewDetail = ({ id }: {
               </>
             ) : null}
             {reviewer && definition ? <TestInExtension id={id} /> : null}
+            {reviewer && definition && verdicts.includes("request_changes") ? <TestInExtension id={id} kind="edit" /> : null}
             <SubmissionThread detail={detail} />
           </div>
         </div>

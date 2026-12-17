@@ -108,7 +108,7 @@ const syncOnce = async (): Promise<void> => {
 
   if (!Array.isArray(items)) return;
 
-  const drafts = await loadDrafts();
+  const drafts = Object.fromEntries(Object.entries(await loadDrafts()).filter(([, draft]) => !draft.review));
 
   const tombstones = await loadTombstones();
 

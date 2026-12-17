@@ -622,6 +622,41 @@ describe("reviewing and publishing", () => {
     expect((await publish(ADMIN, id, 1)).json().error).toBe("INVALID_TRANSITION");
   });
 
+  it("lets a reviewer send an edited definition that the author can read back", async () => {
+    const { id } = (await submit()).json();
+    const propose = async (userId: string, payload: Record<string, unknown>) =>
+      inject(await app(), {
+        method: "POST",
+        url: `/presence-submissions/${id}/proposals`,
+        headers: {
+          authorization: `Bearer ${await seedExtensionToken({
+            userId,
+            scopes: ["creator"]
+          })}`
+        },
+        payload
+      });
+    const body = {
+      revision: 1,
+      message: "Fixed the home page",
+      definition: definition({ color: "#123456" })
+    };
+    expect((await propose(OTHER, body)).statusCode).toBe(403);
+    expect(
+      (
+        await propose(MODERATOR, {
+          ...body,
+          definition: { nope: true }
+        })
+      ).statusCode
+    ).toBe(400);
+    expect((await propose(MODERATOR, body)).json().status).toBe("changes_requested");
+
+    const [stored] = (await detail(AUTHOR, id)).json().reviews;
+    expect(stored.verdict).toBe("request_changes");
+    expect(stored.definition.color).toBe("#123456");
+  });
+
   it("shows a submission only to its author and reviewers", async () => {
     const { id } = (await submit()).json();
     expect((await detail(AUTHOR, id)).statusCode).toBe(200);

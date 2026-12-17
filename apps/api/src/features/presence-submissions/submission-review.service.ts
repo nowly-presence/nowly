@@ -2,6 +2,7 @@ import { getDb } from "@/db/client";
 import { recordAdminAction, type AuditActor } from "@/features/admin/audit.service";
 import type { Transaction } from "@nowly/database/client";
 import { creatorPresence, presenceSubmission, presenceSubmissionEvent, presenceSubmissionReview, presenceSubmissionRevision } from "@nowly/database/schema/creator";
+import type { CreatorDefinition } from "@nowly/presence-creator";
 import { canPublishSubmission, verdictTarget, type ReviewVerdict } from "@nowly/presence-creator/creator-submission-policy";
 import { and, desc, eq } from "drizzle-orm";
 import { randomUUID } from "node:crypto";
@@ -24,6 +25,7 @@ export type ReviewInput = {
   verdict: ReviewVerdict;
   message: string;
   comments: FieldComment[];
+  definition?: CreatorDefinition;
 };
 
 const lockSubmission = async (tx: Transaction, id: string, revision: number) => {
@@ -64,7 +66,8 @@ export const reviewSubmission = async (input: ReviewInput): Promise<SubmissionSu
       reviewerId: input.reviewerId,
       verdict: input.verdict,
       message: input.message,
-      comments: input.comments
+      comments: input.comments,
+      definition: input.definition ?? null
     });
     await tx.insert(presenceSubmissionEvent).values({
       id: randomUUID(),

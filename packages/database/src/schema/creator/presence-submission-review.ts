@@ -15,6 +15,7 @@ export const presenceSubmissionReview = pgTable(
     comments: jsonb("comments")
       .default(sql`'[]'::jsonb`)
       .notNull(),
+    definition: jsonb("definition"),
     createdAt: timestamp("created_at", {
       withTimezone: true,
       precision: 6

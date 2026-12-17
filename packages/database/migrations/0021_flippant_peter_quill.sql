@@ -1,0 +1,1 @@
+ALTER TABLE "presence_submission_reviews" ADD COLUMN "definition" jsonb;

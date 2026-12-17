@@ -47,6 +47,12 @@ export const ReviewBodySchema = z
   })
   .refine((review) => reviewIsValid(review.verdict, review.message, review.comments.length), "A message is required");
 
+export const ProposalBodySchema = z.strictObject({
+  revision: z.number().int().positive(),
+  message: z.string().trim().min(1).max(REVIEW_MESSAGE_MAX_LENGTH),
+  definition: z.unknown()
+});
+
 export const PublishBodySchema = z.strictObject({ revision: z.number().int().positive() });
 
 export const QueueFilterSchema = z.strictObject({ status: z.enum(QUEUE_FILTERS).default("pending") });
