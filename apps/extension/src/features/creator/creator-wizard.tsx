@@ -94,6 +94,13 @@ export const CreatorWizard = ({ initial, takenSlugs, persist, onExit }: CreatorW
     action?.();
   };
   const props = { draft, update };
+  const issueAction = (issue: {
+    page?: string;
+  }) => {
+    const page = editingPage ? undefined : draft.pages.find((entry) => entry.name === issue.page);
+
+    return page && draft.step === "pages" ? () => open("pages", page.id) : undefined;
+  };
   const showLanguage = writtenLocales(draft).length > 1;
 
   return (
@@ -107,7 +114,7 @@ export const CreatorWizard = ({ initial, takenSlugs, persist, onExit }: CreatorW
           <RiArrowLeftLine className="size-5" />
           {t("action.back")}
         </button>
-        <div className="flex min-w-0 items-center gap-1">
+        <div className="flex min-w-0 items-stretch rounded-md border border-line bg-surface">
           <CreatorStepSheet
             draft={draft}
             issues={issues}
@@ -115,6 +122,11 @@ export const CreatorWizard = ({ initial, takenSlugs, persist, onExit }: CreatorW
             onGoToStep={(step) => leave(() => goTo(step))}
             onOpenPage={(id) => leave(() => open("pages", id))}
           />
+          <span aria-hidden className="relative -my-px w-3 shrink-0 overflow-hidden">
+            <span className="absolute inset-y-2.5 left-1/2 -translate-x-1/2 border-l border-dashed border-line-strong" />
+            <span className="absolute -top-1.5 left-0 size-3 rounded-full border border-line bg-canvas" />
+            <span className="absolute -bottom-1.5 left-0 size-3 rounded-full border border-line bg-canvas" />
+          </span>
           <Button variant="ghost" size="icon" aria-label={t("creator.later")} title={t("creator.later")} onClick={() => leave(onExit)}>
             <RiCloseLine className="size-5" />
           </Button>
@@ -128,7 +140,7 @@ export const CreatorWizard = ({ initial, takenSlugs, persist, onExit }: CreatorW
           description={t(meta.description)}
           footer={
             <>
-              {draft.step !== "review" && <CreatorIssueList issues={stepIssues} showLanguage={showLanguage} />}
+              {draft.step !== "review" && <CreatorIssueList issues={stepIssues} showLanguage={showLanguage} actionFor={issueAction} />}
               {editingPage
                 ? dirty && (
                     <div className="flex gap-2">

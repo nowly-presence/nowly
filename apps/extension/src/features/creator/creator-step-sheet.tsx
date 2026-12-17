@@ -53,8 +53,8 @@ export const CreatorStepSheet = ({ draft, issues, current, onGoToStep, onOpenPag
   return (
     <>
       <Button
-        variant="secondary"
-        className="min-w-0 border-line bg-surface"
+        variant="ghost"
+        className="min-w-0"
         onClick={() => {
           setExpanded(new Set());
           setOpen(true);
