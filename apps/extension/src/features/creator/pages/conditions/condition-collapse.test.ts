@@ -73,11 +73,13 @@ describe("condition collapse state", () => {
     ).toBeNull();
   });
 
-  it("auto-collapses page conditions when multiple conditions or many checks/actions exist", () => {
+  it("auto-collapses a filled page condition, even alone, and keeps an unfinished one open", () => {
     const simple = condition("c1", 0, 1);
     const withAnd = condition("c1", 1, 1);
 
-    expect(shouldCollapseCondition(simple, 1)).toBe(false);
+    expect(shouldCollapseCondition(simple, 1)).toBe(true);
+    expect(shouldCollapseCondition(condition("c1", 0, 0), 1)).toBe(false);
+    expect(shouldCollapseCondition({ ...simple, ...check("") }, 1)).toBe(false);
     expect(shouldCollapseCondition(withAnd, 1)).toBe(true);
     expect(shouldCollapseCondition(simple, 2)).toBe(true);
   });

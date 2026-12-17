@@ -37,4 +37,4 @@ export const openActionAfterRemove = (current: string | null, remaining: readonl
 };
 
 export const shouldCollapseCondition = (condition: CreatorCondition, totalConditions: number): boolean =>
-  totalConditions > 1 || conditionChecks(condition).length > 1 || condition.actions.length + condition.elseActions.length > 2;
+  totalConditions > 1 || (condition.actions.length + condition.elseActions.length > 0 && conditionChecks(condition).every(conditionValueValid));
