@@ -541,6 +541,13 @@ export type RouterMessageMap = {
     };
     response: CreatorExtractResult;
   };
+  CREATOR_PROBE_PAGE: {
+    payload: {
+      url: string;
+      variables: CreatorVariable[];
+    };
+    response: CreatorExtractResult;
+  };
   CREATOR_HIGHLIGHT: {
     payload: {
       selector: string;

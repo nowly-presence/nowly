@@ -1,3 +1,4 @@
+import type { CreatorTestReport } from "@nowly/presence-creator/creator-types";
 import { apiFetch as request, isRecord } from "@/lib/api-client";
 import type { QueueFilter, ReviewVerdict } from "@nowly/presence-creator/creator-submission-policy";
 import type { CreatorCondition, CreatorVariable, SubmissionStatus } from "@nowly/presence-creator/creator-types";
@@ -96,6 +97,7 @@ export type SubmissionRevisionSummary = {
   number: number;
   author: SubmissionPerson;
   changes: SubmissionFieldChange[];
+  test?: CreatorTestReport | null;
   createdAt: string;
 };
 

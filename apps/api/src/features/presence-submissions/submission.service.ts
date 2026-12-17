@@ -4,6 +4,7 @@ import { user } from "@nowly/database/schema/auth";
 import { creatorPresence, presenceSubmission, presenceSubmissionEvent, presenceSubmissionRevision } from "@nowly/database/schema/creator";
 import { presence } from "@nowly/database/schema/presence";
 import { buildTextFiles, diffDefinitions, normalizeDraft, parseCreatorDefinition, presenceSlug, validateDraft, type CreatorDefinition, type CreatorDraft } from "@nowly/presence-creator";
+import type { CreatorTestReport } from "@nowly/presence-creator/creator-types";
 import { isEditableSubmissionStatus, OPEN_STATUSES } from "@nowly/presence-creator/creator-submission-policy";
 import { and, desc, eq, inArray, sql } from "drizzle-orm";
 import { randomBytes, randomUUID } from "node:crypto";
@@ -139,6 +140,7 @@ export const submitPresence = async (input: {
   definition: unknown;
   translate: boolean;
   baseRevision?: number;
+  test?: CreatorTestReport;
   assets: Record<CreatorImageKind, string>;
 }): Promise<SubmissionSummary> => {
   const db = getDb();
@@ -276,6 +278,7 @@ export const submitPresence = async (input: {
         definition,
         files,
         changes: diffDefinitions(before, definition),
+        test: input.test ?? null,
         assets
       });
       await tx.insert(presenceSubmissionEvent).values({

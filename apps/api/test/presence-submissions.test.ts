@@ -157,6 +157,41 @@ afterEach(() => {
 afterAll(() => database.close());
 
 describe("submitting a presence", () => {
+  it("keeps the author's test report on the revision and drops a malformed one", async () => {
+    const report = {
+      runs: 2,
+      pages: [
+        {
+          name: "Home",
+          status: "passed"
+        },
+        {
+          name: "Video",
+          status: "manual"
+        }
+      ]
+    };
+    const { id } = (
+      await submit(creator, {
+        definition: definition(),
+        test: report
+      })
+    ).json();
+    expect((await detail(AUTHOR, id)).json().revisions[0].test).toEqual(report);
+
+    await review(MODERATOR, id, {
+      revision: 1,
+      verdict: "request_changes",
+      message: "Again"
+    });
+    const resent = await submit(creator, {
+      definition: definition(),
+      test: { runs: "many" }
+    });
+    expect(resent.statusCode).toBe(201);
+    expect((await detail(AUTHOR, id)).json().revisions[1].test).toBeNull();
+  });
+
   it("needs a creator token and a linked Discord account", async () => {
     expect((await submit({})).statusCode).toBe(401);
     expect(

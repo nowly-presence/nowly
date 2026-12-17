@@ -10,7 +10,23 @@ const ID_PATTERN = /^[a-f0-9]{24}$/;
 const SLUG_PATTERN = /^[a-z0-9][a-z0-9.+!&'-]{0,63}$/;
 const COMMIT_PATTERN = /^[a-f0-9]{7,40}$/;
 
+const TEST_PAGES_MAX = 200;
+const TEST_PAGE_NAME_MAX_LENGTH = 200;
+
+const TestReportSchema = z.object({
+  runs: z.number().int().positive(),
+  pages: z
+    .array(
+      z.object({
+        name: z.string().max(TEST_PAGE_NAME_MAX_LENGTH),
+        status: z.enum(["passed", "failed", "manual", "untested"])
+      })
+    )
+    .max(TEST_PAGES_MAX)
+});
+
 export const SubmitBodySchema = z.object({
+  test: TestReportSchema.optional().catch(undefined),
   definition: z.unknown(),
   translate: z.boolean().default(false),
   baseRevision: z.number().int().positive().optional(),

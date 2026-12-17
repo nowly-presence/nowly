@@ -13,6 +13,7 @@ import { Card } from "@/ui/card";
 import { creatorSignature } from "@/shared/creator/creator-signature";
 import { SubmissionFeedback } from "@/features/creator/review/submission-feedback";
 import { ReceivedProposal } from "@/features/creator/review/received-proposal";
+import { testReport } from "@/features/creator/review/page-test";
 import { UnusedElementsSheet } from "@/features/creator/review/unused-elements-sheet";
 import { AccountConnectButton } from "@/components/shared/account-connect-button";
 import { useCreatorAccount } from "@/hooks/use-creator-account";
@@ -58,6 +59,7 @@ export const SubmitPanel = ({ draft, update, blocked }: {
   const pending = submission ? PENDING_STATUSES.includes(submission.status) : false;
   const signature = useMemo(() => (submission ? creatorSignature(draft) : ""), [draft, submission]);
   const unchanged = Boolean(submission) && draft.sentSignature === signature;
+  const untested = !draft.test?.runs;
 
   useEffect(() => {
     if (!account?.creator || isUpdate) return;
@@ -113,6 +115,7 @@ export const SubmitPanel = ({ draft, update, blocked }: {
       definition: creatorDefinition(sent),
       translate: sent.translationMode === "auto",
       baseRevision: sent.baseRevision,
+      test: testReport(sent),
       files: buildTextFiles(sent),
       assets: {
         logo,
@@ -209,12 +212,13 @@ export const SubmitPanel = ({ draft, update, blocked }: {
               : t("creator.submit.manualTranslate")}
           </p>
           {isUpdate && <p className="text-label-sm text-muted">{t("creator.submit.keepsAuthor", { name: draft.author.name })}</p>}
+          {untested && !blocked && !unchanged && <p className="text-label-md text-muted">{t("creator.test.required")}</p>}
           {error && <p className="text-label-md text-danger">{error}</p>}
           {unchanged && !blocked && <p className="text-label-md text-muted">{t("creator.submit.unchanged")}</p>}
           <Button
             icon={<RiSendPlaneLine className="size-4" />}
             loading={sending}
-            disabled={blocked || unchanged}
+            disabled={blocked || unchanged || untested}
             onClick={() => (unused.length > 0 ? setConfirming(true) : void submit(draft))}
           >
             {t(sendLabel)}

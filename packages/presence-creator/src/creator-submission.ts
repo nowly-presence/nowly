@@ -1,7 +1,7 @@
 import type { CreatorTextFile } from "./creator-export";
 import type { CreatorDefinition } from "./creator-schema";
 import { isEditableSubmissionStatus } from "./creator-submission-policy";
-import type { CreatorAuthor, CreatorDraft, CreatorSubmission, SubmissionStatus } from "./creator-types";
+import type { CreatorAuthor, CreatorDraft, CreatorSubmission, CreatorTestReport, SubmissionStatus } from "./creator-types";
 
 export type CreatorAccountUser = {
   id: string;
@@ -19,6 +19,7 @@ export type CreatorSubmissionPayload = {
   definition: CreatorDefinition;
   translate: boolean;
   baseRevision?: number;
+  test?: CreatorTestReport;
   files: CreatorTextFile[];
   assets: {
     logo: string;

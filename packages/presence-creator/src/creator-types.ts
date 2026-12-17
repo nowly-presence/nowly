@@ -271,6 +271,19 @@ export type CreatorAuthor = {
   discord?: string;
 };
 
+export type CreatorTestRecord = {
+  runs: number;
+  pages: Record<string, "passed" | "failed">;
+};
+
+export type CreatorTestReport = {
+  runs: number;
+  pages: {
+    name: string;
+    status: "passed" | "failed" | "manual" | "untested";
+  }[];
+};
+
 export type CreatorDraft = {
   id: string;
   createdAt: number;
@@ -296,6 +309,7 @@ export type CreatorDraft = {
   submission?: CreatorSubmission;
   sentSignature?: string;
   baseRevision?: number;
+  test?: CreatorTestRecord;
   review?: {
     submissionId: string;
     revision: number;

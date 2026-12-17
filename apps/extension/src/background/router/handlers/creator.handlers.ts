@@ -89,6 +89,60 @@ export const handleCreatorExtract: Handler<"CREATOR_EXTRACT"> = async ({ variabl
   }
 };
 
+const PROBE_TICK_MS = 1000;
+const PROBE_TICKS = 15;
+const PROBE_SETTLE_TICKS = 6;
+
+export const handleCreatorProbePage: Handler<"CREATOR_PROBE_PAGE"> = async ({ url, variables }) => {
+  const tab = await chrome.tabs
+    .create({
+      url,
+      active: false
+    })
+    .catch(() => undefined);
+
+  const tabId = tab?.id;
+
+  if (tabId == null) return {
+    ok: false,
+    error: "NO_TAB"
+  };
+
+  let last: CreatorExtraction | undefined;
+  let loaded = 0;
+
+  try {
+    for (let tick = 0; tick < PROBE_TICKS && loaded < PROBE_SETTLE_TICKS; tick++) {
+      await new Promise((resolve) => setTimeout(resolve, PROBE_TICK_MS));
+
+      if ((await chrome.tabs.get(tabId)).status !== "complete") continue;
+
+      loaded++;
+      const extraction: unknown = await chrome.tabs
+        .sendMessage(tabId, {
+          type: "CREATOR_EXTRACT",
+          variables
+        })
+        .catch(() => null);
+
+      if (!isExtraction(extraction)) continue;
+
+      last = extraction;
+
+      if (extraction.values.length > 0 && extraction.values.every((entry) => entry.value)) break;
+    }
+  } catch {
+    return {
+      ok: false,
+      error: "UNREACHABLE"
+    };
+  } finally {
+    await chrome.tabs.remove(tabId).catch(() => undefined);
+  }
+
+  return last ? { ok: true, extraction: last } : { ok: false, error: "UNREACHABLE" };
+};
+
 export const handleCreatorHighlight: Handler<"CREATOR_HIGHLIGHT"> = async ({ selector }) => {
   const tab = await resolveFocusedTab();
 

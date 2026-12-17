@@ -89,6 +89,7 @@ export const presenceSubmissionRoutes = new Hono<AppEnv>()
           definition: body.data.definition,
           translate: body.data.translate,
           baseRevision: body.data.baseRevision,
+          test: body.data.test,
           assets: body.data.assets
         }),
         201

@@ -17,6 +17,7 @@ export const presenceSubmissionRevision = pgTable(
     changes: jsonb("changes")
       .default(sql`'[]'::jsonb`)
       .notNull(),
+    test: jsonb("test"),
     assets: jsonb("assets")
       .default(sql`'{}'::jsonb`)
       .notNull(),

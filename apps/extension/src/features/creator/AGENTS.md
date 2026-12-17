@@ -80,3 +80,8 @@ Drafts follow the account across devices (token scope `creator`). The background
 - An element selector must never depend on the text it reads, which changes from one video or song to the next: `creator-selector.ts` skips `title`, `aria-label` and any id or attribute value found in the element's text. An element can have several locations (`pages/variable-locations-field.tsx`), stored as one CSS selector list joined by `", "`, so the live test and the generated code read whichever exists without a schema change.
 - Sheets that edit data (condition, button) work on a copy and write to the draft only on their confirm button; closing or clicking outside discards. The address regular expression builder reloads the saved expression (`parsePathRegex`) and only reads the current tab when it cannot.
 - Reviewer edits: `EDIT_SUBMISSION` (account origin only) stores the submission as a draft with `review: { submissionId, revision }`, excluded from draft sync. Its review step shows `review/proposal-panel.tsx` instead of the submit panel. The definition is kept on the review row; the author gets it with `review/received-proposal.tsx`, which replaces the draft's definition and keeps its id, name, author and images.
+
+## Test before sending
+
+- `review/test-panel.tsx` gates the send button on `draft.test.runs`; review drafts (`draft.review`) are exempt. Automatic runs open only addresses without a variable part (`review/page-test.ts`), in a background tab closed after the read; nothing goes to Discord.
+- `draft.test` never enters the definition. Only run count, page names and statuses are sent (`testReport`), stored on the submission revision; never add URLs or read values.

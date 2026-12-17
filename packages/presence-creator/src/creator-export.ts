@@ -12,7 +12,7 @@ export type CreatorTextFile = {
 export const json = (value: unknown): string => `${JSON.stringify(value, null, 2)}\n`;
 
 export const creatorDefinition = (draft: CreatorDraft): CreatorDefinition => {
-  const { assets: _assets, submission: _submission, sentSignature: _signature, baseRevision: _base, review: _review, ...definition } = draft;
+  const { assets: _assets, submission: _submission, sentSignature: _signature, baseRevision: _base, review: _review, test: _test, ...definition } = draft;
   return definition;
 };
 

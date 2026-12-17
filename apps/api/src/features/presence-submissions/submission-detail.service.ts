@@ -130,6 +130,7 @@ export const getSubmissionDetail = async (id: string) => {
       number: item.number,
       author: person(item.authorId, byId),
       changes: item.changes,
+      test: item.test,
       createdAt: item.createdAt.toISOString()
     })),
     reviews: reviews.map((item) => ({
