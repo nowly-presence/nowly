@@ -104,6 +104,7 @@
     "perm-identity": "Kimliğinizi doğrulamak",
     "perm-name": "Discord adınızı, avatarınızı ve e-postanızı görmek",
     "perm-private": "Etkinliğiniz sunucularımızdan asla geçmez",
+    "perm-join": "Nowly Discord sunucusuna da katılırsınız",
     "perm-sync": "Presence'larınızı ve ayarlarınızı eşitlemek",
     "perm-creator": "Özel etkinlikleri adınızla yayınlamak",
     "perm-admin": "Gönderimleri eklentiden incelemek",

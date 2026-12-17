@@ -30,7 +30,8 @@ export const SignInView = () => {
         description={t("sign-in-description")}
         permissions={[
           auth("perm-name"),
-          auth("perm-private")
+          auth("perm-private"),
+          auth("perm-join")
         ]}
       >
         <Button size="lg" className="w-full" disabled={busy} onClick={onSignIn}>

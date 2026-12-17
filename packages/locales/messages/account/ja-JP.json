@@ -104,6 +104,7 @@
     "perm-identity": "本人確認を行う",
     "perm-name": "Discordの名前、アバター、メールアドレスを表示する",
     "perm-private": "アクティビティが当社のサーバーを経由することはありません",
+    "perm-join": "Nowly の Discord サーバーにも参加します",
     "perm-sync": "プレゼンスと設定を同期する",
     "perm-creator": "カスタムアクティビティをあなたの名前で公開する",
     "perm-admin": "拡張機能から投稿をレビューする",

@@ -104,6 +104,7 @@
     "perm-identity": "Deine Identität bestätigen",
     "perm-name": "Deinen Discord-Namen, Avatar und deine E-Mail sehen",
     "perm-private": "Deine Aktivität läuft nie über unsere Server",
+    "perm-join": "Du trittst auch dem Nowly-Discord-Server bei",
     "perm-sync": "Deine Presences und Einstellungen synchronisieren",
     "perm-creator": "Eigene Aktivitäten unter deinem Namen veröffentlichen",
     "perm-admin": "Einreichungen über die Erweiterung prüfen",

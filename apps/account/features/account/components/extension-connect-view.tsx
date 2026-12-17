@@ -156,7 +156,8 @@ export const ExtensionConnectView = () => {
     : status === "signed-out"
       ? [
           t("perm-name"),
-          t("perm-private")
+          t("perm-private"),
+          t("perm-join")
         ]
       : [];
   const linked = status === "done" ? <RiCheckLine className="size-6" /> : <RiPuzzleLine className="size-6" />;

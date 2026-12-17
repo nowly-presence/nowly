@@ -104,6 +104,7 @@
     "perm-identity": "신원 확인",
     "perm-name": "Discord 이름, 아바타, 이메일 보기",
     "perm-private": "활동 내용은 우리 서버를 거치지 않습니다",
+    "perm-join": "Nowly Discord 서버에도 함께 참여합니다",
     "perm-sync": "프레즌스와 설정 동기화",
     "perm-creator": "내 이름으로 사용자 지정 활동 게시",
     "perm-admin": "확장 프로그램에서 제출물 검토",

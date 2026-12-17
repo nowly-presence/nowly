@@ -104,6 +104,7 @@
     "perm-identity": "Verify your identity",
     "perm-name": "See your Discord name, avatar and email",
     "perm-private": "Your activity never goes through our servers",
+    "perm-join": "You also join the Nowly Discord server",
     "perm-sync": "Sync your presences and settings",
     "perm-creator": "Publish custom activities under your name",
     "perm-admin": "Review submissions from the extension",
