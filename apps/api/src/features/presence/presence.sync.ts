@@ -2,6 +2,7 @@ import { FALLBACK_LOCALE } from "@nowly/locales";
 import { formatBytes, getPresenceAliasIssues, type PresenceAliasEntry } from "@nowly/shared";
 import { generateChangelog, translateChangelog } from "@/shared/changelog.service";
 import { sha256Base64Url } from "@/shared/crypto.service";
+import { announcePresence } from "./presence-announcement";
 import { serializeJsonField } from "./presence.service";
 import { getAllPresenceMetas, getAllPresenceSlugs, getPresenceVersion, getVersionHistory, savePresenceRelease, setArchived } from "./presence.repository";
 
@@ -169,6 +170,14 @@ export const processPresenceSync = async (body: PresenceSyncBody): Promise<Prese
         url: p.url
       },
       archived: false
+    });
+    void announcePresence({
+      slug: p.slug,
+      name: p.name,
+      version,
+      kind: firstPublication ? "published" : "updated",
+      changelog: displayChangelog,
+      color: p.color
     });
     results.push({
       slug: p.slug,
