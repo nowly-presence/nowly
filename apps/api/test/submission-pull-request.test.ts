@@ -117,7 +117,8 @@ const fakeGithub = async (input: string | URL | Request, init?: RequestInit): Pr
 
     if (github.existing.has(file)) return json(200, {
       path: file,
-      type: "file"
+      type: "file",
+      content: Buffer.from("{}").toString("base64")
     });
     if (children.length) return json(
       200,
