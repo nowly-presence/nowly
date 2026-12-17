@@ -64,5 +64,11 @@
   },
   "creatorNotifyCommentBody": {
     "message": "Otwórz recenzję, aby przeczytać komentarz."
+  },
+  "contextMenuUsePanel": {
+    "message": "Użyj panelu bocznego"
+  },
+  "contextMenuUsePopup": {
+    "message": "Użyj okna podręcznego"
   }
 }

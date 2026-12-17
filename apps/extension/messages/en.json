@@ -1459,5 +1459,9 @@
   "createChoice.custom": "Custom presence",
   "createChoice.customHint": "Your own text and images, shown on your profile only.",
   "createChoice.presence": "Presence for everyone",
-  "createChoice.presenceHint": "Reads the site itself. Can be published after review."
+  "createChoice.presenceHint": "Reads the site itself. Can be published after review.",
+  "settings.panelMode": "Open Nowly in",
+  "settings.panelModePanel": "Side panel",
+  "settings.panelModePopup": "Popup",
+  "settings.panelModeHint": "The popup is a lighter version with Activity and Library."
 }

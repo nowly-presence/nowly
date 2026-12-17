@@ -1459,5 +1459,9 @@
   "createChoice.custom": "Presença personalizada",
   "createChoice.customHint": "Seus próprios textos e imagens, apenas no seu perfil.",
   "createChoice.presence": "Presença para todos",
-  "createChoice.presenceHint": "Lê o site sozinha. Pode ser publicada após análise."
+  "createChoice.presenceHint": "Lê o site sozinha. Pode ser publicada após análise.",
+  "settings.panelMode": "Abrir o Nowly em",
+  "settings.panelModePanel": "Painel lateral",
+  "settings.panelModePopup": "Pop-up",
+  "settings.panelModeHint": "O pop-up é uma versão mais leve com Atividade e Biblioteca."
 }

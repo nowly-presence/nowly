@@ -1459,5 +1459,9 @@
   "createChoice.custom": "Δική μου παρουσία",
   "createChoice.customHint": "Δικά σας κείμενα και εικόνες, μόνο στο δικό σας προφίλ.",
   "createChoice.presence": "Παρουσία για όλους",
-  "createChoice.presenceHint": "Διαβάζει τον ιστότοπο. Δημοσιεύεται μετά από έλεγχο."
+  "createChoice.presenceHint": "Διαβάζει τον ιστότοπο. Δημοσιεύεται μετά από έλεγχο.",
+  "settings.panelMode": "Άνοιγμα του Nowly σε",
+  "settings.panelModePanel": "Πλαϊνός πίνακας",
+  "settings.panelModePopup": "Αναδυόμενο",
+  "settings.panelModeHint": "Το αναδυόμενο είναι μια ελαφριά έκδοση με Δραστηριότητα και Βιβλιοθήκη."
 }

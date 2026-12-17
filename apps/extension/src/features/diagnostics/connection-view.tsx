@@ -16,6 +16,7 @@ import { Section } from "@/ui/section";
 import type { MessageKey } from "@/hooks/i18n-provider";
 import { useI18n } from "@/hooks/i18n-provider";
 import { sendMessage } from "@/lib/messages";
+import { usePopupMode } from "@/hooks/popup-mode";
 import { useNav } from "@/hooks/navigation-provider";
 import { connectionOf } from "@/lib/presence-status";
 import { discordIpcIssueOf } from "@/shared/discord-ipc-prompt";
@@ -57,6 +58,7 @@ export const ConnectionView = () => {
   const { state, patch } = useExtensionState();
   const { t } = useI18n();
   const { pop, push, setTab } = useNav();
+  const popup = usePopupMode();
   const [diagnostic, setDiagnostic] = useState<DiagnosticSnapshot | null>(null);
   const [busy, setBusy] = useState(false);
   const connection = connectionOf(state.native);
@@ -157,7 +159,7 @@ export const ConnectionView = () => {
         {state.account.signedIn && (
           <Section title={t("link.accountTitle")}>
             <Group>
-              <AccountIdentityRow user={state.account.user} onClick={() => setTab("settings")} />
+              <AccountIdentityRow user={state.account.user} onClick={popup ? undefined : () => setTab("settings")} />
             </Group>
           </Section>
         )}

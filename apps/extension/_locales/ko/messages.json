@@ -64,5 +64,11 @@
   },
   "creatorNotifyCommentBody": {
     "message": "검토를 열어 댓글을 확인하세요."
+  },
+  "contextMenuUsePanel": {
+    "message": "사이드 패널 사용"
+  },
+  "contextMenuUsePopup": {
+    "message": "팝업 사용"
   }
 }

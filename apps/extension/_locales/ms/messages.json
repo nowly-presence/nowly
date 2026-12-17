@@ -64,5 +64,11 @@
   },
   "creatorNotifyCommentBody": {
     "message": "Buka semakan untuk membaca ulasan."
+  },
+  "contextMenuUsePanel": {
+    "message": "Guna panel sisi"
+  },
+  "contextMenuUsePopup": {
+    "message": "Guna popup"
   }
 }

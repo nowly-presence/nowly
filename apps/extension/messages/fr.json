@@ -1459,5 +1459,9 @@
   "createChoice.custom": "Présence personnalisée",
   "createChoice.customHint": "Vos propres textes et images, sur votre profil seulement.",
   "createChoice.presence": "Présence pour tous",
-  "createChoice.presenceHint": "Lit le site toute seule. Publiable après vérification."
+  "createChoice.presenceHint": "Lit le site toute seule. Publiable après vérification.",
+  "settings.panelMode": "Ouvrir Nowly dans",
+  "settings.panelModePanel": "Panneau latéral",
+  "settings.panelModePopup": "Popup",
+  "settings.panelModeHint": "Le popup est une version allégée avec Activité et Bibliothèque."
 }

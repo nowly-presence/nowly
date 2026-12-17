@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { RiPauseLine, RiPlayFill } from "@remixicon/react";
 import { DiscordAccountPicker, DiscordAvatarStack } from "@/components/shared/discord-account-picker";
 import { DiscordAvatar } from "@/components/shared/discord-avatar";
@@ -20,8 +20,9 @@ const dotClass = {
   "no-host": "bg-danger"
 };
 
-export const Header = ({ theme }: {
+export const Header = ({ theme, extra }: {
   theme: "light" | "dark";
+  extra?: ReactNode;
 }) => {
   const { state, updateSettings } = useExtensionState();
   const { t } = useI18n();
@@ -62,6 +63,7 @@ export const Header = ({ theme }: {
             <span className={cn("size-1.5 rounded-full", dotClass[connection])} />
             {t(`header.${connection}`)}
           </button>
+          {extra}
           <button
             type="button"
             data-cosmetic="button"

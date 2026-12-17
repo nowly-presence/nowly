@@ -34,9 +34,9 @@ if (browser !== "chrome" && browser !== "firefox") throw new Error(`Unknown brow
 const DIST = join(ROOT, "dist", browser);
 const define = buildDefine(browser, channel);
 
-const buildSidepanel = () =>
+const buildPage = (name: string) =>
   build({
-    root: join(ROOT, "src", "entrypoints", "sidepanel"),
+    root: join(ROOT, "src", "entrypoints", name),
     base: "./",
     plugins: [
       react(),
@@ -45,9 +45,9 @@ const buildSidepanel = () =>
     define,
     resolve: { alias },
     build: {
-      outDir: join(DIST, "sidepanel"),
+      outDir: join(DIST, name),
       emptyOutDir: true,
-      rollupOptions: { input: join(ROOT, "src", "entrypoints", "sidepanel", "index.html") },
+      rollupOptions: { input: join(ROOT, "src", "entrypoints", name, "index.html") },
       watch: watch ? {} : null,
       chunkSizeWarningLimit: 1000
     },
@@ -129,7 +129,8 @@ const run = async (): Promise<void> => {
   else await fetchBrandIcons(join(DIST, "icons"), channel);
   if (bundled) copyPresenceAssets(DIST);
   await Promise.all([
-    buildSidepanel(),
+    buildPage("sidepanel"),
+    buildPage("popup"),
     buildSandbox(),
     buildScript("background", join(ROOT, "src", "entrypoints", "background", "index.ts")),
     buildScript("content", join(ROOT, "src", "entrypoints", "content", "index.ts")),

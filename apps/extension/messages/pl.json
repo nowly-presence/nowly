@@ -1459,5 +1459,9 @@
   "createChoice.custom": "Własna presence",
   "createChoice.customHint": "Twoje własne teksty i obrazy, tylko na twoim profilu.",
   "createChoice.presence": "Presence dla wszystkich",
-  "createChoice.presenceHint": "Sama czyta stronę. Po weryfikacji można ją wydać."
+  "createChoice.presenceHint": "Sama czyta stronę. Po weryfikacji można ją wydać.",
+  "settings.panelMode": "Otwieraj Nowly w",
+  "settings.panelModePanel": "Panel boczny",
+  "settings.panelModePopup": "Okno podręczne",
+  "settings.panelModeHint": "Okno podręczne to lżejsza wersja z Aktywnością i Biblioteką."
 }

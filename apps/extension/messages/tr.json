@@ -1459,5 +1459,9 @@
   "createChoice.custom": "Özel presence",
   "createChoice.customHint": "Kendi metin ve görselleriniz, yalnızca profilinizde.",
   "createChoice.presence": "Herkes için presence",
-  "createChoice.presenceHint": "Siteyi kendi okur. İncelemeden sonra yayınlanabilir."
+  "createChoice.presenceHint": "Siteyi kendi okur. İncelemeden sonra yayınlanabilir.",
+  "settings.panelMode": "Nowly şurada açılsın",
+  "settings.panelModePanel": "Yan panel",
+  "settings.panelModePopup": "Açılır pencere",
+  "settings.panelModeHint": "Açılır pencere, Etkinlik ve Kitaplık içeren daha hafif bir sürümdür."
 }

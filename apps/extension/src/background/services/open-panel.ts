@@ -1,11 +1,14 @@
+import { getCachedPanelMode } from "@/background/services/panel-mode";
+import { openPopupFrame } from "@/background/services/popup-frame";
+
 type ChromeWithSidebarAction = typeof chrome & {
   sidebarAction?: {
     open(): Promise<void>;
   };
 };
 
-const openForWindow = (sidePanel: typeof chrome.sidePanel, windowId: number): void => {
-  void sidePanel.open({ windowId }).catch(() => {});
+const openForWindow = (sidePanel: typeof chrome.sidePanel, windowId: number, tab?: chrome.tabs.Tab): void => {
+  void sidePanel.open({ windowId }).catch(() => openPopupFrame(tab));
 };
 
 export const openNowlyPanel = (tab?: chrome.tabs.Tab): void => {
@@ -16,15 +19,18 @@ export const openNowlyPanel = (tab?: chrome.tabs.Tab): void => {
 
   const sidePanel = chrome.sidePanel;
 
-  if (!sidePanel) return;
+  if (!sidePanel || getCachedPanelMode() === "popup") {
+    void openPopupFrame(tab);
+    return;
+  }
 
   if (typeof tab?.windowId === "number") {
-    openForWindow(sidePanel, tab.windowId);
+    openForWindow(sidePanel, tab.windowId, tab);
     return;
   }
 
   if (typeof tab?.id === "number") {
-    void sidePanel.open({ tabId: tab.id }).catch(() => {});
+    void sidePanel.open({ tabId: tab.id }).catch(() => openPopupFrame(tab));
     return;
   }
 

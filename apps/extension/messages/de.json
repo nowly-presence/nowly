@@ -1459,5 +1459,9 @@
   "createChoice.custom": "Eigene Präsenz",
   "createChoice.customHint": "Deine eigenen Texte und Bilder, nur auf deinem Profil.",
   "createChoice.presence": "Präsenz für alle",
-  "createChoice.presenceHint": "Liest die Seite selbst. Nach Prüfung veröffentlichbar."
+  "createChoice.presenceHint": "Liest die Seite selbst. Nach Prüfung veröffentlichbar.",
+  "settings.panelMode": "Nowly öffnen in",
+  "settings.panelModePanel": "Seitenleiste",
+  "settings.panelModePopup": "Popup",
+  "settings.panelModeHint": "Das Popup ist eine leichtere Version mit Aktivität und Bibliothek."
 }

@@ -2,6 +2,7 @@ import { CustomActivityLiveCard } from "@/components/shared/custom-activity-live
 import { LiveCard } from "@/components/shared/live-activity-card";
 import { useExtensionState } from "@/hooks/extension-state-provider";
 import { useI18n } from "@/hooks/i18n-provider";
+import { usePopupMode } from "@/hooks/popup-mode";
 import { useNav } from "@/hooks/navigation-provider";
 import { connectionOf } from "@/lib/presence-status";
 import { sendMessage } from "@/lib/messages";
@@ -19,6 +20,7 @@ export const LiveActivitySection = ({ hasPresences }: LiveActivitySectionProps) 
   const { state, updateSettings, refresh } = useExtensionState();
   const { t } = useI18n();
   const { push } = useNav();
+  const popup = usePopupMode();
   const { activity, presences, settings } = state;
   const paused = settings.presencePaused === true;
   const liveStored = activity ? presences[activity.slug] : undefined;
@@ -50,12 +52,12 @@ export const LiveActivitySection = ({ hasPresences }: LiveActivitySectionProps) 
           activity={custom}
           presence={activity.presence}
           paused={paused}
-          onOpen={() =>
-            push({
+          onOpen={() => {
+            if (!popup) push({
               name: "custom-activity",
               id: custom.id
-            })
-          }
+            });
+          }}
           onStop={stopCustom}
           onResume={resume}
         />

@@ -5,11 +5,16 @@ import { getFocusedTabId, getTabPresence, isTabMuted, onBroadcastStateChanged, r
 import { openNowlyPanel } from "@/background/services/open-panel";
 import { nameFromHost, type CreatorSeed, type SiteInfo } from "@/shared/creator/creator-seed";
 import { getPresences } from "@/background/storage/presences.store";
+import { STORAGE_KEYS } from "@/background/storage/keys";
+import { getSettings, setSettings } from "@/background/storage/settings.store";
+import { canChoosePanelMode, resolvePanelMode } from "@/shared/panel-mode";
 import { persistAppView, setPendingSidepanelNav } from "@/shared/sidepanel-view";
 
 const MENU_ID = "nowly-page-presence";
 const MUTE_MENU_ID = "nowly-mute-tab";
 const CREATE_MENU_ID = "nowly-create-presence";
+const PANEL_MENU_ID = "nowly-use-panel";
+const POPUP_MENU_ID = "nowly-use-popup";
 
 const muteTitle = (): string => chrome.i18n.getMessage("contextMenuMuteTab") || "Don't share this tab";
 
@@ -187,6 +192,11 @@ const handleContextMenuClick = (info: chrome.contextMenus.OnClickData, tab?: chr
     return;
   }
 
+  if (info.menuItemId === PANEL_MENU_ID || info.menuItemId === POPUP_MENU_ID) {
+    void setSettings({ panelMode: info.menuItemId === PANEL_MENU_ID ? "panel" : "popup" });
+    return;
+  }
+
   if (info.menuItemId === CREATE_MENU_ID) {
     openNowlyPanel(tab);
     void resolveCreateNav(info, tab);
@@ -218,6 +228,35 @@ const registerMenus = async (): Promise<void> => {
     enabled: false
   });
   await syncMuteMenuItem();
+  await registerPanelModeMenus();
+};
+
+const syncPanelModeMenus = async (): Promise<void> => {
+  if (!canChoosePanelMode()) return;
+
+  const mode = resolvePanelMode(await getSettings());
+  await chrome.contextMenus.update(PANEL_MENU_ID, { checked: mode === "panel" }).catch(() => {});
+  await chrome.contextMenus.update(POPUP_MENU_ID, { checked: mode === "popup" }).catch(() => {});
+};
+
+const registerPanelModeMenus = async (): Promise<void> => {
+  if (!canChoosePanelMode()) return;
+
+  const mode = resolvePanelMode(await getSettings());
+  await createContextMenu({
+    id: PANEL_MENU_ID,
+    type: "radio",
+    checked: mode === "panel",
+    title: chrome.i18n.getMessage("contextMenuUsePanel") || "Use the side panel",
+    contexts: ["action"]
+  });
+  await createContextMenu({
+    id: POPUP_MENU_ID,
+    type: "radio",
+    checked: mode === "popup",
+    title: chrome.i18n.getMessage("contextMenuUsePopup") || "Use the popup",
+    contexts: ["action"]
+  });
 };
 
 export const registerContextMenu = (): void => {
@@ -232,5 +271,8 @@ export const registerContextMenu = (): void => {
 
   clickListenerBound = true;
   chrome.contextMenus.onClicked.addListener(handleContextMenuClick);
+  chrome.storage.onChanged.addListener((changes, area) => {
+    if (area === "local" && STORAGE_KEYS.settings in changes) void syncPanelModeMenus();
+  });
   onBroadcastStateChanged(() => void syncMuteMenuItem());
 };

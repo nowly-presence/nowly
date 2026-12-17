@@ -64,5 +64,11 @@
   },
   "creatorNotifyCommentBody": {
     "message": "Open the review to read the comment."
+  },
+  "contextMenuUsePanel": {
+    "message": "Use the side panel"
+  },
+  "contextMenuUsePopup": {
+    "message": "Use the popup"
   }
 }

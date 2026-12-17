@@ -169,6 +169,7 @@ export const createMockRouter = ({ local, session, catalog, installedSlugs, tabA
   const handlers: MockHandlers = {
     ...createPublicationMockHandlers(),
     ...createCosmeticMockHandlers(),
+    CHECK_POPUP_FRAME: () => true,
     GET_EXTENSION_BLOCK: () => ({
       blocked: previewParams.blocked,
       message: previewParams.blocked ? PREVIEW_BLOCK_MESSAGE : null,

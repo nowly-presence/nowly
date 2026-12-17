@@ -19,6 +19,7 @@ describe("registerContextMenu", () => {
         onClicked: { addListener: vi.fn() }
       },
       storage: {
+        onChanged: { addListener: vi.fn() },
         local: {
           get: vi.fn(async () => ({})),
           set: vi.fn(async () => undefined)

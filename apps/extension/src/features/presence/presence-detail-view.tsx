@@ -21,6 +21,7 @@ import { PresenceLikeButton } from "@/features/presence/presence-like-button";
 import { PresencePrimaryActions } from "@/features/presence/presence-primary-actions";
 import { PresenceReportSheet } from "@/features/presence/presence-report-sheet";
 import { PresenceScheduleSection } from "@/features/presence/presence-schedule-section";
+import { usePopupMode } from "@/hooks/popup-mode";
 import { PresenceCreatorEdit } from "@/features/presence/presence-creator-edit";
 import { PresenceSettingsSection } from "@/features/presence/presence-settings-section";
 import { PresenceSnoozeSection } from "@/features/presence/presence-snooze-section";
@@ -35,6 +36,7 @@ export const PresenceDetailView = ({ slug, report = false }: {
 }) => {
   const { state, refresh } = useExtensionState();
   const { t } = useI18n();
+  const popup = usePopupMode();
   const { pop, push } = useNav();
   const actions = usePresenceActions();
   const { stored, view } = usePresenceDetails(slug);
@@ -97,6 +99,7 @@ export const PresenceDetailView = ({ slug, report = false }: {
               <Button
                 size="sm"
                 variant="secondary"
+                disabled={popup}
                 icon={<RiEditLine className="size-4" />}
                 onClick={() =>
                   push({
@@ -144,7 +147,7 @@ export const PresenceDetailView = ({ slug, report = false }: {
         )}
 
         <PresenceInfoSection view={view} stored={stored}>
-          {!local && <PresenceCreatorEdit slug={view.slug} />}
+          {!local && !popup && <PresenceCreatorEdit slug={view.slug} />}
           {!local && (
             <Row
               title={t("detail.viewOnWeb")}
@@ -153,7 +156,7 @@ export const PresenceDetailView = ({ slug, report = false }: {
               onClick={() => openUrl(siteUrl(`/library/${slug}`))}
             />
           )}
-          {!local && <Row title={t("detail.report")} leading={<RiFlagLine className="size-4.5" />} chevron onClick={() => setReportOpen(true)} />}
+          {!local && !popup && <Row title={t("detail.report")} leading={<RiFlagLine className="size-4.5" />} chevron onClick={() => setReportOpen(true)} />}
           {stored && !draftId && (
             <Row
               title={<span className="text-danger">{t("detail.uninstall")}</span>}

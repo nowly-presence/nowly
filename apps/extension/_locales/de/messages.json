@@ -64,5 +64,11 @@
   },
   "creatorNotifyCommentBody": {
     "message": "Öffne die Prüfung, um den Kommentar zu lesen."
+  },
+  "contextMenuUsePanel": {
+    "message": "Seitenleiste verwenden"
+  },
+  "contextMenuUsePopup": {
+    "message": "Popup verwenden"
   }
 }

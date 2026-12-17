@@ -1,3 +1,4 @@
+import { applyPanelMode, registerPanelMode } from "@/background/services/panel-mode";
 import { PACKAGE_STARTS_KEY } from "@/lib/cosmetics/crash-guard";
 import { pruneStaleTabPresences } from "@/background/managers/tab-presence-pruning";
 import { broadcastActiveTab, handleClearActivity, handleRemovedTab } from "@/background/managers/activity-manager";
@@ -27,12 +28,6 @@ import type { InstalledPresences } from "@/shared/types";
 import { checkLegalDocuments } from "@/background/services/legal-documents";
 import { followCreatorDrafts, registerCreatorPresenceFollow } from "@/background/managers/creator-presence";
 
-type ChromeWithSidePanel = typeof chrome & {
-  sidePanel?: {
-    setPanelBehavior(options: { openPanelOnActionClick: boolean }): Promise<void>;
-  };
-};
-
 type ChromeWithSidebarAction = typeof chrome & {
   sidebarAction?: {
     toggle(): void;
@@ -56,13 +51,7 @@ const registerSidebarToggle = (): void => {
 };
 
 const enableSidePanelAction = (): void => {
-  if (import.meta.env.BROWSER === "firefox") return;
-
-  const sidePanel = (chrome as ChromeWithSidePanel).sidePanel;
-
-  if (!sidePanel) return;
-
-  void sidePanel.setPanelBehavior({ openPanelOnActionClick: true }).catch(() => {});
+  void applyPanelMode();
 };
 
 type HeartbeatLogState = {
@@ -196,6 +185,7 @@ export const registerLifecycleHandlers = (): void => {
   });
   registerNativeResponseHandler();
   registerSidebarToggle();
+  registerPanelMode();
 
   chrome.runtime.onStartup.addListener(async () => {
     enableSidePanelAction();

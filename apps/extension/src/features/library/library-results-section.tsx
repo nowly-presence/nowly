@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { RiDiscordLine, RiMagicLine, RiSearchLine } from "@remixicon/react";
 import { useExtensionState } from "@/hooks/extension-state-provider";
 import { useI18n } from "@/hooks/i18n-provider";
+import { usePopupMode } from "@/hooks/popup-mode";
 import { useNav } from "@/hooks/navigation-provider";
 import { usePresenceActions } from "@/hooks/use-presence-actions";
 import { categoryKey } from "@/lib/presence-categories";
@@ -31,6 +32,7 @@ export const LibraryResultsSection = ({ results, newSlugs, browsing, query, cate
   const { state } = useExtensionState();
   const { t } = useI18n();
   const { push, setTab } = useNav();
+  const popup = usePopupMode();
   const actions = usePresenceActions();
   const [page, setPage] = useState(1);
   const totalPages = countPages(results.length);
@@ -78,7 +80,7 @@ export const LibraryResultsSection = ({ results, newSlugs, browsing, query, cate
             description={t("library.noResultsDescription")}
             action={
               <div className="flex flex-wrap justify-center gap-2">
-                <Button icon={<RiMagicLine />} onClick={() => setTab("creator")}>
+                <Button icon={<RiMagicLine />} disabled={popup} onClick={() => setTab("creator")}>
                   {t("creator.cta.create")}
                 </Button>
                 <Button variant="secondary" icon={<RiDiscordLine />} onClick={() => openUrl(DISCORD_INVITE_URL)}>

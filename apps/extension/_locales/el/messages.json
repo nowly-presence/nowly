@@ -64,5 +64,11 @@
   },
   "creatorNotifyCommentBody": {
     "message": "Ανοίξτε τον έλεγχο για να διαβάσετε το σχόλιο."
+  },
+  "contextMenuUsePanel": {
+    "message": "Χρήση πλαϊνού πίνακα"
+  },
+  "contextMenuUsePopup": {
+    "message": "Χρήση αναδυόμενου παραθύρου"
   }
 }

@@ -151,6 +151,12 @@ export type RouterMessageMap = {
       ok: boolean;
     };
   };
+  CHECK_POPUP_FRAME: {
+    payload: {
+      key: string;
+    };
+    response: boolean;
+  };
   GET_EXTENSION_BLOCK: {
     payload: void;
     response: ExtensionBlockState;

@@ -62,6 +62,12 @@ export const generateManifest = (browser: Browser, channel: Channel, version: st
       type: "module"
     };
     manifest.side_panel = { default_path: "sidepanel/index.html" };
+    manifest.web_accessible_resources = [
+      {
+        resources: ["popup/index.html"],
+        matches: ["http://*/*", "https://*/*"]
+      }
+    ];
     if (channel !== "canary") delete manifest.key;
   }
 

@@ -64,5 +64,11 @@
   },
   "creatorNotifyCommentBody": {
     "message": "レビューを開いてコメントを確認してください。"
+  },
+  "contextMenuUsePanel": {
+    "message": "サイドパネルを使う"
+  },
+  "contextMenuUsePopup": {
+    "message": "ポップアップを使う"
   }
 }

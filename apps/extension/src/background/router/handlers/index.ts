@@ -20,6 +20,7 @@ import { fetchSubmissionDetail } from "@/background/services/submission-api";
 import { getCustomActivityDeletionPlan } from "@/background/services/custom-activity-deletion-plan";
 import { claimCosmetic, fetchOfferStates, redeemCode, refreshCurrentOffers, syncCosmeticLocker } from "@/background/services/cosmetics";
 
+import { checkPopupFrame } from "@/background/services/popup-frame";
 import { getAccountSnapshot } from "@/background/services/account-sync";
 import { getCurrentActivity, getDebug, getPresenceSettings } from "@/background/storage/presences.store";
 import { getAnnouncementsSnapshot } from "@/background/services/announcements";
@@ -41,6 +42,7 @@ export const buildHandlerRegistry = (): HandlerRegistry => ({
   COSMETIC_REDEEM: ({ code }) => redeemCode(code),
   COSMETIC_CURRENT: () => refreshCurrentOffers(),
   COSMETIC_SYNC: () => syncCosmeticLocker(),
+  CHECK_POPUP_FRAME: ({ key }, sender) => checkPopupFrame(key, sender),
   GET_EXTENSION_BLOCK: getExtensionBlockSnapshot,
   GET_ANNOUNCEMENTS: getAnnouncementsSnapshot,
   REFRESH_ANNOUNCEMENTS: handleRefreshAnnouncements,

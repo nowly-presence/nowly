@@ -1459,5 +1459,9 @@
   "createChoice.custom": "Kehadiran tersuai",
   "createChoice.customHint": "Teks dan imej anda sendiri, pada profil anda sahaja.",
   "createChoice.presence": "Kehadiran untuk semua",
-  "createChoice.presenceHint": "Membaca tapak sendiri. Boleh terbit selepas semakan."
+  "createChoice.presenceHint": "Membaca tapak sendiri. Boleh terbit selepas semakan.",
+  "settings.panelMode": "Buka Nowly dalam",
+  "settings.panelModePanel": "Panel sisi",
+  "settings.panelModePopup": "Popup",
+  "settings.panelModeHint": "Popup ialah versi ringan dengan Aktiviti dan Pustaka."
 }

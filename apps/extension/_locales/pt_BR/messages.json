@@ -64,5 +64,11 @@
   },
   "creatorNotifyCommentBody": {
     "message": "Abra a revisão para ler o comentário."
+  },
+  "contextMenuUsePanel": {
+    "message": "Usar o painel lateral"
+  },
+  "contextMenuUsePopup": {
+    "message": "Usar o pop-up"
   }
 }

@@ -1,12 +1,13 @@
 import { useMemo } from "react";
-import { RiComputerLine, RiGlobalLine, RiMoonLine, RiSunLine, RiTranslate2 } from "@remixicon/react";
+import { RiComputerLine, RiGlobalLine, RiLayoutRightLine, RiMoonLine, RiSunLine, RiTranslate2, RiWindowLine } from "@remixicon/react";
 import { FeatureReveal } from "@/components/shared/feature-reveal";
 import { useExtensionState } from "@/hooks/extension-state-provider";
 import { useI18n } from "@/hooks/i18n-provider";
 import { commonPresenceLocales } from "@/lib/presence-locales";
 import { isLocale, isLongLocale, LOCALE_LONG_MAP, LOCALE_NAMES, longLocaleName, PRESENCE_LOCALES, UI_LOCALES } from "@/shared/locales";
 import { BACKGROUND_ANIMATION_REVEAL, TEXT_SIZE_REVEAL } from "@/shared/feature-reveal";
-import type { AppearanceMode, TextSize } from "@/shared/types";
+import { canChoosePanelMode, resolvePanelMode } from "@/shared/panel-mode";
+import type { AppearanceMode, PanelMode, TextSize } from "@/shared/types";
 import { Group } from "@/ui/card";
 import { FieldRow } from "@/ui/field-row";
 import { LocaleFlag } from "@/ui/locale-flag";
@@ -68,6 +69,27 @@ export const AppearanceSection = () => {
             ]}
           />
         </FieldRow>
+        {canChoosePanelMode() && (
+          <FieldRow title={t("settings.panelMode")} description={t("settings.panelModeHint")}>
+            <Segmented<PanelMode>
+              label={t("settings.panelMode")}
+              value={resolvePanelMode(settings)}
+              onChange={(value) => void updateSettings({ panelMode: value })}
+              options={[
+                {
+                  value: "panel",
+                  label: t("settings.panelModePanel"),
+                  icon: <RiLayoutRightLine className="size-4" />
+                },
+                {
+                  value: "popup",
+                  label: t("settings.panelModePopup"),
+                  icon: <RiWindowLine className="size-4" />
+                }
+              ]}
+            />
+          </FieldRow>
+        )}
         <FieldRow title={t("settings.textSize")} layout="stacked">
           <FeatureReveal {...TEXT_SIZE_REVEAL} chained nextId={BACKGROUND_ANIMATION_REVEAL.id} text={t("reveal.textSize")} hint={t("reveal.textSizeHint")}>
             <OptionCards<TextSize>

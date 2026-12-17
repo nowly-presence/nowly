@@ -1459,5 +1459,9 @@
   "createChoice.custom": "カスタムプレゼンス",
   "createChoice.customHint": "自分の文章と画像を、自分のプロフィールにだけ表示します。",
   "createChoice.presence": "みんなのプレゼンス",
-  "createChoice.presenceHint": "サイトを自動で読み取ります。審査後に公開できます。"
+  "createChoice.presenceHint": "サイトを自動で読み取ります。審査後に公開できます。",
+  "settings.panelMode": "Nowlyを開く場所",
+  "settings.panelModePanel": "サイドパネル",
+  "settings.panelModePopup": "ポップアップ",
+  "settings.panelModeHint": "ポップアップはアクティビティとライブラリだけの軽量版です。"
 }

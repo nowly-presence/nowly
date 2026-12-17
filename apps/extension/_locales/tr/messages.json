@@ -64,5 +64,11 @@
   },
   "creatorNotifyCommentBody": {
     "message": "Yorumu okumak için incelemeyi açın."
+  },
+  "contextMenuUsePanel": {
+    "message": "Yan paneli kullan"
+  },
+  "contextMenuUsePopup": {
+    "message": "Açılır pencereyi kullan"
   }
 }

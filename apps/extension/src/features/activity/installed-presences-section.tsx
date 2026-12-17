@@ -19,9 +19,10 @@ type InstalledPresencesSectionProps = {
   presences: [string, StoredPresence][];
   detectedSlugs: Set<string>;
   now: number;
+  allowCustomCreation?: boolean;
 };
 
-export const InstalledPresencesSection = ({ presences, detectedSlugs, now }: InstalledPresencesSectionProps) => {
+export const InstalledPresencesSection = ({ presences, detectedSlugs, now, allowCustomCreation = true }: InstalledPresencesSectionProps) => {
   const { state, updateSettings } = useExtensionState();
   const { t, locale } = useI18n();
   const { push, setTab } = useNav();
@@ -81,7 +82,7 @@ export const InstalledPresencesSection = ({ presences, detectedSlugs, now }: Ins
                 <Button onClick={() => setTab("store")} icon={<RiApps2AddLine />}>
                   {t("activity.browseLibrary")}
                 </Button>
-                {state.settings.showCustomActivitiesInActivity !== false && (
+                {allowCustomCreation && state.settings.showCustomActivitiesInActivity !== false && (
                   <Button
                     variant="secondary"
                     icon={<RiAddLine />}
