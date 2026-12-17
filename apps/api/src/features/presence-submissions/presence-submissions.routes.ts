@@ -1,5 +1,4 @@
 import type { AppEnv } from "@/context";
-import { hasDatabase } from "@/db/client";
 import { accountOf, requireExtensionToken, requireSession, resolveAccount } from "@/features/account/extension-token.middleware";
 import { requireCapability } from "@/features/admin/admin.middleware";
 import { getUserRole } from "@/features/admin/roles.service";
@@ -10,7 +9,7 @@ import { jsonBody } from "@/shared/request-body";
 import { serverEnv } from "@nowly/env/server";
 import { parseCreatorDefinition } from "@nowly/presence-creator";
 import { hasCapability } from "@nowly/shared/roles";
-import { Hono, type Context, type MiddlewareHandler } from "hono";
+import { Hono, type Context } from "hono";
 import { assertCodeUnchanged } from "./submission-code-check";
 import { SubmissionError } from "./submission-errors";
 import { getCreatorPresence, getSubmissionAuthorId, getSubmissionDetail, countReviewQueue, listOwnCreations, listReviewQueue } from "./submission-detail.service";
@@ -29,19 +28,8 @@ const SUBMIT_RATE_LIMIT = rateLimit({
 const PUBLISHED_DRAFT_RATE_LIMIT = rateLimit({
   name: "creator-presence-drafts",
   max: PUBLISHED_DRAFTS_PER_HOUR,
-  windowMs: HOUR_MS,
-  key: (c: Context<AppEnv>) => accountOf(c).userId
+  windowMs: HOUR_MS
 });
-const requireReviewer = requireCapability("review");
-
-const requireCreatorOrReviewer: MiddlewareHandler<AppEnv> = async (c, next) => {
-  const account = hasDatabase() ? await resolveAccount(c) : null;
-
-  if (!account?.scopes.includes("creator")) return requireReviewer(c, next);
-
-  c.set("account", account);
-  await next();
-};
 
 const requireWebhookSecret = requireSecret(() => serverEnv.CREATOR_WEBHOOK_SECRET, "CREATOR_WEBHOOK_SECRET_MISSING");
 
@@ -121,7 +109,7 @@ export const presenceSubmissionRoutes = new Hono<AppEnv>()
     ]);
     return c.json({ items, counts });
   })
-  .get("/creator-presences/:slug", requireCreatorOrReviewer, async (c) => {
+  .get("/creator-presences/:slug", async (c) => {
     const found = await getCreatorPresence(c.req.param("slug"));
 
     if (!found) return c.json({ error: "NOT_CREATOR_PRESENCE" }, 404);
@@ -129,7 +117,7 @@ export const presenceSubmissionRoutes = new Hono<AppEnv>()
     c.header("Cache-Control", "no-store");
     return c.json(found.presence);
   })
-  .get("/creator-presences/:slug/draft", requireCreatorOrReviewer, PUBLISHED_DRAFT_RATE_LIMIT, async (c) => {
+  .get("/creator-presences/:slug/draft", PUBLISHED_DRAFT_RATE_LIMIT, async (c) => {
     const found = await getCreatorPresence(c.req.param("slug"));
 
     if (!found) return c.json({ error: "NOT_CREATOR_PRESENCE" }, 404);

@@ -121,7 +121,7 @@ afterEach(() => {
 afterAll(() => database.close());
 
 describe("reading a published creator presence", { timeout: 15_000 }, () => {
-  it("is open to creators and reviewers, without calling GitHub", async () => {
+  it("is open to everyone, without calling GitHub", async () => {
     await publishPresence();
 
     expect((await read(`/creator-presences/${slug}`, await token(OTHER))).json()).toMatchObject({
@@ -130,8 +130,7 @@ describe("reading a published creator presence", { timeout: 15_000 }, () => {
     });
     expect((await asModerator(`/creator-presences/${slug}`)).statusCode).toBe(200);
     expect(repository.calls).toEqual([]);
-    expect((await read(`/creator-presences/${slug}`, await token(OTHER, ["sync"]))).statusCode).toBe(403);
-    expect((await read(`/creator-presences/${slug}`, {})).statusCode).toBe(401);
+    expect((await read(`/creator-presences/${slug}`, {})).statusCode).toBe(200);
     expect((await read("/creator-presences/unknown", await token(OTHER))).statusCode).toBe(404);
   });
 

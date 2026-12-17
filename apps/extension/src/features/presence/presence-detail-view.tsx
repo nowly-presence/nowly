@@ -135,8 +135,6 @@ export const PresenceDetailView = ({ slug, report = false }: {
 
         <PresenceAboutSection view={view} />
 
-        {!local && <PresenceCreatorEdit slug={view.slug} />}
-
         {stored && (
           <>
             <PresenceSettingsSection view={view} />
@@ -146,6 +144,7 @@ export const PresenceDetailView = ({ slug, report = false }: {
         )}
 
         <PresenceInfoSection view={view} stored={stored}>
+          {!local && <PresenceCreatorEdit slug={view.slug} />}
           {!local && (
             <Row
               title={t("detail.viewOnWeb")}

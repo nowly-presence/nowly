@@ -32,15 +32,10 @@ const errorFor = (status: number, body: unknown): PublishedPresenceError => {
 const fetchPublished = async (path: string): Promise<Fetched> => {
   const account = await getAccount();
 
-  if (!account) return {
-    ok: false,
-    error: "UNAUTHORIZED"
-  };
-
   try {
     const response = await fetch(`${getEffectiveApiUrl()}/creator-presences/${path}`, {
       cache: "no-store",
-      headers: { Authorization: `Bearer ${account.token}` }
+      headers: account ? { Authorization: `Bearer ${account.token}` } : undefined
     });
 
     const body: unknown = await response.json().catch(() => null);
@@ -76,16 +71,17 @@ const fetchImage = async (slug: string, kind: (typeof IMAGE_KINDS)[number]): Pro
 
     const type = response.headers.get("Content-Type")?.split(";")[0] || (kind === "thumbnail" ? "image/jpeg" : "image/png");
     return `data:${type};base64,${toBase64(new Uint8Array(await response.arrayBuffer()))}`;
-    const fetchPublishedMetadata = async (slug: string): Promise<unknown> => {
-      try {
-        const response = await fetch(`${CDN_BASE_URL.replace(/\/+$/, "")}/presences/${encodeURIComponent(slug)}/metadata.json`, { cache: "no-store" });
-        return response.ok ? await response.json() : null;
-      } catch {
-        return null;
-      }
-    };
   } catch {
     return undefined;
+  }
+};
+
+const fetchPublishedMetadata = async (slug: string): Promise<unknown> => {
+  try {
+    const response = await fetch(`${CDN_BASE_URL.replace(/\/+$/, "")}/presences/${encodeURIComponent(slug)}/metadata.json`, { cache: "no-store" });
+    return response.ok ? await response.json() : null;
+  } catch {
+    return null;
   }
 };
 

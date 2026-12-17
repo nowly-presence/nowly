@@ -582,7 +582,7 @@ describe("creator presences", () => {
       slug,
       revision: 3
     });
-    expect((await asSession(AUTHOR, { url: `/creator-presences/${slug}` })).statusCode).toBe(403);
+    expect((await asSession(AUTHOR, { url: `/creator-presences/${slug}` })).statusCode).toBe(200);
     expect((await asSession(MODERATOR, { url: "/creator-presences/unknown" })).statusCode).toBe(404);
   });
 });

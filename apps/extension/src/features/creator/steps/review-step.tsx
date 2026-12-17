@@ -30,13 +30,14 @@ export const ReviewStep = ({ draft, update, issues, onGoTo }: ReviewStepProps) =
       <DraftHero draft={draft} />
 
       <Section title={t("creator.review.summary")}>
-        <Group>
-          {steps.map((step) => {
+        <Group unclipped>
+          {steps.map((step, index) => {
             const count = issuesForStep(issues, step).length;
             const status = stepStatus(draft, issues, step);
             return (
               <Row
                 key={step}
+                className={index === 0 ? "rounded-t-[inherit]" : undefined}
                 leading={<span className="flex size-8 items-center justify-center rounded-md bg-hover text-muted [&>svg]:size-4">{STEP_META[step].icon}</span>}
                 title={t(STEP_META[step].title)}
                 description={
