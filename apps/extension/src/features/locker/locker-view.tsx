@@ -1,7 +1,8 @@
 import { useState } from "react";
-import { RiKey2Line } from "@remixicon/react";
+import { RiKey2Line, RiVipDiamondLine } from "@remixicon/react";
 import type { CosmeticItem } from "@nowly/shared/cosmetic-offers";
 import { BackHeader, ScreenBody, ScreenTitle } from "@/components/shared/screen";
+import { BoostSheet } from "@/features/locker/boost-sheet";
 import { CosmeticInfoSheet } from "@/features/locker/cosmetic-info-sheet";
 import { LockerCard } from "@/features/locker/locker-card";
 import { useCosmetics } from "@/hooks/cosmetics-provider";
@@ -25,6 +26,7 @@ export const LockerView = ({ onBack }: {
   const { owned, equipped, packages, variants, toggle, selectVariant } = useCosmetics();
   const [picked, setSlot] = useState<Slot>("theme");
   const [redeemOpen, setRedeemOpen] = useState(false);
+  const [boostOpen, setBoostOpen] = useState(false);
   const [info, setInfo] = useState<CosmeticItem | null>(null);
   const items = owned.filter((item) => item.type === "cosmetic");
   const slots = SLOTS.filter((value) => items.some((item) => slotOf(item.slot) === value));
@@ -39,9 +41,14 @@ export const LockerView = ({ onBack }: {
           title={t("locker.title")}
           subtitle={t("locker.subtitle")}
           action={
-            <Button size="sm" icon={<RiKey2Line className="size-4" />} onClick={() => setRedeemOpen(true)}>
-              {t("locker.redeem.button")}
-            </Button>
+            <div className="flex items-center gap-1.5">
+              <Button size="sm" icon={<RiVipDiamondLine className="size-4" />} onClick={() => setBoostOpen(true)}>
+                {t("locker.boost.title")}
+              </Button>
+              <Button size="sm" icon={<RiKey2Line className="size-4" />} onClick={() => setRedeemOpen(true)}>
+                {t("locker.redeem.button")}
+              </Button>
+            </div>
           }
         />
         {items.length === 0 ? (
@@ -85,6 +92,7 @@ export const LockerView = ({ onBack }: {
         onToggle={() => info && toggle(info.slug)}
       />
       <RedeemSheet open={redeemOpen} onClose={() => setRedeemOpen(false)} />
+      <BoostSheet open={boostOpen} onClose={() => setBoostOpen(false)} />
     </>
   );
 };
