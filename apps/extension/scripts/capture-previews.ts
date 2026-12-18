@@ -53,6 +53,7 @@ const SCENES: Record<string, Scene> = {
   },
   dragon: { settle: 24000 },
   "neon-logo": { focus: "logo" },
+  "boost-logo": { focus: "logo" },
   vinyl: {
     focus: "artwork",
     hide: '#root main [data-cosmetic="artwork"] img'

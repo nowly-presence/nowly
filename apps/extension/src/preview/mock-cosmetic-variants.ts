@@ -72,10 +72,15 @@ export const buildMockOwnedItem = (pack: CosmeticPackage): CosmeticItem => ({
   }
 });
 
+const MOCK_RARITIES = ["common", "rare", "epic", "legendary", "mythic", "exclusive"] as const;
+
 export const buildMockLocker = (packs: CosmeticPackage[]) => ({
-  owned: packs.map((pack) => ({
+  owned: packs.map((pack, index) => ({
     key: `mock-${pack.manifest.id}`,
-    item: buildMockOwnedItem(pack),
+    item: {
+      ...buildMockOwnedItem(pack),
+      rarity: MOCK_RARITIES[index % MOCK_RARITIES.length]
+    },
     receipt: null,
     claimedAt: "2026-12-01T00:00:00Z"
   })),
