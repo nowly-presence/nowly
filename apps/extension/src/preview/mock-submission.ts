@@ -72,6 +72,7 @@ const previewDetail = (): SubmissionDetail => {
 export const createMockSubmissionHandlers = (): MockHandlers => ({
   SUBMISSION_GET_DETAIL: () => ok(previewDetail()),
   CREATOR_PROBE_PUBLISHED: () => 1,
+  CREATOR_LIST_PUBLISHED: () => [],
   CREATOR_LOAD_PUBLISHED: () => {
     const draft = sampleCreatorDraft();
     return {

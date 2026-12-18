@@ -103,6 +103,39 @@ export const submitPresence = async (payload: CreatorSubmissionPayload): Promise
   }
 };
 
+export const fetchPublishedCreations = async (): Promise<
+  Array<{
+    slug: string;
+    name: string;
+  }>
+> => {
+  const account = await getAccount();
+
+  if (!isCreatorAccount(account)) return [];
+
+  try {
+    const response = await fetch(`${getEffectiveApiUrl()}/me/published-presences`, {
+      cache: "no-store",
+      headers: { Authorization: `Bearer ${account.token}` }
+    });
+
+    if (!response.ok) return [];
+
+    const body = (await response.json()) as {
+      items?: unknown;
+    } | null;
+
+    return Array.isArray(body?.items)
+      ? body.items.flatMap((item: unknown) => {
+          const { slug, name } = (item ?? {}) as Record<string, unknown>;
+          return typeof slug === "string" && typeof name === "string" ? [{ slug, name }] : [];
+        })
+      : [];
+  } catch {
+    return [];
+  }
+};
+
 export const fetchSubmissions = async (ids: string[]): Promise<CreatorSubmission[]> => {
   const account = await getAccount();
 

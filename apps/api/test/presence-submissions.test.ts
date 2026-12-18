@@ -606,6 +606,29 @@ describe("account creations", () => {
     expect((await inject(await app(), { url: "/me/creations" })).statusCode).toBe(401);
   });
 
+  it("lists only the author's published creations for the extension", async () => {
+    const { id } = (await submit()).json();
+    const listed = async (headers = creator) =>
+      (
+        await inject(await app(), {
+          url: "/me/published-presences",
+          headers
+        })
+      ).json().items;
+
+    expect(await listed()).toEqual([]);
+
+    await database.db.update(presenceSubmission).set({ status: "published" }).where(eq(presenceSubmission.id, id));
+
+    expect(await listed()).toEqual([
+      {
+        slug,
+        name: SAMPLE.name
+      }
+    ]);
+    expect((await inject(await app(), { url: "/me/published-presences" })).statusCode).toBe(401);
+  });
+
   it("names queue items and the detail view", async () => {
     const { id } = (await submit()).json();
 

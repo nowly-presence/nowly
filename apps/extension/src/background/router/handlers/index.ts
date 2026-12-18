@@ -1,7 +1,7 @@
 import { handleNowlySession, handleResolveSyncChoice, handleSignOutAccount, handleStartAccountConnect, handleStopAccountSync, handleSyncAccount } from "@/background/router/handlers/account.handlers";
 import { handleClearActivityMessage, handleDebug, handleActivityUpdateMessage, handleSetPresencePause } from "@/background/router/handlers/activity.handlers";
 import { handleGetAnalyticsConsent, handleSetAnalyticsConsent, handleRecordExtensionActive, handleGetRuntimeLogs, handleClearRuntimeLogs } from "@/background/router/handlers/privacy.handlers";
-import { handleCreatorExtract, handleCreatorFetchSubmissions, handleCreatorGetAccount, handleCreatorHighlight, handleCreatorLoadPublished, handleCreatorPickCancel, handleCreatorPickStart, handleCreatorProbePublished, handleCreatorProbePage, handleCreatorSubmit, handleCreatorSyncDrafts, handleCreatorTestActivity, handleTestSubmission, handleEditSubmission, handleCreatorSendProposal } from "@/background/router/handlers/creator.handlers";
+import { handleCreatorExtract, handleCreatorFetchSubmissions, handleCreatorGetAccount, handleCreatorHighlight, handleCreatorListPublished, handleCreatorLoadPublished, handleCreatorPickCancel, handleCreatorPickStart, handleCreatorProbePublished, handleCreatorProbePage, handleCreatorSubmit, handleCreatorSyncDrafts, handleCreatorTestActivity, handleTestSubmission, handleEditSubmission, handleCreatorSendProposal } from "@/background/router/handlers/creator.handlers";
 import { handleGetRecap, handleMarkRecapSeen } from "@/background/router/handlers/recap.handlers";
 import { handleGetDiagnostic } from "@/background/router/handlers/diagnostics.handlers";
 import { handleGetUserScriptsStatus } from "@/background/router/handlers/native.handlers";
@@ -119,6 +119,7 @@ export const buildHandlerRegistry = (): HandlerRegistry => ({
   CREATOR_PROBE_PUBLISHED: handleCreatorProbePublished,
   CREATOR_LOAD_PUBLISHED: handleCreatorLoadPublished,
   CREATOR_FETCH_SUBMISSIONS: handleCreatorFetchSubmissions,
+  CREATOR_LIST_PUBLISHED: handleCreatorListPublished,
   CREATOR_SYNC_DRAFTS: handleCreatorSyncDrafts,
   DELETE_DEVICE_DATA: handleDeleteDeviceData,
   SYNC_PRESENCE_SCRIPTS: handleSyncPresenceScripts,

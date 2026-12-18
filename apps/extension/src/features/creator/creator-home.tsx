@@ -18,9 +18,13 @@ import { Skeleton } from "@/ui/skeleton";
 import { SUBMISSION_TONES, statusKey } from "@/lib/submission-status";
 import { presenceSlug } from "@nowly/presence-creator/creator-draft";
 import { DraftLogo } from "@/features/creator/review/draft-preview";
+import { CreatorPublishedRow } from "@/features/creator/creator-published-row";
+import type { PublishedCreation } from "@/hooks/use-published-creations";
 
 type CreatorHomeProps = {
   drafts: CreatorDraft[];
+  published: PublishedCreation[];
+  onOpenPublished: (slug: string) => void;
   ready: boolean;
   onCreate: () => void;
   onOpen: (id: string) => void;
@@ -162,7 +166,7 @@ const Welcome = ({ onCreate }: {
   );
 };
 
-export const CreatorHome = ({ drafts, ready, onCreate, onOpen, onDelete, onImport, onExport }: CreatorHomeProps) => {
+export const CreatorHome = ({ drafts, published, onOpenPublished, ready, onCreate, onOpen, onDelete, onImport, onExport }: CreatorHomeProps) => {
   const { t } = useI18n();
   const [pendingDelete, setPendingDelete] = useState<CreatorDraft | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
@@ -180,7 +184,7 @@ export const CreatorHome = ({ drafts, ready, onCreate, onOpen, onDelete, onImpor
         badge={<Badge tone="primary">{t("creator.beta")}</Badge>}
         subtitle={t("creator.home.subtitle")}
         action={
-          drafts.length > 0 ? (
+          drafts.length + published.length > 0 ? (
             <Button size="sm" icon={<RiAddLine className="size-3.5" />} onClick={onCreate}>
               {t("creator.home.create")}
             </Button>
@@ -191,14 +195,16 @@ export const CreatorHome = ({ drafts, ready, onCreate, onOpen, onDelete, onImpor
 
       {!ready ? (
         <Skeleton className="h-48" />
-      ) : drafts.length === 0 ? (
+      ) : drafts.length + published.length === 0 ? (
         <Welcome onCreate={onCreate} />
       ) : (
         <>
           {GROUP_ORDER.map((group) => {
             const items = drafts.filter((draft) => groupOf(draft) === group);
 
-            return items.length === 0 ? null : (
+            const remote = group === "published" ? published : [];
+
+            return items.length + remote.length === 0 ? null : (
               <Section key={group} title={t(GROUP_TITLES[group])}>
                 <Group>
                   {items.map((draft) => (
@@ -209,6 +215,9 @@ export const CreatorHome = ({ drafts, ready, onCreate, onOpen, onDelete, onImpor
                       onExport={() => onExport(draft)}
                       onDelete={() => setPendingDelete(draft)}
                     />
+                  ))}
+                  {remote.map((creation) => (
+                    <CreatorPublishedRow key={creation.slug} creation={creation} onOpen={() => onOpenPublished(creation.slug)} />
                   ))}
                 </Group>
               </Section>

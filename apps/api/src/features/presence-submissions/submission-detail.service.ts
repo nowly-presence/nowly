@@ -215,6 +215,9 @@ export const listOwnCreations = async (userId: string) => {
   }));
 };
 
+export const listOwnPublishedCreations = async (userId: string) =>
+  (await listOwnCreations(userId)).filter((item) => item.kind === "create" && item.status === "published").map(({ slug, name }) => ({ slug, name }));
+
 export const exportAuthoredSubmissions = async (userId: string) => {
   const db = getDb();
   const rows = await db.select().from(presenceSubmission).where(eq(presenceSubmission.authorId, userId)).orderBy(desc(presenceSubmission.createdAt));

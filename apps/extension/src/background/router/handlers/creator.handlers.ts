@@ -1,7 +1,7 @@
 import { syncCreatorDrafts } from "@/background/services/creator-drafts-sync";
 import { publishCreatorTest, stopCreatorTest } from "@/background/managers/creator-test";
 import type { Handler } from "@/background/router/router";
-import { fetchSubmissions, getCreatorAccount, submitPresence } from "@/background/services/creator-api";
+import { fetchPublishedCreations, fetchSubmissions, getCreatorAccount, submitPresence } from "@/background/services/creator-api";
 import { loadPublishedPresence, probePublishedPresence } from "@/background/services/creator-published";
 import { openSubmissionForReview, sendProposal } from "@/background/services/creator-proposals";
 import { resolveFocusedTab } from "@/background/services/focused-tab";
@@ -167,5 +167,7 @@ export const handleCreatorProbePublished: Handler<"CREATOR_PROBE_PUBLISHED"> = (
 export const handleCreatorLoadPublished: Handler<"CREATOR_LOAD_PUBLISHED"> = ({ slug }) => loadPublishedPresence(slug);
 
 export const handleCreatorFetchSubmissions: Handler<"CREATOR_FETCH_SUBMISSIONS"> = ({ ids }) => fetchSubmissions(ids);
+
+export const handleCreatorListPublished: Handler<"CREATOR_LIST_PUBLISHED"> = () => fetchPublishedCreations();
 
 export const handleCreatorSyncDrafts: Handler<"CREATOR_SYNC_DRAFTS"> = () => syncCreatorDrafts();

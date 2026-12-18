@@ -12,7 +12,7 @@ import { hasCapability } from "@nowly/shared/roles";
 import { Hono, type Context } from "hono";
 import { assertCodeUnchanged } from "./submission-code-check";
 import { SubmissionError } from "./submission-errors";
-import { getCreatorPresence, getSubmissionAuthorId, getSubmissionDetail, countReviewQueue, listOwnCreations, listReviewQueue } from "./submission-detail.service";
+import { getCreatorPresence, getSubmissionAuthorId, getSubmissionDetail, countReviewQueue, listOwnCreations, listOwnPublishedCreations, listReviewQueue } from "./submission-detail.service";
 import { openPendingPullRequests, openSubmissionPullRequest } from "./submission-pull-request";
 import { verifyPublication } from "./submission-verify";
 import { markPullRequestClosed, markSubmissionPublished, publishSubmission, reviewSubmission } from "./submission-review.service";
@@ -96,6 +96,10 @@ export const presenceSubmissionRoutes = new Hono<AppEnv>()
   .get("/me/creations", requireSession, async (c) => {
     c.header("Cache-Control", "no-store");
     return c.json({ items: await listOwnCreations(accountOf(c).userId) });
+  })
+  .get("/me/published-presences", requireExtensionToken("creator"), async (c) => {
+    c.header("Cache-Control", "no-store");
+    return c.json({ items: await listOwnPublishedCreations(accountOf(c).userId) });
   })
   .get("/presence-submissions/queue", requireCapability("review"), async (c) => {
     const filter = QueueFilterSchema.safeParse(c.req.query());

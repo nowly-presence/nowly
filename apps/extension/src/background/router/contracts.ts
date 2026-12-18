@@ -627,6 +627,13 @@ export type RouterMessageMap = {
     };
     response: CreatorSubmission[];
   };
+  CREATOR_LIST_PUBLISHED: {
+    payload: void;
+    response: Array<{
+      slug: string;
+      name: string;
+    }>;
+  };
   CREATOR_SYNC_DRAFTS: {
     payload: void;
     response: void;
