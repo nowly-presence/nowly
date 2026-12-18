@@ -22,6 +22,15 @@ vi.mock("@/features/auth/better-auth", () => ({
   })
 }));
 
+const boosters = vi.hoisted(() => new Set<string>());
+
+vi.mock("@/features/discord-community/discord-community.service", () => ({
+  communityStatus: async (discordId: string) => ({
+    member: true,
+    boosting: boosters.has(discordId)
+  })
+}));
+
 const ADMIN = "admin-1";
 const ALICE = "alice";
 const BOB = "bob";
@@ -722,6 +731,23 @@ describe("claims", () => {
     const alice = await tokenOf(ALICE);
     await claim("avent-2026-01", { headers: alice });
     expect((await claim("noel-2026", { headers: alice })).statusCode).toBe(200);
+  });
+
+  it("grants a boosting offer only to an account whose Discord member boosts the server", async () => {
+    const itemId = (await upload("boost")).json().item.id;
+    await putOffers([
+      giftOffer(itemId, {
+        key: "server-boost-test",
+        conditions: [{ type: "boosting" }]
+      })
+    ]);
+    await database.db.update(user).set({ discordId: "111111111" }).where(eq(user.id, ALICE));
+    await database.db.update(user).set({ discordId: "222222222" }).where(eq(user.id, BOB));
+    boosters.add("111111111");
+
+    expect((await claim("server-boost-test")).json()).toEqual({ error: "SIGN_IN_REQUIRED" });
+    expect((await claim("server-boost-test", { headers: await tokenOf(BOB) })).json()).toEqual({ error: "CONDITION_NOT_MET" });
+    expect((await claim("server-boost-test", { headers: await tokenOf(ALICE) })).statusCode).toBe(200);
   });
 
   it("moves anonymous receipts to the first account only, then exports and erases them", async () => {

@@ -13,22 +13,44 @@ const botHeaders = (token: string): Record<string, string> => ({
   "content-type": "application/json"
 });
 
-export const isCommunityMember = async (discordId: string): Promise<boolean | null> => {
+export type CommunityStatus = {
+  member: boolean | null;
+  boosting: boolean;
+};
+
+export const communityStatus = async (discordId: string): Promise<CommunityStatus> => {
   const token = serverEnv.DISCORD_BOT_TOKEN;
 
-  if (!token) return null;
+  if (!token || !isDiscordId(discordId)) return {
+    member: null,
+    boosting: false
+  };
 
   const response = await fetch(memberUrl(discordId), {
     headers: botHeaders(token),
     signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS)
   }).catch(() => null);
 
-  if (response?.status === 200) return true;
+  if (response?.status === 404) return {
+    member: false,
+    boosting: false
+  };
 
-  if (response?.status === 404) return false;
+  if (response?.status !== 200) return {
+    member: null,
+    boosting: false
+  };
 
-  return null;
+  const body = (await response.json().catch(() => null)) as {
+    premium_since?: unknown;
+  } | null;
+  return {
+    member: true,
+    boosting: typeof body?.premium_since === "string"
+  };
 };
+
+export const isCommunityMember = async (discordId: string): Promise<boolean | null> => (await communityStatus(discordId)).member;
 
 export const joinCommunity = async (discordId: string, accessToken: string): Promise<void> => {
   const token = serverEnv.DISCORD_BOT_TOKEN;

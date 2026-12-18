@@ -1,8 +1,10 @@
 import { getDb } from "@/db/client";
+import { user } from "@nowly/database/schema/auth";
 import { cosmeticClaim, cosmeticItem, cosmeticOffer } from "@nowly/database/schema/cosmetic";
 import { dayIn, offerConditionSchema, offerState, type ClaimError, type CosmeticItem, type OfferCondition, type OfferState } from "@nowly/shared/cosmetic-offers";
 import { and, asc, eq, inArray, isNull, like } from "drizzle-orm";
 import { randomBytes } from "node:crypto";
+import { communityStatus } from "@/features/discord-community/discord-community.service";
 import { servesLegacyPackages } from "@/features/cosmetics/client-version";
 import { cosmeticPackageUrl } from "@/features/cosmetics/cosmetic-storage";
 import { issueReceipt, readReceipt, type Receipt } from "@/features/cosmetics/cosmetic-receipts";
@@ -108,6 +110,12 @@ export type ClaimResult = {
   error: ClaimError;
 };
 
+const isBooster = async (userId: string): Promise<boolean> => {
+  const [row] = await getDb().select({ discordId: user.discordId }).from(user).where(eq(user.id, userId)).limit(1);
+
+  return row?.discordId ? (await communityStatus(row.discordId)).boosting : false;
+};
+
 const meetsPrefix = async (prefix: string, userId: string | null, receipts: Receipt[]) => {
   if (receipts.some((receipt) => receipt.key.startsWith(prefix))) return true;
 
@@ -156,6 +164,11 @@ export const claimOffer = async ({ key, userId, staff = false, receipts: rawRece
     };
 
     if (condition.type === "staff" && !staff) return {
+      ok: false,
+      error: userId ? "CONDITION_NOT_MET" : "SIGN_IN_REQUIRED"
+    };
+
+    if (condition.type === "boosting" && (!userId || !(await isBooster(userId)))) return {
       ok: false,
       error: userId ? "CONDITION_NOT_MET" : "SIGN_IN_REQUIRED"
     };

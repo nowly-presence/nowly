@@ -54,6 +54,7 @@ export const offerTimeZoneSchema = z.string().min(1).max(64).refine(isTimeZone);
 export const offerConditionSchema = z.discriminatedUnion("type", [
   z.strictObject({ type: z.literal("signedIn") }),
   z.strictObject({ type: z.literal("staff") }),
+  z.strictObject({ type: z.literal("boosting") }),
   z.strictObject({
     type: z.literal("claimedPrefix"),
     prefix: z.string().regex(/^[a-z0-9-]{1,63}$/)
