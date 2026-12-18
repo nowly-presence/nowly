@@ -31,7 +31,7 @@
   },
   "creator-section": {
     "announcement": "Nowość: twórz obecności bez kodowania",
-    "eyebrow": "Kreator obecności (beta)",
+    "eyebrow": "Kreator obecności",
     "title": "Nie ma w bibliotece? Stwórz własną.",
     "description": "Wybierz strony serwisu i to, co pokazuje Discord, bez pisania kodu."
   },
@@ -1202,7 +1202,7 @@
       "setup": "Konfiguracja",
       "privacy": "Prywatność",
       "compare": "Porównanie",
-      "creator": "Kreator obecności (beta)",
+      "creator": "Kreator obecności",
       "develop": "Tworzenie"
     },
     "items": [
@@ -1294,17 +1294,12 @@
       {
         "category": "creator",
         "question": "Czym jest kreator obecności?",
-        "answer": "To narzędzie wbudowane w rozszerzenie Nowly, obecnie w wersji beta, do tworzenia obecności bez kodu. Dodajesz obrazy, nazwę i stronę, wybierasz, co Discord pokazuje na każdej podstronie, testujesz wynik i wysyłasz go do weryfikacji."
+        "answer": "To narzędzie wbudowane w rozszerzenie Nowly, do tworzenia obecności bez kodu. Dodajesz obrazy, nazwę i stronę, wybierasz, co Discord pokazuje na każdej podstronie, testujesz wynik i wysyłasz go do weryfikacji."
       },
       {
         "category": "creator",
         "question": "Czy muszę umieć programować, żeby z niego korzystać?",
         "answer": "Nie. Przechodzisz przez kolejne kroki i klikasz elementy strony, które chcesz pokazać, na przykład tytuł lub nazwę kanału. Nowly sam zbuduje z nich obecność."
-      },
-      {
-        "category": "creator",
-        "question": "Co oznacza etykieta „Beta”?",
-        "answer": "Kreator obecności jest wciąż dopracowywany, więc możesz natrafić na ograniczenia lub błędy, a sposób jego działania może się zmienić. Na przykład obecnie nie można zaktualizować opublikowanej obecności z poziomu kreatora."
       },
       {
         "category": "creator",
@@ -1374,7 +1369,7 @@
       {
         "category": "develop",
         "question": "Czy mogę stworzyć nową obecność dla Nowly?",
-        "answer": "Tak, na dwa sposoby. Bez kodu skorzystaj z kreatora obecności (beta) w zakładce „Twórz” w rozszerzeniu: wybierasz na stronie, co ma pokazywać Discord, i wysyłasz obecność do weryfikacji. Jeśli wolisz kod, SDK, CLI i dokumentacja wyjaśniają, jak stworzyć, przetestować, sprawdzić i zaproponować obecność na GitHubie."
+        "answer": "Tak, na dwa sposoby. Bez kodu skorzystaj z kreatora obecności w zakładce „Twórz” w rozszerzeniu: wybierasz na stronie, co ma pokazywać Discord, i wysyłasz obecność do weryfikacji. Jeśli wolisz kod, SDK, CLI i dokumentacja wyjaśniają, jak stworzyć, przetestować, sprawdzić i zaproponować obecność na GitHubie."
       },
       {
         "category": "develop",
@@ -1416,7 +1411,7 @@
     "description": "Pomoc krok po kroku: konfiguracja Nowly, naprawa statusu, który się nie pokazuje, wybór tego, co widzą znajomi, i tworzenie własnej integracji.",
     "categories": {
       "start": "Pierwsze kroki",
-      "creator": "Kreator obecności (beta)",
+      "creator": "Kreator obecności",
       "troubleshooting": "Rozwiązywanie problemów",
       "privacy": "Prywatność i kontrola",
       "discord": "Discord Rich Presence",

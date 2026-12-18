@@ -31,7 +31,7 @@
   },
   "creator-section": {
     "announcement": "New: create presences without code",
-    "eyebrow": "Presence creator (beta)",
+    "eyebrow": "Presence creator",
     "title": "Not in the library? Make it yours.",
     "description": "Pick a website’s pages and what Discord shows, without writing code."
   },
@@ -1202,7 +1202,7 @@
       "setup": "Installation and use",
       "privacy": "Privacy and safety",
       "compare": "Comparison and limits",
-      "creator": "Presence creator (beta)",
+      "creator": "Presence creator",
       "develop": "Development"
     },
     "items": [
@@ -1294,17 +1294,12 @@
       {
         "category": "creator",
         "question": "What is the presence creator?",
-        "answer": "It is a tool built into the Nowly extension, currently in beta, for making a presence without code. You add the images, name, and website, choose what Discord shows on each page, test the result, and send it for review."
+        "answer": "It is a tool built into the Nowly extension, for making a presence without code. You add the images, name, and website, choose what Discord shows on each page, test the result, and send it for review."
       },
       {
         "category": "creator",
         "question": "Do I need to know how to code to use it?",
         "answer": "No. You follow guided steps and click the elements you want to show on the page, such as a title or a channel name. Nowly then builds the presence for you."
-      },
-      {
-        "category": "creator",
-        "question": "What does the “Beta” label mean?",
-        "answer": "The presence creator is still being refined, so you may run into limitations or bugs, and the way it works may change. For example, a published presence cannot currently be updated from the creator."
       },
       {
         "category": "creator",
@@ -1374,7 +1369,7 @@
       {
         "category": "develop",
         "question": "Can I create a new presence for Nowly?",
-        "answer": "Yes, there are two ways. Without code, use the presence creator (beta) in the Create tab of the extension: you pick on the page what Discord should show, then send the presence for review. With code, the SDK, CLI, and documentation explain how to create, test, validate, and propose a presence on GitHub."
+        "answer": "Yes, there are two ways. Without code, use the presence creator in the Create tab of the extension: you pick on the page what Discord should show, then send the presence for review. With code, the SDK, CLI, and documentation explain how to create, test, validate, and propose a presence on GitHub."
       },
       {
         "category": "develop",
@@ -1416,7 +1411,7 @@
     "description": "Step-by-step help to set up Nowly, fix a status that won't show, choose what your friends see, and build your own presence.",
     "categories": {
       "start": "Getting started",
-      "creator": "Presence creator (beta)",
+      "creator": "Presence creator",
       "troubleshooting": "Troubleshooting",
       "privacy": "Privacy and control",
       "discord": "Discord Rich Presence",

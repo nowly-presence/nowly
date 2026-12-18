@@ -31,7 +31,7 @@
   },
   "creator-section": {
     "announcement": "Neu: Erstelle Präsenzen ohne Code",
-    "eyebrow": "Präsenz-Ersteller (Beta)",
+    "eyebrow": "Präsenz-Ersteller",
     "title": "Nicht in der Bibliothek? Selbst gestalten.",
     "description": "Wähle die Seiten einer Website und was Discord zeigt, ganz ohne Code."
   },
@@ -1202,7 +1202,7 @@
       "setup": "Einrichtung",
       "privacy": "Datenschutz",
       "compare": "Vergleich",
-      "creator": "Präsenz-Ersteller (Beta)",
+      "creator": "Präsenz-Ersteller",
       "develop": "Entwicklung"
     },
     "items": [
@@ -1294,17 +1294,12 @@
       {
         "category": "creator",
         "question": "Was ist der Präsenz-Ersteller?",
-        "answer": "Er ist ein in die Nowly-Erweiterung integriertes Werkzeug, derzeit in der Beta, mit dem du ohne Code eine Präsenz erstellst. Du fügst Bilder, Namen und Website hinzu, legst fest, was Discord auf jeder Seite anzeigt, testest das Ergebnis und sendest es zur Prüfung."
+        "answer": "Er ist ein in die Nowly-Erweiterung integriertes Werkzeug, mit dem du ohne Code eine Präsenz erstellst. Du fügst Bilder, Namen und Website hinzu, legst fest, was Discord auf jeder Seite anzeigt, testest das Ergebnis und sendest es zur Prüfung."
       },
       {
         "category": "creator",
         "question": "Muss ich programmieren können, um ihn zu nutzen?",
         "answer": "Nein. Du folgst geführten Schritten und klickst auf der Seite die Elemente an, die angezeigt werden sollen, etwa einen Titel oder einen Kanalnamen. Nowly baut daraus die Präsenz für dich."
-      },
-      {
-        "category": "creator",
-        "question": "Was bedeutet der Hinweis „Beta“?",
-        "answer": "Der Präsenz-Ersteller wird noch weiter ausgearbeitet. Du kannst daher auf Einschränkungen oder Fehler stoßen, und seine Funktionsweise kann sich ändern. Zum Beispiel lässt sich eine veröffentlichte Präsenz derzeit nicht über den Ersteller aktualisieren."
       },
       {
         "category": "creator",
@@ -1374,7 +1369,7 @@
       {
         "category": "develop",
         "question": "Kann ich eine eigene Präsenz für Nowly erstellen?",
-        "answer": "Ja, auf zwei Wegen. Ohne Code nutzt du den Präsenz-Ersteller (Beta) im Tab „Erstellen“ der Erweiterung: Du wählst auf der Seite aus, was Discord anzeigen soll, und sendest die Präsenz zur Prüfung. Mit Code zeigen SDK, CLI und Dokumentation, wie du eine Präsenz erstellst, testest, validierst und auf GitHub vorschlägst."
+        "answer": "Ja, auf zwei Wegen. Ohne Code nutzt du den Präsenz-Ersteller im Tab „Erstellen“ der Erweiterung: Du wählst auf der Seite aus, was Discord anzeigen soll, und sendest die Präsenz zur Prüfung. Mit Code zeigen SDK, CLI und Dokumentation, wie du eine Präsenz erstellst, testest, validierst und auf GitHub vorschlägst."
       },
       {
         "category": "develop",
@@ -1416,7 +1411,7 @@
     "description": "Schritt für Schritt: Nowly einrichten, einen fehlenden Status reparieren, festlegen, was deine Freunde sehen, und eine eigene Presence bauen.",
     "categories": {
       "start": "Erste Schritte",
-      "creator": "Präsenz-Ersteller (Beta)",
+      "creator": "Präsenz-Ersteller",
       "troubleshooting": "Fehlerbehebung",
       "privacy": "Privatsphäre und Kontrolle",
       "discord": "Discord Rich Presence",

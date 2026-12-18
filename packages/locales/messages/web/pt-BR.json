@@ -31,7 +31,7 @@
   },
   "creator-section": {
     "announcement": "Novidade: crie presenças sem programar",
-    "eyebrow": "Criador de presenças (beta)",
+    "eyebrow": "Criador de presenças",
     "title": "Não está na biblioteca? Crie a sua.",
     "description": "Escolha as páginas de um site e o que o Discord mostra, sem escrever código."
   },
@@ -1202,7 +1202,7 @@
       "setup": "Configuração",
       "privacy": "Privacidade",
       "compare": "Comparação",
-      "creator": "Criador de presenças (beta)",
+      "creator": "Criador de presenças",
       "develop": "Desenvolvimento"
     },
     "items": [
@@ -1294,17 +1294,12 @@
       {
         "category": "creator",
         "question": "O que é o criador de presenças?",
-        "answer": "É uma ferramenta integrada à extensão Nowly, atualmente em beta, para criar uma presença sem código. Você adiciona as imagens, o nome e o site, escolhe o que o Discord mostra em cada página, testa o resultado e envia para revisão."
+        "answer": "É uma ferramenta integrada à extensão Nowly, para criar uma presença sem código. Você adiciona as imagens, o nome e o site, escolhe o que o Discord mostra em cada página, testa o resultado e envia para revisão."
       },
       {
         "category": "creator",
         "question": "Preciso saber programar para usar?",
         "answer": "Não. Você segue etapas guiadas e clica nos elementos da página que quer mostrar, como um título ou o nome de um canal. Depois, o Nowly monta a presença para você."
-      },
-      {
-        "category": "creator",
-        "question": "O que significa o selo “Beta”?",
-        "answer": "O criador de presenças ainda está sendo aprimorado, então você pode encontrar limitações ou erros, e o funcionamento pode mudar. Por exemplo, por enquanto não é possível atualizar pelo criador uma presença já publicada."
       },
       {
         "category": "creator",
@@ -1374,7 +1369,7 @@
       {
         "category": "develop",
         "question": "Posso criar uma presença para o Nowly?",
-        "answer": "Sim, de duas formas. Sem código, use o criador de presenças (beta) na aba Criar da extensão: você escolhe na página o que o Discord deve mostrar e envia a presença para revisão. Com código, o SDK, a CLI e a documentação explicam como criar, testar, validar e propor uma presença no GitHub."
+        "answer": "Sim, de duas formas. Sem código, use o criador de presenças na aba Criar da extensão: você escolhe na página o que o Discord deve mostrar e envia a presença para revisão. Com código, o SDK, a CLI e a documentação explicam como criar, testar, validar e propor uma presença no GitHub."
       },
       {
         "category": "develop",
@@ -1416,7 +1411,7 @@
     "description": "Ajuda passo a passo para configurar o Nowly, resolver um status que não aparece, escolher o que seus amigos veem e criar sua própria presença.",
     "categories": {
       "start": "Primeiros passos",
-      "creator": "Criador de presenças (beta)",
+      "creator": "Criador de presenças",
       "troubleshooting": "Solução de problemas",
       "privacy": "Privacidade e controle",
       "discord": "Discord Rich Presence",

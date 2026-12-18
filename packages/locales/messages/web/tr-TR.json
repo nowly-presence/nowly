@@ -31,7 +31,7 @@
   },
   "creator-section": {
     "announcement": "Yeni: Kod yazmadan varlık oluştur",
-    "eyebrow": "Varlık oluşturucu (beta)",
+    "eyebrow": "Varlık oluşturucu",
     "title": "Kütüphanede yok mu? Kendin oluştur.",
     "description": "Kod yazmadan bir sitenin sayfalarını ve Discord’un ne göstereceğini seç."
   },
@@ -1202,7 +1202,7 @@
       "setup": "Kurulum",
       "privacy": "Gizlilik",
       "compare": "Karşılaştırma",
-      "creator": "Varlık oluşturucu (beta)",
+      "creator": "Varlık oluşturucu",
       "develop": "Geliştirme"
     },
     "items": [
@@ -1294,17 +1294,12 @@
       {
         "category": "creator",
         "question": "Varlık oluşturucu nedir?",
-        "answer": "Kod yazmadan varlık hazırlamanı sağlayan, Nowly uzantısına yerleşik ve şu anda beta aşamasında olan bir araçtır. Görselleri, adı ve web sitesini ekler, Discord'un her sayfada ne göstereceğini seçer, sonucu test edip incelemeye gönderirsin."
+        "answer": "Kod yazmadan varlık hazırlamanı sağlayan, Nowly uzantısına yerleşik ve Kod yazmadan varlık hazırlamanı sağlayan bir araçtır. Görselleri, adı ve web sitesini ekler, Discord'un her sayfada ne göstereceğini seçer, sonucu test edip incelemeye gönderirsin."
       },
       {
         "category": "creator",
         "question": "Kullanmak için kod yazmayı bilmem gerekir mi?",
         "answer": "Hayır. Yönlendirmeli adımları izler ve başlık ya da kanal adı gibi göstermek istediğin sayfa öğelerine tıklarsın. Ardından Nowly varlığı senin için oluşturur."
-      },
-      {
-        "category": "creator",
-        "question": "“Beta” etiketi ne anlama geliyor?",
-        "answer": "Varlık oluşturucu hâlâ geliştirilme aşamasında; bu yüzden sınırlamalarla veya hatalarla karşılaşabilirsin ve çalışma şekli değişebilir. Örneğin yayınlanmış bir varlık şimdilik oluşturucudan güncellenemiyor."
       },
       {
         "category": "creator",
@@ -1374,7 +1369,7 @@
       {
         "category": "develop",
         "question": "Nowly için yeni bir varlık oluşturabilir miyim?",
-        "answer": "Evet, iki yolu var. Kod yazmadan, uzantının “Oluştur” sekmesindeki varlık oluşturucuyu (beta) kullan: Discord'un ne göstereceğini sayfa üzerinde seçip varlığı incelemeye gönderirsin. Kodla ise SDK, CLI ve belgeler bir varlığın nasıl oluşturulacağını, test edileceğini, doğrulanacağını ve GitHub'da önerileceğini anlatır."
+        "answer": "Evet, iki yolu var. Kod yazmadan, uzantının “Oluştur” sekmesindeki varlık oluşturucuyu kullan: Discord'un ne göstereceğini sayfa üzerinde seçip varlığı incelemeye gönderirsin. Kodla ise SDK, CLI ve belgeler bir varlığın nasıl oluşturulacağını, test edileceğini, doğrulanacağını ve GitHub'da önerileceğini anlatır."
       },
       {
         "category": "develop",
@@ -1416,7 +1411,7 @@
     "description": "Nowly'yi kurmak, görünmeyen bir durumu düzeltmek, arkadaşlarının ne göreceğini seçmek ve kendi presence'ını yapmak için adım adım yardım.",
     "categories": {
       "start": "Başlarken",
-      "creator": "Varlık oluşturucu (beta)",
+      "creator": "Varlık oluşturucu",
       "troubleshooting": "Sorun giderme",
       "privacy": "Gizlilik ve kontrol",
       "discord": "Discord Rich Presence",

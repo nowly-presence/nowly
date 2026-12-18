@@ -31,7 +31,7 @@
   },
   "creator-section": {
     "announcement": "Nuevo: crea tus presencias sin programar",
-    "eyebrow": "Creador de presencias (beta)",
+    "eyebrow": "Creador de presencias",
     "title": "¿No está en la biblioteca? Créala tú.",
     "description": "Elige las páginas de un sitio y lo que muestra Discord, sin escribir código."
   },
@@ -1202,7 +1202,7 @@
       "setup": "Configuración",
       "privacy": "Privacidad",
       "compare": "Comparar",
-      "creator": "Creador de presencias (beta)",
+      "creator": "Creador de presencias",
       "develop": "Desarrollar"
     },
     "items": [
@@ -1294,17 +1294,12 @@
       {
         "category": "creator",
         "question": "¿Qué es el creador de presencias?",
-        "answer": "Es una herramienta integrada en la extensión Nowly, actualmente en beta, para crear una presencia sin código. Añades las imágenes, el nombre y el sitio web, eliges qué muestra Discord en cada página, pruebas el resultado y lo envías a revisión."
+        "answer": "Es una herramienta integrada en la extensión Nowly, para crear una presencia sin código. Añades las imágenes, el nombre y el sitio web, eliges qué muestra Discord en cada página, pruebas el resultado y lo envías a revisión."
       },
       {
         "category": "creator",
         "question": "¿Hace falta saber programar para usarlo?",
         "answer": "No. Sigues unos pasos guiados y haces clic en los elementos de la página que quieres mostrar, como un título o el nombre de un canal. Después, Nowly construye la presencia por ti."
-      },
-      {
-        "category": "creator",
-        "question": "¿Qué significa la etiqueta «Beta»?",
-        "answer": "El creador de presencias todavía se está perfeccionando, así que puedes encontrar limitaciones o errores y su funcionamiento puede cambiar. Por ejemplo, por ahora no se puede actualizar desde el creador una presencia publicada."
       },
       {
         "category": "creator",
@@ -1374,7 +1369,7 @@
       {
         "category": "develop",
         "question": "¿Puedo crear una presencia para Nowly?",
-        "answer": "Sí, de dos formas. Sin código, usa el creador de presencias (beta) en la pestaña Crear de la extensión: eliges en la página lo que Discord debe mostrar y envías la presencia a revisión. Con código, el SDK, la CLI y la documentación explican cómo crear, probar, validar y proponer una presencia en GitHub."
+        "answer": "Sí, de dos formas. Sin código, usa el creador de presencias en la pestaña Crear de la extensión: eliges en la página lo que Discord debe mostrar y envías la presencia a revisión. Con código, el SDK, la CLI y la documentación explican cómo crear, probar, validar y proponer una presencia en GitHub."
       },
       {
         "category": "develop",
@@ -1416,7 +1411,7 @@
     "description": "Ayuda paso a paso para configurar Nowly, arreglar un estado que no aparece, elegir lo que ven tus amigos y crear tu propia presencia.",
     "categories": {
       "start": "Primeros pasos",
-      "creator": "Creador de presencias (beta)",
+      "creator": "Creador de presencias",
       "troubleshooting": "Solución de problemas",
       "privacy": "Privacidad y control",
       "discord": "Discord Rich Presence",

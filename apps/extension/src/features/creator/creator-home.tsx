@@ -181,7 +181,6 @@ export const CreatorHome = ({ drafts, published, onOpenPublished, ready, onCreat
     <ScreenBody className="gap-5">
       <ScreenTitle
         title={t("creator.title")}
-        badge={<Badge tone="primary">{t("creator.beta")}</Badge>}
         subtitle={t("creator.home.subtitle")}
         action={
           drafts.length + published.length > 0 ? (

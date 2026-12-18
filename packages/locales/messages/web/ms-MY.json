@@ -31,7 +31,7 @@
   },
   "creator-section": {
     "announcement": "Baharu: cipta kehadiran tanpa kod",
-    "eyebrow": "Pencipta kehadiran (beta)",
+    "eyebrow": "Pencipta kehadiran",
     "title": "Tiada dalam pustaka? Cipta sendiri.",
     "description": "Pilih halaman laman web dan paparan di Discord, tanpa menulis kod."
   },
@@ -1202,7 +1202,7 @@
       "setup": "Persediaan",
       "privacy": "Privasi",
       "compare": "Perbandingan",
-      "creator": "Pencipta kehadiran (beta)",
+      "creator": "Pencipta kehadiran",
       "develop": "Pembangunan"
     },
     "items": [
@@ -1294,17 +1294,12 @@
       {
         "category": "creator",
         "question": "Apakah itu pencipta kehadiran?",
-        "answer": "Ia ialah alat terbina dalam sambungan Nowly, kini dalam versi beta, untuk mencipta kehadiran tanpa kod. Anda menambah imej, nama dan laman web, memilih apa yang Discord paparkan pada setiap halaman, menguji hasilnya dan menghantarnya untuk semakan."
+        "answer": "Ia ialah alat terbina dalam sambungan Nowly, untuk mencipta kehadiran tanpa kod. Anda menambah imej, nama dan laman web, memilih apa yang Discord paparkan pada setiap halaman, menguji hasilnya dan menghantarnya untuk semakan."
       },
       {
         "category": "creator",
         "question": "Perlukah saya pandai mengekod untuk menggunakannya?",
         "answer": "Tidak. Anda mengikut langkah berpandu dan mengklik elemen pada halaman yang mahu dipaparkan, seperti tajuk atau nama saluran. Nowly kemudian membina kehadiran itu untuk anda."
-      },
-      {
-        "category": "creator",
-        "question": "Apakah maksud label “Beta”?",
-        "answer": "Pencipta kehadiran masih ditambah baik, jadi anda mungkin menemui had atau pepijat dan cara ia berfungsi boleh berubah. Contohnya, kehadiran yang telah diterbitkan tidak boleh dikemas kini daripada pencipta buat masa ini."
       },
       {
         "category": "creator",
@@ -1374,7 +1369,7 @@
       {
         "category": "develop",
         "question": "Bolehkah saya mencipta kehadiran untuk Nowly?",
-        "answer": "Ya, terdapat dua cara. Tanpa kod, gunakan pencipta kehadiran (beta) dalam tab Cipta pada sambungan: anda memilih pada halaman apa yang perlu dipaparkan oleh Discord, kemudian menghantar kehadiran untuk semakan. Dengan kod, SDK, CLI dan dokumentasi menerangkan cara mencipta, menguji, mengesahkan dan mencadangkan kehadiran di GitHub."
+        "answer": "Ya, terdapat dua cara. Tanpa kod, gunakan pencipta kehadiran dalam tab Cipta pada sambungan: anda memilih pada halaman apa yang perlu dipaparkan oleh Discord, kemudian menghantar kehadiran untuk semakan. Dengan kod, SDK, CLI dan dokumentasi menerangkan cara mencipta, menguji, mengesahkan dan mencadangkan kehadiran di GitHub."
       },
       {
         "category": "develop",
@@ -1416,7 +1411,7 @@
     "description": "Bantuan langkah demi langkah untuk menyediakan Nowly, membaiki status yang tidak muncul, memilih apa yang dilihat rakan anda dan membina presence anda sendiri.",
     "categories": {
       "start": "Bermula",
-      "creator": "Pencipta kehadiran (beta)",
+      "creator": "Pencipta kehadiran",
       "troubleshooting": "Penyelesaian masalah",
       "privacy": "Privasi dan kawalan",
       "discord": "Discord Rich Presence",
