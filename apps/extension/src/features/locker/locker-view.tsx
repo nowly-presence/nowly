@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { RiKey2Line, RiVipDiamondLine } from "@remixicon/react";
+import { RiKey2Line, RiVipDiamondFill } from "@remixicon/react";
 import type { CosmeticItem } from "@nowly/shared/cosmetic-offers";
 import { BackHeader, ScreenBody, ScreenTitle } from "@/components/shared/screen";
 import { BoostSheet } from "@/features/locker/boost-sheet";
@@ -33,24 +33,22 @@ export const LockerView = ({ onBack }: {
 
   const slot = slots.includes(picked) ? picked : slots[0];
 
+  const actions = (
+    <div className="flex items-center gap-1.5">
+      <Button size="sm" variant="secondary" icon={<RiVipDiamondFill className="size-4" />} onClick={() => setBoostOpen(true)}>
+        {t("locker.boost.title")}
+      </Button>
+      <Button size="sm" icon={<RiKey2Line className="size-4" />} onClick={() => setRedeemOpen(true)}>
+        {t("locker.redeem.button")}
+      </Button>
+    </div>
+  );
+
   return (
     <>
-      {onBack && <BackHeader onBack={onBack} backLabel={t("action.back")} />}
+      {onBack && <BackHeader onBack={onBack} backLabel={t("action.back")} action={actions} />}
       <ScreenBody>
-        <ScreenTitle
-          title={t("locker.title")}
-          subtitle={t("locker.subtitle")}
-          action={
-            <div className="flex items-center gap-1.5">
-              <Button size="sm" icon={<RiVipDiamondLine className="size-4" />} onClick={() => setBoostOpen(true)}>
-                {t("locker.boost.title")}
-              </Button>
-              <Button size="sm" icon={<RiKey2Line className="size-4" />} onClick={() => setRedeemOpen(true)}>
-                {t("locker.redeem.button")}
-              </Button>
-            </div>
-          }
-        />
+        <ScreenTitle title={t("locker.title")} subtitle={t("locker.subtitle")} action={onBack ? undefined : actions} />
         {items.length === 0 ? (
           <EmptyState title={t("locker.empty")} />
         ) : (
