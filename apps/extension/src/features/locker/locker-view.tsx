@@ -68,6 +68,7 @@ export const LockerView = ({ onBack }: {
                       variant={variants[item.slug]}
                       onToggle={() => toggle(item.slug)}
                       onVariant={(id) => selectVariant(item.slug, id)}
+                      onDefaultVariant={() => variants[item.slug] && selectVariant(item.slug, variants[item.slug])}
                       onInfo={() => setInfo(item)}
                     />
                   </li>
