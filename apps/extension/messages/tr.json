@@ -1263,6 +1263,8 @@
   "locker.boost.condition": "Discord hesabında boost bulunamadı. Discord'u Nowly hesabına bağla, sunucuya boost ver ve tekrar dene.",
   "locker.boost.signIn": "Teşekkür hediyeni almak için Nowly hesabında oturum aç.",
   "locker.boost.offline": "Nowly sunucusuna ulaşamıyor. Çevrimiçi olunca tekrar dene.",
+  "locker.boost.unavailable": "Bu teşekkür hediyesi henüz mevcut değil.",
+  "locker.boost.failed": "Alırken bir şey ters gitti. Daha sonra tekrar dene.",
   "locker.redeem.title": "Kod gir",
   "locker.redeem.description": "Kozmetiklerin kilidini açmak için aldığın kodu yaz.",
   "locker.redeem.label": "Kod",

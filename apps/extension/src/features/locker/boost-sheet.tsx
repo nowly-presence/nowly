@@ -7,13 +7,25 @@ import { Sheet } from "@/ui/sheet";
 
 const BOOST_OFFER_KEYS = ["server-boost-theme", "server-boost-logo"];
 
-type Outcome = "done" | "SIGN_IN_REQUIRED" | "CONDITION_NOT_MET" | "NETWORK";
+type Outcome = "done" | "SIGN_IN_REQUIRED" | "CONDITION_NOT_MET" | "UNAVAILABLE" | "FAILED" | "NETWORK";
 
 const OUTCOME_KEYS: Record<Outcome, MessageKey> = {
   done: "locker.boost.done",
   SIGN_IN_REQUIRED: "locker.boost.signIn",
   CONDITION_NOT_MET: "locker.boost.condition",
+  UNAVAILABLE: "locker.boost.unavailable",
+  FAILED: "locker.boost.failed",
   NETWORK: "locker.boost.offline"
+};
+
+const outcomeOf = (error: string): Outcome => {
+  if (error === "SIGN_IN_REQUIRED" || error === "UNAUTHORIZED") return "SIGN_IN_REQUIRED";
+
+  if (error === "CONDITION_NOT_MET") return "CONDITION_NOT_MET";
+
+  if (error === "UNKNOWN_OFFER" || error === "NOT_OPEN" || error === "RETIRED") return "UNAVAILABLE";
+
+  return error === "NETWORK" ? "NETWORK" : "FAILED";
 };
 
 export const BoostSheet = ({ open, onClose }: {
@@ -39,8 +51,7 @@ export const BoostSheet = ({ open, onClose }: {
 
     if (!failure) return setOutcome("done");
 
-    const error = failure.ok ? "NETWORK" : failure.error;
-    setOutcome(error === "SIGN_IN_REQUIRED" || error === "UNAUTHORIZED" ? "SIGN_IN_REQUIRED" : error === "CONDITION_NOT_MET" ? "CONDITION_NOT_MET" : "NETWORK");
+    setOutcome(failure.ok ? "FAILED" : outcomeOf(failure.error));
   };
 
   return (

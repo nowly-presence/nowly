@@ -1263,6 +1263,8 @@
   "locker.boost.condition": "Aucun boost trouvé sur ton compte Discord. Lie Discord à ton compte Nowly, booste le serveur, puis réessaie.",
   "locker.boost.signIn": "Connecte-toi à ton compte Nowly pour récupérer ton remerciement.",
   "locker.boost.offline": "Nowly n'arrive pas à joindre son serveur. Réessaie une fois en ligne.",
+  "locker.boost.unavailable": "Ce remerciement n'est pas encore disponible.",
+  "locker.boost.failed": "Un problème est survenu pendant la récupération. Réessaie plus tard.",
   "locker.redeem.title": "Saisir un code",
   "locker.redeem.description": "Saisis le code que tu as reçu pour débloquer des cosmétiques.",
   "locker.redeem.label": "Code",

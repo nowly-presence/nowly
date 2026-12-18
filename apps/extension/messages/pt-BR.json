@@ -1263,6 +1263,8 @@
   "locker.boost.condition": "Nenhum boost foi encontrado na sua conta do Discord. Vincule o Discord à sua conta Nowly, dê boost no servidor e tente de novo.",
   "locker.boost.signIn": "Entre na sua conta Nowly para resgatar seu agradecimento.",
   "locker.boost.offline": "A Nowly não consegue acessar o servidor. Tente de novo quando estiver online.",
+  "locker.boost.unavailable": "Este agradecimento ainda não está disponível.",
+  "locker.boost.failed": "Algo deu errado ao resgatar. Tente de novo mais tarde.",
   "locker.redeem.title": "Digitar um código",
   "locker.redeem.description": "Digite o código que você recebeu para desbloquear cosméticos.",
   "locker.redeem.label": "Código",

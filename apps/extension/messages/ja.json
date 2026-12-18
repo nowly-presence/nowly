@@ -1263,6 +1263,8 @@
   "locker.boost.condition": "Discordアカウントでブーストが見つかりません。DiscordをNowlyアカウントに連携し、サーバーをブーストしてからもう一度お試しください。",
   "locker.boost.signIn": "お礼を受け取るには、Nowlyアカウントにサインインしてください。",
   "locker.boost.offline": "Nowlyのサーバーに接続できません。オンラインになってからもう一度お試しください。",
+  "locker.boost.unavailable": "このお礼はまだ受け取れません。",
+  "locker.boost.failed": "受け取り中に問題が発生しました。しばらくしてからもう一度お試しください。",
   "locker.redeem.title": "コードを入力",
   "locker.redeem.description": "受け取ったコードを入力して、コスメをアンロックします。",
   "locker.redeem.label": "コード",

@@ -1263,6 +1263,8 @@
   "locker.boost.condition": "Tiada boost ditemui pada akaun Discord anda. Pautkan Discord ke akaun Nowly anda, boost pelayan, kemudian cuba lagi.",
   "locker.boost.signIn": "Log masuk ke akaun Nowly anda untuk menuntut ucapan terima kasih anda.",
   "locker.boost.offline": "Nowly tidak dapat menghubungi pelayannya. Cuba lagi apabila anda dalam talian.",
+  "locker.boost.unavailable": "Ucapan terima kasih ini belum tersedia.",
+  "locker.boost.failed": "Sesuatu tidak kena semasa menuntut. Cuba lagi kemudian.",
   "locker.redeem.title": "Masukkan kod",
   "locker.redeem.description": "Taip kod yang anda terima untuk membuka kosmetik.",
   "locker.redeem.label": "Kod",
