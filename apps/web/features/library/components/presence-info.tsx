@@ -1,6 +1,6 @@
 import { Link } from "@/i18n/navigation";
 import { Avatar, AvatarFallback, AvatarImage, ButtonAnchor, Card, CardContent, CardTitle } from "@nowly/ui";
-import { presenceSiteHref, authorHref, type LibraryPresence, type PresencePerson } from "@/lib/library-catalog";
+import { presenceSiteHref, authorHref, personHandle, type LibraryPresence, type PresencePerson } from "@/lib/library-catalog";
 import type { PresenceCommit, PresenceStats } from "@/lib/presence-api";
 import { RiDiscordFill, RiDownloadLine, RiGithubLine, RiUserLine } from "@nowly/ui/icons";
 import { getTranslations } from "next-intl/server";
@@ -22,8 +22,8 @@ const PersonRow = ({ person, label }: { person: PresencePerson; label: string })
       <AvatarFallback>{person.name.slice(0, 1).toUpperCase()}</AvatarFallback>
     </Avatar>
     <div className="min-w-0 flex-1">
-      {person.github ? (
-        <Link href={authorHref(person.github)} className="block truncate text-sm font-medium text-foreground hover:underline">
+      {personHandle(person) ? (
+        <Link href={authorHref(personHandle(person) ?? "")} className="block truncate text-sm font-medium text-foreground hover:underline">
           {person.name}
         </Link>
       ) : (

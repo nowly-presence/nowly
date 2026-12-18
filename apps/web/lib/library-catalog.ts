@@ -84,7 +84,18 @@ export const presenceSiteHref = (url: string): string => (url.includes("://") ? 
 
 export const normalizeGithub = (value: string): string => value.trim().replace(/^@/, "").toLowerCase();
 
-const personMatchesGithub = (person: PresencePerson, handle: string): boolean => Boolean(person.github && normalizeGithub(person.github) === handle);
+const DISCORD_HANDLE_PREFIX = "discord.";
+
+export const personHandle = (person: PresencePerson): string | null => {
+  if (person.github) return normalizeGithub(person.github);
+  if (person.discord) return `${DISCORD_HANDLE_PREFIX}${person.discord.id}`;
+
+  return null;
+};
+
+export const isDiscordHandle = (handle: string): boolean => handle.startsWith(DISCORD_HANDLE_PREFIX);
+
+const personMatchesGithub = (person: PresencePerson, handle: string): boolean => personHandle(person) === handle;
 
 export const presenceMatchesGithub = (presence: LibraryPresence, handle: string): boolean => {
   const normalized = normalizeGithub(handle);
@@ -105,11 +116,12 @@ export const catalogGithubHandles = (items: LibraryPresence[]): string[] => {
 
   for (const presence of items) {
     for (const person of [presence.author, ...presence.contributors]) {
-      if (person.github) handles.add(normalizeGithub(person.github));
+      const handle = personHandle(person);
+      if (handle) handles.add(handle);
     }
   }
 
   return [...handles];
 };
 
-export const authorHref = (github: string): string => `/author/${encodeURIComponent(normalizeGithub(github))}`;
+export const authorHref = (handle: string): string => `/author/${encodeURIComponent(normalizeGithub(handle))}`;
