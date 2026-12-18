@@ -408,7 +408,6 @@
     "virustotal-link": "VirusTotal の分析を見る",
     "signing-title": "Code signing policy",
     "signing-status": "Windows 版はまだ署名されていません。このプロジェクトはコード署名に SignPath Foundation を利用する予定です:",
-    "signing-attribution": "Free code signing provided by <signpath>SignPath.io</signpath>, certificate by <foundation>SignPath Foundation</foundation>",
     "signing-committers": "コミッターとレビュアー",
     "signing-approvers": "承認者",
     "signing-privacy": "プライバシー: <privacy>プライバシーポリシー</privacy>をご覧ください。",

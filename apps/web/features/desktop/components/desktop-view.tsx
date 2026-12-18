@@ -225,12 +225,6 @@ export const DesktopView = ({ release }: DesktopViewProps) => {
           <h2 className="text-xl font-medium tracking-tight">{t("signing-title")}</h2>
           <div className="mt-4 space-y-3 text-sm leading-relaxed text-muted-foreground">
             <p>{t("signing-status")}</p>
-            <p>
-              {t.rich("signing-attribution", {
-                signpath: externalLink("https://about.signpath.io"),
-                foundation: externalLink("https://signpath.org")
-              })}
-            </p>
             <ul>
               {[
                 {

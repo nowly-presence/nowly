@@ -408,7 +408,6 @@
     "virustotal-link": "VirusTotal 분석 보기",
     "signing-title": "Code signing policy",
     "signing-status": "Windows 빌드는 아직 서명되지 않았습니다. 이 프로젝트는 코드 서명에 SignPath Foundation을 사용할 예정입니다:",
-    "signing-attribution": "Free code signing provided by <signpath>SignPath.io</signpath>, certificate by <foundation>SignPath Foundation</foundation>",
     "signing-committers": "커미터 및 리뷰어",
     "signing-approvers": "승인자",
     "signing-privacy": "개인정보: <privacy>개인정보 처리방침</privacy>을 확인하세요.",

@@ -408,7 +408,6 @@
     "virustotal-link": "VirusTotal analizini görüntüle",
     "signing-title": "Code signing policy",
     "signing-status": "Windows sürümleri henüz imzalanmadı. Proje, kod imzalama için SignPath Foundation kullanacak:",
-    "signing-attribution": "Free code signing provided by <signpath>SignPath.io</signpath>, certificate by <foundation>SignPath Foundation</foundation>",
     "signing-committers": "Katkıda bulunanlar ve inceleyiciler",
     "signing-approvers": "Onaylayanlar",
     "signing-privacy": "Gizlilik: <privacy>gizlilik politikamıza</privacy> bakın.",

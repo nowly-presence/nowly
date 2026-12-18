@@ -408,7 +408,6 @@
     "virustotal-link": "Zobacz analizę w VirusTotal",
     "signing-title": "Code signing policy",
     "signing-status": "Wersje dla Windows nie są jeszcze podpisane. Projekt będzie korzystać z SignPath Foundation do podpisywania kodu:",
-    "signing-attribution": "Free code signing provided by <signpath>SignPath.io</signpath>, certificate by <foundation>SignPath Foundation</foundation>",
     "signing-committers": "Autorzy zmian i recenzenci",
     "signing-approvers": "Zatwierdzający",
     "signing-privacy": "Prywatność: zobacz naszą <privacy>politykę prywatności</privacy>.",
