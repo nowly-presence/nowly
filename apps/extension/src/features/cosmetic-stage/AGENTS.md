@@ -24,4 +24,4 @@ Packages are written and published from `packages/cosmetics` (own repository). A
 - Preview a package: `?packages=<id>,<id>` (built by the kit in `dist/`), or `?packages=variant-demo`. Calendar any day: `?dev=1&view=advent&advent=1`. The preview frame is not isolated.
 - Preview a redeem: with `?account=in`, a code starting with `NOWLY` succeeds, `SLOW` answers 429.
 - Verify isolation: only in a loaded extension (`build:chrome`).
-- Kit commands (`pnpm cosmetic ...`) are backed by `apps/extension/scripts/*cosmetic*.ts` and `capture-previews.ts`, reading `NOWLY_COSMETICS_DIR`.
+- Kit commands (`pnpm cosmetic ...`) live in `packages/cosmetics/scripts` and reuse `scripts/config.ts` and `scripts/preview.config.ts` of this app, which reads the packages from `NOWLY_COSMETICS_DIR`.

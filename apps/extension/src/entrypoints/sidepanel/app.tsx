@@ -31,6 +31,7 @@ import { OfferedGift } from "@/features/advent/offered-gift";
 import { LockerView } from "@/features/locker/locker-view";
 import { RecapPrompt } from "@/features/recap/recap-prompt";
 import { CosmeticStage } from "@/features/cosmetic-stage/cosmetic-stage";
+import { CreatorCosmeticsNotice } from "@/features/creator/creator-cosmetics-notice";
 import { Skeleton } from "@/ui/skeleton";
 
 const CustomActivityEditorView = lazy(async () => ({
@@ -99,7 +100,7 @@ const AppContent = () => {
   const tab = storedTab === "advent" && !season ? "activity" : storedTab;
   const equippedPackages = useEquippedPackages(seasonal);
   const creating = stack.at(-1)?.name === "creator";
-  const packages = useMemo(() => (creating ? equippedPackages.filter(({ manifest }) => manifest.slot === "theme") : equippedPackages), [
+  const packages = useMemo(() => (creating ? equippedPackages.filter(({ manifest }) => manifest.type === "decor") : equippedPackages), [
     creating,
     equippedPackages
   ]);
@@ -156,6 +157,7 @@ const AppContent = () => {
       <div className="relative isolate flex h-full flex-col overflow-hidden">
         <AppBackdrop />
         {packages.length > 0 && <CosmeticStage packages={packages} />}
+        {creating && equippedPackages.length > packages.length && <CreatorCosmeticsNotice />}
         {showAnnouncement && <AnnouncementsBanner />}
         <main ref={mainRef} className="relative min-h-0 flex-1 overflow-hidden">
           {TABS.filter((value) => visited.has(value)).map((value) => (
