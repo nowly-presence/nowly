@@ -17,10 +17,6 @@ Private, `noindex` app. It only calls the API and has no database access.
 - Submission text and creator definitions are user input: render as plain text, never as HTML. Links come only from the API.
 - Destructive actions keep `window.confirm` (delete account, unlink device, publish).
 
-## Env
-
-`NEXT_PUBLIC_API_BASE_URL`, `NEXT_PUBLIC_BASE_URL`, `NEXT_PUBLIC_SUBMISSION_IMAGES_ORIGIN` (CSP image source for submission images).
-
 ## Dev
 
 `pnpm --filter @nowly/account dev` (http://localhost:3003, bind `localhost`). Checks: `npx tsc --noEmit`, `npx eslint .`, `next build`.
