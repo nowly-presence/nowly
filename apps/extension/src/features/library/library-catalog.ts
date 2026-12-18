@@ -1,9 +1,13 @@
 import type { Locale } from "@/shared/locales";
 import type { PresenceMetadata } from "@/shared/types";
+import { personAuthor, type LibraryAuthor } from "@/lib/library-author";
 import type { PresenceView } from "@/lib/presence-view";
 
 export type LibrarySort = "popular" | "new" | "name";
 export type LibraryCategory = PresenceMetadata["category"] | "all";
+
+const hasAuthor = (view: PresenceView, key: string): boolean =>
+  [view.author, ...view.contributors].some((person) => person && personAuthor(person)?.key === key);
 
 const NEW_WINDOW_MS = 14 * 24 * 60 * 60 * 1000;
 const NEW_BADGE_LIMIT = 5;
@@ -34,8 +38,9 @@ export const normalizeSearch = (value: string): string => value.normalize("NFD")
 
 const popularity = (view: PresenceView): number => (view.activeUsers ?? 0) * ACTIVE_USER_WEIGHT + (view.totalInstalls ?? 0);
 
-export const filterCatalog = (views: PresenceView[], { category, query, sort, locale }: {
+export const filterCatalog = (views: PresenceView[], { category, author = null, query, sort, locale }: {
   category: LibraryCategory;
+  author?: LibraryAuthor | null;
   query: string;
   sort: LibrarySort;
   locale: Locale;
@@ -44,6 +49,7 @@ export const filterCatalog = (views: PresenceView[], { category, query, sort, lo
   const byName = (a: PresenceView, b: PresenceView) => a.name.localeCompare(b.name, locale);
   return views
     .filter((view) => category === "all" || view.category === category)
+    .filter((view) => !author || hasAuthor(view, author.key))
     .filter((view) => !needle || [view.name, view.slug, view.description, ...view.urls].some((field) => normalizeSearch(field).includes(needle)))
     .sort((a, b) => {
       if (sort === "name") return byName(a, b);

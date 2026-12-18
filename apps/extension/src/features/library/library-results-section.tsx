@@ -24,11 +24,12 @@ type LibraryResultsSectionProps = {
   browsing: boolean;
   query: string;
   category: LibraryCategory;
+  authorName?: string;
   sort: LibrarySort;
   onSortChange: (sort: LibrarySort) => void;
 };
 
-export const LibraryResultsSection = ({ results, newSlugs, browsing, query, category, sort, onSortChange }: LibraryResultsSectionProps) => {
+export const LibraryResultsSection = ({ results, newSlugs, browsing, query, category, authorName, sort, onSortChange }: LibraryResultsSectionProps) => {
   const { state } = useExtensionState();
   const { t } = useI18n();
   const { push, setTab } = useNav();
@@ -76,7 +77,7 @@ export const LibraryResultsSection = ({ results, newSlugs, browsing, query, cate
         <Card>
           <EmptyState
             icon={<RiSearchLine className="size-5" />}
-            title={t("library.noResults", { query: query.trim() || t(categoryKey(category === "all" ? "other" : category)) })}
+            title={t("library.noResults", { query: query.trim() || authorName || t(categoryKey(category === "all" ? "other" : category)) })}
             description={t("library.noResultsDescription")}
             action={
               <div className="flex flex-wrap justify-center gap-2">

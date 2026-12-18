@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { clearPendingSidepanelNav, loadPendingSidepanelNav, loadPersistedAppView, persistAppView, SIDEPANEL_NAV_KEY } from "@/shared/sidepanel-view";
 import type { CreatorSeed } from "@/shared/creator/creator-seed";
+import type { LibraryAuthor } from "@/lib/library-author";
 import type { CreatorStep } from "@nowly/presence-creator/creator-types";
 import type { PersistedAppView, PresenceMetadata } from "@/shared/types";
 
@@ -46,6 +47,7 @@ type NavValue = {
   route: Route | null;
   stack: Route[];
   libraryQuery: string;
+  libraryAuthor: LibraryAuthor | null;
   createSeed: CreatorSeed | null;
   closeCreateChoice: () => void;
   libraryCategory: PresenceMetadata["category"] | "all";
@@ -54,6 +56,8 @@ type NavValue = {
   pop: () => void;
   setLibraryQuery: (query: string) => void;
   setLibraryCategory: (category: PresenceMetadata["category"] | "all") => void;
+  setLibraryAuthor: (author: LibraryAuthor | null) => void;
+  openLibraryByAuthor: (author: LibraryAuthor) => void;
 };
 
 const NavContext = createContext<NavValue | null>(null);
@@ -64,6 +68,7 @@ export const NavigationProvider = ({ children }: {
   const [tab, setTabState] = useState<Tab>("activity");
   const [stack, setStack] = useState<Route[]>([]);
   const [libraryQuery, setLibraryQuery] = useState("");
+  const [libraryAuthor, setLibraryAuthor] = useState<LibraryAuthor | null>(null);
   const [createSeed, setCreateSeed] = useState<CreatorSeed | null>(null);
   const closeCreateChoice = useCallback(() => setCreateSeed(null), []);
   const [libraryCategory, setLibraryCategory] = useState<PresenceMetadata["category"] | "all">("all");
@@ -73,6 +78,13 @@ export const NavigationProvider = ({ children }: {
     setStack([]);
     persistAppView(next);
   }, []);
+
+  const openLibraryByAuthor = useCallback((author: LibraryAuthor) => {
+    setLibraryAuthor(author);
+    setLibraryCategory("all");
+    setLibraryQuery("");
+    setTab("store");
+  }, [setTab]);
 
   const push = useCallback((route: Route) =>
     setStack((current) => {
@@ -131,6 +143,7 @@ export const NavigationProvider = ({ children }: {
     route: stack.at(-1) ?? null,
     stack,
     libraryQuery,
+    libraryAuthor,
     createSeed,
     closeCreateChoice,
     setTab,
@@ -138,8 +151,10 @@ export const NavigationProvider = ({ children }: {
     pop,
     setLibraryQuery,
     libraryCategory,
-    setLibraryCategory
-  }), [tab, stack, libraryQuery, createSeed, closeCreateChoice, libraryCategory, setTab, push, pop]);
+    setLibraryCategory,
+    setLibraryAuthor,
+    openLibraryByAuthor
+  }), [tab, stack, libraryQuery, libraryAuthor, createSeed, closeCreateChoice, libraryCategory, setTab, push, pop, openLibraryByAuthor]);
   return (
     <NavContext.Provider value={value}>
       {children}

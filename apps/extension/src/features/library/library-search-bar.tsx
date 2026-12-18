@@ -5,6 +5,7 @@ import { categoryKey } from "@/lib/presence-categories";
 import { Button } from "@/ui/button";
 import { Chip } from "@/ui/chip";
 import { Input } from "@/ui/input";
+import type { LibraryAuthor } from "@/lib/library-author";
 import type { LibraryCategory } from "@/features/library/library-catalog";
 
 type LibrarySearchBarProps = {
@@ -12,10 +13,12 @@ type LibrarySearchBarProps = {
   onQueryChange: (query: string) => void;
   category: LibraryCategory;
   onClearCategory: () => void;
+  author: LibraryAuthor | null;
+  onClearAuthor: () => void;
   onOpenCategories: () => void;
 };
 
-export const LibrarySearchBar = ({ query, onQueryChange, category, onClearCategory, onOpenCategories }: LibrarySearchBarProps) => {
+export const LibrarySearchBar = ({ query, onQueryChange, category, onClearCategory, author, onClearAuthor, onOpenCategories }: LibrarySearchBarProps) => {
   const { t } = useI18n();
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -54,6 +57,12 @@ export const LibrarySearchBar = ({ query, onQueryChange, category, onClearCatego
           <RiLayoutGridLine className="size-4" />
         </Button>
       </div>
+      {author && (
+        <Chip active className="self-start" aria-label={`${t("action.clear")}: ${author.name}`} onClick={onClearAuthor}>
+          {author.name}
+          <RiCloseLine className="size-3.5" />
+        </Chip>
+      )}
       {category !== "all" && (
         <Chip active className="self-start" aria-label={`${t("action.clear")}: ${t(categoryKey(category))}`} onClick={onClearCategory}>
           {t(categoryKey(category))}

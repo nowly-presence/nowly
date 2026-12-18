@@ -64,3 +64,45 @@ export const joinCommunity = async (discordId: string, accessToken: string): Pro
     signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS)
   }).catch(() => undefined);
 };
+
+const AVATAR_CACHE_MS = 60 * 60 * 1000;
+const avatarCache = new Map<
+  string,
+  {
+    url: string | null;
+    expiresAt: number;
+  }
+>();
+
+export const discordAvatarUrl = async (discordId: string): Promise<string | null> => {
+  const token = serverEnv.DISCORD_BOT_TOKEN;
+
+  if (!token || !isDiscordId(discordId)) return null;
+
+  const cached = avatarCache.get(discordId);
+
+  if (cached && cached.expiresAt > Date.now()) return cached.url;
+
+  const response = await fetch(`${DISCORD_API}/users/${discordId}`, {
+    headers: botHeaders(token),
+    signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS)
+  }).catch(() => null);
+
+  if (response?.status !== 200) {
+    if (response?.status === 404) avatarCache.set(discordId, {
+      url: null,
+      expiresAt: Date.now() + AVATAR_CACHE_MS
+    });
+    return null;
+  }
+
+  const body = (await response.json().catch(() => null)) as {
+    avatar?: unknown;
+  } | null;
+  const url = typeof body?.avatar === "string" ? `https://cdn.discordapp.com/avatars/${discordId}/${body.avatar}.png?size=128` : null;
+  avatarCache.set(discordId, {
+    url,
+    expiresAt: Date.now() + AVATAR_CACHE_MS
+  });
+  return url;
+};

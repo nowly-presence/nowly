@@ -1,15 +1,15 @@
-import { RiGithubFill } from "@remixicon/react";
-import { openUrl } from "@/shared/browser-links";
+import { RiDiscordFill, RiGithubFill } from "@remixicon/react";
+import { useNav } from "@/hooks/navigation-provider";
+import { personAuthor } from "@/lib/library-author";
 import { cn } from "@/ui/cn";
 
 type Author = {
   name: string;
   github?: string;
+  discord?: string;
 };
 
 type AuthorLinkVariant = "inline" | "row";
-
-export const githubProfileUrl = (handle: string): string => `https://github.com/${handle}`;
 
 const VARIANT_CLASSES: Record<
   AuthorLinkVariant,
@@ -32,22 +32,20 @@ export const AuthorLink = ({ author, variant = "inline" }: {
   author: Author;
   variant?: AuthorLinkVariant;
 }) => {
-  if (!author.github) return (
+  const { openLibraryByAuthor } = useNav();
+  const target = personAuthor(author);
+
+  if (!target) return (
     <span className={cn("text-ink", variant === "row" && "text-label-md")}>
       {author.name}
     </span>
   );
 
-  const github = author.github;
   const classes = VARIANT_CLASSES[variant];
+  const Icon = author.github ? RiGithubFill : RiDiscordFill;
   return (
-    <button
-      type="button"
-      onClick={() => openUrl(githubProfileUrl(github))}
-      title={`github.com/${github}`}
-      className={cn("text-ink transition-colors hover:text-primary", classes.link)}
-    >
-      <RiGithubFill className={classes.icon} />
+    <button type="button" onClick={() => openLibraryByAuthor(target)} className={cn("text-ink transition-colors hover:text-primary", classes.link)}>
+      <Icon className={classes.icon} />
       {author.name}
     </button>
   );

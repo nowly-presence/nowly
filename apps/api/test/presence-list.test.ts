@@ -153,3 +153,42 @@ it("adds the Discord avatar of a creator author to the listed presence", async (
     github: "dev"
   });
 });
+
+it("adds the Discord avatar of a contributor to the listed presence", async () => {
+  const { db } = database;
+  await seedUser(db, "contrib-1");
+  await db
+    .update(user)
+    .set({
+      discordId: "5678",
+      image: "https://cdn.discordapp.com/avatars/5678/def.png"
+    })
+    .where(eq(user.id, "contrib-1"));
+  await db.insert(presence).values({
+    slug: "shared",
+    metadata: {
+      slug: "shared",
+      name: "Shared",
+      author: {
+        name: "Dev",
+        github: "dev"
+      },
+      contributors: [
+        {
+          name: "Winter",
+          discord: "5678"
+        }
+      ]
+    }
+  });
+
+  const list = await getPresenceListData();
+
+  expect(list.find((item) => item.slug === "shared")?.contributors).toEqual([
+    {
+      name: "Winter",
+      discord: "5678",
+      avatar: "https://cdn.discordapp.com/avatars/5678/def.png"
+    }
+  ]);
+});

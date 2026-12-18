@@ -4,7 +4,7 @@ import { Toaster } from "@nowly/ui";
 import { PaginatedLibraryGrid } from "@/features/library/components/paginated-library-grid";
 import { ButtonLink } from "@/components/button-link";
 import { Button, ButtonAnchor, Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle, Input, cn } from "@nowly/ui";
-import { catalogCategories, presenceMatchesGithub, presenceSearchText, type LibraryCategory, type LibraryPresence } from "@/lib/library-catalog";
+import { catalogCategories, contributorDisplayName, isDiscordHandle, presenceMatchesGithub, presenceSearchText, type LibraryCategory, type LibraryPresence } from "@/lib/library-catalog";
 import { DISCORD_INVITE_URL } from "@/lib/constants";
 import { Link } from "@/i18n/navigation";
 import { RiCloseLine, RiDiscordFill, RiSearchLine } from "@nowly/ui/icons";
@@ -93,6 +93,12 @@ export const LibraryView = ({ items, authorHandle = null }: {
   const effectiveAuthorHandle = authorHandle ?? typedAuthorHandle;
   const normalizedQuery = (mentionMatch ? trimmedQuery.slice(mentionMatch[0].length) : trimmedQuery).trim().toLowerCase();
   const categories = catalogCategories(items);
+  const authorLabel = (handle: string): string => {
+    if (!isDiscordHandle(handle)) return `@${handle}`;
+
+    const match = items.find((presence) => presenceMatchesGithub(presence, handle));
+    return match ? contributorDisplayName(match, handle) : handle;
+  };
   const { joined, sentinelRef, toolbarRef } = useNavJoin();
 
   const results = useMemo(() => {
@@ -146,7 +152,7 @@ export const LibraryView = ({ items, authorHandle = null }: {
           <div className="flex gap-2 overflow-x-auto pb-1 scrollbar-none">
             {authorHandle ? (
               <Link href="/library" className="flex h-8 shrink-0 items-center gap-1.5 rounded-full bg-foreground px-3.5 text-sm font-medium text-background">
-                @{authorHandle}
+                {authorLabel(authorHandle)}
                 <RiCloseLine className="size-3.5" />
               </Link>
             ) : typedAuthorHandle ? (
@@ -155,7 +161,7 @@ export const LibraryView = ({ items, authorHandle = null }: {
                 onClick={() => setQuery("")}
                 className="flex h-8 shrink-0 items-center gap-1.5 rounded-full bg-foreground px-3.5 text-sm font-medium text-background"
               >
-                @{typedAuthorHandle}
+                {authorLabel(typedAuthorHandle)}
                 <RiCloseLine className="size-3.5" />
               </button>
             ) : null}

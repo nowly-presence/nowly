@@ -29,10 +29,12 @@ export type PresenceView = {
   author?: {
     name: string;
     github?: string;
+    discord?: string;
   };
   contributors: {
     name: string;
     github?: string;
+    discord?: string;
   }[];
   version?: string | null;
   urls: string[];

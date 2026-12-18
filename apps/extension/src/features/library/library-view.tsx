@@ -20,7 +20,7 @@ import { TrendingCarousel } from "@/features/library/trending-carousel";
 export const LibraryView = () => {
   const { state, refresh } = useExtensionState();
   const { t, locale } = useI18n();
-  const { push, libraryQuery, setLibraryQuery, libraryCategory: category, setLibraryCategory } = useNav();
+  const { push, libraryQuery, setLibraryQuery, libraryCategory: category, setLibraryCategory, libraryAuthor, setLibraryAuthor } = useNav();
   const [sort, setSort] = useState<LibrarySort>("popular");
 
   useEffect(() => {
@@ -32,14 +32,15 @@ export const LibraryView = () => {
   const results = useMemo(() =>
     filterCatalog(views, {
       category,
+      author: libraryAuthor,
       query: libraryQuery,
       sort,
       locale
-    }), [views, category, libraryQuery, sort, locale]);
+    }), [views, category, libraryAuthor, libraryQuery, sort, locale]);
   const trending = useMemo(() => trendingPresences(views), [views]);
   const newSlugs = useMemo(() => newPresenceSlugs(views), [views]);
 
-  const browsing = !libraryQuery.trim() && category === "all";
+  const browsing = !libraryQuery.trim() && category === "all" && !libraryAuthor;
   const loading = state.catalog.status === "loading" || state.catalog.status === "idle";
 
   return (
@@ -68,6 +69,8 @@ export const LibraryView = () => {
           onQueryChange={setLibraryQuery}
           category={category}
           onClearCategory={() => setLibraryCategory("all")}
+          author={libraryAuthor}
+          onClearAuthor={() => setLibraryAuthor(null)}
           onOpenCategories={() => push({ name: "library-categories" })}
         />
       </ScreenTitle>
@@ -100,6 +103,7 @@ export const LibraryView = () => {
             browsing={browsing}
             query={libraryQuery}
             category={category}
+            authorName={libraryAuthor?.name}
             sort={sort}
             onSortChange={setSort}
           />

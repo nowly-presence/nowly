@@ -28,10 +28,12 @@ export type PresenceMetadata = {
   author: {
     name: string;
     github?: string;
+    discord?: string;
   };
   contributors?: {
     name: string;
     github?: string;
+    discord?: string;
   }[];
   description: Record<string, string>;
   longDescription?: Record<string, string>;
@@ -134,10 +136,12 @@ export type PresenceCatalogItem = {
   author?: {
     name: string;
     github?: string;
+    discord?: string;
   };
   contributors?: {
     name: string;
     github?: string;
+    discord?: string;
   }[];
   version?: string | null;
   url?: string[];
