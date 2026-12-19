@@ -20,6 +20,7 @@ export type RelayResult = {
   ok: true;
   summary: string;
   data?: unknown;
+  image?: string;
 } | {
   ok: false;
   error: string;

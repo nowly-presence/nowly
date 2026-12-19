@@ -39,12 +39,21 @@ const success = (id: RpcId, result: unknown): RpcResponse => ({
   result
 });
 
-const textResult = (text: string, failed: boolean) => ({
+const textResult = (text: string, failed: boolean, image?: string) => ({
   content: [
     {
       type: "text",
       text
-    }
+    },
+    ...(image
+      ? [
+          {
+            type: "image",
+            data: image,
+            mimeType: "image/jpeg"
+          }
+        ]
+      : [])
   ],
   isError: failed
 });
@@ -53,7 +62,7 @@ const toText = (result: RelayResult): ReturnType<typeof textResult> => {
   if (!result.ok) return textResult(result.error, true);
 
   const data = result.data === undefined || result.data === null ? "" : `\n${JSON.stringify(result.data)}`;
-  return textResult(`${result.summary}${data}`, false);
+  return textResult(`${result.summary}${data}`, false, result.image);
 };
 
 const initialize = (userId: string, id: RpcId, params: Record<string, unknown>): RpcResponse => {

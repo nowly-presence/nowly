@@ -5,6 +5,7 @@ const NAME_MAX = 100;
 const DESCRIPTION_MAX = 4000;
 const ID_MAX = 100;
 const TEXT_MAX = 20_000;
+const IMAGE_MAX = 800_000;
 
 export const RELAY_BODY_LIMIT = 1024 * 1024;
 
@@ -27,7 +28,8 @@ export const ResultBodySchema = z.object({
     z.object({
       ok: z.literal(true),
       summary: z.string().max(TEXT_MAX),
-      data: z.unknown().optional()
+      data: z.unknown().optional(),
+      image: z.string().max(IMAGE_MAX).optional()
     }),
     z.object({
       ok: z.literal(false),
