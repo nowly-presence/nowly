@@ -66,6 +66,26 @@ describe("relay service", () => {
     });
   });
 
+  it("tells a restarted extension which client was already connected", async () => {
+    const relay = createRelay(fast);
+
+    relay.hello("a", "Claude");
+
+    expect(await relay.poll("a", TOOLS, open())).toEqual([
+      {
+        type: "hello",
+        client: "Claude"
+      }
+    ]);
+    expect(await relay.poll("a", TOOLS, open())).toEqual([
+      {
+        type: "hello",
+        client: "Claude"
+      }
+    ]);
+    expect(await relay.poll("b", TOOLS, open())).toEqual([]);
+  });
+
   it("never lets another user answer or read a call", async () => {
     const relay = createRelay({
       ...fast,

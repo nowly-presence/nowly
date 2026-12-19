@@ -57,6 +57,7 @@ export const TIMEOUT_ERROR = "The Nowly extension did not answer in time.";
 
 export const createRelay = (options: RelayOptions = DEFAULT_RELAY_OPTIONS) => {
   const channels = new Map<string, Channel>();
+  const clients = new Map<string, string>();
 
   const sweep = (now: number): void => {
     for (const [userId, channel] of channels) if (channel.pending.size === 0 && now - channel.seenAt > options.staleAfterMs) channels.delete(userId);
@@ -73,7 +74,7 @@ export const createRelay = (options: RelayOptions = DEFAULT_RELAY_OPTIONS) => {
       queue: [],
       wake: null,
       tools: [],
-      seenAt: 0,
+      seenAt: now,
       pending: new Map()
     };
     channels.set(userId, created);
@@ -94,7 +95,15 @@ export const createRelay = (options: RelayOptions = DEFAULT_RELAY_OPTIONS) => {
     const channel = channelOf(userId);
     channel.seenAt = Date.now();
 
-    if (tools?.length) channel.tools = tools;
+    if (tools?.length) {
+      channel.tools = tools;
+      const client = clients.get(userId);
+
+      if (client && !channel.queue.some((event) => event.type === "hello")) push(channel, {
+        type: "hello",
+        client
+      });
+    }
 
     channel.wake?.();
 
@@ -119,6 +128,7 @@ export const createRelay = (options: RelayOptions = DEFAULT_RELAY_OPTIONS) => {
   };
 
   const hello = (userId: string, client: string): void => {
+    clients.set(userId, client);
     push(channelOf(userId), {
       type: "hello",
       client
