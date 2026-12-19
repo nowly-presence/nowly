@@ -12,7 +12,7 @@ export const SYNC_DOCUMENT_KEYS = Object.keys(SYNC_DOCUMENT_MAX_BYTES) as SyncDo
 
 export const isSyncDocumentKey = (value: string): value is SyncDocumentKey => Object.hasOwn(SYNC_DOCUMENT_MAX_BYTES, value);
 
-export const EXTENSION_TOKEN_SCOPES = ["sync", "assets", "creator", "admin"] as const;
+export const EXTENSION_TOKEN_SCOPES = ["sync", "assets", "creator", "admin", "mcp"] as const;
 
 export type ExtensionTokenScope = (typeof EXTENSION_TOKEN_SCOPES)[number];
 

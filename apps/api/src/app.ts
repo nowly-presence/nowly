@@ -14,6 +14,7 @@ import { redeemCodesAdminRoutes, redeemRoutes } from "@/features/redeem-codes/re
 import { customAssetsCronRoutes, customAssetsRoutes } from "@/features/custom-assets/custom-assets.routes";
 import { deviceRoutes } from "@/features/device/device.routes";
 import { discordCommunityRoutes } from "@/features/discord-community/discord-community.routes";
+import { mcpRelayRoutes } from "@/features/mcp-relay/routes";
 import { imageProxyRoutes } from "@/features/image-proxy/image-proxy.routes";
 import { publicProfileRoutes } from "@/features/public-profile/public-profile.routes";
 import { presenceRoutes } from "@/features/presence/presence.routes";
@@ -67,6 +68,7 @@ export const createApp = ({ logRequests = false }: AppOptions = {}) => {
   app.get("/robots.txt", (c) => c.text("User-agent: *\nDisallow: /\n"));
   app.on(["GET", "POST"], `${AUTH_BASE_PATH}/*`, (c) => getAuth().handler(c.req.raw));
 
+  app.route("/mcp", mcpRelayRoutes);
   app.route("/telemetry", createTelemetryRoutes());
   app.route("/contact", contactRoutes);
   app.route("/devices", deviceRoutes);
