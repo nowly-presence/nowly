@@ -7,6 +7,7 @@ import { PagePreview } from "@/features/creator/pages/page-preview";
 import { PageTexts } from "@/features/creator/pages/page-texts";
 import { PageTimestampsFrame } from "@/features/creator/pages/page-timestamps-frame";
 import { PageVariables } from "@/features/creator/pages/page-variables";
+import { Tool } from "@/components/shared/tool";
 
 type PageEditorProps = {
   draft: CreatorDraft;
@@ -16,13 +17,27 @@ type PageEditorProps = {
 
 export const PageEditor = ({ draft, page, onChange }: PageEditorProps) => (
   <div className="flex flex-col gap-4">
-    <PageIdentityFrame draft={draft} page={page} onChange={onChange} />
-    <PageVariables page={page} onChange={onChange} />
-    <PageTexts draft={draft} page={page} onChange={onChange} />
-    <PageImageFrame page={page} onChange={onChange} />
-    <PageButtons draft={draft} page={page} onChange={onChange} />
-    <PageTimestampsFrame page={page} onChange={onChange} />
-    <PageConditions draft={draft} page={page} onChange={onChange} />
+    <Tool name="edit_page">
+      <PageIdentityFrame draft={draft} page={page} onChange={onChange} />
+    </Tool>
+    <Tool name="add_variable_from_element">
+      <PageVariables page={page} onChange={onChange} />
+    </Tool>
+    <Tool name="set_page_details">
+      <PageTexts draft={draft} page={page} onChange={onChange} />
+    </Tool>
+    <Tool name="set_page_large_image">
+      <PageImageFrame page={page} onChange={onChange} />
+    </Tool>
+    <Tool name="add_button">
+      <PageButtons draft={draft} page={page} onChange={onChange} />
+    </Tool>
+    <Tool name="edit_page">
+      <PageTimestampsFrame page={page} onChange={onChange} />
+    </Tool>
+    <Tool name="add_condition">
+      <PageConditions draft={draft} page={page} onChange={onChange} />
+    </Tool>
     <PagePreview draft={draft} page={page} />
   </div>
 );

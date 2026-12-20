@@ -1,8 +1,7 @@
 import { useRef, useState, type ChangeEvent } from "react";
-import { RiAddLine, RiBookOpenLine, RiCursorLine, RiDeleteBinLine, RiDownload2Line, RiImageLine, RiMagicLine, RiSendPlaneLine } from "@remixicon/react";
-import { ImportRow } from "@/components/shared/import-row";
-import { IntroCard } from "@/components/shared/intro-card";
+import { RiAddLine, RiBookOpenLine, RiDeleteBinLine, RiDownload2Line, RiSparklingLine, RiUpload2Line } from "@remixicon/react";
 import { ScreenBody, ScreenTitle } from "@/components/shared/screen";
+import { Group } from "@/ui/card";
 import { useNav } from "@/hooks/navigation-provider";
 import { useI18n } from "@/hooks/i18n-provider";
 import { formatDate } from "@/lib/format";
@@ -10,9 +9,9 @@ import type { CreatorDraft } from "@nowly/presence-creator/creator-types";
 import { Badge } from "@/ui/badge";
 import { Button } from "@/ui/button";
 import { ButtonGroup } from "@/ui/button-group";
-import { Group } from "@/ui/card";
+import { ChoiceCard } from "@/ui/choice-card";
+import { IconTile } from "@/ui/icon-tile";
 import { Row } from "@/ui/row";
-import { Section } from "@/ui/section";
 import { Sheet } from "@/ui/sheet";
 import { Skeleton } from "@/ui/skeleton";
 import { SUBMISSION_TONES, statusKey } from "@/lib/submission-status";
@@ -39,13 +38,6 @@ type DraftGroup = "open" | "review" | "published" | "rejected";
 
 const GROUP_ORDER: DraftGroup[] = ["open", "review", "published", "rejected"];
 
-const GROUP_TITLES = {
-  open: "creator.home.groupOpen",
-  review: "creator.home.groupReview",
-  published: "creator.status.published",
-  rejected: "creator.status.rejected"
-} as const;
-
 const groupOf = (draft: CreatorDraft): DraftGroup => {
   const status = draft.submission?.status;
 
@@ -69,14 +61,13 @@ const DraftRow = ({ draft, onOpen, onExport, onDelete }: {
   return (
     <Row
       leading={<DraftLogo draft={draft} size={LOGO_SIZE} rounded="rounded-md" />}
-      title={name}
-      description={
-        <span className="flex flex-col items-start gap-1">
-          {t("creator.home.edited", { date: formatDate(new Date(draft.updatedAt).toISOString(), locale) ?? "" })}
+      title={
+        <span className="flex items-center gap-2">
+          <span className="truncate">{name}</span>
           <Badge tone={draft.submission ? SUBMISSION_TONES[draft.submission.status] : "neutral"}>{t(statusKey(draft))}</Badge>
         </span>
       }
-      align="start"
+      description={t("creator.home.edited", { date: formatDate(new Date(draft.updatedAt).toISOString(), locale) ?? "" })}
       onClick={onOpen}
       trailing={
         <ButtonGroup label={name}>
@@ -130,44 +121,47 @@ const DraftRow = ({ draft, onOpen, onExport, onDelete }: {
   );
 };
 
-const Welcome = ({ onCreate }: {
+const Welcome = ({ onCreate, onImport }: {
   onCreate: () => void;
+  onImport: () => void;
 }) => {
   const { t } = useI18n();
-  const steps = [
-    {
-      icon: <RiImageLine className="size-4" />,
-      label: t("creator.home.stepVisuals")
-    },
-    {
-      icon: <RiCursorLine className="size-4" />,
-      label: t("creator.home.stepPages")
-    },
-    {
-      icon: <RiSendPlaneLine className="size-4" />,
-      label: t("creator.home.stepSubmit")
-    }
-  ];
+  const { push } = useNav();
 
   return (
-    <IntroCard icon={<RiMagicLine className="size-5" />} title={t("creator.home.title")} description={t("creator.home.description")}>
-      <ol className="flex flex-col gap-2.5">
-        {steps.map((step) => (
-          <li key={step.label} className="flex items-center gap-3 text-body-sm">
-            <span className="flex size-7 shrink-0 items-center justify-center rounded-full border border-line bg-surface text-muted">{step.icon}</span>
-            {step.label}
-          </li>
-        ))}
-      </ol>
-      <Button icon={<RiAddLine className="size-4" />} onClick={onCreate}>
-        {t("creator.home.create")}
-      </Button>
-    </IntroCard>
+    <ScreenBody className="gap-5">
+      <ScreenTitle title={t("creator.title")} subtitle={t("creator.home.subtitle")} />
+      <Group>
+        <Row
+          leading={<IconTile icon={<RiAddLine className="size-[18px] text-muted" />} />}
+          title={t("creator.home.create")}
+          description={t("creator.home.description")}
+          onClick={onCreate}
+          chevron
+        />
+        <Row
+          leading={<IconTile icon={<RiSparklingLine className="size-[18px] text-muted" />} />}
+          title={t("ai.entry.title")}
+          description={t("ai.entry.hint")}
+          onClick={() => push({ name: "ai-builder" })}
+          chevron
+        />
+        <Row
+          leading={<IconTile icon={<RiUpload2Line className="size-[18px] text-muted" />} />}
+          title={t("creator.home.import")}
+          description={t("creator.home.importHint")}
+          onClick={onImport}
+          chevron
+        />
+      </Group>
+    </ScreenBody>
   );
 };
 
 export const CreatorHome = ({ drafts, published, onOpenPublished, ready, onCreate, onOpen, onDelete, onImport, onExport }: CreatorHomeProps) => {
   const { t } = useI18n();
+  const { push } = useNav();
+  const [choosing, setChoosing] = useState(false);
   const [pendingDelete, setPendingDelete] = useState<CreatorDraft | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
 
@@ -177,55 +171,83 @@ export const CreatorHome = ({ drafts, published, onOpenPublished, ready, onCreat
     if (file) onImport(file);
   };
 
+  if (ready && drafts.length + published.length === 0) {
+    return (
+      <>
+        <input ref={fileRef} type="file" accept="application/json,.json" className="hidden" onChange={pickFile} />
+        <Welcome onCreate={onCreate} onImport={() => fileRef.current?.click()} />
+      </>
+    );
+  }
+
+  const rows = GROUP_ORDER.flatMap((group) => [
+    ...drafts
+      .filter((draft) => groupOf(draft) === group)
+      .map((draft) => (
+        <DraftRow key={draft.id} draft={draft} onOpen={() => onOpen(draft.id)} onExport={() => onExport(draft)} onDelete={() => setPendingDelete(draft)} />
+      )),
+    ...(group === "published"
+      ? published.map((creation) => <CreatorPublishedRow key={creation.slug} creation={creation} onOpen={() => onOpenPublished(creation.slug)} />)
+      : [])
+  ]);
+
   return (
     <ScreenBody className="gap-5">
-      <ScreenTitle
-        title={t("creator.title")}
-        subtitle={t("creator.home.subtitle")}
-        action={
-          drafts.length + published.length > 0 ? (
-            <Button size="sm" icon={<RiAddLine className="size-3.5" />} onClick={onCreate}>
-              {t("creator.home.create")}
-            </Button>
-          ) : undefined
-        }
-      />
       <input ref={fileRef} type="file" accept="application/json,.json" className="hidden" onChange={pickFile} />
 
       {!ready ? (
         <Skeleton className="h-48" />
-      ) : drafts.length + published.length === 0 ? (
-        <Welcome onCreate={onCreate} />
       ) : (
         <>
-          {GROUP_ORDER.map((group) => {
-            const items = drafts.filter((draft) => groupOf(draft) === group);
-
-            const remote = group === "published" ? published : [];
-
-            return items.length + remote.length === 0 ? null : (
-              <Section key={group} title={t(GROUP_TITLES[group])}>
-                <Group>
-                  {items.map((draft) => (
-                    <DraftRow
-                      key={draft.id}
-                      draft={draft}
-                      onOpen={() => onOpen(draft.id)}
-                      onExport={() => onExport(draft)}
-                      onDelete={() => setPendingDelete(draft)}
-                    />
-                  ))}
-                  {remote.map((creation) => (
-                    <CreatorPublishedRow key={creation.slug} creation={creation} onOpen={() => onOpenPublished(creation.slug)} />
-                  ))}
-                </Group>
-              </Section>
-            );
-          })}
+          <ScreenTitle
+            title={t("creator.title")}
+            subtitle={t("creator.home.subtitle")}
+            action={
+              <Button size="sm" icon={<RiAddLine className="size-4" />} onClick={() => setChoosing(true)}>
+                {t("creator.home.create")}
+              </Button>
+            }
+          />
+          <Group>
+            {rows}
+            <Row
+              leading={<IconTile icon={<RiSparklingLine className="size-[18px] text-muted" />} />}
+              title={t("ai.entry.title")}
+              description={t("ai.entry.hint")}
+              onClick={() => push({ name: "ai-builder" })}
+            />
+            <Row
+              leading={<IconTile icon={<RiUpload2Line className="size-[18px] text-muted" />} />}
+              title={t("creator.home.import")}
+              description={t("creator.home.importHint")}
+              onClick={() => fileRef.current?.click()}
+            />
+          </Group>
         </>
       )}
 
-      {ready && <ImportRow title={t("creator.home.import")} description={t("creator.home.importHint")} onClick={() => fileRef.current?.click()} />}
+      <Sheet open={choosing} onClose={() => setChoosing(false)} title={t("creator.home.newTitle")} closeLabel={t("action.close")}>
+        <div className="flex flex-col gap-2">
+          <ChoiceCard
+            onSelect={() => {
+              setChoosing(false);
+              onCreate();
+            }}
+            icon={<RiAddLine className="size-4" />}
+            title={t("creator.home.newManual")}
+            description={t("creator.home.newManualHint")}
+          />
+          <ChoiceCard
+            onSelect={() => {
+              setChoosing(false);
+              push({ name: "ai-builder" });
+            }}
+            icon={<RiSparklingLine className="size-4" />}
+            title={t("ai.entry.title")}
+            description={t("ai.entry.hint")}
+          />
+        </div>
+      </Sheet>
 
       <Sheet
         open={Boolean(pendingDelete)}

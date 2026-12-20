@@ -116,6 +116,17 @@ export const PagesStep = ({ draft, update, editingId, onEdit }: PagesStepProps) 
       )
     }));
 
+  const browsing = (
+    <SwitchRow
+      title={t("creator.pages.browsing")}
+      description={t("creator.pages.browsingHint", { name: siteName })}
+      checked={draft.browsingFallback}
+      label={t("creator.pages.browsing")}
+      onChange={(checked) => update({ browsingFallback: checked })}
+    />
+  );
+  const isEmpty = draft.pages.length === 0 && draft.folders.length === 0;
+
   return (
     <div className="flex flex-col gap-4">
       {draft.pages.length === 0 && draft.folders.length === 0 ? (
@@ -124,6 +135,8 @@ export const PagesStep = ({ draft, update, editingId, onEdit }: PagesStepProps) 
           padded={false}
           title={t("creator.pages.emptyTitle")}
           description={t("creator.pages.emptyDescription")}
+          footerPadded={false}
+          footer={<Group>{browsing}</Group>}
           action={
             <Button size="sm" icon={<RiAddLine className="size-3.5" />} onClick={() => addPage()}>
               {t("creator.pages.add")}
@@ -145,15 +158,7 @@ export const PagesStep = ({ draft, update, editingId, onEdit }: PagesStepProps) 
           onDeleteFolder={deleteFolder}
         />
       )}
-      <Group>
-        <SwitchRow
-          title={t("creator.pages.browsing")}
-          description={t("creator.pages.browsingHint", { name: siteName })}
-          checked={draft.browsingFallback}
-          label={t("creator.pages.browsing")}
-          onChange={(checked) => update({ browsingFallback: checked })}
-        />
-      </Group>
+      {!isEmpty && <Group>{browsing}</Group>}
       <FolderSheet open={folderSheet !== null} folder={folderSheet?.folder ?? null} onSave={saveFolder} onClose={() => setFolderSheet(null)} />
       <AddPageSheet draft={draft} page={adding} onChange={setAdding} onCreate={createAdded} onClose={() => setAdding(null)} />
       <ConfirmDeleteSheet

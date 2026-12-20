@@ -537,7 +537,7 @@ type CreatorDefinition = {
   id: string
   createdAt: number
   updatedAt: number
-  step: "visuals" | "identity" | "language" | "texts" | "pages" | "review"
+  step: "identity" | "visuals" | "language" | "options" | "pages" | "review"
   name: string
   domains: string[]
   color: string

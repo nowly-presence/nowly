@@ -11,12 +11,11 @@ import type { CreatorDraft, SubmissionStatus } from "@nowly/presence-creator/cre
 import { useSubmissionDetail } from "@/hooks/use-submission-detail";
 import { Button } from "@/ui/button";
 import { Row } from "@/ui/row";
-import { TicketPart } from "@/features/creator/review/ticket-part";
 import { creatorSignature } from "@/shared/creator/creator-signature";
 import { SubmissionFeedback } from "@/features/creator/review/submission-feedback";
 import { NotifyRow } from "@/features/creator/review/notify-row";
 import { ReceivedProposal } from "@/features/creator/review/received-proposal";
-import { testReport } from "@/features/creator/review/page-test";
+import { testReport } from "@/shared/creator/page-test";
 import { UnusedElementsSheet } from "@/features/creator/review/unused-elements-sheet";
 import { AccountConnectButton } from "@/components/shared/account-connect-button";
 import { useCreatorAccount } from "@/hooks/use-creator-account";
@@ -157,14 +156,18 @@ export const SubmitPanel = ({ draft, update, blocked }: {
 
   if (!ready && canEditSubmission(submission)) {
     return (
-      <TicketPart>
+      <div>
         <Row
           leading={leading}
           title={t("creator.submit.title")}
-          description={t(account ? "creator.submit.permissionTitle" : "creator.submit.signInTitle")}
-          trailing={<AccountConnectButton size="sm" variant="solid" permission="creator" />}
+          description={
+            untested
+              ? t("creator.test.required")
+              : t(account ? "creator.submit.permissionTitle" : "creator.submit.signInTitle")
+          }
+          trailing={<AccountConnectButton size="sm" variant="solid" permission="creator" disabled={untested} />}
         />
-      </TicketPart>
+      </div>
     );
   }
 
@@ -183,7 +186,7 @@ export const SubmitPanel = ({ draft, update, blocked }: {
           : t(draft.translationMode === "auto" ? "creator.submit.autoTranslate" : "creator.submit.manualTranslate");
 
   return (
-    <TicketPart>
+    <div>
       <Row
         leading={leading}
         title={t("creator.submit.title")}
@@ -232,6 +235,6 @@ export const SubmitPanel = ({ draft, update, blocked }: {
         </div>
       )}
       <UnusedElementsSheet open={confirming} unused={unused} onClose={() => setConfirming(false)} onConfirm={removeAndSubmit} />
-    </TicketPart>
+    </div>
   );
 };

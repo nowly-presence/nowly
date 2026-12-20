@@ -7,6 +7,7 @@ import { Button } from "@/ui/button";
 import { cn } from "@/ui/cn";
 import { Frame } from "@/ui/frame";
 import { MenuButton } from "@/ui/menu-button";
+import { ItemRow } from "@/features/creator/item-list";
 import { useMatchLabel } from "@/features/creator/pages/page-match-label";
 
 type Drop = {
@@ -44,23 +45,6 @@ export const PageTree =
     const matchLabel = useMatchLabel();
     const [collapsed, setCollapsed] = useState<Set<string>>(new Set());
     const [drop, setDrop] = useState<Drop | null>(null);
-    const menus = useRef(
-      new Map<
-        string,
-        {
-          current: ((x: number, y: number) => void) | null;
-        }
-      >()
-    );
-    const menuFor = (id: string) => {
-      const known = menus.current.get(id);
-
-      if (known) return known;
-
-      const created = { current: null };
-      menus.current.set(id, created);
-      return created;
-    };
     const dragged = useRef<PageTreeRef | null>(null);
 
     const segments = pageSegments(draft);
@@ -139,65 +123,41 @@ export const PageTree =
       };
 
       return (
-        <li
+        <ItemRow
           key={page.id}
-          tabIndex={0}
-          aria-label={name}
+          title={name}
+          description={t("creator.pages.summary", {
+            match: matchLabel(page),
+            count: page.variables.length
+          })}
+          menuLabel={t("creator.pages.actions", { name })}
+          menuItems={[
+            {
+              value: "duplicate",
+              label: t("creator.pages.duplicateAction")
+            },
+            ...(draft.folders.length > 0
+              ? [
+                  {
+                    value: "move",
+                    label: t("creator.pages.moveAction")
+                  }
+                ]
+              : []),
+            {
+              value: "delete",
+              label: t("action.delete")
+            }
+          ]}
+          onSelect={(value) => actions[value]?.()}
+          onOpen={() => onOpen(page.id)}
+          leading={<RiDraggable className="size-4 shrink-0 text-muted" aria-hidden />}
           {...source(ref)}
           {...zone(ref, half, (item) => item.kind === "page")}
-          onContextMenu={(event) => {
-            event.preventDefault();
-            menuFor(page.id).current?.(event.clientX, event.clientY);
-          }}
-          onClick={(event) => {
-            if (!(event.target instanceof Element) || !event.currentTarget.contains(event.target) || event.target.closest("button")) return;
-
-            onOpen(page.id);
-          }}
-          onKeyDown={(event) => {
-            if (event.key === "Enter" && event.target === event.currentTarget) onOpen(page.id);
-            else onArrows(siblings, index)(event);
-          }}
-          className="relative flex cursor-grab items-center gap-2 py-1.5 pr-2 pl-2 outline-none select-none hover:bg-hover focus-visible:bg-hover"
+          onKeyDown={onArrows(siblings, index)}
         >
           <DropLine place={placeFor(ref)} />
-          <RiDraggable className="size-4 shrink-0 text-muted" aria-hidden />
-          <span className="flex min-w-0 flex-1 flex-col py-1">
-            <span className="truncate text-label-lg font-medium">{name}</span>
-            <span className="truncate text-label-md text-muted">
-              {t("creator.pages.summary", {
-                match: matchLabel(page),
-                count: page.variables.length
-              })}
-            </span>
-          </span>
-          <MenuButton
-            openAtRef={menuFor(page.id)}
-            label={t("creator.pages.actions", { name })}
-            items={[
-              {
-                value: "duplicate",
-                label: t("creator.pages.duplicateAction")
-              },
-              ...(draft.folders.length > 0
-                ? [
-                    {
-                      value: "move",
-                      label: t("creator.pages.moveAction")
-                    }
-                  ]
-                : []),
-              {
-                value: "delete",
-                label: t("action.delete")
-              }
-            ]}
-            onSelect={(value) => actions[value]?.()}
-            className="flex size-8 shrink-0 items-center justify-center rounded-md text-muted hover:bg-press hover:text-ink"
-          >
-            <RiMoreLine className="size-4" />
-          </MenuButton>
-        </li>
+        </ItemRow>
       );
     };
 

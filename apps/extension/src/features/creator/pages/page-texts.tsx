@@ -38,7 +38,7 @@ export const PageTexts = ({ draft, page, onChange }: {
 
   return (
     <Frame title={t("creator.texts.discordTitle")} description={t("creator.texts.discordHint")}>
-      <CreatorLocaleTabs locales={locales} value={active} base={base} onChange={setLocale} incomplete={incomplete} />
+      {locales.length > 1 && <CreatorLocaleTabs locales={locales} value={active} base={base} onChange={setLocale} incomplete={incomplete} />}
       <TemplateFields
         variables={textVariables}
         fields={[

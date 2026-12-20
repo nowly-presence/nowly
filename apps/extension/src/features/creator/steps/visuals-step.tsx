@@ -30,46 +30,44 @@ export const VisualsStep = ({ draft, update }: {
           }))
         }
       />
-      <div className="grid grid-cols-2 gap-3">
-        <CreatorImageField
-          kind="logo"
-          title={t("creator.visuals.logo")}
-          requirement={t("creator.visuals.logoHint")}
-          value={assets.logo}
-          onChange={(asset) => {
-            update((current) => ({
-              ...current,
-              assets: {
-                ...current.assets,
-                logo: asset?.dataUrl
-              }
-            }));
-
-            if (asset && draft.color === CREATOR_DEFAULT_COLOR) {
-              void dominantColor(asset.dataUrl).then((color) => {
-                if (color) update((current) => (current.color === CREATOR_DEFAULT_COLOR ? { ...current, color } : current));
-              });
+      <CreatorImageField
+        kind="logo"
+        title={t("creator.visuals.logo")}
+        requirement={t("creator.visuals.logoHint")}
+        value={assets.logo}
+        onChange={(asset) => {
+          update((current) => ({
+            ...current,
+            assets: {
+              ...current.assets,
+              logo: asset?.dataUrl
             }
-          }}
-        />
-        <CreatorImageField
-          kind="icon"
-          title={t("creator.visuals.icon")}
-          requirement={t("creator.visuals.iconHint")}
-          value={assets.icon}
-          warning={assets.iconTransparent === false ? t("creator.visuals.iconOpaque") : undefined}
-          onChange={(asset) =>
-            update((current) => ({
-              ...current,
-              assets: {
-                ...current.assets,
-                icon: asset?.dataUrl,
-                iconTransparent: asset?.transparent
-              }
-            }))
+          }));
+
+          if (asset && draft.color === CREATOR_DEFAULT_COLOR) {
+            void dominantColor(asset.dataUrl).then((color) => {
+              if (color) update((current) => (current.color === CREATOR_DEFAULT_COLOR ? { ...current, color } : current));
+            });
           }
-        />
-      </div>
+        }}
+      />
+      <CreatorImageField
+        kind="icon"
+        title={t("creator.visuals.icon")}
+        requirement={t("creator.visuals.iconHint")}
+        value={assets.icon}
+        warning={assets.iconTransparent === false ? t("creator.visuals.iconOpaque") : undefined}
+        onChange={(asset) =>
+          update((current) => ({
+            ...current,
+            assets: {
+              ...current.assets,
+              icon: asset?.dataUrl,
+              iconTransparent: asset?.transparent
+            }
+          }))
+        }
+      />
       {assets.thumbnail && (
         <div className="px-1 pt-2">
           <Checkbox

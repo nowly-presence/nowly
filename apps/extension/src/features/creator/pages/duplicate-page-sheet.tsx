@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { useI18n } from "@/hooks/i18n-provider";
-import type { CreatorPage } from "@nowly/presence-creator/creator-types";
 import { Button } from "@/ui/button";
 import { Field } from "@/ui/field";
 import { Input } from "@/ui/input";
@@ -8,8 +7,11 @@ import { Sheet } from "@/ui/sheet";
 
 const PAGE_NAME_MAX_LENGTH = 40;
 
-export const DuplicatePageSheet = ({ page, onConfirm, onClose }: {
-  page: CreatorPage | null;
+export const DuplicatePageSheet = ({ page, title, onConfirm, onClose }: {
+  page: {
+    name: string;
+  } | null;
+  title?: string;
   onConfirm: (name: string) => void;
   onClose: () => void;
 }) => {
@@ -28,7 +30,7 @@ export const DuplicatePageSheet = ({ page, onConfirm, onClose }: {
     <Sheet
       open={page !== null}
       onClose={onClose}
-      title={t("creator.pages.duplicateTitle")}
+      title={title ?? t("creator.pages.duplicateTitle")}
       closeLabel={t("action.close")}
       footer={
         <>

@@ -83,13 +83,13 @@ export const PagePreview = ({ draft, page }: {
           )}
 
           {running && (
-            <div className="flex items-center justify-between gap-3 border-t border-line pt-3">
+            <label className="flex cursor-pointer items-center justify-between gap-3 border-t border-line pt-3">
               <div className="flex flex-col">
                 <span className="text-label-lg font-medium">{t("creator.preview.discord")}</span>
                 <span className="text-label-md text-muted">{t("creator.preview.discordHint")}</span>
               </div>
               <Switch checked={discord} label={t("creator.preview.discord")} onChange={setDiscord} />
-            </div>
+            </label>
           )}
           {discord && discordError && <Warning>{t(DISCORD_ERRORS[discordError])}</Warning>}
         </>

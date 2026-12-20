@@ -4,14 +4,13 @@ import { useI18n, type MessageKey } from "@/hooks/i18n-provider";
 import { sendMessage } from "@/lib/messages";
 import { findPage } from "@nowly/presence-creator/creator-activity";
 import type { CreatorDraft, CreatorTestRecord } from "@nowly/presence-creator/creator-types";
-import { pagePasses, pageTestStatus, testableUrl, type PageTestStatus } from "@/features/creator/review/page-test";
+import { pagePasses, pageTestStatus, testableUrl, type PageTestStatus } from "@/shared/creator/page-test";
 import type { DraftUpdate } from "@/features/creator/use-draft-editor";
 import { Button, Spinner } from "@/ui/button";
 import { Group } from "@/ui/card";
 import { ChoiceCard } from "@/ui/choice-card";
 import { Row } from "@/ui/row";
 import { Sheet } from "@/ui/sheet";
-import { TicketPart } from "@/features/creator/review/ticket-part";
 
 const MANUAL_TICK_MS = 2000;
 
@@ -164,7 +163,7 @@ export const TestRow = ({ draft, update, blocked }: {
   };
 
   return (
-    <TicketPart>
+    <div>
       <Row
         leading={
           <span className="flex size-8 items-center justify-center rounded-md bg-hover text-muted [&>svg]:size-4">
@@ -246,6 +245,6 @@ export const TestRow = ({ draft, update, blocked }: {
           <ChoiceCard onSelect={startManual} icon={<RiHand className="size-4" />} title={t("creator.test.manual")} description={t("creator.test.manualHint")} />
         </div>
       </Sheet>
-    </TicketPart>
+    </div>
   );
 };

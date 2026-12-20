@@ -34,7 +34,7 @@ export const PageImageFrame = ({ page, onChange }: {
           })
         }
       />
-      <div className="flex items-center justify-between gap-3 border-t border-line pt-3">
+      <label className="flex cursor-pointer items-center justify-between gap-3">
         <div className="flex flex-col">
           <span className="text-label-lg font-medium">{t("custom.field.smallImage")}</span>
           <span className="text-label-md text-muted">{t("custom.field.smallImageHint")}</span>
@@ -49,7 +49,7 @@ export const PageImageFrame = ({ page, onChange }: {
             })
           }
         />
-      </div>
+      </label>
       {small && (
         <UrlSourceField
           read="image"

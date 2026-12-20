@@ -1,8 +1,9 @@
 import { useRef, useState, type DragEvent } from "react";
-import { RiCheckLine, RiCloseLine, RiErrorWarningLine, RiImageAddLine, RiRefreshLine } from "@remixicon/react";
+import { RiCheckLine, RiCloseLine, RiErrorWarningLine, RiImageAddLine } from "@remixicon/react";
 import { useI18n } from "@/hooks/i18n-provider";
-import { Card } from "@/ui/card";
+import { Button } from "@/ui/button";
 import { cn } from "@/ui/cn";
+import { Frame } from "@/ui/frame";
 import { ACCEPTED_IMAGE_TYPES, ASSET_SPECS, isCreatorImageError, processAsset, type CreatorAssetKind, type ProcessedAsset } from "@/features/creator/creator-image";
 
 type CreatorImageFieldProps = {
@@ -54,9 +55,16 @@ export const CreatorImageField = ({ kind, title, requirement, value, background,
     void handle(event.dataTransfer.files[0]);
   };
 
+  const pick = () => inputRef.current?.click();
+  const messages = [error, value && upscaled ? t("creator.visuals.upscaled") : null, value ? warning : null].filter(Boolean).map((message) => (
+    <span key={message} className="flex items-start gap-1.5 text-label-md text-danger">
+      <RiErrorWarningLine className="mt-0.5 size-4 shrink-0" />
+      {message}
+    </span>
+  ));
+
   return (
-    <Card
-      className={cn("flex flex-col gap-3 p-4 transition-colors", dragging && "border-primary")}
+    <div
       onDragOver={(event) => {
         event.preventDefault();
         setDragging(true);
@@ -64,10 +72,14 @@ export const CreatorImageField = ({ kind, title, requirement, value, background,
       onDragLeave={() => setDragging(false)}
       onDrop={onDrop}
     >
-      <div className="flex flex-col gap-0.5">
-        <div className="flex items-start justify-between gap-2">
-          <span className="text-label-lg font-medium">{title}</span>
+      <Frame
+        title={title}
+        badge={
           <span
+            className={cn(
+              "flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-label-sm tabular-nums",
+              value && !error ? "bg-success-soft text-success" : "bg-surface text-muted"
+            )}
             title={
               value
                 ? t("creator.visuals.resized", {
@@ -76,66 +88,51 @@ export const CreatorImageField = ({ kind, title, requirement, value, background,
                   })
                 : undefined
             }
-            className={cn(
-              "flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-label-sm tabular-nums",
-              value && !error ? "bg-success-soft text-success" : "bg-hover text-muted"
-            )}
           >
             {value && !error && <RiCheckLine className="size-3.5" aria-hidden />}
             {spec.width} × {spec.height}
           </span>
-        </div>
-        <span className="text-label-md text-muted">{requirement}</span>
-      </div>
-      <div className={cn("group relative overflow-hidden rounded-md", square ? "aspect-square w-full max-w-36 self-center" : "aspect-video w-full")}>
-        <button
-          type="button"
-          aria-label={
-            value
-              ? t("creator.visuals.replaceNamed", { name: title })
-              : t("creator.visuals.chooseNamed", { name: title })
-          }
-          onClick={() => inputRef.current?.click()}
-          className={cn(
-            "flex size-full items-center justify-center rounded-md border border-dashed transition-colors",
-            value ? "border-transparent" : "border-line-strong hover:border-primary"
-          )}
-          style={{ background: value && kind === "icon" ? (background ?? CHECKERBOARD) : undefined }}
-        >
-          {value ? (
-            <>
-              <img src={value} alt="" className={cn("size-full", kind === "icon" ? "object-contain p-3" : "object-cover")} />
-              <span className="absolute inset-0 flex items-center justify-center gap-1.5 bg-overlay/0 text-label-md font-medium text-white opacity-0 transition-[opacity,background-color] duration-150 group-hover:bg-overlay/55 group-hover:opacity-100">
-                <RiRefreshLine className="size-4" />
-                {busy ? t("creator.visuals.processing") : t("creator.visuals.replace")}
-              </span>
-            </>
-          ) : (
-            <span className="flex flex-col items-center gap-1.5 p-4 text-label-md text-muted">
-              <RiImageAddLine className="size-6" />
-              {busy ? t("creator.visuals.processing") : t("creator.visuals.drop")}
-            </span>
-          )}
-        </button>
-        {value && (
+        }
+        footer={messages.length > 0 ? <div className="flex flex-col gap-1">{messages}</div> : undefined}
+        className={dragging ? "border-primary" : undefined}
+      >
+        <div className="flex items-center gap-3">
           <button
             type="button"
-            aria-label={t("creator.visuals.removeNamed", { name: title })}
-            title={t("creator.visuals.remove")}
-            onClick={() => onChange(null)}
-            className="absolute top-1.5 right-1.5 flex size-7 items-center justify-center rounded-full bg-canvas/90 text-ink shadow-sm backdrop-blur-sm transition-colors hover:text-danger"
+            aria-label={t(value ? "creator.visuals.replaceNamed" : "creator.visuals.chooseNamed", { name: title })}
+            onClick={pick}
+            className={cn(
+              "flex shrink-0 items-center justify-center overflow-hidden rounded-md border border-line bg-hover text-muted transition-colors hover:border-line-strong",
+              square ? "size-14" : "h-14 w-24"
+            )}
+            style={{ background: value && kind === "icon" ? (background ?? CHECKERBOARD) : undefined }}
           >
-            <RiCloseLine className="size-4" />
+            {value ? (
+              <img src={value} alt="" className={cn("size-full", kind === "icon" ? "object-contain p-2" : "object-cover")} />
+            ) : (
+              <RiImageAddLine className="size-5" />
+            )}
           </button>
-        )}
-      </div>
+          <span className="min-w-0 flex-1 text-label-md text-muted">{busy ? t("creator.visuals.processing") : requirement}</span>
+          <div className="flex shrink-0 items-center gap-1.5">
+            <Button variant="secondary" size="sm" loading={busy} onClick={pick}>
+              {value ? t("creator.visuals.replace") : t("creator.visuals.choose")}
+            </Button>
+            {value && (
+              <Button
+                variant="ghost"
+                size="icon-sm"
+                aria-label={t("creator.visuals.removeNamed", { name: title })}
+                title={t("creator.visuals.remove")}
+                onClick={() => onChange(null)}
+              >
+                <RiCloseLine className="size-4" />
+              </Button>
+            )}
+          </div>
+        </div>
+      </Frame>
       <input ref={inputRef} type="file" accept={ACCEPTED_IMAGE_TYPES} className="hidden" onChange={(event) => void handle(event.target.files?.[0])} />
-      {[error, value && upscaled ? t("creator.visuals.upscaled") : null, value ? warning : null].filter(Boolean).map((message) => (
-        <span key={message} className="flex items-start gap-1.5 text-label-md text-danger">
-          <RiErrorWarningLine className="mt-0.5 size-4 shrink-0" />
-          {message}
-        </span>
-      ))}
-    </Card>
+    </div>
   );
 };

@@ -11,7 +11,7 @@ type PageStagingOptions = {
 export const usePageStaging = ({ saved, commit, editing }: PageStagingOptions) => {
   const [staged, setStaged] = useState<CreatorDraft | null>(null);
   const draft = editing && staged ? staged : saved;
-  const dirty = editing && staged !== null && JSON.stringify(staged.pages) !== JSON.stringify(saved.pages);
+  const dirty = editing && staged !== null && JSON.stringify([staged.pages, staged.options]) !== JSON.stringify([saved.pages, saved.options]);
 
   const update = useCallback<DraftUpdate>((change) => {
     if (!editing) {
