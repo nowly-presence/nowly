@@ -19,13 +19,14 @@ stores: [chrome, firefox]
 - Yapay zeka açtığı her sayfayı ekran görüntüsüyle görür ve sayfayı kapatan bir açılır pencereyi ya da çerez bandını tıklayarak kapatabilir.
 - Yapay zeka özellikleri ve Discord'da görünen iki satırı kendisi yazar, seçenekleri yalnızca işe yaradıklarında, örneğin kişisel verileri gizlemek için ekler.
 - Yapay zeka durumu gerçek sitede istediği kadar test edebilir ve başarısız olanı düzeltebilir. Yalnızca siz yayımlayabilirsiniz.
-- Yapay zekayla oluştur sayfası yenilendi: üç adım, kategoriye göre araçlar ve yapay zekanın asla yayımlamadığına dair bir hatırlatma.
+- Yapay zekayla oluştur sayfası yenilendi: araçlar kategoriye göre gruplanır.
 - Yapay zekayı takip ederken kozmetikler, animasyonlar ve temalar kapatılır; açıklama yalnızca bir kez gösterilir.
 - Yapay zekayla oluştur için bir Cloud bağlantısı, önerilir ve Nowly hesabıyla kullanılabilir: aynı adres her yapay zeka istemcisinde çalışır ve yeniden başlatmalardan etkilenmez. Yerel sunucu deneysel bir seçenek olarak kullanılabilir kalır. Sayfa içeriği ve taslaklar yalnızca uzantınıza ulaşmak için Nowly'den geçer ve asla saklanmaz.
+- Yapay zekan artık özel aktivitelerini de oluşturup düzenleyebiliyor: listeleme, oluşturma, güncelleme ve kontrol, create_activity ve update_activity gibi araçlarla. Bir aktiviteyi yalnızca sen açabilir veya paylaşabilirsin.
 
 ## Durum oluşturucu
 
-- Oluştur sekmesi yeniden tasarlandı. Boşken Yeni durum, Yapay zekayla oluştur ve Taslak içe aktar seçeneklerini sunar. Durumların varsa taslaklarını ve yayımlanmış durumlarını tek bir listede gösterir; Yeni durum düğmesi elle mi yoksa yapay zekayla mı başlayacağını sorar.
+- Oluştur sekmesi yeniden tasarlandı. Boşken bir illüstrasyon gösterir ve Yeni varlık, Yeni özel aktivite, Yapay zeka asistanınla oluştur ve Taslağı içe aktar seçeneklerini listeler. Aksi halde aktiviteleriniz, taslaklarınız ve yayınlanmış varlıklarınız bölümler halinde listelenir, Yeni düğmesi neyi oluşturacağınızı sorar.
 - Oluşturucu altı adımda yeniden tasarlandı: daha kısa kartlar, yerleşik renk seçici ve önerilen bir Discord uygulama kimliği.
 - Seçenekler artık sayfalar gibi alt sayfalar: sağ tık menüsü, çoğaltma ve silmeden önce onay.
 - Durum test edilene kadar Discord ile devam et düğmesi pasif kalır, böylece test etmeden yayımlayamazsınız.
@@ -49,3 +50,14 @@ stores: [chrome, firefox]
 
 - Geri düğmesi her ekranda aynıdır: bir ok ve bir etiket.
 - Çoklu etkinlik etiketi bir presence sayfasından kaldırıldı. Yerine, presence'ın kendi Discord uygulaması olmadığında Varsayılan uygulama etiketi gösterilir; böylece Discord'un Nowly'nin uygulamasını göstereceğini bilirsiniz.
+- Bir varlığın sayfası ve duyurular, alttan yükselen bir sayfada açılır. Kapatmak için tutamacı aşağı sürükleyin.
+- Ekran başlıkları yeniden tasarlandı: kartsız büyük bir başlık ve geldiğiniz sayfanın adını taşıyan bir Geri düğmesi.
+- Kütüphane'de arama ve filtreler, kaydırdığınızda başlığın altında tek bir yüzey olarak yapışık kalır.
+- Davranış bölümündeki yeni bir seçenek, zaten yüklediğiniz varlıkları Kütüphane'den gizler.
+
+## Özel aktiviteler
+
+- Özel aktivitelerin artık kendi sekmesi yok: Oluştur sekmesinde, varlıklarınızla tek bir listede yer alıyor. Yeni düğmesi neyi oluşturmak istediğinizi sorar.
+- Aktivite düzenleyici, varlık oluşturucu gibi yeniden yapıldı: aynı adım seçici, kartlar ve alanlarla altı adım (Metin, Görseller, Zaman, Düğmeler, Algılama, Gözden geçirme).
+- Simge ve renk bir sayfadan seçilir, böylece ekran sade kalır.
+- Tek bir İçe aktar girişi hem varlık taslaklarını hem aktivite dosyalarını açar.
