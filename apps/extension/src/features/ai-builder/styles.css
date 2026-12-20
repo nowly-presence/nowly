@@ -63,10 +63,9 @@
   position: fixed;
   inset: 0;
   z-index: 44;
+  width: 100%;
+  height: 100%;
   pointer-events: none;
-  border: 3px solid transparent;
-  border-image: linear-gradient(135deg, var(--ai-beam-a), var(--ai-beam-b), var(--ai-beam-c), var(--ai-beam-d), var(--ai-beam-e)) 1;
-  box-shadow: inset 0 0 32px 4px color-mix(in oklab, var(--ai-beam-b) 45%, transparent);
   animation: ai-fx-breathe 3.6s ease-in-out infinite;
 }
 
@@ -74,4 +73,14 @@
   .ai-fx {
     animation: none;
   }
+}
+
+@keyframes ai-pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.ai-pulse {
+  animation: ai-pulse 1.2s ease-in-out infinite;
 }

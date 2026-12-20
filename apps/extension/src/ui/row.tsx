@@ -66,15 +66,16 @@ type SwitchRowProps = {
   label: string;
   disabled?: boolean;
   align?: "center" | "start";
+  compact?: boolean;
 };
 
-export const SwitchRow = ({ title, description, leading, checked, onChange, label, disabled, align = "center" }: SwitchRowProps) => {
+export const SwitchRow = ({ title, description, leading, checked, onChange, label, disabled, align = "center", compact = false }: SwitchRowProps) => {
   const id = useId();
   return (
     <label
       htmlFor={id}
       className={cn(
-        "flex w-full gap-3 px-4 py-3 transition-colors duration-150",
+        compact ? "flex h-9 w-full gap-3 px-3 transition-colors duration-150" : "flex w-full gap-3 px-4 py-3 transition-colors duration-150",
         align === "center" ? "items-center" : "items-start",
         disabled ? "cursor-default opacity-60" : "cursor-pointer hover:bg-hover active:bg-press"
       )}
@@ -84,7 +85,15 @@ export const SwitchRow = ({ title, description, leading, checked, onChange, labe
         <span className="text-label-lg font-medium text-ink">{title}</span>
         {description && <span className="text-label-md font-normal text-muted">{description}</span>}
       </span>
-      <Switch id={id} checked={checked} onChange={onChange} label={label} disabled={disabled} className={align === "start" ? "mt-0.5" : undefined} />
+      <Switch
+        id={id}
+        size={compact ? "sm" : "md"}
+        checked={checked}
+        onChange={onChange}
+        label={label}
+        disabled={disabled}
+        className={align === "start" ? "mt-0.5" : undefined}
+      />
     </label>
   );
 };

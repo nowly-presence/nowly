@@ -1,16 +1,51 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { useNav } from "@/hooks/navigation-provider";
-import { useI18n } from "@/hooks/i18n-provider";
-import { aiSession, useAiSession } from "@/features/ai-builder/session";
-import { Button } from "@/ui/button";
+import { useAiSession } from "@/features/ai-builder/session";
 
 const TARGET_CLASS = "ai-target";
 const TARGET_MS = 1800;
 const TARGET_TRIES = 20;
 const TARGET_RETRY_MS = 100;
+const SHEET_RADIUS = 16;
+const FRAME_RADIUS = 14;
+const STROKE = 3;
+const BEAM_STOPS = ["a", "b", "c", "d", "e"] as const;
+
+const outline = (width: number, sheetTop: number) => {
+  const half = STROKE / 2;
+  const arc = SHEET_RADIUS + half;
+  const centerY = sheetTop + SHEET_RADIUS;
+  const edgeY = centerY - Math.sqrt(arc * arc - (SHEET_RADIUS - half) ** 2);
+  const frame = FRAME_RADIUS - half;
+  const right = width - half;
+  const top = sheetTop - half;
+
+  return [
+    `M ${half} ${edgeY}`,
+    `L ${half} ${FRAME_RADIUS}`,
+    `A ${frame} ${frame} 0 0 1 ${FRAME_RADIUS} ${half}`,
+    `L ${width - FRAME_RADIUS} ${half}`,
+    `A ${frame} ${frame} 0 0 1 ${right} ${FRAME_RADIUS}`,
+    `L ${right} ${edgeY}`,
+    `A ${arc} ${arc} 0 0 0 ${width - SHEET_RADIUS} ${top}`,
+    `L ${SHEET_RADIUS} ${top}`,
+    `A ${arc} ${arc} 0 0 0 ${half} ${edgeY}`,
+    "Z"
+  ].join(" ");
+};
+
+const sheetTopOf = () => {
+  const tops = [...document.querySelectorAll<HTMLElement>('[role="dialog"]')]
+    .filter((panel) => panel.checkVisibility({ visibilityProperty: true }))
+    .map((panel) => panel.getBoundingClientRect().top);
+
+  return tops.length > 0 ? Math.min(...tops) : window.innerHeight;
+};
 
 export const FollowOverlay = () => {
-  const { t } = useI18n();
+  const beamRef = useRef<SVGPathElement>(null);
+  const glowRef = useRef<SVGPathElement>(null);
+  const gradientRef = useRef<SVGLinearGradientElement>(null);
   const { calls } = useAiSession();
   const latest = calls[0];
 
@@ -60,25 +95,38 @@ export const FollowOverlay = () => {
     };
   }, [latest?.id, latest?.status]);
 
+  useEffect(() => {
+    let frame = 0;
+    const tick = () => {
+      const width = window.innerWidth;
+      const d = outline(width, sheetTopOf());
+
+      beamRef.current?.setAttribute("d", d);
+      glowRef.current?.setAttribute("d", d);
+      gradientRef.current?.setAttribute("x2", String(width));
+      gradientRef.current?.setAttribute("y2", String(window.innerHeight));
+      frame = requestAnimationFrame(tick);
+    };
+
+    tick();
+
+    return () => cancelAnimationFrame(frame);
+  }, []);
+
   return (
-    <>
-      <div className="ai-fx" aria-hidden />
-      <div role="status" className="pointer-events-none fixed inset-x-0 bottom-0 z-50 flex justify-center px-2 pb-7">
-        <div className="pointer-events-auto flex w-full max-w-[372px] items-center gap-3 rounded-xl border border-tertiary-edge bg-tertiary/80 p-1 pl-4 backdrop-blur-xl">
-          <div key={latest?.id} className="ai-line-in flex min-w-0 flex-1 flex-col">
-            <span className="text-label-sm text-on-tertiary-muted">{t("ai.follow.label")}</span>
-            <span className="truncate font-mono text-label-md text-on-tertiary">{latest ? latest.tool : t("ai.follow.idle")}</span>
-          </div>
-          <span className="shrink-0 font-mono text-label-sm text-on-tertiary-muted tabular-nums">{t("ai.follow.calls", { count: calls.length })}</span>
-          <Button
-            variant="ghost"
-            className="h-10 rounded-md bg-tertiary-line px-3.5 text-on-tertiary hover:bg-on-tertiary/10"
-            onClick={() => aiSession.follow(false)}
-          >
-            {t("ai.follow.leave")}
-          </Button>
-        </div>
-      </div>
-    </>
+    <svg className="ai-fx" aria-hidden>
+      <defs>
+        <linearGradient ref={gradientRef} id="ai-fx-beam" gradientUnits="userSpaceOnUse" x1="0" y1="0">
+          {BEAM_STOPS.map((stop, index) => (
+            <stop key={stop} offset={index / (BEAM_STOPS.length - 1)} stopColor={`var(--ai-beam-${stop})`} />
+          ))}
+        </linearGradient>
+        <filter id="ai-fx-blur" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur stdDeviation="12" />
+        </filter>
+      </defs>
+      <path ref={glowRef} fill="none" stroke="url(#ai-fx-beam)" strokeWidth="28" opacity="0.45" filter="url(#ai-fx-blur)" />
+      <path ref={beamRef} fill="none" stroke="url(#ai-fx-beam)" strokeWidth={STROKE} />
+    </svg>
   );
 };
