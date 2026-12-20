@@ -3,7 +3,7 @@ import { CurrentTabSection } from "@/features/activity/current-tab-section";
 import { InstalledPresencesSection } from "@/features/activity/installed-presences-section";
 import { LiveActivitySection } from "@/features/activity/live-activity-section";
 import { QueuedActivitiesSection } from "@/features/activity/queued-activities-section";
-import { useActivityOverview } from "@/features/activity/use-activity-overview";
+import { useActivityOverview } from "@/features/activity/use-overview";
 import { useExtensionState } from "@/hooks/extension-state-provider";
 import { useI18n } from "@/hooks/i18n-provider";
 import { isCreatorPresence } from "@/shared/creator/creator-presence";

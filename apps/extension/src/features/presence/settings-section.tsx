@@ -10,7 +10,7 @@ import { FieldRow } from "@/ui/field-row";
 import { LocaleFlag } from "@/ui/locale-flag";
 import { Section } from "@/ui/section";
 import { Select } from "@/ui/select";
-import { normalizeDefinitions, PresenceSettingsList } from "@/features/presence/presence-settings-fields";
+import { normalizeDefinitions, PresenceSettingsList } from "@/features/presence/settings-fields";
 
 export const PresenceSettingsSection = ({ view }: {
   view: PresenceView;

@@ -8,7 +8,7 @@ import { cn } from "@/ui/cn";
 import { Frame } from "@/ui/frame";
 import { MenuButton } from "@/ui/menu-button";
 import { ItemRow } from "@/features/creator/item-list";
-import { useMatchLabel } from "@/features/creator/pages/page-match-label";
+import { useMatchLabel } from "@/features/creator/pages/match-label";
 
 type Drop = {
   target: PageTreeRef;

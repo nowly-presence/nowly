@@ -11,7 +11,7 @@ import { EmptyState } from "@/ui/empty-state";
 import { Skeleton } from "@/ui/skeleton";
 import { selectAnnouncementTranslation } from "@nowly/shared/announcements";
 import { RiArrowRightSLine, RiMegaphoneLine } from "@remixicon/react";
-import { useAnnouncementsClock } from "./announcements-clock";
+import { useAnnouncementsClock } from "./clock";
 
 export const AnnouncementsView = () => {
   const { state, patch } = useExtensionState();

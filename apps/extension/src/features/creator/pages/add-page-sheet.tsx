@@ -2,7 +2,7 @@ import { useI18n } from "@/hooks/i18n-provider";
 import type { CreatorDraft, CreatorPage } from "@nowly/presence-creator/creator-types";
 import { Button } from "@/ui/button";
 import { Sheet } from "@/ui/sheet";
-import { PageIdentityFields } from "@/features/creator/pages/page-identity-frame";
+import { PageIdentityFields } from "@/features/creator/pages/identity-frame";
 
 export const AddPageSheet = ({ draft, page, onChange, onCreate, onClose }: {
   draft: CreatorDraft;

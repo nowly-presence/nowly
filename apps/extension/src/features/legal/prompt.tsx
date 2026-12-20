@@ -4,7 +4,7 @@ import { pendingLegalDocuments, type LegalConfirmation, type LegalConfirmationRe
 import { useI18n } from "@/hooks/i18n-provider";
 import { Modal } from "@/ui/modal";
 import { Button } from "@/ui/button";
-import { LegalDocumentCard } from "@/features/legal/legal-document-card";
+import { LegalDocumentCard } from "@/features/legal/document-card";
 
 export const LegalPrompt = ({ state, returning, confirm }: {
   state: LegalState;

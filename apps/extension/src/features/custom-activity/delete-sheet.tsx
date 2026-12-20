@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { useI18n } from "@/hooks/i18n-provider";
 import { Button, Spinner } from "@/ui/button";
 import { MultiStepSheet, type SheetStep } from "@/ui/multi-step-sheet";
-import { useCustomActivityDeletion } from "@/features/custom-activity/use-custom-activity-deletion";
+import { useCustomActivityDeletion } from "@/features/custom-activity/use-deletion";
 
 type CustomActivityDeleteSheetProps = {
   id: string;

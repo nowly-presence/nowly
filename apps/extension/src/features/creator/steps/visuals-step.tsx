@@ -2,8 +2,8 @@ import { useI18n } from "@/hooks/i18n-provider";
 import { CREATOR_DEFAULT_COLOR } from "@nowly/presence-creator/creator-draft";
 import type { CreatorDraft } from "@nowly/presence-creator/creator-types";
 import { Checkbox } from "@/ui/checkbox";
-import { dominantColor } from "@/features/creator/creator-image";
-import { CreatorImageField } from "@/features/creator/creator-image-field";
+import { dominantColor } from "@/features/creator/image";
+import { CreatorImageField } from "@/features/creator/image-field";
 import type { DraftUpdate } from "@/features/creator/use-draft-editor";
 
 export const VisualsStep = ({ draft, update }: {

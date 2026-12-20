@@ -6,8 +6,8 @@ import { ButtonGroup } from "@/ui/button-group";
 import { Input } from "@/ui/input";
 import { useToast } from "@/ui/toast";
 import { Sheet } from "@/ui/sheet";
-import { useCustomActivityPublication } from "@/features/custom-activity/custom-activity-publication-hook";
-import { CustomActivityPublicationPreview } from "@/features/custom-activity/custom-activity-publication-preview";
+import { useCustomActivityPublication } from "@/features/custom-activity/use-publication";
+import { CustomActivityPublicationPreview } from "@/features/custom-activity/publication-preview";
 
 export const CustomActivityPublicationDialog = ({ id, onClose }: {
   id: string;

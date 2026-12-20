@@ -16,7 +16,7 @@ import { Input } from "@/ui/input";
 import { NumberInput } from "@/ui/number-input";
 import { SwitchRow } from "@/ui/row";
 import { Select } from "@/ui/select";
-import { CreatorLocaleTabs, useEditLocale } from "@/features/creator/creator-locale-tabs";
+import { CreatorLocaleTabs, useEditLocale } from "@/features/creator/locale-tabs";
 import { Tool } from "@/components/shared/tool";
 
 const IDENTIFIER_MAX_LENGTH = 32;

@@ -4,7 +4,7 @@ import { PresenceIcon } from "@/components/shared/presence-icon";
 import { useI18n } from "@/hooks/i18n-provider";
 import type { PresenceView } from "@/lib/presence-view";
 import { cn } from "@/ui/cn";
-import type { LibraryCategory } from "@/features/library/library-catalog";
+import type { LibraryCategory } from "@/features/library/catalog";
 
 const ORBIT_SLOTS = 17;
 const ORBIT_ICON_SIZE = 28;

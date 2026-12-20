@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { dominantColor, processAsset } from "@/features/creator/creator-image";
+import { dominantColor, processAsset } from "@/features/creator/image";
 import { useI18n } from "@/hooks/i18n-provider";
 import type { CreatorSeed } from "@/shared/creator/creator-seed";
 import type { CreatorDrafts } from "@/shared/creator/creator-storage";

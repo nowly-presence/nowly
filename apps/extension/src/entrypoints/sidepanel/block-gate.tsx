@@ -1,5 +1,5 @@
 import { App } from "@/entrypoints/sidepanel/app";
-import { BlockedView } from "@/features/blocked/blocked-view";
+import { BlockedView } from "@/features/blocked/view";
 import { useExtensionState } from "@/hooks/extension-state-provider";
 
 export const BlockGate = () => {

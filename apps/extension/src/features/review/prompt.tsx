@@ -6,7 +6,7 @@ import { useNav } from "@/hooks/navigation-provider";
 import { openUrl, storeReviews } from "@/shared/browser-links";
 import { Button } from "@/ui/button";
 import { Sheet } from "@/ui/sheet";
-import { useReviewPrompt } from "@/features/review/use-review-prompt";
+import { useReviewPrompt } from "@/features/review/use-prompt";
 
 const STARS = 5;
 

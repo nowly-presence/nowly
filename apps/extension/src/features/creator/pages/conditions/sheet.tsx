@@ -8,14 +8,14 @@ import { Button } from "@/ui/button";
 import { Select } from "@/ui/select";
 import { Sheet } from "@/ui/sheet";
 import { ConfirmDeleteSheet } from "@/features/creator/pages/confirm-delete-sheet";
-import { CreatorLocaleTabs, useEditLocale } from "@/features/creator/creator-locale-tabs";
-import { ConditionActionCard } from "@/features/creator/pages/conditions/condition-action-card";
+import { CreatorLocaleTabs, useEditLocale } from "@/features/creator/locale-tabs";
+import { ConditionActionCard } from "@/features/creator/pages/conditions/action-card";
 import { Keyword } from "@/components/shared/condition-rule-block";
-import { ConditionAddTile } from "@/features/creator/pages/conditions/condition-add-tile";
-import { initialOpenAction, initialOpenCheck, openActionAfterRemove, openCheckAfterRemove, toggleOpenAction, toggleOpenCheck } from "@/features/creator/pages/conditions/condition-collapse";
-import { Rail, RailStep } from "@/features/creator/pages/conditions/condition-rail";
-import { ConditionPicker } from "@/features/creator/pages/conditions/condition-picker";
-import { ConditionTest } from "@/features/creator/pages/conditions/condition-test";
+import { ConditionAddTile } from "@/features/creator/pages/conditions/add-tile";
+import { initialOpenAction, initialOpenCheck, openActionAfterRemove, openCheckAfterRemove, toggleOpenAction, toggleOpenCheck } from "@/features/creator/pages/conditions/collapse";
+import { Rail, RailStep } from "@/features/creator/pages/conditions/rail";
+import { ConditionPicker } from "@/features/creator/pages/conditions/picker";
+import { ConditionTest } from "@/features/creator/pages/conditions/test";
 
 type Branch = "actions" | "elseActions";
 

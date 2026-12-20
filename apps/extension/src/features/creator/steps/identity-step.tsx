@@ -18,7 +18,7 @@ import { Field } from "@/ui/field";
 import { Frame } from "@/ui/frame";
 import { InputGroup, InputGroupBlock, InputGroupButton, InputGroupCounter, InputGroupFooter, InputGroupInput, InputGroupTextarea } from "@/ui/input-group";
 import { Select } from "@/ui/select";
-import { CreatorLocaleTabs, useEditLocale } from "@/features/creator/creator-locale-tabs";
+import { CreatorLocaleTabs, useEditLocale } from "@/features/creator/locale-tabs";
 import type { DraftUpdate } from "@/features/creator/use-draft-editor";
 
 const NAME_MAX_LENGTH = 40;

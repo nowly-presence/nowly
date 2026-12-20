@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
 import { useExtensionState } from "@/hooks/extension-state-provider";
 import { useNav } from "@/hooks/navigation-provider";
-import { EditLocaleProvider } from "@/features/creator/creator-locale-tabs";
-import { CreatorWizard } from "@/features/creator/creator-wizard";
-import { CreatorLoadingPublished } from "@/features/creator/creator-loading-published";
+import { EditLocaleProvider } from "@/features/creator/locale-tabs";
+import { CreatorWizard } from "@/features/creator/wizard";
+import { CreatorLoadingPublished } from "@/features/creator/loading-published";
 import { usePublishedPresenceLoader } from "@/features/creator/use-published-presence-loader";
 import { useCreatorDrafts } from "@/hooks/use-creator-drafts";
 import { useSeededDraft } from "@/features/creator/use-seeded-draft";

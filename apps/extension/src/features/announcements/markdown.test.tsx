@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
-import { AnnouncementsMarkdown, safeAnnouncementLink } from "./announcements-markdown";
+import { AnnouncementsMarkdown, safeAnnouncementLink } from "./markdown";
 
 describe("safe announcement markdown", () => {
   it("renders release headings, emphasis, lists, code and HTTPS links", () => {

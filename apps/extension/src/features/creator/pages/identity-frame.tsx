@@ -5,7 +5,7 @@ import { Frame } from "@/ui/frame";
 import { Input } from "@/ui/input";
 import { OptionCards } from "@/ui/option-cards";
 import { ACTIVITY_META, ACTIVITY_TYPES } from "@/features/creator/pages/activity-type-meta";
-import { PageAddressField } from "@/features/creator/pages/page-address-field";
+import { PageAddressField } from "@/features/creator/pages/address-field";
 
 type PageIdentityProps = {
   draft: CreatorDraft;

@@ -1,6 +1,6 @@
 # Settings
 
-One file per section in `sections/`, rendered in `settings-view.tsx`.
+One file per section in `sections/`, rendered in `view.tsx`.
 
 - New setting: field in `ExtensionSettings` (`shared/types/settings.ts`), default in `DEFAULT_SETTINGS` (`background/storage/settings.store.ts`), runtime effect in `updateSettings` (`background/managers/settings-manager.ts`) when needed, and a `SwitchRow`, `FieldRow` or `Row`. Persist with `updateSettings` from `useExtensionState`, never `chrome.storage` directly. Only keys in `SYNCED_SETTINGS_KEYS` sync: device-specific settings never belong there.
 - Language selects show `LocaleFlag` and native names (`LOCALE_NAMES`), never translated names.

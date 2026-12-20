@@ -1,5 +1,5 @@
 import { RiTimeLine } from "@remixicon/react";
-import { SettingsIcon } from "@/features/settings/settings-icon";
+import { SettingsIcon } from "@/features/settings/icon";
 import { DEFAULT_SCHEDULE, ScheduleEditor } from "@/components/shared/schedule-editor";
 import { useExtensionState } from "@/hooks/extension-state-provider";
 import { useI18n } from "@/hooks/i18n-provider";

@@ -14,9 +14,9 @@ import { Card, Group } from "@/ui/card";
 import { EmptyState } from "@/ui/empty-state";
 import { Section } from "@/ui/section";
 import { Segmented } from "@/ui/segmented";
-import { pageCount as countPages, paginate, type LibraryCategory, type LibrarySort } from "@/features/library/library-catalog";
-import { LibraryPagination } from "@/features/library/library-pagination";
-import { LibraryPresenceRow } from "@/features/library/library-presence-row";
+import { pageCount as countPages, paginate, type LibraryCategory, type LibrarySort } from "@/features/library/catalog";
+import { LibraryPagination } from "@/features/library/pagination";
+import { LibraryPresenceRow } from "@/features/library/presence-row";
 
 type LibraryResultsSectionProps = {
   results: PresenceView[];

@@ -1,8 +1,8 @@
 import { useEffect, useRef } from "react";
-import { ChatAvatar } from "@/components/shared/chat/chat-avatar";
-import { ChatMarker } from "@/components/shared/chat/chat-marker";
-import { ChatMessage } from "@/components/shared/chat/chat-message";
-import { ChatQuestionnaire } from "@/components/shared/chat/chat-questionnaire";
+import { ChatAvatar } from "@/components/shared/chat/avatar";
+import { ChatMarker } from "@/components/shared/chat/marker";
+import { ChatMessage } from "@/components/shared/chat/message";
+import { ChatQuestionnaire } from "@/components/shared/chat/questionnaire";
 import { useI18n } from "@/hooks/i18n-provider";
 import { REPORT_MESSAGE_MAX_LENGTH, type ReportMessage } from "@/shared/reports";
 import { Badge } from "@/ui/badge";

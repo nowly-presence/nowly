@@ -13,7 +13,7 @@ import { Button } from "@/ui/button";
 import { Field } from "@/ui/field";
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@/ui/input-group";
 import { Select } from "@/ui/select";
-import { MATCH_MODE_KEYS } from "@/features/creator/pages/page-match-label";
+import { MATCH_MODE_KEYS } from "@/features/creator/pages/match-label";
 import { PathRegexBuilder } from "@/features/creator/pages/path-regex-builder";
 
 const MATCH_MODES: CreatorMatchMode[] = ["startsWith", "equals", "contains", "regex", "any"];

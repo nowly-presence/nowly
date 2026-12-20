@@ -252,7 +252,7 @@ The extension already crops and resizes to the exact sizes, but the server must 
 
 1. Decode the data URL, check the real type from the magic bytes (not from the `data:` prefix).
 2. Open it with `sharp`: exact dimensions, expected format. Max decoded size: 4 MB per image.
-3. Icon: check the edge transparency with the same rule as `creator-image.ts` (at least one border pixel with alpha below 250).
+3. Icon: check the edge transparency with the same rule as `image.ts` (at least one border pixel with alpha below 250).
 4. Re-encode (strips EXIF metadata and any hidden content).
 5. Store on R2 under `creator/<submissionId>/<revision>/{thumbnail.jpg,logo.png,icon.png}` and keep the keys in the database (`presence_submission_revisions.assets`). Images never go in the database.
 

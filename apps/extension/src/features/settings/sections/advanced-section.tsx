@@ -7,7 +7,7 @@ import { Row, SwitchRow } from "@/ui/row";
 import { Section } from "@/ui/section";
 import { ScheduleRows } from "@/features/settings/sections/schedule-section";
 import { DeveloperTools } from "@/features/settings/sections/developer-tools";
-import { SettingsIcon } from "@/features/settings/settings-icon";
+import { SettingsIcon } from "@/features/settings/icon";
 
 export const AdvancedSection = () => {
   const { state, updateSettings } = useExtensionState();

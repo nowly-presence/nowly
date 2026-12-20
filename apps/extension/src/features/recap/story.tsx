@@ -1,8 +1,8 @@
 import { useState } from "react";
-import { RecapShareSlide } from "@/features/recap/recap-share-slide";
-import { ServiceRanking, ServiceTile } from "@/features/recap/recap-services";
-import { RecapButton, RecapKicker, RecapSlide, type RecapHue } from "@/features/recap/recap-slide";
-import { useRecapLabels } from "@/features/recap/use-recap-labels";
+import { RecapShareSlide } from "@/features/recap/share-slide";
+import { ServiceRanking, ServiceTile } from "@/features/recap/services";
+import { RecapButton, RecapKicker, RecapSlide, type RecapHue } from "@/features/recap/slide";
+import { useRecapLabels } from "@/features/recap/use-labels";
 import { useI18n } from "@/hooks/i18n-provider";
 import type { RecapSummary } from "@/shared/recap";
 import { cn } from "@/ui/cn";

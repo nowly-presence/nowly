@@ -2,7 +2,7 @@ import "@/shared/validation-runtime";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { PopupApp } from "@/entrypoints/popup/app";
-import { BlockedView } from "@/features/blocked/blocked-view";
+import { BlockedView } from "@/features/blocked/view";
 import { CosmeticsProvider } from "@/hooks/cosmetics-provider";
 import { ExtensionStateProvider, useExtensionState } from "@/hooks/extension-state-provider";
 import { FeatureFlagsProvider } from "@/hooks/feature-flags-provider";

@@ -4,7 +4,7 @@ import { useI18n } from "@/hooks/i18n-provider";
 import { Button } from "@/ui/button";
 import { cn } from "@/ui/cn";
 import { Frame } from "@/ui/frame";
-import { ACCEPTED_IMAGE_TYPES, ASSET_SPECS, isCreatorImageError, processAsset, type CreatorAssetKind, type ProcessedAsset } from "@/features/creator/creator-image";
+import { ACCEPTED_IMAGE_TYPES, ASSET_SPECS, isCreatorImageError, processAsset, type CreatorAssetKind, type ProcessedAsset } from "@/features/creator/image";
 
 type CreatorImageFieldProps = {
   kind: CreatorAssetKind;

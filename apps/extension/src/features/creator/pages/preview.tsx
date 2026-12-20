@@ -8,8 +8,8 @@ import type { PresencePayload } from "@/shared/types";
 import { Button } from "@/ui/button";
 import { Frame } from "@/ui/frame";
 import { Switch } from "@/ui/switch";
-import { useEditLocale } from "@/features/creator/creator-locale-tabs";
-import { usePageTest, type DiscordTestError } from "@/features/creator/pages/use-page-test";
+import { useEditLocale } from "@/features/creator/locale-tabs";
+import { usePageTest, type DiscordTestError } from "@/features/creator/pages/use-test";
 
 const PREVIEW_SLUG = "creator-draft";
 

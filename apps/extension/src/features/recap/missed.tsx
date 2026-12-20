@@ -1,4 +1,4 @@
-import { RecapButton, RecapKicker, RecapSlide } from "@/features/recap/recap-slide";
+import { RecapButton, RecapKicker, RecapSlide } from "@/features/recap/slide";
 import { useI18n } from "@/hooks/i18n-provider";
 
 const GHOST_WIDTHS = ["100%", "70%", "40%"];

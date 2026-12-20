@@ -68,7 +68,7 @@ The compact announcement strip sits above the app header only on the Activity ro
 pnpm --filter @nowly/api lint
 pnpm --filter @nowly/api test
 pnpm --filter @nowly/extension lint
-pnpm --filter @nowly/extension exec vitest run src/background/services/announcements.test.ts src/features/announcements/announcements-markdown.test.tsx
+pnpm --filter @nowly/extension exec vitest run src/background/services/announcements.test.ts src/features/announcements/markdown.test.tsx
 pnpm --filter @nowly/extension preview
 ```
 

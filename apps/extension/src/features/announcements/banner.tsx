@@ -5,7 +5,7 @@ import { useI18n } from "@/hooks/i18n-provider";
 import { useNav } from "@/hooks/navigation-provider";
 import { pinnedAnnouncement } from "@/shared/announcements";
 import { cn } from "@/ui/cn";
-import { useAnnouncementsClock } from "./announcements-clock";
+import { useAnnouncementsClock } from "./clock";
 
 const warningBackgrounds = {
   1: "bg-announcement-warning-low-soft hover:bg-announcement-warning-low-soft-hover",

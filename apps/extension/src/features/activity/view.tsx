@@ -10,7 +10,7 @@ import { RecapRow } from "@/features/activity/recap-row";
 import { QueuedActivitiesSection } from "@/features/activity/queued-activities-section";
 import { ReportsSection } from "@/features/activity/reports-section";
 import { SupportCard } from "@/features/activity/support-card";
-import { useActivityOverview } from "@/features/activity/use-activity-overview";
+import { useActivityOverview } from "@/features/activity/use-overview";
 import { isCreatorPresence } from "@/shared/creator/creator-presence";
 
 export const ActivityView = () => {

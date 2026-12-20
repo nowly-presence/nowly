@@ -1,12 +1,12 @@
 import type { CreatorDraft, CreatorPage } from "@nowly/presence-creator/creator-types";
-import { PageButtons } from "@/features/creator/pages/page-buttons";
+import { PageButtons } from "@/features/creator/pages/buttons";
 import { PageConditions } from "@/features/creator/pages/conditions/page-conditions";
-import { PageIdentityFrame } from "@/features/creator/pages/page-identity-frame";
-import { PageImageFrame } from "@/features/creator/pages/page-image-frame";
-import { PagePreview } from "@/features/creator/pages/page-preview";
-import { PageTexts } from "@/features/creator/pages/page-texts";
-import { PageTimestampsFrame } from "@/features/creator/pages/page-timestamps-frame";
-import { PageVariables } from "@/features/creator/pages/page-variables";
+import { PageIdentityFrame } from "@/features/creator/pages/identity-frame";
+import { PageImageFrame } from "@/features/creator/pages/image-frame";
+import { PagePreview } from "@/features/creator/pages/preview";
+import { PageTexts } from "@/features/creator/pages/texts";
+import { PageTimestampsFrame } from "@/features/creator/pages/timestamps-frame";
+import { PageVariables } from "@/features/creator/pages/variables";
 import { Tool } from "@/components/shared/tool";
 
 type PageEditorProps = {

@@ -7,7 +7,7 @@ import type { CreatorDraft, CreatorPage, LocalizedText } from "@nowly/presence-c
 import { issuesForStep, validateDraft } from "@nowly/presence-creator/creator-validation";
 import type { LongLocale } from "@/shared/locales";
 import { Frame } from "@/ui/frame";
-import { CreatorLocaleTabs, useEditLocale } from "@/features/creator/creator-locale-tabs";
+import { CreatorLocaleTabs, useEditLocale } from "@/features/creator/locale-tabs";
 import { TemplateFields } from "@/features/creator/pages/template-input";
 
 const TEXT_MAX_LENGTH = 128;

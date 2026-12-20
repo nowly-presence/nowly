@@ -4,7 +4,7 @@ import { addOption, createOption, OPTIONS_MAX, removeOption } from "@nowly/prese
 import type { CreatorDraft, CreatorOption } from "@nowly/presence-creator/creator-types";
 import { useI18n } from "@/hooks/i18n-provider";
 import { ItemList, ItemRow } from "@/features/creator/item-list";
-import { OptionEditor } from "@/features/creator/options/option-editor";
+import { OptionEditor } from "@/features/creator/options/editor";
 import { ConfirmDeleteSheet } from "@/features/creator/pages/confirm-delete-sheet";
 import { DuplicatePageSheet } from "@/features/creator/pages/duplicate-page-sheet";
 import type { DraftUpdate } from "@/features/creator/use-draft-editor";

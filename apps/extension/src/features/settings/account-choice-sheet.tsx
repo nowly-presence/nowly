@@ -9,7 +9,7 @@ import { Group } from "@/ui/card";
 import { Row } from "@/ui/row";
 import { Sheet } from "@/ui/sheet";
 import { useToast } from "@/ui/toast";
-import { SettingsIcon } from "@/features/settings/settings-icon";
+import { SettingsIcon } from "@/features/settings/icon";
 
 const ICON_CLASS = "size-[18px] text-muted";
 

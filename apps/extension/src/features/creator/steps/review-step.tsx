@@ -5,8 +5,8 @@ import { issuesForStep, type CreatorIssue } from "@nowly/presence-creator/creato
 import { Group } from "@/ui/card";
 import { Row } from "@/ui/row";
 import { Section } from "@/ui/section";
-import { STEP_META } from "@/features/creator/creator-steps";
-import { stepStatus } from "@/features/creator/creator-step-status";
+import { STEP_META } from "@/features/creator/steps";
+import { stepStatus } from "@/features/creator/step-status";
 import { DraftHero } from "@/features/creator/review/draft-preview";
 import { GeneratedFiles } from "@/features/creator/review/generated-files";
 import { ProposalPanel } from "@/features/creator/review/proposal-panel";

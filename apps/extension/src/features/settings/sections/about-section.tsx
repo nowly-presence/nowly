@@ -10,7 +10,7 @@ import { Group } from "@/ui/card";
 import { Row } from "@/ui/row";
 import { Section } from "@/ui/section";
 import { SupportSheet } from "@/features/settings/support-sheet";
-import { SettingsIcon } from "@/features/settings/settings-icon";
+import { SettingsIcon } from "@/features/settings/icon";
 
 const ICON_CLASS = "size-[18px] text-muted";
 

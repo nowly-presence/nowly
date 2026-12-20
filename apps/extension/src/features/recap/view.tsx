@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import { RecapMissed } from "@/features/recap/recap-missed";
-import { RecapStory } from "@/features/recap/recap-story";
+import { RecapMissed } from "@/features/recap/missed";
+import { RecapStory } from "@/features/recap/story";
 import { useExtensionState } from "@/hooks/extension-state-provider";
 import { sendMessage } from "@/lib/messages";
 import type { RecapState } from "@/shared/recap";

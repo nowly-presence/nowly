@@ -11,7 +11,7 @@ import { Frame } from "@/ui/frame";
 import { IconTile } from "@/ui/icon-tile";
 import { Row } from "@/ui/row";
 import { Sheet } from "@/ui/sheet";
-import { CreatorLocaleTabs, useEditLocale } from "@/features/creator/creator-locale-tabs";
+import { CreatorLocaleTabs, useEditLocale } from "@/features/creator/locale-tabs";
 import { TemplateInput } from "@/features/creator/pages/template-input";
 import { UrlSourceField, type UrlSource } from "@/features/creator/pages/url-source-field";
 

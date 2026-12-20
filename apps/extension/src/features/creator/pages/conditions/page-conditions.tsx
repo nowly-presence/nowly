@@ -11,8 +11,8 @@ import { Button } from "@/ui/button";
 import { Frame } from "@/ui/frame";
 import { cn } from "@/ui/cn";
 import { Keyword, RuleBlock } from "@/components/shared/condition-rule-block";
-import { shouldCollapseCondition } from "@/features/creator/pages/conditions/condition-collapse";
-import { ConditionSheet } from "@/features/creator/pages/conditions/condition-sheet";
+import { shouldCollapseCondition } from "@/features/creator/pages/conditions/collapse";
+import { ConditionSheet } from "@/features/creator/pages/conditions/sheet";
 
 export const PageConditions = ({ draft, page: saved, onChange: commit }: {
   draft: CreatorDraft;

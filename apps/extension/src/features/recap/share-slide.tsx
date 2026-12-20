@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import { RecapButton, RecapSlide, RECAP_STEPS } from "@/features/recap/recap-slide";
-import { useRecapLabels } from "@/features/recap/use-recap-labels";
+import { RecapButton, RecapSlide, RECAP_STEPS } from "@/features/recap/slide";
+import { useRecapLabels } from "@/features/recap/use-labels";
 import { useI18n } from "@/hooks/i18n-provider";
 import { renderRecapImage } from "@/lib/recap-image";
 import type { RecapSummary } from "@/shared/recap";

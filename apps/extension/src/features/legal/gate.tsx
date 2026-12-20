@@ -7,8 +7,8 @@ import { useTextSize } from "@/hooks/use-text-size";
 import { useI18n } from "@/hooks/i18n-provider";
 import { Button, Spinner } from "@/ui/button";
 import { closeSidePanel } from "@/lib/close-side-panel";
-import { useLegalDocuments } from "@/features/legal/use-legal-documents";
-import { LegalPrompt } from "@/features/legal/legal-prompt";
+import { useLegalDocuments } from "@/features/legal/use-documents";
+import { LegalPrompt } from "@/features/legal/prompt";
 
 export const LegalGate = ({ children }: {
   children: ReactNode;
