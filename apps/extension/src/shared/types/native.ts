@@ -34,6 +34,13 @@ export type NativeActivity = {
   presence: PresencePayload;
 };
 
+export type NativeAiTool = {
+  name: string;
+  description: string;
+  scope: string;
+  schema: unknown;
+};
+
 export type NativeMessage = {
   account?: string;
 } & (
@@ -50,6 +57,40 @@ export type NativeMessage = {
     }
   | {
       type: "CLEAR_ACTIVITY";
+    }
+  | {
+      type: "AI_START";
+      ai: {
+        port: number;
+        token: string;
+      };
+    }
+  | {
+      type: "AI_STOP";
+      ai: Record<string, never>;
+    }
+  | {
+      type: "AI_CATALOG";
+      ai: {
+        tools: NativeAiTool[];
+      };
+    }
+  | {
+      type: "AI_SCOPES";
+      ai: {
+        scopes: Record<string, boolean> | null;
+      };
+    }
+  | {
+      type: "AI_RESULT";
+      ai: {
+        callId: string;
+        ok: boolean;
+        summary?: string;
+        image?: string;
+        data?: unknown;
+        error?: string;
+      };
     }
 );
 
@@ -76,6 +117,25 @@ export type NativeResponse = {
   error: string;
   code?: NativeErrorCode;
   failedAppIds?: string[];
+} | {
+  type: "AI_STATE";
+  ai: {
+    running?: boolean;
+    port?: number;
+    error?: string;
+  };
+} | {
+  type: "AI_CLIENT";
+  ai: {
+    client: string;
+  };
+} | {
+  type: "AI_CALL";
+  ai: {
+    callId: string;
+    tool: string;
+    input?: unknown;
+  };
 };
 
 export const isNativeErrorCode = (message: NativeResponse, code: NativeErrorCode): boolean => "code" in message && message.code === code;

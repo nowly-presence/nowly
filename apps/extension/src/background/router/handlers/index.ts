@@ -1,12 +1,13 @@
 import { handleNowlySession, handleResolveSyncChoice, handleSignOutAccount, handleStartAccountConnect, handleStopAccountSync, handleSyncAccount } from "@/background/router/handlers/account.handlers";
 import { handleClearActivityMessage, handleDebug, handleActivityUpdateMessage, handleSetPresencePause } from "@/background/router/handlers/activity.handlers";
 import { handleGetAnalyticsConsent, handleSetAnalyticsConsent, handleRecordExtensionActive, handleGetRuntimeLogs, handleClearRuntimeLogs } from "@/background/router/handlers/privacy.handlers";
+import { handleAiCommand } from "@/background/router/handlers/builder.handlers";
 import { handleCreatorExtract, handleCreatorFetchSubmissions, handleCreatorGetAccount, handleCreatorHighlight, handleCreatorListPublished, handleCreatorLoadPublished, handleCreatorPickCancel, handleCreatorPickStart, handleCreatorProbePublished, handleCreatorProbePage, handleCreatorSubmit, handleCreatorSyncDrafts, handleCreatorTestActivity, handleTestSubmission, handleEditSubmission, handleCreatorSendProposal } from "@/background/router/handlers/creator.handlers";
 import { handleGetRecap, handleMarkRecapSeen } from "@/background/router/handlers/recap.handlers";
 import { handleGetDiagnostic } from "@/background/router/handlers/diagnostics.handlers";
 import { handleGetUserScriptsStatus } from "@/background/router/handlers/native.handlers";
 import { handleBulkToggle, handleBulkUninstall, handleClearSnooze, handleFetchCatalog, handleGetInstallQueue, handleGetPresenceEngagement, handleGetPresences, handleInstall, handleInstallFromApi, handleInstallLocalZip, handleSetPresenceLike, handleSetPresenceSettings, handleSetSchedule, handleSnooze, handleToggle, handleUninstall, handleUpdate } from "@/background/router/handlers/presences.handlers";
-import { handleGetSettings, handleResetOnboardingForDev, handleSetSettings } from "@/background/router/handlers/settings.handlers";
+import { handleGetSettings, handleResetLocalData, handleResetOnboardingForDev, handleSetSettings } from "@/background/router/handlers/settings.handlers";
 import { handleReportCreate, handleReportIdentity, handleReportList, handleReportReply, handleReportSetClosed, handleReportThread } from "@/background/router/handlers/reports.handlers";
 import { handleDeleteDeviceData, handleExportDeviceData, handleGetOnboarding, handleGetTabState, handleReportPresence, handleSetOnboarding, handleSetTabMuted, handleSyncPresenceScripts } from "@/background/router/handlers/extra.handlers";
 import { handleDeleteCustomActivity, handleGetCustomImages, handleSaveCustomActivity, handleSetCustomActivityActive, handleUploadCustomImage } from "@/background/router/handlers/custom-activity.handlers";
@@ -84,6 +85,7 @@ export const buildHandlerRegistry = (): HandlerRegistry => ({
   GET_RECAP: handleGetRecap,
   MARK_RECAP_SEEN: handleMarkRecapSeen,
   RESET_ONBOARDING_FOR_DEV: handleResetOnboardingForDev,
+  RESET_LOCAL_DATA: handleResetLocalData,
   GET_PRESENCE_SETTINGS: getPresenceSettings,
   SET_PRESENCE_SETTINGS: handleSetPresenceSettings,
   SNOOZE_PRESENCE: handleSnooze,
@@ -121,6 +123,7 @@ export const buildHandlerRegistry = (): HandlerRegistry => ({
   CREATOR_FETCH_SUBMISSIONS: handleCreatorFetchSubmissions,
   CREATOR_LIST_PUBLISHED: handleCreatorListPublished,
   CREATOR_SYNC_DRAFTS: handleCreatorSyncDrafts,
+  AI_COMMAND: handleAiCommand,
   DELETE_DEVICE_DATA: handleDeleteDeviceData,
   SYNC_PRESENCE_SCRIPTS: handleSyncPresenceScripts,
   GET_CUSTOM_ACTIVITIES: getCustomActivities,

@@ -1,5 +1,6 @@
 import type { CreatorDefinition } from "@nowly/presence-creator/creator-schema";
 import type { AnnouncementsState } from "@/shared/announcements";
+import type { AiCommand } from "@/shared/builder/session";
 import type { RecapState } from "@/shared/recap";
 import type { ExtensionBlockState } from "@/shared/extension-blocks";
 import type { CosmeticClaimOutcome, OfferStates, RedeemOutcome } from "@/background/services/cosmetics";
@@ -387,6 +388,12 @@ export type RouterMessageMap = {
     payload: void;
     response: ExtensionSettings;
   };
+  RESET_LOCAL_DATA: {
+    payload: void;
+    response: {
+      ok: boolean;
+    };
+  };
   GET_PRESENCE_SETTINGS: {
     payload: void;
     response: Record<string, Record<string, unknown>>;
@@ -636,6 +643,10 @@ export type RouterMessageMap = {
   };
   CREATOR_SYNC_DRAFTS: {
     payload: void;
+    response: void;
+  };
+  AI_COMMAND: {
+    payload: AiCommand;
     response: void;
   };
   DELETE_DEVICE_DATA: {

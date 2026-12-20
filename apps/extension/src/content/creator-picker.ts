@@ -1,5 +1,7 @@
+import { showBeam } from "@/content/beam";
 import { readSiteInfo } from "@/shared/creator/creator-seed";
 import { extractVariables, readElementImage, readElementLink, safeQuery } from "@/shared/creator/creator-dom";
+import { buildPageOutline, OUTLINE_NODES_DEFAULT, OUTLINE_NODES_MAX } from "@/shared/creator/creator-outline";
 import { selectorFor } from "@/shared/creator/creator-selector";
 import type { CreatorPick, CreatorVariable } from "@nowly/presence-creator/creator-types";
 
@@ -270,6 +272,27 @@ export const registerCreatorBridge = (): void => {
     }
     if (message?.type === "CREATOR_EXTRACT" && isVariableList(message.variables)) {
       sendResponse(extractVariables(message.variables, document, window.location.href));
+      return false;
+    }
+    if (message?.type === "CREATOR_OUTLINE") {
+      const requested = typeof message.maxNodes === "number" ? message.maxNodes : OUTLINE_NODES_DEFAULT;
+      sendResponse(buildPageOutline(document, window.location.href, Math.min(Math.max(1, requested), OUTLINE_NODES_MAX)));
+      return false;
+    }
+    if (message?.type === "CREATOR_BEAM" && typeof message.ms === "number") {
+      showBeam(message.ms);
+      sendResponse(true);
+      return false;
+    }
+    if (message?.type === "CREATOR_CLICK" && typeof message.selector === "string") {
+      const target = safeQuery(document, message.selector);
+
+      if (target instanceof HTMLElement) {
+        target.scrollIntoView({ block: "center" });
+        target.click();
+      }
+
+      sendResponse(target instanceof HTMLElement);
       return false;
     }
     if (message?.type === "CREATOR_HIGHLIGHT" && typeof message.selector === "string") {

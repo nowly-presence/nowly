@@ -23,3 +23,13 @@ export const storeListingUrl = (): string => (import.meta.env.BROWSER === "firef
 export const openUrl = (url: string): void => {
   void chrome.tabs.create({ url });
 };
+
+export const openUrlOnce = async (url: string): Promise<void> => {
+  const { origin, pathname, search } = new URL(url);
+  const [existing] = (await chrome.tabs.query({ url: `${origin}${pathname}*` })).filter((tab) => tab.url?.endsWith(search));
+
+  if (existing?.id === undefined) return openUrl(url);
+
+  await chrome.tabs.update(existing.id, { active: true });
+  await chrome.windows.update(existing.windowId, { focused: true });
+};

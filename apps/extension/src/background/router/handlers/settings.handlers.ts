@@ -1,3 +1,4 @@
+import { resetLocalData } from "@/background/managers/local-reset";
 import { resetOnboardingForDev, updateSettings } from "@/background/managers/settings-manager";
 import { refreshPresenceLanguage } from "@/background/runtime/presence-scripts";
 import type { Handler } from "@/background/router/router";
@@ -12,3 +13,5 @@ export const handleSetSettings: Handler<"SET_SETTINGS"> = async (partial) => {
 };
 
 export const handleResetOnboardingForDev: Handler<"RESET_ONBOARDING_FOR_DEV"> = () => resetOnboardingForDev();
+
+export const handleResetLocalData: Handler<"RESET_LOCAL_DATA"> = async () => ({ ok: await resetLocalData() });

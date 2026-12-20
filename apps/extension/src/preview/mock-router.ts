@@ -14,6 +14,7 @@ import { confirmLegalDocuments, emptyLegalState, normalizeLegalState } from "@no
 import { announcementRevision } from "@nowly/shared/announcements";
 import { previewAnnouncements } from "@/preview/announcements-fixtures";
 import { createPublicationMockHandlers } from "@/preview/activity-publication-mock";
+import { createMockAiHandlers } from "@/preview/mock-builder";
 import { createMockCreatorHandlers } from "@/preview/mock-creator";
 import { createMockSubmissionHandlers } from "@/preview/mock-submission";
 import { createMockReportHandlers } from "@/preview/mock-reports";
@@ -169,6 +170,7 @@ export const createMockRouter = ({ local, session, catalog, installedSlugs, tabA
   const handlers: MockHandlers = {
     ...createPublicationMockHandlers(),
     ...createCosmeticMockHandlers(),
+    ...createMockAiHandlers(),
     CHECK_POPUP_FRAME: () => true,
     GET_EXTENSION_BLOCK: () => ({
       blocked: previewParams.blocked,
