@@ -12,6 +12,7 @@ import (
 	"nowly.client/native/internal/contract"
 	"nowly.client/native/internal/discord"
 	"nowly.client/native/internal/logging"
+	"nowly.client/native/internal/mcp"
 	nativeprotocol "nowly.client/native/internal/native"
 	"nowly.client/native/internal/notifications"
 	"nowly.client/native/internal/update"
@@ -70,6 +71,10 @@ func main() {
 	go updates.Run(updateCtx)
 
 	_ = protocol.Write(contract.Connected())
+
+	ai := &aiHost{protocol: protocol, logger: logger}
+	ai.bridge = mcp.NewBridge(func(response contract.NativeResponse) { _ = protocol.Write(response) })
+	defer ai.stop()
 
 	lastActivityLogKey := ""
 	lastLoggedClear := false
@@ -161,6 +166,9 @@ func main() {
 				continue
 			}
 			_ = protocol.Write(contract.OK())
+
+		case contract.MessageAIStart, contract.MessageAIStop, contract.MessageAICatalog, contract.MessageAIScopes, contract.MessageAIResult:
+			ai.handle(message)
 
 		default:
 			logger.Printf("native -> ERROR unknown message type %q", message.Type)

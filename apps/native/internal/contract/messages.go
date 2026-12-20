@@ -1,5 +1,7 @@
 package contract
 
+import "encoding/json"
+
 const (
 	HostName          = "nowly.client"
 	InstallFolderName = "NowlyClient"
@@ -15,6 +17,11 @@ const (
 	MessageSetActivity   MessageType = "SET_ACTIVITY"
 	MessageClearActivity MessageType = "CLEAR_ACTIVITY"
 	MessageSetActivities MessageType = "SET_ACTIVITIES"
+	MessageAIStart       MessageType = "AI_START"
+	MessageAIStop        MessageType = "AI_STOP"
+	MessageAICatalog     MessageType = "AI_CATALOG"
+	MessageAIScopes      MessageType = "AI_SCOPES"
+	MessageAIResult      MessageType = "AI_RESULT"
 )
 
 type ErrorCode string
@@ -30,6 +37,9 @@ const (
 	ResponseConnected ResponseType = "CONNECTED"
 	ResponseOK        ResponseType = "OK"
 	ResponseError     ResponseType = "ERROR"
+	ResponseAIState   ResponseType = "AI_STATE"
+	ResponseAIClient  ResponseType = "AI_CLIENT"
+	ResponseAICall    ResponseType = "AI_CALL"
 )
 
 type NativeMessage struct {
@@ -38,7 +48,33 @@ type NativeMessage struct {
 	Activities []ActivityEntry  `json:"activities,omitempty"`
 	// Account is the Discord user id to show activities on, "all", or "" for
 	// no preference. Absent keeps the current selection.
-	Account *string `json:"account,omitempty"`
+	Account *string    `json:"account,omitempty"`
+	AI      *AICommand `json:"ai,omitempty"`
+}
+
+// AICommand carries the AI_* messages sent by the extension.
+type AICommand struct {
+	Port    int             `json:"port,omitempty"`
+	Token   string          `json:"token,omitempty"`
+	Tools   json.RawMessage `json:"tools,omitempty"`
+	Scopes  map[string]bool `json:"scopes,omitempty"`
+	CallID  string          `json:"callId,omitempty"`
+	OK      bool            `json:"ok,omitempty"`
+	Summary string          `json:"summary,omitempty"`
+	Data    json.RawMessage `json:"data,omitempty"`
+	Image   string          `json:"image,omitempty"`
+	Error   string          `json:"error,omitempty"`
+}
+
+// AIEvent carries the AI_* responses sent to the extension.
+type AIEvent struct {
+	Running bool            `json:"running,omitempty"`
+	Port    int             `json:"port,omitempty"`
+	Error   string          `json:"error,omitempty"`
+	Client  string          `json:"client,omitempty"`
+	CallID  string          `json:"callId,omitempty"`
+	Tool    string          `json:"tool,omitempty"`
+	Input   json.RawMessage `json:"input,omitempty"`
 }
 
 // ActivityEntry is one activity of SET_ACTIVITIES, shown under its application.
@@ -85,6 +121,7 @@ type NativeResponse struct {
 	FailedAppIDs  []string `json:"failedAppIds,omitempty"`
 	// Accounts lists the Discord accounts signed in on this device.
 	Accounts []DiscordProfile `json:"accounts,omitempty"`
+	AI       *AIEvent         `json:"ai,omitempty"`
 }
 
 type DiscordProfile struct {
