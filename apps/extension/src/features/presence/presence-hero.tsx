@@ -43,9 +43,9 @@ export const PresenceHero = ({ view, version, local }: {
         )}
         {local && <Badge tone="outline">{t("creator.local.badge")}</Badge>}
         {view.discordNative && <Badge tone="outline">{t("detail.discordNative")}</Badge>}
-        {isDiscordAppId(view.discordAppId) && (
-          <InfoTooltip label={t("detail.multiActivity")} text={t("detail.multiActivityHint")}>
-            <Badge tone="outline">{t("detail.multiActivity")}</Badge>
+        {!isDiscordAppId(view.discordAppId) && (
+          <InfoTooltip label={t("detail.defaultApp")} text={t("detail.defaultAppHint")}>
+            <Badge tone="outline">{t("detail.defaultApp")}</Badge>
           </InfoTooltip>
         )}
       </div>
