@@ -29,7 +29,9 @@ describe("presence announcement", () => {
   it("posts the title, name, changelog and page link", () => {
     const message = buildPresenceAnnouncement(input, true);
 
-    expect(message.content).toBe("-# Presence updated\n## Miruro\nFixed the title.\n[See what changed](https://nowly.me/library/miruro)");
+    expect(message.content).toBe(
+      "-# Presence updated // <@&1584170736711639102>\n## Miruro\nFixed the title.\n[See what changed](https://nowly.me/library/miruro)"
+    );
     expect(message.attachments).toEqual([
       {
         id: 0,
@@ -37,8 +39,41 @@ describe("presence announcement", () => {
       }
     ]);
     expect(message.allowed_mentions).toEqual({
-      parse: []
+      parse: [],
+      roles: ["1584170736711639102"]
     });
+  });
+
+  it("mentions a Discord member, shows the plain name otherwise, else links GitHub without embed", () => {
+    const content = (author: object) => buildPresenceAnnouncement({ ...input, author }, false).content;
+
+    expect(
+      content({
+        name: "wintr",
+        discord: "572564345565872128",
+        inServer: true
+      })
+    ).toContain("## Miruro\n-# By <@572564345565872128>\n");
+    expect(
+      content({
+        name: "wintr",
+        discord: "572564345565872128",
+        github: "wintr",
+        inServer: false
+      })
+    ).toContain("-# By wintr\n");
+    expect(
+      content({
+        name: "wintr",
+        github: "wintr"
+      })
+    ).toContain("-# By <https://github.com/wintr>");
+    expect(
+      content({
+        discord: "x",
+        github: "a/b"
+      })
+    ).not.toContain("By");
   });
 
   it("omits the attachment when the image could not be rendered", () => {

@@ -177,7 +177,12 @@ export const processPresenceSync = async (body: PresenceSyncBody): Promise<Prese
       version,
       kind: firstPublication ? "published" : "updated",
       changelog: displayChangelog,
-      color: p.color
+      color: p.color,
+      author: {
+        name: p.author,
+        discord: p.metadata?.author?.discord,
+        github: p.authorGithub ?? p.metadata?.author?.github
+      }
     });
     results.push({
       slug: p.slug,
