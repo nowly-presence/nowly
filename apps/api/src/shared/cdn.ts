@@ -1,6 +1,6 @@
 export const CDN_BASE_URL = "https://cdn.nowly.me";
 
-const CDN_PATH_SEGMENT = /^[A-Za-z0-9][A-Za-z0-9._+!&'~-]{0,127}$/;
+const CDN_PATH_SEGMENT = /^[\p{L}\p{N}][\p{L}\p{N}._+!&'~-]{0,127}$/u;
 
 /**
  * Slugs and versions come from request paths and become CDN path segments:
@@ -24,7 +24,7 @@ export const fetchCdn = async (url: string): Promise<Response | null> => {
 export const fetchCdnFile = async (slug: string, version: string, file: string): Promise<string | null> => {
   if (!isCdnPathSegment(slug) || !isCdnPathSegment(version)) return null;
 
-  const base = `${CDN_BASE_URL}/presences/${slug}`;
+  const base = `${CDN_BASE_URL}/presences/${encodeURIComponent(slug)}`;
 
   for (const url of [`${base}/versions/${version}/${file}`, `${base}/${file}?v=${encodeURIComponent(version)}`, `${base}/${file}`]) {
     const response = await fetchCdn(url);
