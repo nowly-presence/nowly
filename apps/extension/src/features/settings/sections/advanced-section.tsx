@@ -5,6 +5,7 @@ import { useNav } from "@/hooks/navigation-provider";
 import { Group } from "@/ui/card";
 import { Row, SwitchRow } from "@/ui/row";
 import { Section } from "@/ui/section";
+import { ScheduleRows } from "@/features/settings/sections/schedule-section";
 import { DeveloperTools } from "@/features/settings/sections/developer-tools";
 import { SettingsIcon } from "@/features/settings/settings-icon";
 
@@ -23,6 +24,7 @@ export const AdvancedSection = () => {
           onClick={() => push({ name: "connection" })}
           chevron
         />
+        <ScheduleRows />
         <SwitchRow
           leading={<SettingsIcon icon={<RiCodeSSlashLine className="size-[18px] text-muted" />} />}
           title={t("settings.developer")}

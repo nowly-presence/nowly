@@ -27,8 +27,9 @@ export const DiscordAvatarStack = ({ accounts, size }: { accounts: DiscordProfil
   </span>
 );
 
-export const DiscordAccountPicker = ({ onSelected }: {
+export const DiscordAccountPicker = ({ onSelected, bare = false }: {
   onSelected?: () => void;
+  bare?: boolean;
 }) => {
   const { state, refresh } = useExtensionState();
   const { t } = useI18n();
@@ -40,10 +41,12 @@ export const DiscordAccountPicker = ({ onSelected }: {
     onSelected?.();
   };
 
+  const multiple = accounts.length > 1;
+
   const check = (value: string) => (value === selected ? <RiCheckLine className="size-5 text-primary" /> : null);
 
-  return (
-    <Group>
+  const rows = (
+    <>
       {accounts.map((account) => (
         <Row
           key={account.id}
@@ -55,12 +58,15 @@ export const DiscordAccountPicker = ({ onSelected }: {
         />
       ))}
       <Row
-        onClick={() => void select(ALL_DISCORD_ACCOUNTS)}
+        onClick={multiple ? () => void select(ALL_DISCORD_ACCOUNTS) : undefined}
+        className={multiple ? undefined : "opacity-60"}
         leading={<DiscordAvatarStack accounts={accounts} size={AVATAR_SIZE} />}
         title={t("discordAccounts.all")}
-        description={t("discordAccounts.allHint", { count: accounts.length })}
+        description={multiple ? t("discordAccounts.allHint", { count: accounts.length }) : t("discordAccounts.allNone")}
         trailing={check(ALL_DISCORD_ACCOUNTS)}
       />
-    </Group>
+    </>
   );
+
+  return bare ? rows : <Group>{rows}</Group>;
 };

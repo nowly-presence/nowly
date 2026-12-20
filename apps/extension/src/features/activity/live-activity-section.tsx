@@ -8,15 +8,18 @@ import { connectionOf } from "@/lib/presence-status";
 import { sendMessage } from "@/lib/messages";
 import { customActivityIdOf } from "@/shared/custom-activity";
 import { discordIpcIssueOf } from "@/shared/discord-ipc-prompt";
+import { ScreenTitle } from "@/components/shared/screen";
 import { Section } from "@/ui/section";
 import { DiscordIpcAlert } from "@/features/activity/discord-ipc-alert";
 import { IdleCard } from "@/features/activity/idle-activity-card";
 
 type LiveActivitySectionProps = {
   hasPresences: boolean;
+  title?: string;
+  subtitle?: string;
 };
 
-export const LiveActivitySection = ({ hasPresences }: LiveActivitySectionProps) => {
+export const LiveActivitySection = ({ hasPresences, title, subtitle }: LiveActivitySectionProps) => {
   const { state, updateSettings, refresh } = useExtensionState();
   const { t } = useI18n();
   const { push } = useNav();
@@ -37,70 +40,79 @@ export const LiveActivitySection = ({ hasPresences }: LiveActivitySectionProps) 
   const connection = connectionOf(state.native);
   const ipcBlocked = discordIpcIssueOf(state.native).active;
 
-  if (!hasPresences && state.customActivities.items.length === 0) return null;
+  const heading = title ? <ScreenTitle title={title} subtitle={subtitle} /> : null;
+
+  if (!hasPresences && state.customActivities.items.length === 0) return heading;
 
   const live = Boolean(activity && (custom || liveStored));
   const needsAttention = paused || connection === "no-host" || (connection === "no-discord" && !ipcBlocked);
 
-  if (!live && !needsAttention && !ipcBlocked) return null;
+  if (!live && !needsAttention && !ipcBlocked) return heading;
+
+  const main =
+    activity && custom ? (
+      <CustomActivityLiveCard
+        activity={custom}
+        presence={activity.presence}
+        paused={paused}
+        onOpen={() => {
+          if (!popup) push({
+            name: "custom-activity",
+            id: custom.id
+          });
+        }}
+        onStop={stopCustom}
+        onResume={resume}
+      />
+    ) : activity && liveStored ? (
+      <LiveCard
+        slug={activity.slug}
+        presence={activity.presence}
+        presenceName={liveStored.metadata.name}
+        t={t}
+        status={paused ? "paused" : "live"}
+        statusLabel={paused ? t("activity.pausedLabel") : undefined}
+        onOpen={() =>
+          push({
+            name: "presence",
+            slug: activity.slug
+          })
+        }
+      />
+    ) : needsAttention ? (
+      <IdleCard connection={connection} paused={paused} onResume={resume} />
+    ) : null;
+
+  const others = !paused
+    ? activity?.others?.map((other) => {
+        const stored = presences[other.slug];
+
+        return stored ? (
+          <LiveCard
+            key={other.slug}
+            slug={other.slug}
+            presence={other.presence}
+            presenceName={stored.metadata.name}
+            t={t}
+            compact
+            status="live"
+            onOpen={() =>
+              push({
+                name: "presence",
+                slug: other.slug
+              })
+            }
+          />
+        ) : null;
+      })
+    : null;
 
   return (
-    <Section title={t("activity.now")}>
+    <>
       {ipcBlocked && <DiscordIpcAlert />}
-      {activity && custom ? (
-        <CustomActivityLiveCard
-          activity={custom}
-          presence={activity.presence}
-          paused={paused}
-          onOpen={() => {
-            if (!popup) push({
-              name: "custom-activity",
-              id: custom.id
-            });
-          }}
-          onStop={stopCustom}
-          onResume={resume}
-        />
-      ) : activity && liveStored ? (
-        <LiveCard
-          slug={activity.slug}
-          presence={activity.presence}
-          presenceName={liveStored.metadata.name}
-          t={t}
-          status={paused ? "paused" : "live"}
-          statusLabel={paused ? t("activity.pausedLabel") : undefined}
-          onOpen={() =>
-            push({
-              name: "presence",
-              slug: activity.slug
-            })
-          }
-        />
-      ) : needsAttention ? (
-        <IdleCard connection={connection} paused={paused} onResume={resume} />
-      ) : null}
-      {!paused &&
-        activity?.others?.map((other) => {
-          const stored = presences[other.slug];
-
-          return stored ? (
-            <LiveCard
-              key={other.slug}
-              slug={other.slug}
-              presence={other.presence}
-              presenceName={stored.metadata.name}
-              t={t}
-              compact
-              status="live"
-              onOpen={() =>
-                push({
-                  name: "presence",
-                  slug: other.slug
-                })
-              }
-            />
-          ) : null;
-        })}
-    </Section>
+      {heading}
+      {main && (title ? main : <Section title={t("activity.now")}>{main}</Section>)}
+      {others && <Section title={t("activity.now")}>{others}</Section>}
+    </>
   );
 };

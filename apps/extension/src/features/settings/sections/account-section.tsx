@@ -15,23 +15,11 @@ import { Section } from "@/ui/section";
 import { Sheet } from "@/ui/sheet";
 import { useToast } from "@/ui/toast";
 import { RiExternalLinkLine, RiRefreshLine } from "@remixicon/react";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 
 const MINUTE_MS = 60_000;
 
 type Busy = "sync" | "signOut" | "stop" | null;
-
-const SignedOut = () => {
-  const { t } = useI18n();
-  return (
-    <Group>
-      <Row align="start" title={t("account.signedOutTitle")} description={t("account.signedOutHint")} />
-      <div className="px-4 pb-3">
-        <AccountConnectButton className="w-full" />
-      </div>
-    </Group>
-  );
-};
 
 const SyncStatus = ({ account }: {
   account: Extract<
@@ -72,7 +60,11 @@ const SyncStatus = ({ account }: {
   );
 };
 
-export const AccountSection = () => {
+export const AccountSection = ({ title, lead, footer }: {
+  title: string;
+  lead: ReactNode;
+  footer?: ReactNode;
+}) => {
   const { state, patch } = useExtensionState();
   const { t } = useI18n();
   const { toast } = useToast();
@@ -128,57 +120,66 @@ export const AccountSection = () => {
     });
 
   return (
-    <Section title={t("settings.account")}>
-      {!account.signedIn ? (
-        <SignedOut />
-      ) : (
-        <Group>
-          <AccountIdentityRow user={account.user} />
-          <Row
-            title={<SyncStatus account={account} />}
-            trailing={
-              account.pendingChoice ? (
-                <Button size="sm" variant="secondary" onClick={() => setChoiceOpen(true)}>
-                  {t("action.choose")}
-                </Button>
-              ) : (
-                <Button
-                  size="sm"
-                  variant="secondary"
-                  aria-label={t("account.syncNow")}
-                  title={t("account.syncNow")}
-                  loading={busy === "sync"}
-                  icon={<RiRefreshLine />}
-                  onClick={syncNow}
-                >
-                  {t("action.sync")}
-                </Button>
-              )
-            }
-          />
-          <Row title={t("account.manage")} onClick={() => openUrl(siteUrl("/account"))} trailing={<RiExternalLinkLine className="text-muted" />} />
+    <Section title={title}>
+      <Group>
+        {lead}
+        {!account.signedIn ? (
           <Row
             align="start"
-            title={<span className="whitespace-normal">{t("account.signOutTitle")}</span>}
-            description={t("account.signOutHint")}
-            trailing={
-              <Button size="sm" variant="secondary" loading={busy === "signOut"} onClick={signOut}>
-                {t("action.signOut")}
-              </Button>
-            }
+            title={<span className="whitespace-normal">{t("account.signedOutTitle")}</span>}
+            description={t("account.signedOutHint")}
+            trailing={<AccountConnectButton size="sm">{t("connection.connect")}</AccountConnectButton>}
           />
-          <Row
-            align="start"
-            title={<span className="whitespace-normal">{t("account.stop")}</span>}
-            description={t("account.stopHint")}
-            trailing={
-              <Button size="sm" variant="danger" onClick={() => setStopOpen(true)}>
-                {t("action.erase")}
-              </Button>
-            }
-          />
-        </Group>
-      )}
+        ) : (
+          <>
+            <AccountIdentityRow user={account.user} />
+            <Row
+              title={<SyncStatus account={account} />}
+              trailing={
+                account.pendingChoice ? (
+                  <Button size="sm" variant="secondary" onClick={() => setChoiceOpen(true)}>
+                    {t("action.choose")}
+                  </Button>
+                ) : (
+                  <Button
+                    size="sm"
+                    variant="secondary"
+                    aria-label={t("account.syncNow")}
+                    title={t("account.syncNow")}
+                    loading={busy === "sync"}
+                    icon={<RiRefreshLine />}
+                    onClick={syncNow}
+                  >
+                    {t("action.sync")}
+                  </Button>
+                )
+              }
+            />
+            <Row title={t("account.manage")} onClick={() => openUrl(siteUrl("/account"))} trailing={<RiExternalLinkLine className="text-muted" />} />
+            <Row
+              align="start"
+              title={<span className="whitespace-normal">{t("account.signOutTitle")}</span>}
+              description={t("account.signOutHint")}
+              trailing={
+                <Button size="sm" variant="secondary" loading={busy === "signOut"} onClick={signOut}>
+                  {t("action.signOut")}
+                </Button>
+              }
+            />
+            <Row
+              align="start"
+              title={<span className="whitespace-normal">{t("account.stop")}</span>}
+              description={t("account.stopHint")}
+              trailing={
+                <Button size="sm" variant="danger" onClick={() => setStopOpen(true)}>
+                  {t("action.erase")}
+                </Button>
+              }
+            />
+          </>
+        )}
+      </Group>
+      {footer}
       <AccountChoiceSheet open={choiceOpen} onClose={() => setChoiceOpen(false)} />
 
       <Sheet

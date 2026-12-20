@@ -17,6 +17,7 @@ import { FieldRow } from "@/ui/field-row";
 import { Input } from "@/ui/input";
 import { Row, SwitchRow } from "@/ui/row";
 import { Select } from "@/ui/select";
+import { Sheet } from "@/ui/sheet";
 import { useToast } from "@/ui/toast";
 
 const HTTP_URL = /^https?:\/\/.+/;
@@ -30,6 +31,7 @@ export const DeveloperTools = () => {
   const { override } = useSeason();
   const reveals = useFeatureReveals();
   const [apiDraft, setApiDraft] = useState(state.settings.customApiBaseUrl ?? "");
+  const [confirmReset, setConfirmReset] = useState(false);
   const [busy, setBusy] = useState<"zip" | "updates" | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
 
@@ -70,6 +72,11 @@ export const DeveloperTools = () => {
       onboardingCompleted: false,
       devReplayOnboarding: true
     }).then(() => refresh.onboarding());
+
+  const resetLocal = async () => {
+    setConfirmReset(false);
+    await sendMessage("RESET_LOCAL_DATA");
+  };
 
   return (
     <>
@@ -147,6 +154,15 @@ export const DeveloperTools = () => {
             />
           </FieldRow>
           <Row
+            title={t("settings.resetLocal")}
+            description={t("settings.resetLocalHint")}
+            trailing={
+              <Button size="sm" variant="destructive" onClick={() => setConfirmReset(true)}>
+                {t("action.reset")}
+              </Button>
+            }
+          />
+          <Row
             title={t("settings.replayReveals")}
             description={t("settings.replayRevealsHint")}
             trailing={
@@ -190,6 +206,23 @@ export const DeveloperTools = () => {
           <Button size="sm" variant="secondary" onClick={replayOnboarding}>
             {t("action.replay")}
           </Button>
+        }
+      />
+      <Sheet
+        open={confirmReset}
+        onClose={() => setConfirmReset(false)}
+        title={t("settings.resetLocalTitle")}
+        description={t("settings.resetLocalDescription")}
+        closeLabel={t("action.close")}
+        footer={
+          <>
+            <Button variant="secondary" className="flex-1" onClick={() => setConfirmReset(false)}>
+              {t("action.cancel")}
+            </Button>
+            <Button variant="destructive" className="flex-1" onClick={() => void resetLocal()}>
+              {t("action.reset")}
+            </Button>
+          </>
         }
       />
     </>

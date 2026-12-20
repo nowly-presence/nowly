@@ -21,6 +21,7 @@ export const PrivacySection = () => {
 
   const setConsent = async (granted: boolean) => {
     await sendMessage("SET_ANALYTICS_CONSENT", { granted });
+    await updateSettings({ recapEnabled: granted });
     await refresh.consent();
   };
 
@@ -45,19 +46,15 @@ export const PrivacySection = () => {
         <SwitchRow
           align="start"
           title={t("settings.analytics")}
-          description={t("settings.analyticsHint")}
-          checked={state.analyticsConsent}
+          description={
+            <span className="flex flex-col gap-1.5">
+              <span>{t("settings.analyticsHint")}</span>
+              <span>{t("settings.analyticsRecapNote")}</span>
+            </span>
+          }
+          checked={isRecapEnabled(state.settings.recapEnabled, state.analyticsConsent) && state.analyticsConsent}
           label={t("settings.analytics")}
           onChange={(checked) => void setConsent(checked)}
-        />
-
-        <SwitchRow
-          align="start"
-          title={t("settings.recap")}
-          description={t("settings.recapHint")}
-          checked={isRecapEnabled(state.settings.recapEnabled, state.analyticsConsent)}
-          label={t("settings.recap")}
-          onChange={(checked) => void updateSettings({ recapEnabled: checked })}
         />
 
         <Row

@@ -38,14 +38,6 @@ export const AboutSection = () => {
           trailing={<span className="text-label-md text-muted tabular-nums">{IS_CANARY ? `${version} (Canary)` : version}</span>}
         />
         <Row
-          leading={<SettingsIcon icon={<RiKeyboardLine className={ICON_CLASS} />} />}
-          title={t("settings.shortcuts")}
-          description={t("settings.shortcutsHint", {
-            open: shortcuts.openPanel,
-            pause: shortcuts.togglePause
-          })}
-        />
-        <Row
           leading={<SettingsIcon icon={<RiStarLine className={ICON_CLASS} />} />}
           title={t("review.rate")}
           description={t("review.rateHint", { store: reviews.store })}
@@ -63,6 +55,14 @@ export const AboutSection = () => {
         <LinkRow icon={<SettingsIcon icon={<RiBookOpenLine className={ICON_CLASS} />} />} title={t("settings.changelog")} href={siteUrl("/changelog")} />
         <LinkRow icon={<SettingsIcon icon={<RiDiscordLine className={ICON_CLASS} />} />} title={t("settings.community")} href={DISCORD_INVITE_URL} />
         <LinkRow icon={<SettingsIcon icon={<RiGithubLine className={ICON_CLASS} />} />} title="GitHub" href={GITHUB_URL} />
+        <Row
+          leading={<SettingsIcon icon={<RiKeyboardLine className={ICON_CLASS} />} />}
+          title={t("settings.shortcuts")}
+          description={t("settings.shortcutsHint", {
+            open: shortcuts.openPanel,
+            pause: shortcuts.togglePause
+          })}
+        />
       </Group>
       <SupportSheet open={supportOpen} onClose={() => setSupportOpen(false)} />
     </Section>

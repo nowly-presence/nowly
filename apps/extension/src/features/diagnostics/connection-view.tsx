@@ -1,15 +1,13 @@
 import { useCallback, useEffect, useState } from "react";
-import { RiCheckboxCircleFill, RiCloseCircleFill, RiComputerLine, RiDownloadLine, RiFileList3Line, RiRefreshLine } from "@remixicon/react";
+import { RiCheckboxCircleFill, RiCloseCircleFill, RiDownloadLine, RiRefreshLine } from "@remixicon/react";
 import type { DiagnosticSnapshot } from "@/background/router/contracts";
 import { extensionDetailsUrl, openUrl } from "@/shared/browser-links";
 import { HOST_DOWNLOAD_URL } from "@/shared/constants";
 import { Button } from "@/ui/button";
-import { LiveDot } from "@/ui/live-dot";
 import { AccountIdentityRow } from "@/components/shared/account-identity-row";
 import { DiscordAccountPicker } from "@/components/shared/discord-account-picker";
-import { DiscordAvatar } from "@/components/shared/discord-avatar";
-import { BackHeader, ScreenBody } from "@/components/shared/screen";
-import { Card, Group } from "@/ui/card";
+import { BackHeader, ScreenBody, ScreenTitle } from "@/components/shared/screen";
+import { Group } from "@/ui/card";
 import { Frame } from "@/ui/frame";
 import { Row } from "@/ui/row";
 import { Section } from "@/ui/section";
@@ -117,44 +115,79 @@ export const ConnectionView = () => {
   const versionLabel = state.native.version
     ? t("connection.version", { version: state.native.version })
     : t("connection.detected");
+  const updating = state.native.connected && state.native.updateAvailable && Boolean(state.native.latestVersion);
+  const accountCount = state.onboarding.nativeAccounts.length;
+
+  const hostRow = (key: keyof DiagnosticSnapshot, ok: boolean) => {
+    if (!ok) return null;
+    if (key !== "hostDetected") return {};
+
+    return updating
+      ? {
+          description: t("connection.updateAvailable", { version: state.native.latestVersion ?? "" }),
+          trailing: (
+            <Button size="sm" icon={<RiDownloadLine className="size-4" />} onClick={() => openUrl(HOST_DOWNLOAD_URL)}>
+              {t("connection.update")}
+            </Button>
+          )
+        }
+      : { trailing: <span className="text-label-md text-muted">{versionLabel}</span> };
+  };
+
+  const checks = (
+    <>
+      {CHECKS.map((check) => {
+        const ok = Boolean(diagnostic?.[check.key]);
+        const extra = hostRow(check.key, ok);
+
+        return (
+          <Row
+            key={check.key}
+            align="start"
+            leading={ok ? <RiCheckboxCircleFill className="size-5 text-success" /> : <RiCloseCircleFill className="size-5 text-danger" />}
+            title={t(check.label)}
+            description={ok ? extra?.description : check.key === "discordConnected" && ipcBlocked ? t("discordIpc.checkHint") : t(check.hint)}
+            trailing={ok ? extra?.trailing : fix(check.key)}
+          />
+        );
+      })}
+      <Row title={t("connection.openLogs")} onClick={() => push({ name: "logs" })} chevron />
+    </>
+  );
 
   return (
     <div className="flex min-h-full flex-col">
-      <BackHeader title={t("connection.title")} onBack={pop} backLabel={t("action.back")} />
-      <ScreenBody className="pt-1">
-        <Section title={t("link.deviceTitle")}>
-          <Card className="flex flex-col gap-4 p-4">
-            <div className="flex items-center gap-3">
-              <DiscordAvatar profile={connection === "discord" ? profile : null} size={44} />
-              <div className="flex min-w-0 flex-1 flex-col">
-                <span className="truncate text-label-lg font-medium">
-                  {connection === "discord" && profile ? (profile.globalName ?? profile.username) : t(`connection.state.${connection}`)}
-                </span>
-                <span className="flex items-center gap-1.5 truncate text-label-md text-muted">
-                  {connection === "discord" ? (
-                    <>
-                      <LiveDot pulse={false} />
-                      {profile
-                        ? t("connection.connectedAs", { username: profile.username })
-                        : t("connection.state.discord")}
-                    </>
-                  ) : (
-                    t(`connection.hint.${connection}`)
-                  )}
-                </span>
-              </div>
-            </div>
-            <Button variant="secondary" size="sm" loading={busy} icon={<RiRefreshLine />} onClick={() => void reconnect()}>
-              {t("connection.reconnect")}
-            </Button>
-          </Card>
-        </Section>
+      <BackHeader onBack={pop} backLabel={t("action.back")} />
+      <ScreenBody className="gap-5 pt-1">
+        <ScreenTitle title={t("connection.title")} subtitle={t("connection.subtitle")} />
 
-        {connection === "discord" && state.onboarding.nativeAccounts.length > 1 && (
-          <Section title={t("discordAccounts.title")}>
-            <DiscordAccountPicker />
-          </Section>
-        )}
+        <Frame
+          title={t("discordAccounts.title")}
+          description={
+            connection === "discord" && profile
+              ? t("connection.connectedAs", { username: profile.username })
+              : t(`connection.hint.${connection}`)
+          }
+          padded={false}
+          action={
+            <Button variant="secondary" size="sm" loading={busy} icon={<RiRefreshLine className="size-4" />} onClick={() => void reconnect()}>
+              {connection === "discord" ? t("connection.reconnect") : t("connection.connect")}
+            </Button>
+          }
+          footer={
+            <>
+              <p className="px-3 pt-2 pb-1.5 text-label-md text-muted">{t("connection.checklist")}</p>
+              <div className="divide-y divide-line overflow-hidden rounded-md border border-line bg-surface">{checks}</div>
+            </>
+          }
+          footerPadded={false}
+        >
+          {connection === "discord" && accountCount > 0 ? (
+            <DiscordAccountPicker bare />
+          ) : connection === "connecting" || connection === "discord" ? (
+            <Row title={t("connection.fetching")} description={t("connection.fetchingHint")} />
+          ) : null}
+        </Frame>
 
         {state.account.signedIn && (
           <Section title={t("link.accountTitle")}>
@@ -163,61 +196,6 @@ export const ConnectionView = () => {
             </Group>
           </Section>
         )}
-
-        <Section title={t("connection.desktop")}>
-          <Group>
-            <Row
-              leading={<RiComputerLine className="size-[18px] text-muted" />}
-              title={t("connection.desktopApp")}
-              description={state.native.connected ? versionLabel : t("connection.notDetected")}
-              trailing={
-                state.native.connected ? (
-                  <RiCheckboxCircleFill className="size-5 text-success" />
-                ) : (
-                  <Button size="sm" icon={<RiDownloadLine />} onClick={() => openUrl(HOST_DOWNLOAD_URL)}>
-                    {t("action.download")}
-                  </Button>
-                )
-              }
-            />
-            {state.native.connected && state.native.updateAvailable && state.native.latestVersion ? (
-              <Row
-                title={t("connection.updateAvailable", { version: state.native.latestVersion })}
-                trailing={
-                  <Button size="sm" icon={<RiDownloadLine className="size-4" />} onClick={() => openUrl(HOST_DOWNLOAD_URL)}>
-                    {t("action.download")}
-                  </Button>
-                }
-              />
-            ) : null}
-            <Row title={t("connection.status")} trailing={<span className="max-w-48 truncate text-label-md text-muted">{state.native.status}</span>} />
-          </Group>
-        </Section>
-
-        <Frame
-          title={t("connection.checklist")}
-          description={t("connection.checklistHint")}
-          padded={false}
-          action={
-            <Button variant="secondary" size="sm" icon={<RiFileList3Line />} onClick={() => push({ name: "logs" })}>
-              {t("connection.openLogs")}
-            </Button>
-          }
-        >
-          {CHECKS.map((check) => {
-            const ok = diagnostic?.[check.key];
-            return (
-              <Row
-                key={check.key}
-                align="start"
-                leading={ok ? <RiCheckboxCircleFill className="size-5 text-success" /> : <RiCloseCircleFill className="size-5 text-danger" />}
-                title={t(check.label)}
-                description={ok ? undefined : check.key === "discordConnected" && ipcBlocked ? t("discordIpc.checkHint") : t(check.hint)}
-                trailing={!ok && fix(check.key)}
-              />
-            );
-          })}
-        </Frame>
       </ScreenBody>
     </div>
   );

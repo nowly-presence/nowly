@@ -90,6 +90,24 @@ export const AppearanceSection = () => {
             />
           </FieldRow>
         )}
+        <SwitchRow
+          title={t("settings.seasonalThemes")}
+          description={t("settings.seasonalThemesHint")}
+          checked={settings.seasonalThemes !== false}
+          label={t("settings.seasonalThemes")}
+          onChange={(checked) => void updateSettings({ seasonalThemes: checked })}
+        />
+        <div>
+          <FeatureReveal {...BACKGROUND_ANIMATION_REVEAL} chained text={t("reveal.backgroundAnimation")} hint={t("reveal.backgroundAnimationHint")}>
+            <SwitchRow
+              title={t("settings.backgroundAnimation")}
+              description={t("settings.backgroundAnimationHint")}
+              checked={settings.backgroundAnimation === true}
+              label={t("settings.backgroundAnimation")}
+              onChange={(checked) => void updateSettings({ backgroundAnimation: checked })}
+            />
+          </FeatureReveal>
+        </div>
         <FieldRow title={t("settings.textSize")} layout="stacked">
           <FeatureReveal {...TEXT_SIZE_REVEAL} chained nextId={BACKGROUND_ANIMATION_REVEAL.id} text={t("reveal.textSize")} hint={t("reveal.textSizeHint")}>
             <OptionCards<TextSize>
@@ -118,24 +136,6 @@ export const AppearanceSection = () => {
             />
           </FeatureReveal>
         </FieldRow>
-        <SwitchRow
-          title={t("settings.seasonalThemes")}
-          description={t("settings.seasonalThemesHint")}
-          checked={settings.seasonalThemes !== false}
-          label={t("settings.seasonalThemes")}
-          onChange={(checked) => void updateSettings({ seasonalThemes: checked })}
-        />
-        <div>
-          <FeatureReveal {...BACKGROUND_ANIMATION_REVEAL} chained text={t("reveal.backgroundAnimation")} hint={t("reveal.backgroundAnimationHint")}>
-            <SwitchRow
-              title={t("settings.backgroundAnimation")}
-              description={t("settings.backgroundAnimationHint")}
-              checked={settings.backgroundAnimation === true}
-              label={t("settings.backgroundAnimation")}
-              onChange={(checked) => void updateSettings({ backgroundAnimation: checked })}
-            />
-          </FeatureReveal>
-        </div>
         <FieldRow title={t("settings.language")} controlClassName="w-44">
           <Select
             aria-label={t("settings.language")}

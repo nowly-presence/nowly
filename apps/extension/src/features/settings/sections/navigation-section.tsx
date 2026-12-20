@@ -1,3 +1,6 @@
+import { RiEyeLine, RiEyeOffLine } from "@remixicon/react";
+import { Dock } from "@/components/shared/dock";
+import { DOCK_TAB_ICONS } from "@/components/shared/dock-tab-icons";
 import { useExtensionState } from "@/hooks/extension-state-provider";
 import { useI18n } from "@/hooks/i18n-provider";
 import { useCosmetics } from "@/hooks/cosmetics-provider";
@@ -7,8 +10,9 @@ import { DOCK_TABS, defaultDockLayout, isDefaultDockLayout, normalizeDockLayout,
 import { Button } from "@/ui/button";
 import { Group } from "@/ui/card";
 import { FieldRow } from "@/ui/field-row";
-import { SwitchRow } from "@/ui/row";
 import { Section } from "@/ui/section";
+
+type DockTabName = (typeof DOCK_TABS)[number];
 
 export const NavigationSection = () => {
   const { state, updateSettings } = useExtensionState();
@@ -40,6 +44,40 @@ export const NavigationSection = () => {
     });
   };
 
+  const previewTabs = DOCK_TABS.filter((tab) => (tab === "advent" ? Boolean(offered) : true));
+
+  const advent = offered === "calendar" ? "calendar" : "locker";
+  const labels: Record<DockTabName, string> = {
+    activity: t("nav.activity"),
+    store: t("nav.library"),
+    announcements: t("nav.announcements"),
+    settings: t("nav.settings"),
+    custom: t("nav.custom"),
+    creator: t("nav.creator"),
+    advent: t(offered === "calendar" ? "nav.advent" : "locker.title")
+  };
+  const isHidden = (tab: DockTabName) => (tab === "advent" ? shown === null : hiddenDockTabs.includes(tab));
+  const items = previewTabs.map((tab) => {
+    const toggleable = tab !== "activity" && tab !== "settings";
+    const icons = DOCK_TAB_ICONS[tab === "advent" ? advent : tab];
+
+    return {
+      value: tab,
+      label: labels[tab],
+      icon: icons.icon,
+      activeIcon: icons.activeIcon,
+      dimmed: isHidden(tab),
+      hoverIcon: toggleable ? isHidden(tab) ? <RiEyeLine className="size-[18px]" /> : <RiEyeOffLine className="size-[18px]" /> : undefined
+    };
+  });
+
+  const toggle = (tab: DockTabName) => {
+    const visible = isHidden(tab);
+
+    if (tab === "advent") void updateSettings({ adventTab: visible });
+    else if (tab === "store" || tab === "custom" || tab === "creator" || tab === "announcements") setDockTabVisible(tab, visible);
+  };
+
   return (
     <Section title={t("settings.navigation")}>
       <Group>
@@ -59,38 +97,17 @@ export const NavigationSection = () => {
             {t("action.reset")}
           </Button>
         </FieldRow>
-        <SwitchRow
-          title={t("nav.library")}
-          label={t("nav.library")}
-          checked={!hiddenDockTabs.includes("store")}
-          onChange={(checked) => setDockTabVisible("store", checked)}
-        />
-        <SwitchRow
-          title={t("nav.custom")}
-          label={t("nav.custom")}
-          checked={!hiddenDockTabs.includes("custom")}
-          onChange={(checked) => setDockTabVisible("custom", checked)}
-        />
-        <SwitchRow
-          title={t("nav.creator")}
-          label={t("nav.creator")}
-          checked={!hiddenDockTabs.includes("creator")}
-          onChange={(checked) => setDockTabVisible("creator", checked)}
-        />
-        <SwitchRow
-          title={t("nav.announcements")}
-          label={t("nav.announcements")}
-          checked={!hiddenDockTabs.includes("announcements")}
-          onChange={(checked) => setDockTabVisible("announcements", checked)}
-        />
-        {offered && (
-          <SwitchRow
-            title={t(offered === "calendar" ? "nav.advent" : "locker.title")}
-            label={t(offered === "calendar" ? "nav.advent" : "locker.title")}
-            checked={shown !== null}
-            onChange={(adventTab) => void updateSettings({ adventTab })}
+        <div className="relative px-2 py-4">
+          <Dock<DockTabName>
+            inline
+            label={t("settings.dockLayout")}
+            items={items}
+            value="activity"
+            layout={normalizeDockLayout(state.settings.dockLayout, previewTabs)}
+            onLayoutChange={(dockLayout) => void updateSettings({ dockLayout: restoreDockLayoutTabs(dockLayout, DOCK_TABS) })}
+            onChange={toggle}
           />
-        )}
+        </div>
       </Group>
     </Section>
   );

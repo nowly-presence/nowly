@@ -1,4 +1,4 @@
-import { ScreenBody, ScreenTitle } from "@/components/shared/screen";
+import { ScreenBody } from "@/components/shared/screen";
 import { useExtensionState } from "@/hooks/extension-state-provider";
 import { useI18n } from "@/hooks/i18n-provider";
 import { Skeleton } from "@/ui/skeleton";
@@ -30,9 +30,8 @@ export const ActivityView = () => {
 
   return (
     <ScreenBody>
-      <ScreenTitle title={t("activity.pageTitle")} subtitle={t("activity.pageDescription")} />
       <RecapRow />
-      <LiveActivitySection hasPresences={sortedPresences.length > 0} />
+      <LiveActivitySection hasPresences={sortedPresences.length > 0} title={t("activity.pageTitle")} subtitle={t("activity.pageDescription")} />
       <ReportsSection />
       <CurrentTabSection />
       <QueuedActivitiesSection activities={otherActivities} />

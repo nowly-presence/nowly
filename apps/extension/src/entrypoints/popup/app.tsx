@@ -1,31 +1,34 @@
-import { lazy, Suspense, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { PopupActivity } from "@/entrypoints/popup/popup-activity";
 import { PopupSyncButton } from "@/entrypoints/popup/popup-sync-button";
 import { PopupTabs, type PopupTab } from "@/entrypoints/popup/popup-tabs";
+import { ConnectionView } from "@/features/diagnostics/connection-view";
 import { Header } from "@/features/layout/header";
+import { LibraryCategoriesView } from "@/features/library/library-categories-view";
+import { LibraryView } from "@/features/library/library-view";
+import { OnboardingView } from "@/features/onboarding/onboarding-view";
+import { PresenceDetailView } from "@/features/presence/presence-detail-view";
 import { Layer } from "@/features/layout/layer";
 import { LegalGate } from "@/features/legal/legal-gate";
 import { useExtensionState } from "@/hooks/extension-state-provider";
 import { useNav, type Route } from "@/hooks/navigation-provider";
 import { useResolvedTheme } from "@/hooks/use-theme";
 import { useTextSize } from "@/hooks/use-text-size";
-import { Skeleton } from "@/ui/skeleton";
 
-const LibraryView = lazy(async () => ({ default: (await import("@/features/library/library-view")).LibraryView }));
-const LibraryCategoriesView = lazy(async () => ({ default: (await import("@/features/library/library-categories-view")).LibraryCategoriesView }));
-const PresenceDetailView = lazy(async () => ({ default: (await import("@/features/presence/presence-detail-view")).PresenceDetailView }));
-const ConnectionView = lazy(async () => ({ default: (await import("@/features/diagnostics/connection-view")).ConnectionView }));
-const OnboardingView = lazy(async () => ({ default: (await import("@/features/onboarding/onboarding-view")).OnboardingView }));
-
-const SUPPORTED_ROUTES: Route["name"][] = ["presence", "library-categories", "connection"];
-
-const PanelLoading = () => (
-  <div aria-busy="true" className="flex flex-col gap-4 p-5">
-    <Skeleton className="h-6 w-1/2" />
-    <Skeleton className="h-24 w-full" />
-    <Skeleton className="h-24 w-full" />
-  </div>
-);
+const PopupRoute = ({ route }: {
+  route: Route;
+}) => {
+  switch (route.name) {
+    case "presence":
+      return <PresenceDetailView slug={route.slug} report={route.report} />;
+    case "library-categories":
+      return <LibraryCategoriesView />;
+    case "connection":
+      return <ConnectionView />;
+    default:
+      return <UnsupportedRoute />;
+  }
+};
 
 const UnsupportedRoute = () => {
   const { pop } = useNav();
@@ -58,9 +61,7 @@ const PopupContent = () => {
   if (onboarding) {
     return (
       <main className="scroll-thin h-full overflow-y-auto">
-        <Suspense fallback={<PanelLoading />}>
-          <OnboardingView theme={theme} />
-        </Suspense>
+        <OnboardingView theme={theme} />
       </main>
     );
   }
@@ -75,19 +76,12 @@ const PopupContent = () => {
         {visited.has("store") && (
           <Layer tab="store" active={stack.length === 0 && tab === "store"}>
             <Header theme={theme} extra={<PopupSyncButton />} />
-            <Suspense fallback={<PanelLoading />}>
-              <LibraryView />
-            </Suspense>
+            <LibraryView />
           </Layer>
         )}
         {stack.map((route, depth) => (
           <Layer key={`${depth}:${JSON.stringify(route)}`} active={depth === stack.length - 1} className="animate-push">
-            <Suspense fallback={<PanelLoading />}>
-              {route.name === "presence" && <PresenceDetailView slug={route.slug} report={route.report} />}
-              {route.name === "library-categories" && <LibraryCategoriesView />}
-              {route.name === "connection" && <ConnectionView />}
-              {!SUPPORTED_ROUTES.includes(route.name) && <UnsupportedRoute />}
-            </Suspense>
+            <PopupRoute route={route} />
           </Layer>
         ))}
       </main>

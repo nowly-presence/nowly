@@ -28,13 +28,13 @@ export const BackHeader = ({ title, onBack, backLabel, action }: { title?: strin
       <button
         type="button"
         onClick={onBack}
-        aria-label={backLabel}
-        className="flex size-9 items-center justify-center rounded-md text-ink transition-colors hover:bg-hover active:bg-press"
+        className="flex h-9 w-fit items-center gap-1.5 rounded-md pr-2.5 pl-1.5 text-label-lg font-medium text-ink transition-colors hover:bg-hover active:bg-press"
       >
         <RiArrowLeftLine className="size-5" />
+        {backLabel}
       </button>
-      {title && <span className="min-w-0 flex-1 truncate text-label-lg font-medium text-ink">{title}</span>}
-      {!title && <span className="flex-1" />}
+      {title && <span className="min-w-0 flex-1 truncate text-label-lg font-medium text-muted">{title}</span>}
+      <span className="flex-1" />
       {action}
     </div>
   </header>
