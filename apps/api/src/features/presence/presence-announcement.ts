@@ -26,7 +26,7 @@ const NAME_MAX = 40;
 const DISCORD_ID = /^\d{17,20}$/;
 const GITHUB_LOGIN = /^[a-z\d](?:[a-z\d-]{0,38})$/i;
 
-// Mention a Discord member; a known ID outside the server gets the plain name; no ID gets the GitHub profile in <> (no embed).
+// Mention a Discord member; a known ID outside the server gets the plain name; no ID gets the name linked to the GitHub profile in <> (no embed).
 export const authorLine = (author: PresenceAnnouncement["author"]): string => {
   const name = author?.name?.trim().slice(0, NAME_MAX);
   const discord = author?.discord?.trim();
@@ -34,7 +34,7 @@ export const authorLine = (author: PresenceAnnouncement["author"]): string => {
   const plain = name ? `-# By ${name}` : "";
 
   if (discord && DISCORD_ID.test(discord)) return author?.inServer ? `-# By <@${discord}>` : plain;
-  if (github && GITHUB_LOGIN.test(github)) return `-# By <https://github.com/${github}>`;
+  if (github && GITHUB_LOGIN.test(github)) return `-# By [${(name || github).replace(/[[\]\\]/g, "")}](<https://github.com/${github}>)`;
 
   return plain;
 };
@@ -49,7 +49,7 @@ export const buildPresenceAnnouncement = (input: PresenceAnnouncement, withImage
       `## ${input.name}`,
       authorLine(input.author),
       changelog,
-      `[See what changed](${pageUrl})`
+      `[See what changed](<${pageUrl}>)`
     ]
       .filter(Boolean)
       .join("\n"),

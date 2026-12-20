@@ -30,7 +30,7 @@ describe("presence announcement", () => {
     const message = buildPresenceAnnouncement(input, true);
 
     expect(message.content).toBe(
-      "-# Presence updated // <@&1584170736711639102>\n## Miruro\nFixed the title.\n[See what changed](https://nowly.me/library/miruro)"
+      "-# Presence updated // <@&1584170736711639102>\n## Miruro\nFixed the title.\n[See what changed](<https://nowly.me/library/miruro>)"
     );
     expect(message.attachments).toEqual([
       {
@@ -67,7 +67,8 @@ describe("presence announcement", () => {
         name: "wintr",
         github: "wintr"
       })
-    ).toContain("-# By <https://github.com/wintr>");
+    ).toContain("-# By [wintr](<https://github.com/wintr>)");
+    expect(content({ github: "wintr" })).toContain("-# By [wintr](<https://github.com/wintr>)");
     expect(
       content({
         discord: "x",
