@@ -4,6 +4,7 @@
 @import "@nowly/ui/theme.css";
 @import "@nowly/ui/site-theme.css";
 @import "../features/home/home.css";
+@import "../features/create-with-ai/hero.css";
 
 .skip-link {
   position: fixed;

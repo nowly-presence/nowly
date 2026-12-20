@@ -801,6 +801,10 @@
     "about": {
       "title": "About",
       "description": "Who makes Nowly, why it exists, how it works and how it is funded."
+    },
+    "create-with-ai": {
+      "title": "Create presences with AI",
+      "description": "Connect your AI client to Nowly and let it build a Discord presence for any website."
     }
   },
   "roadmapPage": {
@@ -1492,5 +1496,76 @@
     "verified": "Verified account",
     "role-admin": "Administrator",
     "role-moderator": "Moderator"
+  },
+  "aiCreatorPage": {
+    "title-before": "Ask for a presence.",
+    "title-accent": "Your AI builds it.",
+    "description": "Connect Claude or any AI client to Nowly. It <b>builds a Discord presence</b> for any website while you watch.",
+    "how": {
+      "eyebrow": "How it works",
+      "title": "Up and running in three steps",
+      "description": "From an empty page to a working presence in minutes.",
+      "items": [
+        {
+          "title": "Turn on the AI connection",
+          "text": "Find it in the <b>Create</b> tab of the extension."
+        },
+        {
+          "title": "Copy the setup",
+          "text": "Paste it into your AI client. It takes <b>one minute</b>."
+        },
+        {
+          "title": "Ask and watch",
+          "text": "Say <b>\"make me a presence for lego.com\"</b> and follow along."
+        }
+      ]
+    },
+    "see": {
+      "eyebrow": "On the real site",
+      "title": "It tests on the real website",
+      "description": "The AI <b>sees the page</b>, closes pop-ups and cookie banners, then finds the right elements. It tests as often as it needs."
+    },
+    "control": {
+      "eyebrow": "Follow mode",
+      "title": "You see every change",
+      "description": "The extension jumps to the step being edited and <b>highlights the field</b>. Nothing goes live without you: <b>only you publish</b>.",
+      "field": "Name",
+      "only": "Only you",
+      "publish": "Publish"
+    },
+    "connect": {
+      "eyebrow": "Connection",
+      "title": "Cloud or local",
+      "description": "Pick how your AI client reaches Nowly.",
+      "items": [
+        {
+          "title": "Cloud",
+          "text": "Sign in with your Nowly account. The address stays the same and survives restarts. Page content only <b>passes through</b>, never stored.",
+          "badge": "Recommended"
+        },
+        {
+          "title": "Local",
+          "text": "Runs a server on your computer. Handy to try things out.",
+          "badge": "Experimental"
+        }
+      ],
+      "privacy": "No activity data leaves your device. <b>Stop at any time</b>."
+    },
+    "cta": {
+      "title": "Try creating with AI"
+    },
+    "mock": {
+      "line1": "Viewing Millennium Falcon",
+      "line2": "On lego.com",
+      "tested": "Tested",
+      "prompt": "Make me a presence for lego.com",
+      "steps": [
+        "Opened lego.com and read the page",
+        "Built the presence “LEGO”",
+        "Tested it on the real site"
+      ],
+      "done": "Done. It is a draft: review it and publish when you are ready.",
+      "compatible": "Works with any MCP client"
+    }
   }
 }

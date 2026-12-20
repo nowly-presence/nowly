@@ -65,6 +65,7 @@ const sitemap = async (): Promise<MetadataRoute.Sitemap> => {
     entry("/faq", "monthly", 0.75),
     entry("/desktop", "monthly", 0.7),
     entry("/extension", "monthly", 0.7),
+    entry("/create-with-ai", "monthly", 0.7),
     entry("/about", "monthly", 0.6),
     entry("/canary", "weekly", 0.55),
     entry("/branding", "monthly", 0.4),

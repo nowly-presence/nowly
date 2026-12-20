@@ -1,0 +1,26 @@
+.cwai-in {
+  animation: cwai-in 0.5s ease-out both;
+  animation-delay: var(--d, 0s);
+}
+
+.cwai-bar {
+  transform-origin: left;
+  animation: cwai-fill 1.2s ease-out 2.6s both;
+}
+
+@keyframes cwai-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes cwai-fill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cwai-in,
+  .cwai-bar {
+    animation: none;
+  }
+}

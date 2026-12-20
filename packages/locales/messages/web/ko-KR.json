@@ -801,6 +801,10 @@
     "about": {
       "title": "소개",
       "description": "Nowly를 만드는 사람, 만든 이유, 작동 방식과 운영 자금에 대해 알아보세요."
+    },
+    "create-with-ai": {
+      "title": "AI로 프레즌스 만들기",
+      "description": "AI 클라이언트를 Nowly에 연결해 어떤 웹사이트든 Discord 프레즌스를 만들게 하세요."
     }
   },
   "roadmapPage": {
@@ -1497,5 +1501,76 @@
     "verified": "인증된 계정",
     "role-admin": "관리자",
     "role-moderator": "운영자"
+  },
+  "aiCreatorPage": {
+    "title-before": "프레즌스를 요청하세요.",
+    "title-accent": "만드는 건 AI입니다.",
+    "description": "Claude 등 AI 클라이언트를 Nowly에 연결하세요. 어떤 사이트든 지켜보는 사이에 <b>Discord 프레즌스를 만들어</b> 줍니다.",
+    "how": {
+      "eyebrow": "사용 방법",
+      "title": "세 단계면 준비 끝",
+      "description": "빈 페이지에서 작동하는 프레즌스까지 몇 분이면 됩니다.",
+      "items": [
+        {
+          "title": "AI 연결 켜기",
+          "text": "확장 프로그램의 <b>만들기</b> 탭에 있습니다."
+        },
+        {
+          "title": "설정 복사",
+          "text": "AI 클라이언트에 붙여넣으세요. <b>1분</b>이면 됩니다."
+        },
+        {
+          "title": "요청하고 지켜보기",
+          "text": "<b>\"lego.com 프레즌스 만들어 줘\"</b>라고 말하고 지켜보세요."
+        }
+      ]
+    },
+    "see": {
+      "eyebrow": "실제 사이트에서",
+      "title": "실제 웹사이트에서 테스트합니다",
+      "description": "AI가 <b>페이지를 보고</b> 팝업과 쿠키 배너를 닫은 뒤 알맞은 요소를 찾습니다. 필요한 만큼 테스트합니다."
+    },
+    "control": {
+      "eyebrow": "따라가기 모드",
+      "title": "모든 변경을 볼 수 있습니다",
+      "description": "확장 프로그램이 수정 중인 단계로 이동해 <b>입력란을 강조</b>합니다. 당신 없이는 아무것도 공개되지 않습니다. <b>게시는 오직 당신만</b> 합니다.",
+      "field": "이름",
+      "only": "당신만",
+      "publish": "게시"
+    },
+    "connect": {
+      "eyebrow": "연결",
+      "title": "클라우드 또는 로컬",
+      "description": "AI 클라이언트가 Nowly에 연결되는 방식을 고르세요.",
+      "items": [
+        {
+          "title": "클라우드",
+          "text": "Nowly 계정으로 로그인하세요. 주소는 그대로이고 재시작 후에도 유지됩니다. 페이지 내용은 <b>지나가기만</b> 하며 저장되지 않습니다.",
+          "badge": "권장"
+        },
+        {
+          "title": "로컬",
+          "text": "내 컴퓨터에서 서버를 실행합니다. 시험해 보기 편합니다.",
+          "badge": "실험적"
+        }
+      ],
+      "privacy": "활동 데이터는 기기 밖으로 나가지 않습니다. <b>언제든 중지</b>할 수 있습니다."
+    },
+    "cta": {
+      "title": "AI로 만들어 보기"
+    },
+    "mock": {
+      "line1": "밀레니엄 팔콘 보는 중",
+      "line2": "lego.com에서",
+      "tested": "테스트됨",
+      "prompt": "lego.com용 프레즌스를 만들어 줘",
+      "steps": [
+        "lego.com을 열고 페이지를 읽었습니다",
+        "프레즌스 'LEGO'를 만들었습니다",
+        "실제 사이트에서 테스트했습니다"
+      ],
+      "done": "완료했습니다. 초안이니 검토한 뒤 준비되면 게시하세요.",
+      "compatible": "모든 MCP 클라이언트와 호환"
+    }
   }
 }

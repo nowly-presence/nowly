@@ -801,6 +801,10 @@
     "about": {
       "title": "Sobre",
       "description": "Quem faz o Nowly, por que ele existe, como funciona e como é financiado."
+    },
+    "create-with-ai": {
+      "title": "Criar presenças com IA",
+      "description": "Conecte seu cliente de IA ao Nowly e deixe-o criar uma presença do Discord para qualquer site."
     }
   },
   "roadmapPage": {
@@ -1492,5 +1496,76 @@
     "verified": "Conta verificada",
     "role-admin": "Administrador",
     "role-moderator": "Moderador"
+  },
+  "aiCreatorPage": {
+    "title-before": "Peça uma presença.",
+    "title-accent": "Sua IA cria.",
+    "description": "Conecte o Claude ou qualquer cliente de IA ao Nowly. Ele <b>cria uma presença do Discord</b> para qualquer site enquanto você acompanha.",
+    "how": {
+      "eyebrow": "Como funciona",
+      "title": "Pronto em três passos",
+      "description": "De uma página vazia a uma presença funcionando, em minutos.",
+      "items": [
+        {
+          "title": "Ative a conexão com a IA",
+          "text": "Fica na aba <b>Criar</b> da extensão."
+        },
+        {
+          "title": "Copie a configuração",
+          "text": "Cole no seu cliente de IA. Leva <b>um minuto</b>."
+        },
+        {
+          "title": "Peça e acompanhe",
+          "text": "Diga <b>“faça uma presença para lego.com”</b> e veja acontecer."
+        }
+      ]
+    },
+    "see": {
+      "eyebrow": "No site real",
+      "title": "Ela testa no site de verdade",
+      "description": "A IA <b>vê a página</b>, fecha pop-ups e avisos de cookies e encontra os elementos certos. Testa quantas vezes precisar."
+    },
+    "control": {
+      "eyebrow": "Modo Seguir",
+      "title": "Você vê cada mudança",
+      "description": "A extensão vai até a etapa editada e <b>destaca o campo</b>. Nada vai ao ar sem você: <b>só você publica</b>.",
+      "field": "Nome",
+      "only": "Só você",
+      "publish": "Publicar"
+    },
+    "connect": {
+      "eyebrow": "Conexão",
+      "title": "Nuvem ou local",
+      "description": "Escolha como seu cliente de IA chega ao Nowly.",
+      "items": [
+        {
+          "title": "Cloud",
+          "text": "Entre com sua conta Nowly. O endereço continua o mesmo e sobrevive a reinicializações. O conteúdo das páginas <b>só passa</b>, nunca é guardado.",
+          "badge": "Recomendado"
+        },
+        {
+          "title": "Local",
+          "text": "Roda um servidor no seu computador. Prático para testar.",
+          "badge": "Experimental"
+        }
+      ],
+      "privacy": "Nenhum dado de atividade sai do seu dispositivo. <b>Pare quando quiser</b>."
+    },
+    "cta": {
+      "title": "Teste a criação com IA"
+    },
+    "mock": {
+      "line1": "Vendo Millennium Falcon",
+      "line2": "No lego.com",
+      "tested": "Testada",
+      "prompt": "Crie uma presença para lego.com",
+      "steps": [
+        "Abriu lego.com e leu a página",
+        "Criou a presença “LEGO”",
+        "Testou no site real"
+      ],
+      "done": "Pronto. É um rascunho: revise e publique quando quiser.",
+      "compatible": "Compatível com qualquer cliente MCP"
+    }
   }
 }

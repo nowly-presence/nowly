@@ -1,6 +1,6 @@
 # Home
 
-`app/[locale]/page.tsx` stacks independent `components/*-section.tsx` server components (no props, own translation namespace, no registry).
+`app/[locale]/page.tsx` stacks independent `components/*-section.tsx` server components (no props, own translation namespace, no registry; `CtaSection` alone takes an optional `title`, other pages reuse it unchanged).
 
 - New section: build it like `faq-section.tsx`, place it in `page.tsx` and add its namespace to all 11 locales. Backgrounds alternate plain and `homeSectionAltClass`: inserting a section flips every later one, so restore the alternation.
 - Hero presences: edit only the array in `hero-presence-cards.ts`.
