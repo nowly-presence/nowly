@@ -8,7 +8,7 @@ import { Button } from "@/ui/button";
 import type { CustomActivity } from "@/shared/types";
 import { DotSeparator } from "@/ui/dot-separator";
 import { Row } from "@/ui/row";
-import { CUSTOM_ACTIVITY_TEMPLATE_IDS, CUSTOM_ACTIVITY_TEMPLATES, templateText, type CustomActivityTemplateId } from "@/features/custom-activity/custom-activity-templates";
+import { CUSTOM_ACTIVITY_TEMPLATE_IDS, CUSTOM_ACTIVITY_TEMPLATES, templateText, type CustomActivityTemplateId } from "@/features/custom-activity/templates";
 
 type CustomActivityTemplatesSheetProps = {
   open: boolean;
@@ -20,11 +20,12 @@ type CustomActivityTemplatesSheetProps = {
 
 const GLYPH_SIZE = 36;
 
-const Tile = ({ icon, title, line, onClick }: { icon: ReactNode; title: string; line: string; onClick: () => void }) => (
+const Tile = ({ icon, title, line, onClick, disabled }: { icon: ReactNode; title: string; line: string; onClick: () => void; disabled?: boolean }) => (
   <button
     type="button"
     onClick={onClick}
-    className="flex min-w-0 items-center gap-3 rounded-md border border-line bg-surface p-3 text-left transition-colors hover:border-line-strong hover:bg-hover active:bg-press"
+    disabled={disabled}
+    className="flex min-w-0 items-center gap-3 rounded-md border border-line bg-surface p-3 text-left transition-colors enabled:hover:border-line-strong enabled:hover:bg-hover enabled:active:bg-press disabled:opacity-50"
   >
     {icon}
     <span className="flex min-w-0 flex-col">
@@ -66,6 +67,7 @@ export const CustomActivityTemplatesSheet = ({ open, onClose, onPick, activities
           title={t("custom.templates.duplicate")}
           line={t("custom.templates.duplicateHint")}
           onClick={() => setStep("duplicate")}
+          disabled={activities.length === 0}
         />
         <div className="col-span-2 flex items-center gap-3 py-1 text-label-md text-muted" aria-hidden>
           <span className="h-px flex-1 bg-line" />

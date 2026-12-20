@@ -5,7 +5,7 @@ export const ChoiceCard = ({ selected, onSelect, icon, title, description }: {
   selected?: boolean;
   onSelect: () => void;
   icon?: ReactNode;
-  title: string;
+  title: ReactNode;
   description: string;
 }) => (
   <button
@@ -14,13 +14,18 @@ export const ChoiceCard = ({ selected, onSelect, icon, title, description }: {
     aria-checked={selected}
     onClick={onSelect}
     className={cn(
-      "flex w-full items-start gap-3 rounded-lg border bg-surface p-4 text-left transition-colors",
+      "flex w-full gap-3 rounded-lg border bg-surface p-4 text-left transition-colors",
+      icon && selected === undefined ? "items-center" : "items-start",
       selected ? "border-primary" : "border-line hover:border-line-strong"
     )}
   >
     {icon && (
       <span
-        className={cn("mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-md", selected ? "bg-primary-soft text-primary" : "bg-hover text-muted")}
+        className={cn(
+          "flex shrink-0 items-center justify-center",
+          selected === undefined ? "size-9 rounded-lg" : "mt-0.5 size-8 rounded-md",
+          selected ? "bg-primary-soft text-primary" : "bg-hover text-muted"
+        )}
       >
         {icon}
       </span>

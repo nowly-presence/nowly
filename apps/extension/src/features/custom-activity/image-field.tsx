@@ -6,16 +6,16 @@ import { CUSTOM_IMAGE_MAX_BYTES, CUSTOM_IMAGE_MIMES, CUSTOM_TEXT_MAX_LENGTH, typ
 import type { CustomImage } from "@/shared/types";
 import { Button, Spinner } from "@/ui/button";
 import { cn } from "@/ui/cn";
-import { FieldRow } from "@/ui/field-row";
-import { Input } from "@/ui/input";
+import { Frame } from "@/ui/frame";
+import { InputGroup, InputGroupAddon, InputGroupCounter, InputGroupInput } from "@/ui/input-group";
 import { InfoTooltip } from "@/ui/info-tooltip";
 import { Segmented } from "@/ui/segmented";
 import { useToast } from "@/ui/toast";
 import { CustomActivityArtwork } from "@/components/shared/custom-activity-artwork";
 import { randomIconImage } from "@/shared/custom-activity";
-import { readImageFile } from "@/features/custom-activity/custom-image-file";
-import { CustomIconPicker } from "@/features/custom-activity/custom-icon-picker";
-import { FieldError } from "@/features/custom-activity/custom-field-error";
+import { readImageFile } from "@/features/custom-activity/image-file";
+import { CustomIconPicker } from "@/features/custom-activity/icon-picker";
+import { FieldError } from "@/features/custom-activity/field-error";
 
 type Mode = CustomImage["kind"];
 
@@ -30,7 +30,6 @@ type CustomImageFieldProps = {
   imageError?: CustomActivityError;
   upload: (dataUrl: string) => Promise<CustomImage | null>;
   uploading: boolean;
-  round?: boolean;
   noneShowsNowly?: boolean;
   listeningHint?: boolean;
 };
@@ -44,12 +43,12 @@ const READ_ERRORS: Record<string, MessageKey> = {
 const MB = 1024 * 1024;
 const PREVIEW_SIZE = 56;
 
-const Preview = ({ image, round }: {
+const Preview = ({ image }: {
   image: CustomImage;
   round?: boolean;
 }) => {
   const src = useCustomImageSrc(image);
-  const shape = round ? "rounded-full" : "rounded-md";
+  const shape = "rounded-md";
 
   if (!src) {
     return (
@@ -62,9 +61,8 @@ const Preview = ({ image, round }: {
   return <img src={src} alt="" draggable={false} className={cn("size-14 shrink-0 border border-line bg-hover object-cover", shape)} />;
 };
 
-const UrlThumb = ({ image, round }: {
+const UrlThumb = ({ image }: {
   image: CustomImage;
-  round?: boolean;
 }) => {
   const src = useCustomImageSrc(image);
   const [loaded, setLoaded] = useState<string | null>(null);
@@ -79,7 +77,7 @@ const UrlThumb = ({ image, round }: {
           draggable={false}
           onLoad={() => setLoaded(src)}
           onError={() => setLoaded(null)}
-          className={cn("absolute inset-0 size-5 border border-line object-cover", round ? "rounded-full" : "rounded-[5px]", loaded !== src && "invisible")}
+          className={cn("absolute inset-0 size-5 border border-line object-cover", "rounded-[5px]", loaded !== src && "invisible")}
         />
       )}
     </span>
@@ -87,7 +85,7 @@ const UrlThumb = ({ image, round }: {
 };
 
 export const CustomImageField =
-  ({ title, description, image, onImageChange, hoverText, onHoverTextChange, hoverError, imageError, upload, uploading, round, noneShowsNowly = false, listeningHint = false }: CustomImageFieldProps) => {
+  ({ title, description, image, onImageChange, hoverText, onHoverTextChange, hoverError, imageError, upload, uploading, noneShowsNowly = false, listeningHint = false }: CustomImageFieldProps) => {
     const { t } = useI18n();
     const { toast } = useToast();
     const inputRef = useRef<HTMLInputElement>(null);
@@ -119,7 +117,7 @@ export const CustomImageField =
     };
 
     return (
-      <FieldRow layout="stacked" spacing="relaxed" title={title} description={description}>
+      <Frame title={title} description={description}>
         <div className="flex flex-col gap-3">
           <Segmented<Mode>
             label={title}
@@ -149,16 +147,24 @@ export const CustomImageField =
               <Button
                 size="icon"
                 variant="ghost"
-                className={cn("group size-14! overflow-hidden", round && "rounded-full!")}
+                className={cn("group size-14! overflow-hidden")}
                 disabled={uploading}
                 aria-busy={uploading}
-                aria-label={image.kind === "upload" ? t("custom.image.replace") : t("custom.image.choose")}
-                title={image.kind === "upload" ? t("custom.image.replace") : t("custom.image.choose")}
+                aria-label={
+                  image.kind === "upload"
+                    ? t("custom.image.replace")
+                    : t("custom.image.choose")
+                }
+                title={
+                  image.kind === "upload"
+                    ? t("custom.image.replace")
+                    : t("custom.image.choose")
+                }
                 aria-describedby={uploadHintId}
                 onClick={() => inputRef.current?.click()}
               >
                 <span className={cn("transition-opacity", image.kind !== "upload" && "group-hover:opacity-0 group-focus-visible:opacity-0")}>
-                  <Preview image={image} round={round} />
+                  <Preview image={image} />
                 </span>
                 <span
                   aria-hidden
@@ -171,7 +177,11 @@ export const CustomImageField =
                 </span>
               </Button>
               <div className="flex min-w-0 flex-col gap-1">
-                <span className="text-label-md font-medium">{image.kind === "upload" ? t("custom.image.replace") : t("custom.image.choose")}</span>
+                <span className="text-label-md font-medium">
+                  {image.kind === "upload"
+                    ? t("custom.image.replace")
+                    : t("custom.image.choose")}
+                </span>
                 <p id={uploadHintId} className="text-label-sm text-muted">
                   {t("custom.image.uploadHint", { size: CUSTOM_IMAGE_MAX_BYTES / MB })}
                 </p>
@@ -181,25 +191,29 @@ export const CustomImageField =
           )}
           {mode === "url" && (
             <div className="flex flex-col gap-1.5">
-              <Input
-                type="url"
-                inputMode="url"
-                placeholder="https://"
-                leading={<UrlThumb image={image} round={round} />}
-                value={image.kind === "url" ? image.url : ""}
-                onChange={(event) =>
-                  onImageChange({
-                    kind: "url",
-                    url: event.target.value
-                  })
-                }
-                aria-label={t("custom.image.modeUrl")}
-                aria-invalid={Boolean(imageError)}
-              />
+              <InputGroup>
+                <InputGroupAddon className="pr-0">
+                  <UrlThumb image={image} />
+                </InputGroupAddon>
+                <InputGroupInput
+                  type="url"
+                  inputMode="url"
+                  placeholder="https://"
+                  value={image.kind === "url" ? image.url : ""}
+                  onChange={(event) =>
+                    onImageChange({
+                      kind: "url",
+                      url: event.target.value
+                    })
+                  }
+                  aria-label={t("custom.image.modeUrl")}
+                  aria-invalid={Boolean(imageError)}
+                />
+              </InputGroup>
               <FieldError error={imageError} />
             </div>
           )}
-          {mode === "icon" && image.kind === "icon" && <CustomIconPicker value={image} onChange={onImageChange} round={round} />}
+          {mode === "icon" && image.kind === "icon" && <CustomIconPicker value={image} onChange={onImageChange} />}
           {mode === "none" && (
             <div className="flex items-center gap-3">
               {noneShowsNowly ? (
@@ -221,18 +235,25 @@ export const CustomImageField =
           )}
           {(mode !== "none" || noneShowsNowly) && (
             <div className="flex flex-col gap-1.5">
-              <Input
-                value={hoverText}
-                maxLength={CUSTOM_TEXT_MAX_LENGTH}
-                placeholder={t("custom.image.hoverPlaceholder")}
-                aria-label={t("custom.image.hoverLabel")}
-                trailing={listeningHint ? <InfoTooltip label={t("detail.information")} text={t("custom.image.listeningHint")} /> : undefined}
-                onChange={(event) => onHoverTextChange(event.target.value)}
-              />
+              <InputGroup>
+                <InputGroupInput
+                  value={hoverText}
+                  maxLength={CUSTOM_TEXT_MAX_LENGTH}
+                  placeholder={t("custom.image.hoverPlaceholder")}
+                  aria-label={t("custom.image.hoverLabel")}
+                  onChange={(event) => onHoverTextChange(event.target.value)}
+                />
+                {listeningHint && (
+                  <InputGroupAddon className="pr-0">
+                    <InfoTooltip label={t("detail.information")} text={t("custom.image.listeningHint")} />
+                  </InputGroupAddon>
+                )}
+                <InputGroupCounter length={hoverText.length} max={CUSTOM_TEXT_MAX_LENGTH} />
+              </InputGroup>
               <FieldError error={hoverError} />
             </div>
           )}
         </div>
-      </FieldRow>
+      </Frame>
     );
   };

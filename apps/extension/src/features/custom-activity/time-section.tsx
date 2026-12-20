@@ -5,13 +5,12 @@ import { formatDuration, formatTime } from "@/lib/format";
 import { clampCountdown, CUSTOM_COUNTDOWN_MAX_MINUTES, CUSTOM_COUNTDOWN_MIN_MINUTES, CUSTOM_COUNTDOWN_PRESETS, CUSTOM_COUNTDOWN_STEP_MINUTES } from "@/shared/custom-activity";
 import type { CustomTimestamp } from "@/shared/types";
 import { Button } from "@/ui/button";
-import { Group } from "@/ui/card";
 import { Chip } from "@/ui/chip";
-import { FieldRow } from "@/ui/field-row";
-import { Section } from "@/ui/section";
+import { Field } from "@/ui/field";
+import { Frame } from "@/ui/frame";
 import { Segmented } from "@/ui/segmented";
-import { FieldError } from "@/features/custom-activity/custom-field-error";
-import type { CustomActivitySectionProps } from "@/features/custom-activity/custom-activity-section-props";
+import { FieldError } from "@/features/custom-activity/field-error";
+import type { CustomActivitySectionProps } from "@/features/custom-activity/section-props";
 
 type TimestampMode = CustomTimestamp["mode"];
 
@@ -34,62 +33,60 @@ export const CustomActivityTimeSection = ({ draft, patch, errors }: CustomActivi
     });
 
   return (
-    <Section title={t("custom.editor.timeSection")}>
-      <Group>
-        <FieldRow layout="stacked" spacing="relaxed" title={t("custom.field.timer")} description={t(`custom.timer.${timestamp.mode}Hint`)}>
-          <Segmented<TimestampMode>
-            label={t("custom.field.timer")}
-            value={timestamp.mode}
-            onChange={setMode}
-            options={[
-              {
-                value: "elapsed",
-                label: t("custom.timer.elapsed")
-              },
-              {
-                value: "countdown",
-                label: t("custom.timer.countdown")
-              }
-            ]}
-          />
-          {timestamp.mode === "countdown" && (
-            <div className="mt-4 flex flex-col gap-3">
-              <div className="flex items-center justify-between gap-3 rounded-md border border-line bg-canvas p-1.5">
-                <Button
-                  size="icon"
-                  variant="ghost"
-                  aria-label={t("custom.timer.decrease")}
-                  disabled={timestamp.minutes <= CUSTOM_COUNTDOWN_MIN_MINUTES}
-                  onClick={() => setMinutes(timestamp.minutes - CUSTOM_COUNTDOWN_STEP_MINUTES)}
-                >
-                  <RiSubtractLine />
-                </Button>
-                <span className="text-headline-sm font-medium text-ink tabular-nums" aria-live="polite">
-                  {formatDuration(timestamp.minutes, locale)}
-                </span>
-                <Button
-                  size="icon"
-                  variant="ghost"
-                  aria-label={t("custom.timer.increase")}
-                  disabled={timestamp.minutes >= CUSTOM_COUNTDOWN_MAX_MINUTES}
-                  onClick={() => setMinutes(timestamp.minutes + CUSTOM_COUNTDOWN_STEP_MINUTES)}
-                >
-                  <RiAddLine />
-                </Button>
-              </div>
-              <div className="flex flex-wrap gap-1.5">
-                {CUSTOM_COUNTDOWN_PRESETS.map((minutes) => (
-                  <Chip key={minutes} active={timestamp.minutes === minutes} onClick={() => setMinutes(minutes)}>
-                    {formatDuration(minutes, locale)}
-                  </Chip>
-                ))}
-              </div>
-              <p className="text-label-md text-muted">{t("custom.timer.endsAt", { time: formatTime(now + timestamp.minutes * MINUTE_MS, locale) })}</p>
-              <FieldError error={errors.countdown} />
+    <Frame title={t("custom.editor.timeSection")}>
+      <Field label={t("custom.field.timer")} hint={t(`custom.timer.${timestamp.mode}Hint`)}>
+        <Segmented<TimestampMode>
+          label={t("custom.field.timer")}
+          value={timestamp.mode}
+          onChange={setMode}
+          options={[
+            {
+              value: "elapsed",
+              label: t("custom.timer.elapsed")
+            },
+            {
+              value: "countdown",
+              label: t("custom.timer.countdown")
+            }
+          ]}
+        />
+        {timestamp.mode === "countdown" && (
+          <div className="flex flex-col gap-3">
+            <div className="flex items-center justify-between gap-3 rounded-md border border-line bg-canvas p-1.5">
+              <Button
+                size="icon"
+                variant="ghost"
+                aria-label={t("custom.timer.decrease")}
+                disabled={timestamp.minutes <= CUSTOM_COUNTDOWN_MIN_MINUTES}
+                onClick={() => setMinutes(timestamp.minutes - CUSTOM_COUNTDOWN_STEP_MINUTES)}
+              >
+                <RiSubtractLine />
+              </Button>
+              <span className="text-headline-sm font-medium text-ink tabular-nums" aria-live="polite">
+                {formatDuration(timestamp.minutes, locale)}
+              </span>
+              <Button
+                size="icon"
+                variant="ghost"
+                aria-label={t("custom.timer.increase")}
+                disabled={timestamp.minutes >= CUSTOM_COUNTDOWN_MAX_MINUTES}
+                onClick={() => setMinutes(timestamp.minutes + CUSTOM_COUNTDOWN_STEP_MINUTES)}
+              >
+                <RiAddLine />
+              </Button>
             </div>
-          )}
-        </FieldRow>
-      </Group>
-    </Section>
+            <div className="flex flex-wrap gap-1.5">
+              {CUSTOM_COUNTDOWN_PRESETS.map((minutes) => (
+                <Chip key={minutes} active={timestamp.minutes === minutes} onClick={() => setMinutes(minutes)}>
+                  {formatDuration(minutes, locale)}
+                </Chip>
+              ))}
+            </div>
+            <p className="text-label-md text-muted">{t("custom.timer.endsAt", { time: formatTime(now + timestamp.minutes * MINUTE_MS, locale) })}</p>
+            <FieldError error={errors.countdown} />
+          </div>
+        )}
+      </Field>
+    </Frame>
   );
 };

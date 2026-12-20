@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useState } from "react";
-import { RiArrowLeftLine, RiCloseLine } from "@remixicon/react";
 import { useI18n } from "@/hooks/i18n-provider";
 import { useFollow } from "@/features/creator/use-follow";
 import { writtenLocales } from "@nowly/presence-creator/creator-files";
@@ -7,10 +6,10 @@ import { CREATOR_STEPS, type CreatorDraft, type CreatorStep } from "@nowly/prese
 import { issuesForStep, validateDraft } from "@nowly/presence-creator/creator-validation";
 import { Button } from "@/ui/button";
 import { Sheet } from "@/ui/sheet";
-import { StepLayout } from "@/ui/step-layout";
-import { CreatorIssueList } from "@/features/creator/creator-issue-list";
-import { CreatorStepSheet } from "@/features/creator/creator-step-sheet";
-import { STEP_META } from "@/features/creator/creator-steps";
+import { StepWizard } from "@/components/shared/step-wizard";
+import { CreatorIssueList } from "@/features/creator/issue-list";
+import { CreatorStepSheet } from "@/features/creator/step-sheet";
+import { STEP_META } from "@/features/creator/steps";
 import { useDraftEditor } from "@/features/creator/use-draft-editor";
 import { usePageStaging } from "@/features/creator/use-page-staging";
 import { IdentityStep } from "@/features/creator/steps/identity-step";
@@ -89,6 +88,7 @@ export const CreatorWizard = ({ initial, takenSlugs, persist, onExit }: CreatorW
   const leave = (action: () => void) => (dirty ? setPendingLeave(() => action) : action());
   const back = () => leave(goBack);
   const goTo = (step: CreatorStep) => open(step);
+  const [issuesOpen, setIssuesOpen] = useState(false);
   const next = () => goTo(CREATOR_STEPS[Math.min(CREATOR_STEPS.length - 1, index + 1)]);
   const savePage = () => {
     staging.save();
@@ -117,91 +117,69 @@ export const CreatorWizard = ({ initial, takenSlugs, persist, onExit }: CreatorW
   const showLanguage = writtenLocales(draft).length > 1;
 
   return (
-    <div className="flex min-h-full flex-col">
-      <header className="sticky top-0 z-20 flex h-14 items-center justify-between gap-3 bg-canvas/90 px-2 backdrop-blur-md">
-        <button
-          type="button"
-          onClick={back}
-          className="flex h-9 w-fit items-center gap-1.5 rounded-md pr-2.5 pl-1.5 text-label-lg font-medium text-ink hover:bg-hover"
-        >
-          <RiArrowLeftLine className="size-5" />
-          {t("action.back")}
-        </button>
-        <div className="flex min-w-0 items-stretch rounded-md border border-line bg-surface">
-          <CreatorStepSheet
-            draft={draft}
-            issues={issues}
-            current={draft.step}
-            onGoToStep={(step) => leave(() => goTo(step))}
-            onOpenPage={(id) => leave(() => open("pages", id))}
-          />
-          <span aria-hidden className="w-px bg-line" />
-          <Button
-            variant="ghost"
-            size="icon"
-            className="rounded-l-none"
-            aria-label={t("creator.later")}
-            title={t("creator.later")}
-            onClick={() => leave(onExit)}
-          >
-            <RiCloseLine className="size-5" />
-          </Button>
-        </div>
-      </header>
-
-      <div key={draft.step} className="flex flex-1 animate-push flex-col px-4">
-        <StepLayout
-          icon={meta.icon}
-          title={t(meta.title)}
-          description={t(meta.description)}
+    <StepWizard
+      stepKey={draft.step}
+      onBack={back}
+      onClose={() => leave(onExit)}
+      issues={
+        draft.step !== "review" && (
+          <CreatorIssueList issues={stepIssues} showLanguage={showLanguage} open={issuesOpen} onOpenChange={setIssuesOpen} actionFor={issueAction} />
+        )
+      }
+      stepSheet={
+        <CreatorStepSheet
+          draft={draft}
+          issues={issues}
+          current={draft.step}
+          onGoToStep={(step) => leave(() => goTo(step))}
+          onOpenPage={(id) => leave(() => open("pages", id))}
+        />
+      }
+      icon={meta.icon}
+      title={t(meta.title)}
+      description={t(meta.description)}
+      footer={
+        <>
+          {editing
+            ? dirty && (
+                <div className="flex gap-2">
+                  <Button variant="secondary" className="flex-1" onClick={goBack}>
+                    {t("action.cancel")}
+                  </Button>
+                  <Button className="flex-1" onClick={savePage}>
+                    {t("action.save")}
+                  </Button>
+                </div>
+              )
+            : draft.step !== "review" && <Button onClick={() => (stepIssues.length > 0 ? setIssuesOpen(true) : next())}>{t("creator.nextStep")}</Button>}
+        </>
+      }
+      extra={
+        <Sheet
+          open={pendingLeave !== null}
+          onClose={() => setPendingLeave(null)}
+          title={t("creator.unsaved.title")}
+          description={t("creator.unsaved.description")}
+          closeLabel={t("action.close")}
           footer={
             <>
-              {draft.step !== "review" && <CreatorIssueList issues={stepIssues} showLanguage={showLanguage} actionFor={issueAction} />}
-              {editing
-                ? dirty && (
-                    <div className="flex gap-2">
-                      <Button variant="secondary" className="flex-1" onClick={goBack}>
-                        {t("action.cancel")}
-                      </Button>
-                      <Button className="flex-1" onClick={savePage}>
-                        {t("action.save")}
-                      </Button>
-                    </div>
-                  )
-                : draft.step !== "review" && (
-                    <Button onClick={next} disabled={stepIssues.length > 0}>
-                      {t("creator.nextStep")}
-                    </Button>
-                  )}
+              <Button variant="secondary" className="flex-1" onClick={discardAndLeave}>
+                {t("creator.unsaved.discard")}
+              </Button>
+              <Button className="flex-1" onClick={saveAndLeave}>
+                {t("action.save")}
+              </Button>
             </>
           }
-        >
-          {draft.step === "visuals" && <VisualsStep {...props} />}
-          {draft.step === "identity" && <IdentityStep {...props} />}
-          {draft.step === "language" && <LanguageStep {...props} />}
-          {draft.step === "options" && <OptionsStep {...props} editingId={editingOption?.id ?? null} onEdit={(id) => (id ? open("options", id) : goBack())} />}
-          {draft.step === "pages" && <PagesStep {...props} editingId={editingPage?.id ?? null} onEdit={(id) => (id ? open("pages", id) : goBack())} />}
-          {draft.step === "review" && <ReviewStep {...props} issues={issues} onGoTo={goTo} />}
-        </StepLayout>
-      </div>
-
-      <Sheet
-        open={pendingLeave !== null}
-        onClose={() => setPendingLeave(null)}
-        title={t("creator.unsaved.title")}
-        description={t("creator.unsaved.description")}
-        closeLabel={t("action.close")}
-        footer={
-          <>
-            <Button variant="secondary" className="flex-1" onClick={discardAndLeave}>
-              {t("creator.unsaved.discard")}
-            </Button>
-            <Button className="flex-1" onClick={saveAndLeave}>
-              {t("action.save")}
-            </Button>
-          </>
-        }
-      />
-    </div>
+        />
+      }
+    >
+      {draft.step === "visuals" && <VisualsStep {...props} />}
+      {draft.step === "identity" && <IdentityStep {...props} />}
+      {draft.step === "language" && <LanguageStep {...props} />}
+      {draft.step === "options" && <OptionsStep {...props} editingId={editingOption?.id ?? null} onEdit={(id) => (id ? open("options", id) : goBack())} />}
+      {draft.step === "pages" && <PagesStep {...props} editingId={editingPage?.id ?? null} onEdit={(id) => (id ? open("pages", id) : goBack())} />}
+      {draft.step === "review" && <ReviewStep {...props} issues={issues} onGoTo={goTo} />}
+    </StepWizard>
   );
 };

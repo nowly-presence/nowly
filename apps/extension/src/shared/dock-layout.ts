@@ -11,11 +11,11 @@ export type DockDropTarget = {
 
 export const DOCK_MAX_GROUPS = 3;
 
-export const DOCK_TABS = ["activity", "store", "announcements", "settings", "custom", "creator", "advent"] as const;
+export const DOCK_TABS = ["activity", "store", "announcements", "settings", "creator", "advent"] as const;
 
 const DEFAULT_DOCK_GROUPS: readonly (readonly string[])[] = [
   ["activity", "store", "announcements", "settings"],
-  ["custom", "creator"]
+  ["creator"]
 ];
 
 export const defaultDockLayout = <T extends string>(tabs: readonly T[]): DockLayout<T> => {

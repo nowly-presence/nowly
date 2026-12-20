@@ -1,22 +1,20 @@
-import { ActivityView } from "@/features/activity/activity-view";
-import { AdventView } from "@/features/advent/advent-view";
-import { AiBuilderView } from "@/features/ai-builder/view";
-import { AnnouncementsDetailView } from "@/features/announcements/announcements-detail-view";
-import { AnnouncementsView } from "@/features/announcements/announcements-view";
-import { CreatorTab } from "@/features/creator/creator-tab";
-import { CreatorView } from "@/features/creator/creator-view";
-import { CustomActivityEditorView } from "@/features/custom-activity/custom-activity-editor-view";
-import { CustomActivityView } from "@/features/custom-activity/custom-activity-view";
+import { ActivityView } from "@/features/activity/view";
+import { AdventView } from "@/features/advent/view";
+import { AnnouncementsDetailView } from "@/features/announcements/detail-view";
+import { AnnouncementsView } from "@/features/announcements/view";
+import { CreateTab } from "@/entrypoints/sidepanel/create-tab";
+import { CreatorView } from "@/features/creator/view";
+import { CustomActivityEditorView } from "@/features/custom-activity/editor-view";
 import { ConnectionView } from "@/features/diagnostics/connection-view";
-import { DiscordIpcView } from "@/features/discord-ipc/discord-ipc-view";
-import { LibraryCategoriesView } from "@/features/library/library-categories-view";
-import { LibraryView } from "@/features/library/library-view";
-import { LockerView } from "@/features/locker/locker-view";
-import { PresenceDetailView } from "@/features/presence/presence-detail-view";
-import { RecapView } from "@/features/recap/recap-view";
-import { ReportChatView } from "@/features/reports/report-chat-view";
-import { RuntimeLogsView } from "@/features/runtime-logs/runtime-logs-view";
-import { SettingsView } from "@/features/settings/settings-view";
+import { DiscordIpcView } from "@/features/discord-ipc/view";
+import { LibraryCategoriesView } from "@/features/library/categories-view";
+import { LibraryView } from "@/features/library/view";
+import { LockerView } from "@/features/locker/view";
+import { PresenceDetailView } from "@/features/presence/detail-view";
+import { RecapView } from "@/features/recap/view";
+import { ReportChatView } from "@/features/reports/chat-view";
+import { RuntimeLogsView } from "@/features/runtime-logs/view";
+import { SettingsView } from "@/features/settings/view";
 import type { Route, Tab } from "@/hooks/navigation-provider";
 import type { SeasonTab } from "@/shared/season-tab";
 
@@ -31,10 +29,8 @@ export const TabView = ({ tab, season }: {
       return <AnnouncementsView />;
     case "store":
       return <LibraryView />;
-    case "custom":
-      return <CustomActivityView />;
     case "creator":
-      return <CreatorTab />;
+      return <CreateTab />;
     case "settings":
       return <SettingsView />;
     case "advent":
@@ -69,7 +65,5 @@ export const RouteView = ({ route, onClose }: {
       return <LockerView onBack={onClose} />;
     case "recap":
       return <RecapView onClose={onClose} />;
-    case "ai-builder":
-      return <AiBuilderView />;
   }
 };

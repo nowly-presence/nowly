@@ -1,11 +1,15 @@
+import { parseCreatorDraftFile } from "@/shared/creator/creator-draft-file";
+import type { CreateTabActivities } from "@/components/shared/create-tab-slot";
 import { useNav } from "@/hooks/navigation-provider";
-import { CreatorHome } from "@/features/creator/creator-home";
+import { CreatorHome } from "@/features/creator/home";
 import { useCreatorDrafts } from "@/hooks/use-creator-drafts";
 import { usePublishedCreations } from "@/hooks/use-published-creations";
 import { presenceSlug } from "@nowly/presence-creator/creator-draft";
-import { useCreatorHomeActions } from "@/features/creator/use-creator-home-actions";
+import { useCreatorHomeActions } from "@/features/creator/use-home-actions";
 
-export const CreatorTab = () => {
+export const CreatorTab = ({ activities }: {
+  activities: CreateTabActivities;
+}) => {
   const { push } = useNav();
   const { list, ready, save, remove } = useCreatorDrafts();
   const { start, importDraft, exportDraft } = useCreatorHomeActions(save);
@@ -33,7 +37,8 @@ export const CreatorTab = () => {
       onCreate={() => void start().then(open)}
       onOpen={open}
       onDelete={(id) => void remove(id)}
-      onImport={(file) => void importDraft(file)}
+      onImport={(file) => void file.text().then((text) => (parseCreatorDraftFile(text).ok ? importDraft(file) : activities.onImport(file)))}
+      activities={activities}
       onExport={exportDraft}
     />
   );

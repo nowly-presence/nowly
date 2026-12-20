@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { RiEditBoxFill, RiEditBoxLine, RiGiftFill, RiGiftLine, RiHome5Fill, RiHome5Line, RiNewspaperFill, RiNewspaperLine, RiPuzzle2Fill, RiPuzzle2Line, RiSettings4Fill, RiSettings4Line, RiStore2Fill, RiStore2Line, RiTShirtFill, RiTShirtLine } from "@remixicon/react";
+import { RiGiftFill, RiGiftLine, RiHome5Fill, RiHome5Line, RiNewspaperFill, RiNewspaperLine, RiPuzzle2Fill, RiPuzzle2Line, RiSettings4Fill, RiSettings4Line, RiStore2Fill, RiStore2Line, RiTShirtFill, RiTShirtLine } from "@remixicon/react";
 
 const ICON_CLASS = "size-[18px]";
 
@@ -20,10 +20,6 @@ export const DOCK_TAB_ICONS = {
   store: {
     icon: <RiStore2Line className={ICON_CLASS} />,
     activeIcon: <RiStore2Fill className={ICON_CLASS} />
-  },
-  custom: {
-    icon: <RiEditBoxLine className={ICON_CLASS} />,
-    activeIcon: <RiEditBoxFill className={ICON_CLASS} />
   },
   announcements: {
     icon: <RiNewspaperLine className={ICON_CLASS} />,

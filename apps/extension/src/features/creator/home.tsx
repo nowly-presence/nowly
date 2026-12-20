@@ -1,7 +1,10 @@
 import { useRef, useState, type ChangeEvent } from "react";
-import { RiAddLine, RiBookOpenLine, RiDeleteBinLine, RiDownload2Line, RiSparklingLine, RiUpload2Line } from "@remixicon/react";
+import type { CreateTabActivities } from "@/components/shared/create-tab-slot";
+import { Section } from "@/ui/section";
+import { RiAddLine, RiBookOpenLine, RiEditBoxLine, RiPuzzle2Line, RiDeleteBinLine, RiDownload2Line, RiSparklingLine, RiUpload2Line } from "@remixicon/react";
 import { ScreenBody, ScreenTitle } from "@/components/shared/screen";
 import { Group } from "@/ui/card";
+import { aiPanel } from "@/hooks/ai-panel";
 import { useNav } from "@/hooks/navigation-provider";
 import { useI18n } from "@/hooks/i18n-provider";
 import { formatDate } from "@/lib/format";
@@ -17,7 +20,10 @@ import { Skeleton } from "@/ui/skeleton";
 import { SUBMISSION_TONES, statusKey } from "@/lib/submission-status";
 import { presenceSlug } from "@nowly/presence-creator/creator-draft";
 import { DraftLogo } from "@/features/creator/review/draft-preview";
-import { CreatorPublishedRow } from "@/features/creator/creator-published-row";
+import { AiEntryRow } from "@/features/creator/ai-entry";
+import { BetaTitle } from "@/components/shared/beta-title";
+import { CreatorWelcome } from "@/features/creator/welcome";
+import { CreatorPublishedRow } from "@/features/creator/published-row";
 import type { PublishedCreation } from "@/hooks/use-published-creations";
 
 type CreatorHomeProps = {
@@ -30,6 +36,7 @@ type CreatorHomeProps = {
   onDelete: (id: string) => void;
   onImport: (file: File) => void;
   onExport: (draft: CreatorDraft) => void;
+  activities: CreateTabActivities;
 };
 
 const LOGO_SIZE = 40;
@@ -121,46 +128,8 @@ const DraftRow = ({ draft, onOpen, onExport, onDelete }: {
   );
 };
 
-const Welcome = ({ onCreate, onImport }: {
-  onCreate: () => void;
-  onImport: () => void;
-}) => {
+export const CreatorHome = ({ drafts, published, onOpenPublished, ready, onCreate, onOpen, onDelete, onImport, onExport, activities }: CreatorHomeProps) => {
   const { t } = useI18n();
-  const { push } = useNav();
-
-  return (
-    <ScreenBody className="gap-5">
-      <ScreenTitle title={t("creator.title")} subtitle={t("creator.home.subtitle")} />
-      <Group>
-        <Row
-          leading={<IconTile icon={<RiAddLine className="size-[18px] text-muted" />} />}
-          title={t("creator.home.create")}
-          description={t("creator.home.description")}
-          onClick={onCreate}
-          chevron
-        />
-        <Row
-          leading={<IconTile icon={<RiSparklingLine className="size-[18px] text-muted" />} />}
-          title={t("ai.entry.title")}
-          description={t("ai.entry.hint")}
-          onClick={() => push({ name: "ai-builder" })}
-          chevron
-        />
-        <Row
-          leading={<IconTile icon={<RiUpload2Line className="size-[18px] text-muted" />} />}
-          title={t("creator.home.import")}
-          description={t("creator.home.importHint")}
-          onClick={onImport}
-          chevron
-        />
-      </Group>
-    </ScreenBody>
-  );
-};
-
-export const CreatorHome = ({ drafts, published, onOpenPublished, ready, onCreate, onOpen, onDelete, onImport, onExport }: CreatorHomeProps) => {
-  const { t } = useI18n();
-  const { push } = useNav();
   const [choosing, setChoosing] = useState(false);
   const [pendingDelete, setPendingDelete] = useState<CreatorDraft | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
@@ -171,11 +140,12 @@ export const CreatorHome = ({ drafts, published, onOpenPublished, ready, onCreat
     if (file) onImport(file);
   };
 
-  if (ready && drafts.length + published.length === 0) {
+  if (ready && activities.ready && drafts.length + published.length + activities.count === 0) {
     return (
       <>
         <input ref={fileRef} type="file" accept="application/json,.json" className="hidden" onChange={pickFile} />
-        <Welcome onCreate={onCreate} onImport={() => fileRef.current?.click()} />
+        <CreatorWelcome onCreate={onCreate} onNewActivity={activities.onNew} onImport={() => fileRef.current?.click()} />
+        {activities.overlays}
       </>
     );
   }
@@ -191,38 +161,48 @@ export const CreatorHome = ({ drafts, published, onOpenPublished, ready, onCreat
       : [])
   ]);
 
+  const presenceCount = drafts.length + published.length;
+
   return (
     <ScreenBody className="gap-5">
       <input ref={fileRef} type="file" accept="application/json,.json" className="hidden" onChange={pickFile} />
 
-      {!ready ? (
+      {!ready || !activities.ready ? (
         <Skeleton className="h-48" />
       ) : (
         <>
           <ScreenTitle
-            title={t("creator.title")}
+            title={t("creator.home.title")}
             subtitle={t("creator.home.subtitle")}
             action={
-              <Button size="sm" icon={<RiAddLine className="size-4" />} onClick={() => setChoosing(true)}>
-                {t("creator.home.create")}
+              <Button size="sm" icon={<RiAddLine className="size-[18px]" />} onClick={() => setChoosing(true)}>
+                {t("creator.home.new")}
               </Button>
             }
           />
-          <Group>
-            {rows}
-            <Row
-              leading={<IconTile icon={<RiSparklingLine className="size-[18px] text-muted" />} />}
-              title={t("ai.entry.title")}
-              description={t("ai.entry.hint")}
-              onClick={() => push({ name: "ai-builder" })}
-            />
-            <Row
-              leading={<IconTile icon={<RiUpload2Line className="size-[18px] text-muted" />} />}
-              title={t("creator.home.import")}
-              description={t("creator.home.importHint")}
-              onClick={() => fileRef.current?.click()}
-            />
-          </Group>
+          {activities.count > 0 && (
+            <Section title={t("custom.list.title", { count: activities.count })}>
+              <Group>{activities.rows}</Group>
+              <p className="px-1 text-label-sm text-muted">{t("custom.list.replacesTabs")}</p>
+            </Section>
+          )}
+          {presenceCount > 0 && (
+            <Section title={t("creator.home.presencesTitle", { count: presenceCount })}>
+              <Group>{rows}</Group>
+            </Section>
+          )}
+          <Section title={t("creator.home.actions")}>
+            <Group>
+              <AiEntryRow />
+              <Row
+                leading={<IconTile icon={<RiUpload2Line className="size-[18px] text-muted" />} />}
+                title={t("creator.home.import")}
+                description={t("creator.home.importHint")}
+                onClick={() => fileRef.current?.click()}
+                chevron
+              />
+            </Group>
+          </Section>
         </>
       )}
 
@@ -233,17 +213,28 @@ export const CreatorHome = ({ drafts, published, onOpenPublished, ready, onCreat
               setChoosing(false);
               onCreate();
             }}
-            icon={<RiAddLine className="size-4" />}
-            title={t("creator.home.newManual")}
-            description={t("creator.home.newManualHint")}
+            icon={<RiPuzzle2Line className="size-[18px]" />}
+            title={t("createChoice.presence")}
+            description={t("createChoice.presenceHint")}
           />
+          {activities.canCreate && (
+            <ChoiceCard
+              onSelect={() => {
+                setChoosing(false);
+                activities.onNew();
+              }}
+              icon={<RiEditBoxLine className="size-[18px]" />}
+              title={t("createChoice.custom")}
+              description={t("createChoice.customHint")}
+            />
+          )}
           <ChoiceCard
             onSelect={() => {
               setChoosing(false);
-              push({ name: "ai-builder" });
+              aiPanel.open();
             }}
-            icon={<RiSparklingLine className="size-4" />}
-            title={t("ai.entry.title")}
+            icon={<RiSparklingLine className="size-[18px]" />}
+            title={<BetaTitle>{t("ai.entry.title")}</BetaTitle>}
             description={t("ai.entry.hint")}
           />
         </div>
@@ -273,6 +264,7 @@ export const CreatorHome = ({ drafts, published, onOpenPublished, ready, onCreat
           </>
         }
       />
+      {activities.overlays}
     </ScreenBody>
   );
 };

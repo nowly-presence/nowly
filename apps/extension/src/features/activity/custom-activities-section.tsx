@@ -49,7 +49,7 @@ export const CustomActivitiesSection = ({ detectedSlugs, now }: {
     <Section
       title={t("activity.customActivities")}
       action={
-        <Button variant="link" onClick={() => setTab("custom")}>
+        <Button variant="link" onClick={() => setTab("creator")}>
           {t("activity.manageCustomActivities")}
         </Button>
       }

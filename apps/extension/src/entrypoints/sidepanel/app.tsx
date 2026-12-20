@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { DOCK_TAB_ICONS } from "@/components/shared/dock-tab-icons";
-import { AnnouncementsBanner } from "@/features/announcements/announcements-banner";
+import { AnnouncementsBanner } from "@/features/announcements/banner";
 import { FeatureReveal } from "@/components/shared/feature-reveal";
 import { AppBackdrop } from "@/features/layout/app-backdrop";
 import { Dock } from "@/components/shared/dock";
@@ -8,42 +8,37 @@ import { DOCK_TABS, normalizeDockLayout, restoreDockLayoutTabs, visibleDockTabs 
 import { useResolvedTheme } from "@/hooks/use-theme";
 import { useTextSize } from "@/hooks/use-text-size";
 import { useI18n } from "@/hooks/i18n-provider";
-import { useNav, type Route, type Tab } from "@/hooks/navigation-provider";
-import { CreateChoiceSheet } from "@/features/create-choice/create-choice-sheet";
+import { isSheetRoute, useNav, type Route, type Tab } from "@/hooks/navigation-provider";
+import { CreateChoiceSheet } from "@/features/create-choice/sheet";
 import { useExtensionState } from "@/hooks/extension-state-provider";
-import { TEXT_SIZE_REVEAL } from "@/shared/feature-reveal";
+import { AI_ASSISTANT_REVEAL, CREATION_SPACE_REVEAL, DISCORD_ACCOUNTS_REVEAL, PRESENCE_SHEET_REVEAL } from "@/shared/feature-reveal";
 import { FeatureRevealProvider } from "@/hooks/feature-reveal-provider";
-import { DiscordIpcPrompt } from "@/features/discord-ipc/discord-ipc-prompt";
+import { DiscordIpcPrompt } from "@/features/discord-ipc/prompt";
 import { AccountChoicePrompt } from "@/features/settings/account-choice-sheet";
 import { Header } from "@/features/layout/header";
 import { Layer } from "@/features/layout/layer";
-import { ReviewPrompt } from "@/features/review/review-prompt";
+import { SheetLayer } from "@/features/layout/sheet-layer";
+import { ReviewPrompt } from "@/features/review/prompt";
 import { DiscordPrompt } from "@/features/discord-prompt/discord-prompt";
-import { LegalGate } from "@/features/legal/legal-gate";
+import { LegalGate } from "@/features/legal/gate";
 import { useCosmetics } from "@/hooks/cosmetics-provider";
 import { useEquippedPackages } from "@/hooks/equipped-packages";
 import { useSeason } from "@/hooks/season-provider";
 import { seasonTab } from "@/shared/season-tab";
 import { assetUrl } from "@/shared/presence-assets";
 import { OfferedGift } from "@/features/advent/offered-gift";
-import { RecapPrompt } from "@/features/recap/recap-prompt";
+import { RecapPrompt } from "@/features/recap/prompt";
 import { CosmeticStage } from "@/features/cosmetic-stage/cosmetic-stage";
-import { CreatorCosmeticsNotice } from "@/features/creator/creator-cosmetics-notice";
+import { CreatorCosmeticsNotice } from "@/features/creator/cosmetics-notice";
+import { useAiPanel } from "@/hooks/ai-panel";
+import { AiSheet } from "@/entrypoints/sidepanel/ai-sheet";
 import { useAiSession } from "@/features/ai-builder/session";
 import { FollowCosmeticsNotice } from "@/features/ai-builder/follow-cosmetics-notice";
 import { FollowOverlay } from "@/features/ai-builder/follow-overlay";
-import { OnboardingView } from "@/features/onboarding/onboarding-view";
+import { OnboardingView } from "@/features/onboarding/view";
 import { RouteView, TabView } from "@/entrypoints/sidepanel/views";
 
 const TABS = DOCK_TABS;
-const CUSTOM_ACTIVITY_REVEAL = {
-  id: "custom-activity",
-  version: "2.4.0"
-} as const;
-const CREATOR_REVEAL = {
-  id: "creator",
-  version: "2.6.0"
-} as const;
 const ACCOUNT_SYNC_REVEAL = {
   id: "account-sync",
   version: "2.3.0"
@@ -74,6 +69,7 @@ const AppContent = () => {
   const equippedPackages = useEquippedPackages(seasonal);
   const creating = stack.at(-1)?.name === "creator";
   const { following } = useAiSession();
+  const aiOpen = useAiPanel();
   const packages = useMemo(() => (creating || following ? [] : equippedPackages), [creating, following, equippedPackages]);
   const themed = packages.some(({ manifest }) => manifest.appearance === "dark");
   const theme = useResolvedTheme(themed ? "dark" : state.settings.appearance);
@@ -107,7 +103,9 @@ const AppContent = () => {
         }
       : undefined;
   const focusedRoute = stack.at(-1)?.name;
-  const focused = focusedRoute === "creator" || focusedRoute === "report" || focusedRoute === "recap" || focusedRoute === "ai-builder";
+  const focused = focusedRoute === "creator" || focusedRoute === "custom-activity" || focusedRoute === "report" || focusedRoute === "recap";
+  const sheeted = isSheetRoute(stack.at(-1));
+  const pageDepth = stack.reduce((last, route, index) => (isSheetRoute(route) ? last : index), -1);
   const selectTab = (next: Tab) => {
     if (next === tab && stack.length === 0) {
       mainRef.current?.querySelector<HTMLElement>(`[data-tab="${next}"]`)?.scrollTo({
@@ -128,20 +126,26 @@ const AppContent = () => {
         {creating && !following && equippedPackages.length > packages.length && <CreatorCosmeticsNotice />}
         {following && equippedPackages.length > 0 && <FollowCosmeticsNotice />}
         {showAnnouncement && <AnnouncementsBanner />}
-        <main ref={mainRef} className={following ? "relative mb-[76px] min-h-0 flex-1 overflow-hidden" : "relative min-h-0 flex-1 overflow-hidden"}>
+        <main ref={mainRef} className={following && !aiOpen ? "relative mb-[76px] min-h-0 flex-1 overflow-hidden" : "relative min-h-0 flex-1 overflow-hidden"}>
           {TABS.filter((value) => visited.has(value)).map((value) => (
-            <Layer key={value} tab={value} active={stack.length === 0 && value === tab}>
+            <Layer key={value} tab={value} active={stack.length === 0 && value === tab} behind={sheeted && pageDepth < 0 && value === tab}>
               <Header theme={theme} />
               <TabView tab={value} season={season} />
             </Layer>
           ))}
-          {stack.map((route, depth) => (
-            <Layer key={routeKey(route, depth)} active={depth === stack.length - 1} className="animate-push">
-              <RouteView route={route} onClose={pop} />
-            </Layer>
-          ))}
+          {stack.map((route, depth) =>
+            isSheetRoute(route) ? (
+              <SheetLayer key={routeKey(route, depth)} active={depth === stack.length - 1} closeLabel={t("action.close")} onClose={pop}>
+                <RouteView route={route} onClose={pop} />
+              </SheetLayer>
+            ) : (
+              <Layer key={routeKey(route, depth)} active={depth === stack.length - 1} behind={sheeted && depth === pageDepth} className="animate-push">
+                <RouteView route={route} onClose={pop} />
+              </Layer>
+            )
+          )}
           {following && <FollowOverlay />}
-          {!focused && !following && (
+          {!focused && !sheeted && !following && !aiOpen && (
             <Dock<Tab>
               label={t("nav.label")}
               layout={normalizeDockLayout(state.settings.dockLayout, visibleDockTabs(state.settings.hiddenDockTabs, season !== null))}
@@ -170,11 +174,11 @@ const AppContent = () => {
                   ...DOCK_TAB_ICONS.creator,
                   wrap: (button) => (
                     <FeatureReveal
-                      {...CREATOR_REVEAL}
-                      nextId={TEXT_SIZE_REVEAL.id}
-                      onNext={() => setTab("settings")}
-                      text={t("reveal.creator")}
-                      hint={t("reveal.creatorHint")}
+                      {...CREATION_SPACE_REVEAL}
+                      nextId={AI_ASSISTANT_REVEAL.id}
+                      onNext={() => setTab("creator")}
+                      text={t("reveal.creationSpace")}
+                      hint={t("reveal.creationSpaceHint")}
                     >
                       {button}
                     </FeatureReveal>
@@ -183,14 +187,15 @@ const AppContent = () => {
                 {
                   value: "store",
                   label: t("nav.library"),
-                  ...DOCK_TAB_ICONS.store
-                },
-                {
-                  value: "custom",
-                  label: t("nav.custom"),
-                  ...DOCK_TAB_ICONS.custom,
+                  ...DOCK_TAB_ICONS.store,
                   wrap: (button) => (
-                    <FeatureReveal {...CUSTOM_ACTIVITY_REVEAL} text={t("reveal.customActivity")} hint={t("reveal.customActivityHint")}>
+                    <FeatureReveal
+                      {...PRESENCE_SHEET_REVEAL}
+                      chained
+                      nextId={DISCORD_ACCOUNTS_REVEAL.id}
+                      text={t("reveal.presenceSheet")}
+                      hint={t("reveal.presenceSheetHint")}
+                    >
                       {button}
                     </FeatureReveal>
                   )
@@ -226,6 +231,7 @@ const AppContent = () => {
           <RecapPrompt />
           <CreateChoiceSheet />
         </main>
+        <AiSheet />
       </div>
     </FeatureRevealProvider>
   );

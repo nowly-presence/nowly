@@ -36,7 +36,7 @@ export const NavigationSection = () => {
   const hiddenDockTabs = state.settings.hiddenDockTabs ?? [];
   const defaultDock = hiddenDockTabs.length === 0 && isDefaultDockLayout(normalizeDockLayout(state.settings.dockLayout, DOCK_TABS), DOCK_TABS);
 
-  const setDockTabVisible = (tab: "store" | "custom" | "creator" | "announcements", visible: boolean) => {
+  const setDockTabVisible = (tab: "store" | "creator" | "announcements", visible: boolean) => {
     const hidden = visible ? hiddenDockTabs.filter((value) => value !== tab) : [...new Set([...hiddenDockTabs, tab])];
     void updateSettings({
       hiddenDockTabs: hidden,
@@ -52,7 +52,6 @@ export const NavigationSection = () => {
     store: t("nav.library"),
     announcements: t("nav.announcements"),
     settings: t("nav.settings"),
-    custom: t("nav.custom"),
     creator: t("nav.creator"),
     advent: t(offered === "calendar" ? "nav.advent" : "locker.title")
   };
@@ -75,7 +74,7 @@ export const NavigationSection = () => {
     const visible = isHidden(tab);
 
     if (tab === "advent") void updateSettings({ adventTab: visible });
-    else if (tab === "store" || tab === "custom" || tab === "creator" || tab === "announcements") setDockTabVisible(tab, visible);
+    else if (tab === "store" || tab === "creator" || tab === "announcements") setDockTabVisible(tab, visible);
   };
 
   return (

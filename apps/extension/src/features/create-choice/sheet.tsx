@@ -16,14 +16,14 @@ export const CreateChoiceSheet = () => {
         <ChoiceCard
           onSelect={() => {
             closeCreateChoice();
-            setTab("custom");
+            setTab("creator");
             push({
               name: "custom-activity",
               id: null,
               seed
             });
           }}
-          icon={<RiEditBoxLine className="size-4" />}
+          icon={<RiEditBoxLine className="size-[18px]" />}
           title={t("createChoice.custom")}
           description={t("createChoice.customHint")}
         />
@@ -36,7 +36,7 @@ export const CreateChoiceSheet = () => {
               seed
             });
           }}
-          icon={<RiPuzzle2Line className="size-4" />}
+          icon={<RiPuzzle2Line className="size-[18px]" />}
           title={t("createChoice.presence")}
           description={t("createChoice.presenceHint")}
         />
