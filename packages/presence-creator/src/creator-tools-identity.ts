@@ -1,7 +1,7 @@
 import { SUPPORTED_LOCALES } from "@nowly/locales";
 import { z } from "zod";
 import { addOption, createChoice, createOption, OPTIONS_MAX } from "./creator-options";
-import { FEATURE_MAX_LENGTH, FEATURES_MAX, isValidDomain, isValidPresenceName, normalizeDomain, PRESENCE_NAME_MAX_LENGTH } from "./creator-draft";
+import { cleanPresenceName, FEATURE_MAX_LENGTH, FEATURES_MAX, isValidDomain, isValidPresenceName, normalizeDomain, PRESENCE_NAME_MAX_LENGTH } from "./creator-draft";
 import { DOMAINS_MAX } from "./creator-schema";
 import { defineTool, fail, textFor } from "./creator-tool-kit";
 import { DESCRIPTION_MAX_LENGTH, LONG_DESCRIPTION_MAX_LENGTH } from "./creator-validation";
@@ -15,8 +15,9 @@ export const IDENTITY_TOOLS = [
     group: "identity",
     description: "Sets the presence name shown in the library.",
     input: z.object({ name: z.string().max(PRESENCE_NAME_MAX_LENGTH) }),
-    run: (draft, { name }) =>
-      isValidPresenceName(name)
+    run: (draft, input) => {
+      const name = cleanPresenceName(input.name);
+      return isValidPresenceName(name)
         ? {
             draft: {
               ...draft,
@@ -24,7 +25,8 @@ export const IDENTITY_TOOLS = [
             },
             summary: name.trim()
           }
-        : fail("Invalid name: start with a letter or digit, letters digits spaces and . + ! & ' - only.")
+        : fail("Invalid name: start with a letter or digit, Latin letters digits spaces and . + ! & ' - only.");
+    }
   }),
   defineTool({
     name: "set_color",

@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { buildPreviewActivity, fillTemplate, findPage, matchesPage, mediaTimestamps } from "./creator-activity";
 import { generatePresenceSource, generateSettingsSource } from "./creator-codegen";
 import { buildTextFiles } from "./creator-export";
-import { createPage, isValidDomain, normalizeDomain, normalizeDraft, presenceFolder, presenceSlug, toIdentifier } from "./creator-draft";
+import { cleanPresenceName, createPage, isValidDomain, normalizeDomain, normalizeDraft, presenceFolder, presenceSlug, toIdentifier } from "./creator-draft";
 import { buildLocaleFiles, buildMetadata, pageKeys } from "./creator-files";
 import { sampleCreatorDraft } from "./creator-fixtures";
 import { validateDraft } from "./creator-validation";
@@ -12,6 +12,8 @@ import { parseCreatorDefinition } from "./creator-schema";
 describe("creator naming", () => {
   it("derives slug, folder and identifiers like the presences repo", () => {
     expect(presenceSlug("Example Tube")).toBe("example-tube");
+    expect(cleanPresenceName("小红书 rednote")).toBe(" rednote");
+    expect(presenceFolder("Éclair")).toBe("src/E/Éclair");
     expect(presenceFolder("example tube")).toBe("src/E/example tube");
     expect(toIdentifier("Titre de la vidéo")).toBe("titreDeLaVideo");
     expect(toIdentifier("2nd line")).toBe("v2ndLine");

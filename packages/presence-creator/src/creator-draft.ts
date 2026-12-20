@@ -250,6 +250,7 @@ export const normalizeDraft = (draft: CreatorDraft): CreatorDraft => {
   const folders = Array.isArray(draft.folders) ? draft.folders : [];
   return {
     ...draft,
+    name: cleanPresenceName(draft.name),
     step: (draft.step as string) === "texts" ? "identity" : draft.step,
     features: draft.features.slice(0, FEATURES_MAX),
     options: Array.isArray(draft.options) ? draft.options : [],
@@ -300,13 +301,18 @@ export const createVariable = (name: string, source: CreatorSource, sample?: str
 
 export const presenceSlug = (name: string): string => name.trim().toLowerCase().replace(/\s+/g, "-");
 
+// The presences repository sorts folders under `src/<A-Z>/`: the first letter must be a Latin one.
 export const presenceFolder = (name: string): string => {
   const trimmed = name.trim();
-  return `src/${trimmed.charAt(0).toUpperCase()}/${trimmed}`;
+  const letter = trimmed.normalize("NFD").charAt(0).toUpperCase();
+  return `src/${letter}/${trimmed}`;
 };
 
+// Drops characters outside the Latin script (CJK, emoji, symbols) that the publishing pipeline cannot handle.
+export const cleanPresenceName = (name: string): string => name.replace(/[^\p{Script=Latin}\p{N} .+!&'-]/gu, "");
+
 export const isValidPresenceName = (name: string): boolean =>
-  new RegExp(String.raw`^[\p{L}\p{N}][\p{L}\p{N} .+!&'-]{0,${PRESENCE_NAME_MAX_LENGTH - 1}}$`, "u").test(name.trim());
+  new RegExp(String.raw`^[\p{Script=Latin}\p{N}][\p{Script=Latin}\p{N} .+!&'-]{0,${PRESENCE_NAME_MAX_LENGTH - 1}}$`, "u").test(name.trim());
 
 export const normalizeDomain = (value: string): string =>
   value
