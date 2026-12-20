@@ -1,0 +1,1 @@
+export const FrameDivider = () => <div role="separator" className="-mx-4 h-px bg-line" />;
