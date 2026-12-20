@@ -1,6 +1,7 @@
 @import "tailwindcss" source(none);
 @import "../../ui/tokens.css";
 @import "../../ui/cosmetics.css";
+@import "../../features/ai-builder/styles.css";
 @source "../../";
 
 @layer base {

@@ -1,9 +1,9 @@
-import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
-import { RiStore2Fill, RiStore2Line, RiEditBoxFill, RiEditBoxLine, RiHome5Fill, RiHome5Line, RiSettings4Fill, RiSettings4Line, RiNewspaperFill, RiNewspaperLine, RiPuzzle2Fill, RiPuzzle2Line, RiGiftFill, RiGiftLine, RiTShirtFill, RiTShirtLine } from "@remixicon/react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { DOCK_TAB_ICONS } from "@/components/shared/dock-tab-icons";
 import { AnnouncementsBanner } from "@/features/announcements/announcements-banner";
 import { FeatureReveal } from "@/components/shared/feature-reveal";
 import { AppBackdrop } from "@/features/layout/app-backdrop";
-import { Dock } from "@/features/layout/dock";
+import { Dock } from "@/components/shared/dock";
 import { DOCK_TABS, normalizeDockLayout, restoreDockLayoutTabs, visibleDockTabs } from "@/shared/dock-layout";
 import { useResolvedTheme } from "@/hooks/use-theme";
 import { useTextSize } from "@/hooks/use-text-size";
@@ -13,7 +13,6 @@ import { CreateChoiceSheet } from "@/features/create-choice/create-choice-sheet"
 import { useExtensionState } from "@/hooks/extension-state-provider";
 import { TEXT_SIZE_REVEAL } from "@/shared/feature-reveal";
 import { FeatureRevealProvider } from "@/hooks/feature-reveal-provider";
-import { ActivityView } from "@/features/activity/activity-view";
 import { DiscordIpcPrompt } from "@/features/discord-ipc/discord-ipc-prompt";
 import { AccountChoicePrompt } from "@/features/settings/account-choice-sheet";
 import { Header } from "@/features/layout/header";
@@ -26,41 +25,15 @@ import { useEquippedPackages } from "@/hooks/equipped-packages";
 import { useSeason } from "@/hooks/season-provider";
 import { seasonTab } from "@/shared/season-tab";
 import { assetUrl } from "@/shared/presence-assets";
-import { AdventView } from "@/features/advent/advent-view";
 import { OfferedGift } from "@/features/advent/offered-gift";
-import { LockerView } from "@/features/locker/locker-view";
 import { RecapPrompt } from "@/features/recap/recap-prompt";
 import { CosmeticStage } from "@/features/cosmetic-stage/cosmetic-stage";
 import { CreatorCosmeticsNotice } from "@/features/creator/creator-cosmetics-notice";
-import { Skeleton } from "@/ui/skeleton";
-
-const CustomActivityEditorView = lazy(async () => ({
-  default: (await import("@/features/custom-activity/custom-activity-editor-view")).CustomActivityEditorView
-}));
-const CustomActivityView = lazy(async () => ({ default: (await import("@/features/custom-activity/custom-activity-view")).CustomActivityView }));
-const CreatorTab = lazy(async () => ({ default: (await import("@/features/creator/creator-tab")).CreatorTab }));
-const CreatorView = lazy(async () => ({ default: (await import("@/features/creator/creator-view")).CreatorView }));
-const ConnectionView = lazy(async () => ({ default: (await import("@/features/diagnostics/connection-view")).ConnectionView }));
-const DiscordIpcView = lazy(async () => ({ default: (await import("@/features/discord-ipc/discord-ipc-view")).DiscordIpcView }));
-const LibraryView = lazy(async () => ({ default: (await import("@/features/library/library-view")).LibraryView }));
-const LibraryCategoriesView = lazy(async () => ({ default: (await import("@/features/library/library-categories-view")).LibraryCategoriesView }));
-const RuntimeLogsView = lazy(async () => ({ default: (await import("@/features/runtime-logs/runtime-logs-view")).RuntimeLogsView }));
-const OnboardingView = lazy(async () => ({ default: (await import("@/features/onboarding/onboarding-view")).OnboardingView }));
-const PresenceDetailView = lazy(async () => ({ default: (await import("@/features/presence/presence-detail-view")).PresenceDetailView }));
-const SettingsView = lazy(async () => ({ default: (await import("@/features/settings/settings-view")).SettingsView }));
-const AnnouncementsView = lazy(async () => ({ default: (await import("@/features/announcements/announcements-view")).AnnouncementsView }));
-const AnnouncementsDetailView = lazy(async () => ({ default: (await import("@/features/announcements/announcements-detail-view")).AnnouncementsDetailView }));
-
-const RecapView = lazy(async () => ({ default: (await import("@/features/recap/recap-view")).RecapView }));
-const ReportChatView = lazy(async () => ({ default: (await import("@/features/reports/report-chat-view")).ReportChatView }));
-
-const PanelLoading = () => (
-  <div aria-busy="true" className="flex flex-col gap-4 p-5">
-    <Skeleton className="h-6 w-1/2" />
-    <Skeleton className="h-24 w-full" />
-    <Skeleton className="h-24 w-full" />
-  </div>
-);
+import { useAiSession } from "@/features/ai-builder/session";
+import { FollowCosmeticsNotice } from "@/features/ai-builder/follow-cosmetics-notice";
+import { FollowOverlay } from "@/features/ai-builder/follow-overlay";
+import { OnboardingView } from "@/features/onboarding/onboarding-view";
+import { RouteView, TabView } from "@/entrypoints/sidepanel/views";
 
 const TABS = DOCK_TABS;
 const CUSTOM_ACTIVITY_REVEAL = {
@@ -100,10 +73,8 @@ const AppContent = () => {
   const tab = storedTab === "advent" && !season ? "activity" : storedTab;
   const equippedPackages = useEquippedPackages(seasonal);
   const creating = stack.at(-1)?.name === "creator";
-  const packages = useMemo(() => (creating ? equippedPackages.filter(({ manifest }) => manifest.type === "decor") : equippedPackages), [
-    creating,
-    equippedPackages
-  ]);
+  const { following } = useAiSession();
+  const packages = useMemo(() => (creating || following ? [] : equippedPackages), [creating, following, equippedPackages]);
   const themed = packages.some(({ manifest }) => manifest.appearance === "dark");
   const theme = useResolvedTheme(themed ? "dark" : state.settings.appearance);
   useTextSize(state.settings.textSize);
@@ -120,9 +91,7 @@ const AppContent = () => {
   if (onboarding) {
     return (
       <main className="scroll-thin h-full overflow-y-auto">
-        <Suspense fallback={<PanelLoading />}>
-          <OnboardingView theme={theme} />
-        </Suspense>
+        <OnboardingView theme={theme} />
       </main>
     );
   }
@@ -138,8 +107,7 @@ const AppContent = () => {
         }
       : undefined;
   const focusedRoute = stack.at(-1)?.name;
-  const focused = focusedRoute === "creator" || focusedRoute === "report" || focusedRoute === "recap";
-
+  const focused = focusedRoute === "creator" || focusedRoute === "report" || focusedRoute === "recap" || focusedRoute === "ai-builder";
   const selectTab = (next: Tab) => {
     if (next === tab && stack.length === 0) {
       mainRef.current?.querySelector<HTMLElement>(`[data-tab="${next}"]`)?.scrollTo({
@@ -157,41 +125,23 @@ const AppContent = () => {
       <div className="relative isolate flex h-full flex-col overflow-hidden">
         <AppBackdrop />
         {packages.length > 0 && <CosmeticStage packages={packages} />}
-        {creating && equippedPackages.length > packages.length && <CreatorCosmeticsNotice />}
+        {creating && !following && equippedPackages.length > packages.length && <CreatorCosmeticsNotice />}
+        {following && equippedPackages.length > 0 && <FollowCosmeticsNotice />}
         {showAnnouncement && <AnnouncementsBanner />}
-        <main ref={mainRef} className="relative min-h-0 flex-1 overflow-hidden">
+        <main ref={mainRef} className={following ? "relative mb-[76px] min-h-0 flex-1 overflow-hidden" : "relative min-h-0 flex-1 overflow-hidden"}>
           {TABS.filter((value) => visited.has(value)).map((value) => (
             <Layer key={value} tab={value} active={stack.length === 0 && value === tab}>
               <Header theme={theme} />
-              <Suspense fallback={<PanelLoading />}>
-                {value === "activity" && <ActivityView />}
-                {value === "announcements" && <AnnouncementsView />}
-                {value === "store" && <LibraryView />}
-                {value === "custom" && <CustomActivityView />}
-                {value === "creator" && <CreatorTab />}
-                {value === "settings" && <SettingsView />}
-                {value === "advent" && (season === "calendar" ? <AdventView /> : <LockerView />)}
-              </Suspense>
+              <TabView tab={value} season={season} />
             </Layer>
           ))}
           {stack.map((route, depth) => (
             <Layer key={routeKey(route, depth)} active={depth === stack.length - 1} className="animate-push">
-              <Suspense fallback={<PanelLoading />}>
-                {route.name === "presence" && <PresenceDetailView slug={route.slug} report={route.report} />}
-                {route.name === "announcement" && <AnnouncementsDetailView id={route.id} />}
-                {route.name === "connection" && <ConnectionView />}
-                {route.name === "logs" && <RuntimeLogsView />}
-                {route.name === "custom-activity" && <CustomActivityEditorView id={route.id} template={route.template} seed={route.seed} />}
-                {route.name === "discord-ipc" && <DiscordIpcView />}
-                {route.name === "creator" && <CreatorView presenceSlug={route.presenceSlug} draftId={route.draftId} step={route.step} seed={route.seed} />}
-                {route.name === "report" && <ReportChatView id={route.id} />}
-                {route.name === "library-categories" && <LibraryCategoriesView />}
-                {route.name === "locker" && <LockerView onBack={pop} />}
-                {route.name === "recap" && <RecapView onClose={pop} />}
-              </Suspense>
+              <RouteView route={route} onClose={pop} />
             </Layer>
           ))}
-          {!focused && (
+          {following && <FollowOverlay />}
+          {!focused && !following && (
             <Dock<Tab>
               label={t("nav.label")}
               layout={normalizeDockLayout(state.settings.dockLayout, visibleDockTabs(state.settings.hiddenDockTabs, season !== null))}
@@ -204,23 +154,20 @@ const AppContent = () => {
                       {
                         value: "advent" as const,
                         label: t(season === "calendar" ? "nav.advent" : "locker.title"),
-                        icon: season === "calendar" ? <RiGiftLine className="size-[18px]" /> : <RiTShirtLine className="size-[18px]" />,
-                        activeIcon: season === "calendar" ? <RiGiftFill className="size-[18px]" /> : <RiTShirtFill className="size-[18px]" />
+                        ...DOCK_TAB_ICONS[season === "calendar" ? "calendar" : "locker"]
                       }
                     ]
                   : []),
                 {
                   value: "activity",
                   label: t("nav.activity"),
-                  icon: <RiHome5Line className="size-[18px]" />,
-                  activeIcon: <RiHome5Fill className="size-[18px]" />,
+                  ...DOCK_TAB_ICONS.activity,
                   art: activityArt
                 },
                 {
                   value: "creator",
                   label: t("nav.creator"),
-                  icon: <RiPuzzle2Line className="size-[18px]" />,
-                  activeIcon: <RiPuzzle2Fill className="size-[18px]" />,
+                  ...DOCK_TAB_ICONS.creator,
                   wrap: (button) => (
                     <FeatureReveal
                       {...CREATOR_REVEAL}
@@ -236,14 +183,12 @@ const AppContent = () => {
                 {
                   value: "store",
                   label: t("nav.library"),
-                  icon: <RiStore2Line className="size-[18px]" />,
-                  activeIcon: <RiStore2Fill className="size-[18px]" />
+                  ...DOCK_TAB_ICONS.store
                 },
                 {
                   value: "custom",
                   label: t("nav.custom"),
-                  icon: <RiEditBoxLine className="size-[18px]" />,
-                  activeIcon: <RiEditBoxFill className="size-[18px]" />,
+                  ...DOCK_TAB_ICONS.custom,
                   wrap: (button) => (
                     <FeatureReveal {...CUSTOM_ACTIVITY_REVEAL} text={t("reveal.customActivity")} hint={t("reveal.customActivityHint")}>
                       {button}
@@ -253,8 +198,7 @@ const AppContent = () => {
                 {
                   value: "announcements",
                   label: t("nav.announcements"),
-                  icon: <RiNewspaperLine className="size-[18px]" />,
-                  activeIcon: <RiNewspaperFill className="size-[18px]" />,
+                  ...DOCK_TAB_ICONS.announcements,
                   wrap: (button) => (
                     <FeatureReveal id="announcements" version="2.5.0" text={t("reveal.announcements")} hint={t("reveal.announcementsHint")}>
                       {button}
@@ -264,8 +208,7 @@ const AppContent = () => {
                 {
                   value: "settings",
                   label: t("nav.settings"),
-                  icon: <RiSettings4Line className="size-[18px]" />,
-                  activeIcon: <RiSettings4Fill className="size-[18px]" />,
+                  ...DOCK_TAB_ICONS.settings,
                   wrap: (button) => (
                     <FeatureReveal {...ACCOUNT_SYNC_REVEAL} text={t("reveal.accountSync")} hint={t("reveal.accountSyncHint")}>
                       {button}

@@ -40,6 +40,8 @@ export type Route = {
   name: "locker";
 } | {
   name: "recap";
+} | {
+  name: "ai-builder";
 };
 
 type NavValue = {

@@ -1,0 +1,77 @@
+:root {
+  --ai-beam-a: #22d3ee;
+  --ai-beam-b: #38bdf8;
+  --ai-beam-c: #3b82f6;
+  --ai-beam-d: #0ea5e9;
+  --ai-beam-e: #67e8f9;
+}
+
+@keyframes ai-ring-out {
+  from {
+    transform: scale(0.6);
+    opacity: 0.55;
+  }
+  to {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+@keyframes ai-line-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ai-ring {
+  animation: ai-ring-out 2.8s ease-out infinite;
+}
+
+.ai-line-in {
+  animation: ai-line-in 260ms var(--ease-out-soft) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ai-ring {
+    animation: none;
+  }
+}
+
+.ai-target {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 4px;
+  border-radius: 8px;
+  transition: outline-color 0.3s;
+}
+
+@keyframes ai-fx-breathe {
+  0%,
+  100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.ai-fx {
+  position: fixed;
+  inset: 0;
+  z-index: 44;
+  pointer-events: none;
+  border: 3px solid transparent;
+  border-image: linear-gradient(135deg, var(--ai-beam-a), var(--ai-beam-b), var(--ai-beam-c), var(--ai-beam-d), var(--ai-beam-e)) 1;
+  box-shadow: inset 0 0 32px 4px color-mix(in oklab, var(--ai-beam-b) 45%, transparent);
+  animation: ai-fx-breathe 3.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ai-fx {
+    animation: none;
+  }
+}

@@ -4,6 +4,7 @@ import { createRoot } from "react-dom/client";
 import { BlockGate } from "@/entrypoints/sidepanel/block-gate";
 import { UnavailableView } from "@/features/unavailable/unavailable-view";
 import { FilesPage } from "@/features/creator/review/files-page";
+import { DeveloperPage } from "@/features/ai-builder/developer-page";
 import { isFirefoxMobile } from "@/shared/platform";
 import { ToastProvider } from "@/ui/toast";
 import { I18nProvider } from "@/hooks/i18n-provider";
@@ -20,8 +21,19 @@ if (!rootElement) throw new Error("Missing #root element");
 
 const root = createRoot(rootElement);
 const filesDraftId = new URLSearchParams(window.location.search).get("files");
+const developerPage = new URLSearchParams(window.location.search).get("developer") === "1";
 
-if (filesDraftId) {
+if (developerPage) {
+  root.render(
+    <StrictMode>
+      <I18nProvider>
+        <ExtensionStateProvider>
+          <DeveloperPage />
+        </ExtensionStateProvider>
+      </I18nProvider>
+    </StrictMode>
+  );
+} else if (filesDraftId) {
   root.render(
     <StrictMode>
       <I18nProvider>
