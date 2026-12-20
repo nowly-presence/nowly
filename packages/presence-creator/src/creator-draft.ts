@@ -19,7 +19,7 @@ export const createDraft = (baseLocale: LongLocale, domain?: string, now = Date.
   id: creatorId(),
   createdAt: now,
   updatedAt: now,
-  step: "visuals",
+  step: "identity",
   assets: { thumbnailRightsConfirmed: false },
   name: "",
   domains: domain ? [domain] : [],
@@ -250,6 +250,7 @@ export const normalizeDraft = (draft: CreatorDraft): CreatorDraft => {
   const folders = Array.isArray(draft.folders) ? draft.folders : [];
   return {
     ...draft,
+    step: (draft.step as string) === "texts" ? "identity" : draft.step,
     features: draft.features.slice(0, FEATURES_MAX),
     options: Array.isArray(draft.options) ? draft.options : [],
     folders,

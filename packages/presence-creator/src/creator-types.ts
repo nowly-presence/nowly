@@ -250,7 +250,7 @@ export type CreatorOption = {
   step: number;
 };
 
-export const CREATOR_STEPS = ["visuals", "identity", "language", "texts", "options", "pages", "review"] as const;
+export const CREATOR_STEPS = ["identity", "visuals", "language", "options", "pages", "review"] as const;
 
 export type CreatorStep = (typeof CREATOR_STEPS)[number];
 

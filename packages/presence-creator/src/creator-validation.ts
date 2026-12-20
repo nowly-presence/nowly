@@ -141,27 +141,27 @@ const textIssues = (draft: CreatorDraft): CreatorIssue[] =>
     const description = textIn(draft.description, locale);
     if (!description)
       issues.push({
-        step: "texts",
+        step: "identity",
         code: "descriptionMissing",
         locale
       });
     else if (description.length > DESCRIPTION_MAX_LENGTH) issues.push({
-      step: "texts",
+      step: "identity",
       code: "descriptionTooLong",
       locale
     });
     if (textIn(draft.longDescription, locale).length > LONG_DESCRIPTION_MAX_LENGTH) issues.push({
-      step: "texts",
+      step: "identity",
       code: "longDescriptionTooLong",
       locale
     });
     if (!draft.features.some((feature) => textIn(feature, locale))) issues.push({
-      step: "texts",
+      step: "identity",
       code: "featuresMissing",
       locale
     });
     if (draft.features.some((feature) => textIn(feature, locale).length > FEATURE_MAX_LENGTH)) issues.push({
-      step: "texts",
+      step: "identity",
       code: "featureTooLong",
       locale
     });

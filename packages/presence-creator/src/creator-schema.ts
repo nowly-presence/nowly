@@ -42,7 +42,7 @@ const localId = z
 
 const stepText = z.string().max(TEXT_STEP_PARAM_MAX);
 
-const stepSchema = z.discriminatedUnion("kind", [
+export const stepSchema = z.discriminatedUnion("kind", [
   z.object({
     kind: z.literal("split"),
     separator: stepText,
@@ -296,7 +296,7 @@ export const creatorDefinitionSchema = z.object({
   id: z.string().regex(CREATOR_ID_PATTERN),
   createdAt: z.number().int().nonnegative(),
   updatedAt: z.number().int().nonnegative(),
-  step: z.enum(CREATOR_STEPS),
+  step: z.preprocess((value) => (value === "texts" ? "identity" : value), z.enum(CREATOR_STEPS)),
   name: plainText(PRESENCE_NAME_MAX_LENGTH),
   domains: z.array(z.string().min(1).max(DOMAIN_MAX_LENGTH)).min(1).max(DOMAINS_MAX),
   color: z.string().regex(/^#[0-9a-fA-F]{6}$/),
