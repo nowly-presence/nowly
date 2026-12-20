@@ -43,7 +43,7 @@ const createContextMenu = (properties: chrome.contextMenus.CreateProperties): Pr
       chrome.contextMenus.create(properties, () => {
         const error = chrome.runtime.lastError;
 
-        if (error) {
+        if (error && !error.message?.includes("duplicate id")) {
           reject(new Error(error.message));
           return;
         }
