@@ -33,7 +33,11 @@ export const CustomActivityLiveCard = ({ activity, presence, paused, detectedHos
         <div className="flex items-center justify-between gap-3">
           <span className="flex min-w-0 items-center gap-2 text-label-md text-on-tertiary-muted">
             <CustomActivityArtwork source={activity} size={18} rounded="rounded-[5px]" />
-            <span className="truncate">{detectedHost ? t("custom.live.detectedOn", { host: detectedHost }) : t("custom.live.label")}</span>
+            <span className="truncate">
+              {detectedHost
+                ? t("custom.live.detectedOn", { host: detectedHost })
+                : t("custom.live.label")}
+            </span>
           </span>
           {paused ? (
             <Button size="sm" variant="inverse" onClick={onResume}>

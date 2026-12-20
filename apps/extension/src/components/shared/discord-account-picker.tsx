@@ -62,7 +62,11 @@ export const DiscordAccountPicker = ({ onSelected, bare = false }: {
         className={multiple ? undefined : "opacity-60"}
         leading={<DiscordAvatarStack accounts={accounts} size={AVATAR_SIZE} />}
         title={t("discordAccounts.all")}
-        description={multiple ? t("discordAccounts.allHint", { count: accounts.length }) : t("discordAccounts.allNone")}
+        description={
+          multiple
+            ? t("discordAccounts.allHint", { count: accounts.length })
+            : t("discordAccounts.allNone")
+        }
         trailing={check(ALL_DISCORD_ACCOUNTS)}
       />
     </>

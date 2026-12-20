@@ -111,7 +111,11 @@ export const RuleBlock = ({ page, condition, index, base }: {
             key={position}
             page={page}
             check={check}
-            keyword={position === 0 ? t("creator.conditions.if") : t(`creator.conditions.join.${condition.join}`)}
+            keyword={
+              position === 0
+                ? t("creator.conditions.if")
+                : t(`creator.conditions.join.${condition.join}`)
+            }
           />
         ))}
       </div>
