@@ -1,9 +1,10 @@
 import { Fragment, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import { AnimatePresence, domMax, LayoutGroup, LazyMotion, m, MotionConfig } from "motion/react";
 import type { DockLayout } from "@/shared/dock-layout";
 import { cn } from "@/ui/cn";
-import { useDockDrag } from "@/features/layout/use-dock-drag";
-import { DockArtRing, type DockArt } from "@/features/layout/dock-art";
+import { useDockDrag } from "@/components/shared/use-dock-drag";
+import { DockArtRing, type DockArt } from "@/components/shared/dock-art";
 
 type DockItem<T extends string> = {
   value: T;
@@ -11,6 +12,8 @@ type DockItem<T extends string> = {
   icon: ReactNode;
   activeIcon: ReactNode;
   badge?: number;
+  dimmed?: boolean;
+  hoverIcon?: ReactNode;
   art?: DockArt;
   wrap?: (button: ReactNode) => ReactNode;
 };
@@ -24,7 +27,8 @@ export type DockAction<T extends string> = {
 
 type DockProps<T extends string> = {
   items: DockItem<T>[];
-  value: T;
+  value: T | null;
+  inline?: boolean;
   onChange: (value: T) => void;
   label: string;
   layout: DockLayout<T>;
@@ -100,7 +104,22 @@ const DockDrop = <T extends string>({ action, center, revealed }: { action: Dock
 const ItemContent = <T extends string>({ item, active, showLabel, compact }: { item: DockItem<T>; active: boolean; showLabel: boolean; compact: boolean }) => (
   <>
     <span className="relative flex shrink-0">
-      {item.art ? <DockArtRing art={item.art} /> : active ? item.activeIcon : item.icon}
+      <span
+        className={cn(
+          "flex",
+          Boolean(item.hoverIcon) && "transition-opacity duration-150 group-hover/dock-item:opacity-0 group-focus-visible/dock-item:opacity-0"
+        )}
+      >
+        {item.art ? <DockArtRing art={item.art} /> : active ? item.activeIcon : item.icon}
+      </span>
+      {item.hoverIcon && (
+        <span
+          aria-hidden
+          className="absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-150 group-hover/dock-item:opacity-100 group-focus-visible/dock-item:opacity-100"
+        >
+          {item.hoverIcon}
+        </span>
+      )}
       {typeof item.badge === "number" && item.badge > 0 && (
         <span className="absolute -top-1.5 -right-2 flex h-3.5 min-w-3.5 items-center justify-center rounded-full bg-tertiary-accent px-1 text-[9px] leading-none font-medium text-tertiary">
           {item.badge}
@@ -111,7 +130,7 @@ const ItemContent = <T extends string>({ item, active, showLabel, compact }: { i
   </>
 );
 
-export const Dock = <T extends string>({ items, value, onChange, label, layout, onLayoutChange, action }: DockProps<T>) => {
+export const Dock = <T extends string>({ items, value, inline = false, onChange, label, layout, onLayoutChange, action }: DockProps<T>) => {
   const rowRef = useRef<HTMLDivElement>(null);
   const measureRef = useRef<HTMLDivElement>(null);
   const [compact, setCompact] = useState(false);
@@ -169,8 +188,11 @@ export const Dock = <T extends string>({ items, value, onChange, label, layout, 
 
   return (
     <>
-      <div className="pointer-events-none fixed inset-x-0 bottom-0 z-30 h-20 bg-gradient-to-t from-canvas via-canvas/85 to-transparent" />
-      <nav aria-label={label} className="pointer-events-none fixed inset-x-0 bottom-0 z-40 flex justify-center px-2 pt-6 pb-3">
+      {!inline && <div className="pointer-events-none fixed inset-x-0 bottom-0 z-30 h-20 bg-gradient-to-t from-canvas via-canvas/85 to-transparent" />}
+      <nav
+        aria-label={label}
+        className={cn("pointer-events-none flex justify-center", inline ? "relative w-full" : "fixed inset-x-0 bottom-0 z-40 px-2 pt-6 pb-3")}
+      >
         <div ref={measureRef} aria-hidden className="invisible absolute flex whitespace-nowrap">
           {items.map((item) => (
             <span key={item.value} className="text-label-md font-medium">
@@ -180,7 +202,7 @@ export const Dock = <T extends string>({ items, value, onChange, label, layout, 
         </div>
         <LazyMotion features={domMax} strict>
           <MotionConfig reducedMotion="user">
-            <LayoutGroup>
+            <LayoutGroup id={inline ? "dock-inline" : "dock"}>
               <div
                 ref={rowRef}
                 className={cn("pointer-events-auto relative flex w-full items-center justify-center", groupCount > 1 ? "max-w-[372px]" : "max-w-[340px]")}
@@ -209,7 +231,7 @@ export const Dock = <T extends string>({ items, value, onChange, label, layout, 
                     className={cn(
                       "flex items-center rounded-xl border border-tertiary-edge bg-tertiary p-1",
                       pointed !== null && group.includes(pointed) && "z-10",
-                      compact && group.includes(value) ? "min-w-0" : "min-w-fit"
+                      compact && value !== null && group.includes(value) ? "min-w-0" : "min-w-fit"
                     )}
                     style={{
                       gap: ITEM_GAP,
@@ -238,10 +260,11 @@ export const Dock = <T extends string>({ items, value, onChange, label, layout, 
                             if (!consumeClick()) onChange(item.value);
                           }}
                           className={cn(
-                            "relative isolate flex h-10 w-full min-w-0 touch-none items-center justify-center rounded-md text-label-md font-medium whitespace-nowrap transition-colors duration-300 ease-out-soft select-none",
+                            "group/dock-item relative isolate flex h-10 w-full min-w-0 touch-none items-center justify-center rounded-md text-label-md font-medium whitespace-nowrap transition-colors duration-300 ease-out-soft select-none",
                             compact ? (active ? "gap-1.5 px-2.5" : "px-0") : "gap-2 px-3.5",
                             active ? "bg-tertiary-line text-on-tertiary" : "text-on-tertiary-muted hover:text-on-tertiary",
-                            placeholder && "invisible"
+                            placeholder && "invisible",
+                            item.dimmed && "opacity-40"
                           )}
                         >
                           <AnimatePresence>
@@ -263,7 +286,7 @@ export const Dock = <T extends string>({ items, value, onChange, label, layout, 
                       return (
                         <m.div
                           key={item.value}
-                          layoutId={`dock-${item.value}`}
+                          layoutId={inline ? undefined : `dock-${item.value}`}
                           layout="position"
                           transition={REFLOW}
                           data-dock-tab={item.value}
@@ -289,20 +312,23 @@ export const Dock = <T extends string>({ items, value, onChange, label, layout, 
             </LayoutGroup>
           </MotionConfig>
         </LazyMotion>
-        {drag && draggedItem && (
-          <div
-            aria-hidden
-            className="pointer-events-none fixed z-40 flex scale-105 items-center justify-center gap-2 rounded-md border border-tertiary-edge bg-tertiary px-3.5 text-label-md font-medium text-on-tertiary ring-1 ring-tertiary-line"
-            style={{
-              left: Math.min(Math.max(0, drag.x - drag.grabOffset), window.innerWidth - drag.width),
-              top: drag.top - LIFT_PX,
-              width: drag.width,
-              height: drag.height
-            }}
-          >
-            <ItemContent item={draggedItem} active={draggedItem.value === value} showLabel={draggedItem.value === value || !compact} compact={compact} />
-          </div>
-        )}
+        {drag &&
+          draggedItem &&
+          createPortal(
+            <div
+              aria-hidden
+              className="pointer-events-none fixed z-40 flex scale-105 items-center justify-center gap-2 rounded-md border border-tertiary-edge bg-tertiary px-3.5 text-label-md font-medium text-on-tertiary ring-1 ring-tertiary-line"
+              style={{
+                left: Math.min(Math.max(0, drag.x - drag.grabOffset), window.innerWidth - drag.width),
+                top: drag.top - LIFT_PX,
+                width: drag.width,
+                height: drag.height
+              }}
+            >
+              <ItemContent item={draggedItem} active={draggedItem.value === value} showLabel={draggedItem.value === value || !compact} compact={compact} />
+            </div>,
+            document.body
+          )}
       </nav>
     </>
   );
