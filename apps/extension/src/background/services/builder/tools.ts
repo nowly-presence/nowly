@@ -5,6 +5,7 @@ import type { CreatorDraft } from "@nowly/presence-creator/creator-types";
 import { validateDraft } from "@nowly/presence-creator/creator-validation";
 import { z } from "zod";
 import { handleCreatorProbePage } from "@/background/router/handlers/creator.handlers";
+import { isActivityTool, runActivityTool } from "@/background/services/builder/activity-tools";
 import { isPageTool, runPageTool } from "@/background/services/builder/page-tools";
 import { createSerialQueue } from "@/background/storage/serial-queue";
 import { AI_PRESENCE_TOOLS, operations, presenceId } from "@/shared/builder/catalog";
@@ -269,6 +270,8 @@ const isPresenceTool = (name: string): name is keyof typeof AI_PRESENCE_TOOLS =>
 export const runAiTool = (name: string, raw: unknown, onOp?: OpReporter): Promise<AiToolResult> =>
   queue(async () => {
     if (isPresenceTool(name)) return runPresenceTool(name, raw, onOp);
+
+    if (isActivityTool(name)) return runActivityTool(name, raw);
 
     if (isPageTool(name)) return runPageTool(name, raw);
 

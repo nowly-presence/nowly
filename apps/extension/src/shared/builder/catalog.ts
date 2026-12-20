@@ -1,10 +1,12 @@
 import { SUPPORTED_LOCALES } from "@nowly/locales";
 import { CREATOR_TOOLS, creatorToolSchema } from "@nowly/presence-creator/creator-tools";
 import type { CreatorStep } from "@nowly/presence-creator/creator-types";
+import { isActivityIconColor, isActivityIconKey } from "@nowly/shared/activity-icons";
 import { z } from "zod";
+import { CUSTOM_BUTTON_LABEL_MAX_LENGTH, CUSTOM_BUTTONS_MAX, CUSTOM_COUNTDOWN_MAX_MINUTES, CUSTOM_COUNTDOWN_MIN_MINUTES, CUSTOM_TEXT_MAX_LENGTH } from "@/shared/custom-activity";
 import { OUTLINE_NODES_DEFAULT, OUTLINE_NODES_MAX } from "@/shared/creator/creator-outline";
 
-export type AiToolGroup = "presences" | "identity" | "pages" | "variables" | "conditions" | "page";
+export type AiToolGroup = "presences" | "activities" | "identity" | "pages" | "variables" | "conditions" | "page";
 
 export type AiToolScope = "list" | "edit" | "page";
 
@@ -16,7 +18,7 @@ export type AiToolEntry = {
   schema: unknown;
 };
 
-export const AI_TOOL_GROUPS: AiToolGroup[] = ["presences", "identity", "pages", "variables", "conditions", "page"];
+export const AI_TOOL_GROUPS: AiToolGroup[] = ["presences", "activities", "identity", "pages", "variables", "conditions", "page"];
 
 const OPERATIONS_MAX = 50;
 const SELECTOR_MAX = 300;
@@ -84,6 +86,89 @@ export const AI_PRESENCE_TOOLS = {
   }
 } as const;
 
+const URL_MAX = 2000;
+
+const activityImage = z.union([
+  z.object({ kind: z.literal("none") }),
+  z.object({
+    kind: z.literal("url"),
+    url: z.string().max(URL_MAX).describe("https image address")
+  }),
+  z.object({
+    kind: z.literal("icon"),
+    icon: z.string().refine(isActivityIconKey).describe("Icon key such as gamepad, music, code, book, brush, film, coffee, rocket"),
+    color: z.string().refine(isActivityIconColor).describe("One of the Nowly icon colours, such as #0891b2")
+  })
+]);
+
+const activityText = z.string().max(CUSTOM_TEXT_MAX_LENGTH);
+
+const activityFields = z.object({
+  name: activityText.describe("Title shown on Discord, 2 to 128 characters"),
+  type: z
+    .union([
+      z.literal(0),
+      z.literal(2),
+      z.literal(3),
+      z.literal(5)
+    ])
+    .describe("0 Playing, 2 Listening, 3 Watching, 5 Competing"),
+  details: activityText.describe("First line, optional, 2 to 128 characters"),
+  state: activityText.describe("Second line, optional, 2 to 128 characters"),
+  largeImage: activityImage,
+  largeText: activityText.describe("Text shown when hovering the large image"),
+  smallImage: activityImage,
+  smallText: activityText.describe("Text shown when hovering the small image"),
+  timestamp: z.union([
+    z.object({ mode: z.literal("elapsed") }),
+    z.object({
+      mode: z.literal("countdown"),
+      minutes: z.number().min(CUSTOM_COUNTDOWN_MIN_MINUTES).max(CUSTOM_COUNTDOWN_MAX_MINUTES)
+    })
+  ]),
+  buttons: z
+    .array(
+      z.object({
+        label: z.string().max(CUSTOM_BUTTON_LABEL_MAX_LENGTH),
+        url: z.string().max(URL_MAX).describe("https address")
+      })
+    )
+    .max(CUSTOM_BUTTONS_MAX),
+  detectionUrl: z.string().max(URL_MAX).describe("Address that turns the activity on by itself while the site is open, optional"),
+  discordAppId: z.string().max(20).describe("Discord application id, optional")
+});
+
+export const activityId = z.string().min(1).describe("Activity id from list_activities");
+
+export const AI_ACTIVITY_TOOLS = {
+  list_activities: {
+    scope: "list",
+    description: "Lists the custom activities of the user: a text and images shown on their Discord profile only, without any site detection by Nowly.",
+    input: z.object({})
+  },
+  get_activity: {
+    scope: "list",
+    description: "Returns one custom activity with all its fields.",
+    input: z.object({ activityId })
+  },
+  create_activity: {
+    scope: "edit",
+    description:
+      "Creates a custom activity. Only name is required; images default to a random icon. Use update_activity afterwards to refine it. The user turns it on and shares it themselves.",
+    input: activityFields.partial().required({ name: true })
+  },
+  update_activity: {
+    scope: "edit",
+    description: "Changes some fields of a custom activity. Send only the fields to change; buttons replaces the whole list.",
+    input: activityFields.partial().extend({ activityId })
+  },
+  validate_activity: {
+    scope: "list",
+    description: "Checks a custom activity and returns the fields that are invalid.",
+    input: z.object({ activityId })
+  }
+} as const;
+
 export const AI_PAGE_TOOLS = {
   open_page: {
     description:
@@ -137,6 +222,13 @@ export const AI_CATALOG: AiToolEntry[] = [
   ...Object.entries(AI_PRESENCE_TOOLS).map(([name, tool]) => ({
     name,
     group: "presences" as const,
+    scope: tool.scope,
+    description: tool.description,
+    schema: z.toJSONSchema(tool.input, { io: "input" })
+  })),
+  ...Object.entries(AI_ACTIVITY_TOOLS).map(([name, tool]) => ({
+    name,
+    group: "activities" as const,
     scope: tool.scope,
     description: tool.description,
     schema: z.toJSONSchema(tool.input, { io: "input" })
