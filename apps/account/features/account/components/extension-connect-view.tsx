@@ -8,7 +8,7 @@ import { siteBaseUrl } from "@/lib/api-base";
 import { requestExtension, subscribeExtensionDetected } from "@nowly/shared/web-bridge";
 import type { ExtensionTokenScope } from "@nowly/shared";
 import { buttonVariants, Button } from "@nowly/ui";
-import { RiCheckLine, RiDiscordFill, RiPuzzleLine } from "@nowly/ui/icons";
+import { RiAdminLine, RiCheckLine, RiDiscordFill, RiGroupLine, RiLinkUnlinkM, RiLockLine, RiMagicLine, RiPuzzleLine, RiRefreshLine, RiShieldUserLine, RiUserLine } from "@nowly/ui/icons";
 import { useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -147,17 +147,49 @@ export const ExtensionConnectView = () => {
   const showPermissions = status === "ready" || status === "connecting";
   const permissions = showPermissions
     ? [
-        t("perm-identity"),
-        t("perm-sync"),
-        ...(creator ? [t("perm-creator")] : []),
-        ...(admin ? [t("perm-admin")] : []),
-        t("perm-revoke")
+        {
+          icon: <RiShieldUserLine className="size-4" />,
+          label: t("perm-identity")
+        },
+        {
+          icon: <RiRefreshLine className="size-4" />,
+          label: t("perm-sync")
+        },
+        ...(creator
+          ? [
+              {
+                icon: <RiMagicLine className="size-4" />,
+                label: t("perm-creator")
+              }
+            ]
+          : []),
+        ...(admin
+          ? [
+              {
+                icon: <RiAdminLine className="size-4" />,
+                label: t("perm-admin")
+              }
+            ]
+          : []),
+        {
+          icon: <RiLinkUnlinkM className="size-4" />,
+          label: t("perm-revoke")
+        }
       ]
     : status === "signed-out"
       ? [
-          t("perm-name"),
-          t("perm-private"),
-          t("perm-join")
+          {
+            icon: <RiUserLine className="size-4" />,
+            label: t("perm-name")
+          },
+          {
+            icon: <RiLockLine className="size-4" />,
+            label: t("perm-private")
+          },
+          {
+            icon: <RiGroupLine className="size-4" />,
+            label: t("perm-join")
+          }
         ]
       : [];
   const linked = status === "done" ? <RiCheckLine className="size-6" /> : <RiPuzzleLine className="size-6" />;

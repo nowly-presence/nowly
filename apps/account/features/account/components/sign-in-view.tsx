@@ -4,7 +4,7 @@ import { AuthCard } from "@/features/auth/components/auth-card";
 import { AuthFrame } from "@/features/auth/components/auth-frame";
 import { startDiscordSignIn } from "@/features/account/lib/account-api";
 import { Button } from "@nowly/ui";
-import { RiDiscordFill } from "@nowly/ui/icons";
+import { RiDiscordFill, RiGroupLine, RiLockLine, RiUserLine } from "@nowly/ui/icons";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 
@@ -29,9 +29,18 @@ export const SignInView = () => {
         title={t("sign-in-title")}
         description={t("sign-in-description")}
         permissions={[
-          auth("perm-name"),
-          auth("perm-private"),
-          auth("perm-join")
+          {
+            icon: <RiUserLine className="size-4" />,
+            label: auth("perm-name")
+          },
+          {
+            icon: <RiLockLine className="size-4" />,
+            label: auth("perm-private")
+          },
+          {
+            icon: <RiGroupLine className="size-4" />,
+            label: auth("perm-join")
+          }
         ]}
       >
         <Button size="lg" className="w-full" disabled={busy} onClick={onSignIn}>
