@@ -10,6 +10,31 @@ export const BACKGROUND_ANIMATION_REVEAL = {
   version: "2.6.0"
 } as const;
 
+export const CREATION_SPACE_REVEAL = {
+  id: "creation-space",
+  version: "2.10.0"
+} as const;
+
+export const AI_ASSISTANT_REVEAL = {
+  id: "ai-assistant",
+  version: "2.10.0"
+} as const;
+
+export const HIDE_INSTALLED_REVEAL = {
+  id: "hide-installed",
+  version: "2.10.0"
+} as const;
+
+export const PRESENCE_SHEET_REVEAL = {
+  id: "presence-sheet",
+  version: "2.10.0"
+} as const;
+
+export const DISCORD_ACCOUNTS_REVEAL = {
+  id: "discord-accounts",
+  version: "2.10.0"
+} as const;
+
 export type FeatureRevealsState = Record<string, number>;
 
 const parseVersion = (value: string): number[] => value.split(".").map((part) => Number.parseInt(part, 10) || 0);
