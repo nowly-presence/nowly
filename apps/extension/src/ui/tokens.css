@@ -198,6 +198,7 @@
   --animate-enter: enter 280ms var(--ease-out-soft) both;
   --animate-enter-up: enter-up 320ms var(--ease-out-soft) both;
   --animate-push: push 300ms var(--ease-out-soft) both;
+  --animate-sheet: sheet-up 420ms var(--ease-out-soft) backwards;
   --animate-fade: fade 200ms ease-out both;
   --animate-live: live 2.4s ease-in-out infinite;
 }
@@ -213,6 +214,10 @@
 @keyframes push {
   from { opacity: 0; transform: translateX(18px); }
   to { opacity: 1; transform: none; }
+}
+@keyframes sheet-up {
+  from { transform: translateY(100%); }
+  to { transform: none; }
 }
 @keyframes fade {
   from { opacity: 0; }

@@ -1,14 +1,14 @@
 import { useMemo } from "react";
 import { RiApps2Line, RiBookOpenLine, RiBrushLine, RiChat3Line, RiFilmLine, RiGamepadLine, RiMoreLine, RiMusic2Line, RiSparkling2Line, RiToolsLine, RiVideoLine, type RemixiconComponentType } from "@remixicon/react";
-import { BackHeader, ScreenBody } from "@/components/shared/screen";
+import { BackHeader, ScreenBody, ScreenTitle } from "@/components/shared/screen";
 import { useExtensionState } from "@/hooks/extension-state-provider";
 import { useI18n } from "@/hooks/i18n-provider";
 import { useNav } from "@/hooks/navigation-provider";
 import { CATEGORIES, categoryKey } from "@/lib/presence-categories";
 import { fromCatalog } from "@/lib/presence-view";
 import type { PresenceMetadata } from "@/shared/types";
-import { filterCatalog, type LibraryCategory } from "@/features/library/library-catalog";
-import { LibraryCategoryCard } from "@/features/library/library-category-card";
+import { filterCatalog, type LibraryCategory } from "@/features/library/catalog";
+import { LibraryCategoryCard } from "@/features/library/category-card";
 
 const CATEGORY_ICONS: Record<PresenceMetadata["category"], RemixiconComponentType> = {
   streaming: RiFilmLine,
@@ -50,8 +50,9 @@ export const LibraryCategoriesView = () => {
 
   return (
     <>
-      <BackHeader title={t("library.categories")} onBack={pop} backLabel={t("action.back")} />
+      <BackHeader onBack={pop} />
       <ScreenBody>
+        <ScreenTitle title={t("library.categories")} />
         <div className="grid grid-cols-2 gap-3">
           <LibraryCategoryCard
             category="all"

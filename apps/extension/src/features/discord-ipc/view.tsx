@@ -9,8 +9,8 @@ import { docsUrl, openUrl } from "@/shared/browser-links";
 import { TROUBLESHOOTING_DOCS_PATH } from "@/shared/constants";
 import { discordIpcIssueOf } from "@/shared/discord-ipc-prompt";
 import { Button } from "@/ui/button";
-import { DiscordIpcHero } from "@/features/discord-ipc/discord-ipc-hero";
-import { DiscordIpcSteps } from "@/features/discord-ipc/discord-ipc-steps";
+import { DiscordIpcHero } from "@/features/discord-ipc/hero";
+import { DiscordIpcSteps } from "@/features/discord-ipc/steps";
 
 export const DiscordIpcView = () => {
   const { state, patch } = useExtensionState();
@@ -31,7 +31,7 @@ export const DiscordIpcView = () => {
 
   return (
     <div className="flex min-h-full flex-col">
-      <BackHeader onBack={pop} backLabel={t("action.back")} />
+      <BackHeader onBack={pop} />
       <ScreenBody className="pt-1">
         <DiscordIpcHero
           resolved={resolved}

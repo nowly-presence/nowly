@@ -71,7 +71,6 @@ export const RuntimeLogsView = () => {
       <BackHeader
         title={t("logs.title")}
         onBack={pop}
-        backLabel={t("action.back")}
         action={
           <div className="flex">
             <button

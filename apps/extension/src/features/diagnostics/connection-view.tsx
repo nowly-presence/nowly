@@ -157,7 +157,7 @@ export const ConnectionView = () => {
 
   return (
     <div className="flex min-h-full flex-col">
-      <BackHeader onBack={pop} backLabel={t("action.back")} />
+      <BackHeader onBack={pop} />
       <ScreenBody className="gap-5 pt-1">
         <ScreenTitle title={t("connection.title")} subtitle={t("connection.subtitle")} />
 

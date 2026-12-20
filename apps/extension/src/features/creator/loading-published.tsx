@@ -20,7 +20,7 @@ export const CreatorLoadingPublished = ({ loader, onBack }: {
   const { t } = useI18n();
   return (
     <div className="flex min-h-full flex-col">
-      <BackHeader title={t("creator.title")} onBack={onBack} backLabel={t("action.back")} />
+      <BackHeader title={t("creator.title")} onBack={onBack} />
       <ScreenBody className="pt-0">
         {loader.error ? (
           <div className="flex flex-col gap-3">

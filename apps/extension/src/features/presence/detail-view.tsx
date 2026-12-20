@@ -14,21 +14,21 @@ import { Row } from "@/ui/row";
 import { EmptyState } from "@/ui/empty-state";
 import { Section } from "@/ui/section";
 import { Skeleton } from "@/ui/skeleton";
-import { PresenceAboutSection } from "@/features/presence/presence-about-section";
-import { PresenceHero } from "@/features/presence/presence-hero";
-import { PresenceInfoSection } from "@/features/presence/presence-info-section";
-import { PresenceLikeButton } from "@/features/presence/presence-like-button";
-import { PresencePrimaryActions } from "@/features/presence/presence-primary-actions";
-import { PresenceReportSheet } from "@/features/presence/presence-report-sheet";
-import { PresenceScheduleSection } from "@/features/presence/presence-schedule-section";
+import { PresenceAboutSection } from "@/features/presence/about-section";
+import { PresenceHero } from "@/features/presence/hero";
+import { PresenceInfoSection } from "@/features/presence/info-section";
+import { PresenceLikeButton } from "@/features/presence/like-button";
+import { PresencePrimaryActions } from "@/features/presence/primary-actions";
+import { PresenceReportSheet } from "@/features/presence/report-sheet";
+import { PresenceScheduleSection } from "@/features/presence/schedule-section";
 import { usePopupMode } from "@/hooks/popup-mode";
-import { PresenceCreatorEdit } from "@/features/presence/presence-creator-edit";
-import { PresenceSettingsSection } from "@/features/presence/presence-settings-section";
-import { PresenceSnoozeSection } from "@/features/presence/presence-snooze-section";
-import { PresenceStats } from "@/features/presence/presence-stats";
-import { PresenceUninstallSheet } from "@/features/presence/presence-uninstall-sheet";
-import { usePresenceDetails } from "@/features/presence/use-presence-details";
-import { usePresenceEngagement } from "@/features/presence/use-presence-engagement";
+import { PresenceCreatorEdit } from "@/features/presence/creator-edit";
+import { PresenceSettingsSection } from "@/features/presence/settings-section";
+import { PresenceSnoozeSection } from "@/features/presence/snooze-section";
+import { PresenceStats } from "@/features/presence/stats";
+import { PresenceUninstallSheet } from "@/features/presence/uninstall-sheet";
+import { usePresenceDetails } from "@/features/presence/use-details";
+import { usePresenceEngagement } from "@/features/presence/use-engagement";
 
 export const PresenceDetailView = ({ slug, report = false }: {
   slug: string;
@@ -51,7 +51,7 @@ export const PresenceDetailView = ({ slug, report = false }: {
   if (!view) {
     return (
       <div className="flex min-h-full flex-col">
-        <BackHeader onBack={pop} backLabel={t("action.back")} />
+        <BackHeader onBack={pop} />
         <ScreenBody>
           {state.catalog.status === "error" ? (
             <Card>
@@ -92,28 +92,25 @@ export const PresenceDetailView = ({ slug, report = false }: {
     <div className="flex min-h-full flex-col">
       <BackHeader
         onBack={pop}
-        backLabel={t("action.back")}
         action={
-          local ? (
-            draftId && (
-              <Button
-                size="sm"
-                variant="secondary"
-                disabled={popup}
-                icon={<RiEditLine className="size-4" />}
-                onClick={() =>
-                  push({
-                    name: "creator",
-                    draftId
-                  })
-                }
-              >
-                {t("creator.local.edit")}
-              </Button>
-            )
-          ) : (
-            <PresenceLikeButton liked={engagement.liked} likes={engagement.likes} onToggle={() => void engagement.toggleLike()} />
-          )
+          local
+            ? draftId && (
+                <Button
+                  size="sm"
+                  variant="secondary"
+                  disabled={popup}
+                  icon={<RiEditLine className="size-4" />}
+                  onClick={() =>
+                    push({
+                      name: "creator",
+                      draftId
+                    })
+                  }
+                >
+                  {t("creator.local.edit")}
+                </Button>
+              )
+            : stored && <PresenceLikeButton liked={engagement.liked} likes={engagement.likes} onToggle={() => void engagement.toggleLike()} />
         }
       />
 

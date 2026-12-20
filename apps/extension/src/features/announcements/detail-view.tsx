@@ -7,9 +7,9 @@ import { visibleAnnouncements } from "@/shared/announcements";
 import { EmptyState } from "@/ui/empty-state";
 import { selectAnnouncementTranslation } from "@nowly/shared/announcements";
 import { useEffect } from "react";
-import { useAnnouncementsClock } from "./announcements-clock";
-import { AnnouncementsMarkdown } from "./announcements-markdown";
-import { AnnouncementsMeta } from "./announcements-meta";
+import { useAnnouncementsClock } from "./clock";
+import { AnnouncementsMarkdown } from "./markdown";
+import { AnnouncementsMeta } from "./meta";
 
 export const AnnouncementsDetailView = ({ id }: {
   id: string;
@@ -31,7 +31,7 @@ export const AnnouncementsDetailView = ({ id }: {
 
   return (
     <>
-      <BackHeader title={t("nav.announcements")} backLabel={t("action.back")} onBack={pop} />
+      <BackHeader onBack={pop} />
 
       <ScreenBody>
         {item && text ? (

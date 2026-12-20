@@ -40,9 +40,9 @@ export type Route = {
   name: "locker";
 } | {
   name: "recap";
-} | {
-  name: "ai-builder";
 };
+
+export const isSheetRoute = (route: Route | undefined) => route?.name === "presence" || route?.name === "announcement";
 
 type NavValue = {
   tab: Tab;

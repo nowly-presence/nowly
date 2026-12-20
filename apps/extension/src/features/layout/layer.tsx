@@ -2,8 +2,9 @@ import { useLayoutEffect, useRef, type ReactNode } from "react";
 import { cn } from "@/ui/cn";
 import { type Tab } from "@/hooks/navigation-provider";
 
-export const Layer = ({ active, children, className, tab }: {
+export const Layer = ({ active, behind, children, className, tab }: {
   active: boolean;
+  behind?: boolean;
   children: ReactNode;
   className?: string;
   tab?: Tab;
@@ -28,8 +29,7 @@ export const Layer = ({ active, children, className, tab }: {
       }}
       className={cn(
         "scroll-thin absolute inset-0 overflow-x-hidden overflow-y-auto",
-        tab === "settings" && "snap-y snap-mandatory scroll-pt-14",
-        active ? "visible z-10" : "invisible z-0",
+        active ? "visible z-10" : behind ? "visible z-0" : "invisible z-0",
         className
       )}
     >

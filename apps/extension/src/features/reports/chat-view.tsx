@@ -1,5 +1,5 @@
 import { BackHeader, ScreenBody } from "@/components/shared/screen";
-import { ChatPromptInput } from "@/components/shared/chat/chat-prompt-input";
+import { ChatPromptInput } from "@/components/shared/chat/prompt-input";
 import { useI18n } from "@/hooks/i18n-provider";
 import { useNav } from "@/hooks/navigation-provider";
 import { REPORT_MESSAGE_MAX_LENGTH } from "@/shared/reports";
@@ -8,8 +8,8 @@ import { Button } from "@/ui/button";
 import { Skeleton } from "@/ui/skeleton";
 import { useToast } from "@/ui/toast";
 import { ReportStatusBadge } from "@/components/shared/report-status-badge";
-import { ReportThreadView } from "@/features/reports/report-thread-view";
-import { useReportThread } from "@/features/reports/use-report-thread";
+import { ReportThreadView } from "@/features/reports/thread-view";
+import { useReportThread } from "@/features/reports/use-thread";
 
 export const ReportChatView = ({ id }: {
   id: string;
@@ -31,12 +31,7 @@ export const ReportChatView = ({ id }: {
 
   return (
     <div className="flex min-h-full flex-col">
-      <BackHeader
-        title={report ? t("report.chatTitle", { name }) : undefined}
-        onBack={pop}
-        backLabel={t("action.back")}
-        action={report && <ReportStatusBadge status={report.status} />}
-      />
+      <BackHeader title={report ? t("report.chatTitle", { name }) : undefined} onBack={pop} action={report && <ReportStatusBadge status={report.status} />} />
       <ScreenBody className="flex-1 pt-2 pb-4!">
         {!report && !error && <Skeleton className="h-40" />}
         {error && !report && <p className="px-1 text-label-md text-danger">{t("report.loadError")}</p>}

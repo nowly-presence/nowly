@@ -4,7 +4,7 @@ import type { CosmeticItem } from "@nowly/shared/cosmetic-offers";
 import { BackHeader, ScreenBody, ScreenTitle } from "@/components/shared/screen";
 import { BoostSheet } from "@/features/locker/boost-sheet";
 import { CosmeticInfoSheet } from "@/features/locker/cosmetic-info-sheet";
-import { LockerCard } from "@/features/locker/locker-card";
+import { LockerCard } from "@/features/locker/card";
 import { useCosmetics } from "@/hooks/cosmetics-provider";
 import { useI18n } from "@/hooks/i18n-provider";
 import { textIn } from "@/shared/cosmetic-locker";
@@ -46,7 +46,7 @@ export const LockerView = ({ onBack }: {
 
   return (
     <>
-      {onBack && <BackHeader onBack={onBack} backLabel={t("action.back")} action={actions} />}
+      {onBack && <BackHeader onBack={onBack} action={actions} />}
       <ScreenBody>
         <ScreenTitle title={t("locker.title")} subtitle={t("locker.subtitle")} action={onBack ? undefined : actions} />
         {items.length === 0 ? (
