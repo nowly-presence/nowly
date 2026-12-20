@@ -12,9 +12,11 @@ import { DotSeparator } from "@/ui/dot-separator";
 import { EmptyState } from "@/ui/empty-state";
 import { LiveDot } from "@/ui/live-dot";
 import { Skeleton } from "@/ui/skeleton";
-import { filterCatalog, newPresenceSlugs, trendingPresences, type LibrarySort } from "@/features/library/library-catalog";
-import { LibraryResultsSection } from "@/features/library/library-results-section";
-import { LibrarySearchBar } from "@/features/library/library-search-bar";
+import { filterCatalog, newPresenceSlugs, trendingPresences, type LibrarySort } from "@/features/library/catalog";
+import { LibraryResultsSection } from "@/features/library/results-section";
+import { LibrarySearchBar } from "@/features/library/search-bar";
+import { useStuck } from "@/features/library/use-stuck";
+import { cn } from "@/ui/cn";
 import { TrendingCarousel } from "@/features/library/trending-carousel";
 
 export const LibraryView = () => {
@@ -22,12 +24,19 @@ export const LibraryView = () => {
   const { t, locale } = useI18n();
   const { push, libraryQuery, setLibraryQuery, libraryCategory: category, setLibraryCategory, libraryAuthor, setLibraryAuthor } = useNav();
   const [sort, setSort] = useState<LibrarySort>("popular");
+  const { ref: toolbarRef, stuck } = useStuck();
 
   useEffect(() => {
     void refresh.catalog();
   }, [refresh]);
 
-  const views = useMemo(() => state.catalog.items.map((item) => fromCatalog(item, locale)), [state.catalog.items, locale]);
+  const hideInstalled = state.settings.hideInstalledInLibrary === true;
+  const views = useMemo(() => state.catalog.items.map((item) => fromCatalog(item, locale)).filter((view) => !hideInstalled || !state.presences[view.slug]), [
+    state.catalog.items,
+    state.presences,
+    hideInstalled,
+    locale
+  ]);
   const activeNow = useMemo(() => views.reduce((sum, view) => sum + (view.activeUsers ?? 0), 0), [views]);
   const results = useMemo(() =>
     filterCatalog(views, {
@@ -43,27 +52,29 @@ export const LibraryView = () => {
   const browsing = !libraryQuery.trim() && category === "all" && !libraryAuthor;
   const loading = state.catalog.status === "loading" || state.catalog.status === "idle";
 
+  const counts =
+    views.length > 0 ? (
+      <span className="flex items-center gap-1.5">
+        {t("library.count", { count: views.length })}
+        {activeNow > 0 && (
+          <>
+            <DotSeparator />
+            <LiveDot />
+            {t("library.activeNow", { count: formatCompact(activeNow, locale) })}
+          </>
+        )}
+      </span>
+    ) : (
+      t("library.subtitle")
+    );
+
   return (
     <ScreenBody>
-      <ScreenTitle
-        title={t("library.title")}
-        subtitle={
-          views.length > 0 ? (
-            <span className="flex items-center gap-1.5">
-              {t("library.count", { count: views.length })}
-              {activeNow > 0 && (
-                <>
-                  <DotSeparator />
-                  <LiveDot />
-                  {t("library.activeNow", { count: formatCompact(activeNow, locale) })}
-                </>
-              )}
-            </span>
-          ) : (
-            t("library.subtitle")
-          )
-        }
-      >
+      <ScreenTitle title={t("library.title")} subtitle={counts} />
+      <div ref={toolbarRef} className={cn("sticky top-14 z-10 -mt-3 flex flex-col gap-2 py-2", stuck && "gap-2.5 pt-3 pb-3.5")}>
+        {stuck && (
+          <span aria-hidden className="absolute -top-14 bottom-0 left-1/2 -z-10 w-screen -translate-x-1/2 border-b border-line bg-bar backdrop-blur-md" />
+        )}
         <LibrarySearchBar
           query={libraryQuery}
           onQueryChange={setLibraryQuery}
@@ -73,7 +84,8 @@ export const LibraryView = () => {
           onClearAuthor={() => setLibraryAuthor(null)}
           onOpenCategories={() => push({ name: "library-categories" })}
         />
-      </ScreenTitle>
+        {stuck && views.length > 0 && <p className="px-1 text-label-md text-muted">{counts}</p>}
+      </div>
       {state.catalog.status === "error" && views.length === 0 ? (
         <Card>
           <EmptyState

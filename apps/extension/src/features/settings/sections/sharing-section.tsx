@@ -1,3 +1,6 @@
+import { FeatureReveal } from "@/components/shared/feature-reveal";
+import { useNav } from "@/hooks/navigation-provider";
+import { HIDE_INSTALLED_REVEAL, PRESENCE_SHEET_REVEAL } from "@/shared/feature-reveal";
 import { PresenceIcon } from "@/components/shared/presence-icon";
 import { useExtensionState } from "@/hooks/extension-state-provider";
 import { useI18n } from "@/hooks/i18n-provider";
@@ -14,6 +17,7 @@ import { SortableList } from "@/ui/sortable-list";
 export const SharingSection = () => {
   const { state, updateSettings } = useExtensionState();
   const { t } = useI18n();
+  const { setTab } = useNav();
   const { settings, presences } = state;
   const savedOrder = settings.activityPriorityOrder ?? [];
   const priority = [...savedOrder.filter((slug) => presences[slug]), ...Object.keys(presences).filter((slug) => !savedOrder.includes(slug))];
@@ -49,6 +53,24 @@ export const SharingSection = () => {
           label={t("settings.showTrending")}
           onChange={(checked) => void updateSettings({ showTrending: checked })}
         />
+        <div>
+          <FeatureReveal
+            {...HIDE_INSTALLED_REVEAL}
+            chained
+            nextId={PRESENCE_SHEET_REVEAL.id}
+            onNext={() => setTab("store")}
+            text={t("reveal.hideInstalled")}
+            hint={t("reveal.hideInstalledHint")}
+          >
+            <SwitchRow
+              title={t("settings.hideInstalled")}
+              description={t("settings.hideInstalledHint")}
+              checked={settings.hideInstalledInLibrary === true}
+              label={t("settings.hideInstalled")}
+              onChange={(checked) => void updateSettings({ hideInstalledInLibrary: checked })}
+            />
+          </FeatureReveal>
+        </div>
         {settings.suggestPresences !== false && (settings.hiddenSuggestions?.length ?? 0) > 0 && (
           <FieldRow
             title={t("settings.hiddenSuggestions", { count: settings.hiddenSuggestions?.length ?? 0 })}

@@ -1,12 +1,12 @@
 import { useRef } from "react";
-import { RiCloseCircleFill, RiCloseLine, RiLayoutGridLine, RiSearchLine } from "@remixicon/react";
+import { RiCloseCircleFill, RiCloseLine, RiFilter3Line, RiSearchLine } from "@remixicon/react";
 import { useI18n } from "@/hooks/i18n-provider";
 import { categoryKey } from "@/lib/presence-categories";
 import { Button } from "@/ui/button";
 import { Chip } from "@/ui/chip";
 import { Input } from "@/ui/input";
 import type { LibraryAuthor } from "@/lib/library-author";
-import type { LibraryCategory } from "@/features/library/library-catalog";
+import type { LibraryCategory } from "@/features/library/catalog";
 
 type LibrarySearchBarProps = {
   query: string;
@@ -54,7 +54,7 @@ export const LibrarySearchBar = ({ query, onQueryChange, category, onClearCatego
           title={t("library.categories")}
           onClick={onOpenCategories}
         >
-          <RiLayoutGridLine className="size-4" />
+          <RiFilter3Line className="size-4" />
         </Button>
       </div>
       {author && (

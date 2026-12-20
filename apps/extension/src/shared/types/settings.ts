@@ -13,6 +13,7 @@ export type ExtensionSettings = {
   presenceDisplayMode: PresenceDisplayMode;
   suggestPresences?: boolean;
   showTrending?: boolean;
+  hideInstalledInLibrary?: boolean;
   hiddenSuggestions?: string[];
   presencePaused?: boolean;
   developerMode?: boolean;
