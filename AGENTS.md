@@ -28,6 +28,7 @@ Discord Rich Presence manager: the extension runs presence scripts and the nativ
 
 - Env: import only your context's `@nowly/env/<server|extension>`, never another one. Web and docs only use the environment-free helpers of `@nowly/env/client/extension-store`; Next.js apps read their `NEXT_PUBLIC_*` values from `process.env` directly.
 - i18n: Add and update user-visible strings in all 11 locales, including moderation messages (see `packages/locales/AGENTS.md`).
+- File names: the feature is the folder. Never put the feature name or its prefix in a file name inside it (`features/ai-builder/view.tsx`, `mcp-relay/routes.ts`, never `ai-view.tsx` or `mcp-relay.routes.ts`). Files are named by what they are, grouped by feature folder.
 - Navbar and footer come from `packages/ui`; never fork them in an app.
 - Legal document dates come only from `tos-page.last-updated` and `privacy-page.last-updated` in `packages/locales/messages/web/en-US.json` (see `apps/web/features/legal/AGENTS.md`).
 - Extension IDs are duplicated: change every copy together (`git grep` the ID). Both prod `kmnlnfldimgneaopdihplkebobckcjpf` and dev `abbegmindbabanjcabnmcjmamaoffbam` are allow-listed in `apps/native` (`cmd/host/manifests.go`, `README.md`, `installer.iss`, `scripts/install-linux.sh`, `scripts/install-macos.sh`, `scripts/build-deb.sh`); the prod ID is also in the extension, web, docs and `packages/env` constants and `apps/web/Dockerfile`, the dev manifest key in `apps/extension/manifest.config.ts`.

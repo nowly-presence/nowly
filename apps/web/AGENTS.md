@@ -16,3 +16,11 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 ## Activity icon route
 
 `/api/activity-icon/<icon>/<color>.png?v=1` is a public contract with the extension. Keys, colors, glyph paths and the cache version come from `@nowly/shared/activity-icons`. Bump `ACTIVITY_ICON_RENDER_VERSION` when a drawing changes.
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->
