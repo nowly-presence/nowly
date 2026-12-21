@@ -7,7 +7,7 @@ updated: 2026-12-03
 related: presence-creator-page-content, presence-creator-test-troubleshooting, create-presence-without-code, presence-creator-page-address
 ---
 
-Obecność pokazuje co innego na różnych typach stron: filmie, wyszukiwaniu, profilu. W kroku **Wykrywane strony** opisujesz co najmniej jedną stronę, a maksymalnie 20.
+Obecność pokazuje co innego na różnych typach stron: filmie, wyszukiwaniu, profilu. W kroku **Wykrywane strony** opisujesz co najmniej jedną stronę, a maksymalnie 100.
 
 > Kreator jest w wersji **beta**. Zrzuty ekranu pokazują angielski podgląd deweloperski Nowly z danymi symulowanymi, a nie prawdziwe połączenie z Discordem.
 

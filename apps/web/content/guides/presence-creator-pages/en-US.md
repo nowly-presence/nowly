@@ -7,7 +7,7 @@ updated: 2026-12-03
 related: presence-creator-page-content, presence-creator-test-troubleshooting, create-presence-without-code, presence-creator-page-address
 ---
 
-A presence shows something different on each kind of page: a video, a search, a profile. In the **Detected pages** step, you describe at least one page, and up to 20.
+A presence shows something different on each kind of page: a video, a search, a profile. In the **Detected pages** step, you describe at least one page, and up to 100.
 
 > The creator is in **beta**. Screenshots show Nowly's development preview in English with simulated data, not a live Discord connection.
 

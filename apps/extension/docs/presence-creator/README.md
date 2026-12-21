@@ -234,7 +234,7 @@ Call `validateDraft` from the shared package (the same rules as the UI), then ad
 
 ### Extra server rules
 
-- Global sizes: 20 pages max, 50 variables per page max, page name 40 characters, variable name `^[a-z][a-zA-Z0-9]{0,31}$`.
+- Global sizes: 100 pages max, 50 variables per page max, page name 40 characters, variable name `^[a-z][a-zA-Z0-9]{0,31}$`.
 - CSS selectors (`source.selector`): 300 characters max, must parse in Node (check with a parser such as `css-what`), no needless `\` or control characters.
 - Texts: reject control characters, normalise spaces. No HTML (everything is shown as plain text, but the website must escape it anyway).
 - `definition.id`: 8 alphanumeric characters.

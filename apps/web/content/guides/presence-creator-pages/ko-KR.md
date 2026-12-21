@@ -7,7 +7,7 @@ updated: 2026-12-03
 related: presence-creator-page-content, presence-creator-test-troubleshooting, create-presence-without-code, presence-creator-page-address
 ---
 
-프레즌스는 동영상, 검색, 프로필처럼 페이지 종류마다 다른 내용을 보여 줍니다. **감지할 페이지** 단계에서 페이지를 하나 이상, 최대 20개까지 정의합니다.
+프레즌스는 동영상, 검색, 프로필처럼 페이지 종류마다 다른 내용을 보여 줍니다. **감지할 페이지** 단계에서 페이지를 하나 이상, 최대 100개까지 정의합니다.
 
 > 크리에이터는 **베타** 상태입니다. 스크린샷은 모의 데이터를 사용한 Nowly의 영어 개발 미리보기이며 실제 Discord 연결이 아닙니다.
 

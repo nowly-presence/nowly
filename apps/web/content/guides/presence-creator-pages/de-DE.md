@@ -7,7 +7,7 @@ updated: 2026-12-03
 related: presence-creator-page-content, presence-creator-test-troubleshooting, create-presence-without-code, presence-creator-page-address
 ---
 
-Eine Präsenz zeigt je nach Seitenart etwas anderes: ein Video, eine Suche, ein Profil. Im Schritt **Erkannte Seiten** beschreibst du mindestens eine und höchstens 20 Seiten.
+Eine Präsenz zeigt je nach Seitenart etwas anderes: ein Video, eine Suche, ein Profil. Im Schritt **Erkannte Seiten** beschreibst du mindestens eine und höchstens 100 Seiten.
 
 > Der Creator ist in der **Beta**. Die Screenshots zeigen die englische Entwicklungsvorschau von Nowly mit simulierten Daten, keine echte Discord-Verbindung.
 

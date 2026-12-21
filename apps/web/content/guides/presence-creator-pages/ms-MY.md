@@ -7,7 +7,7 @@ updated: 2026-12-03
 related: presence-creator-page-content, presence-creator-test-troubleshooting, create-presence-without-code, presence-creator-page-address
 ---
 
-Kehadiran memaparkan sesuatu yang berbeza pada setiap jenis halaman: video, carian, profil. Pada langkah **Halaman yang dikesan**, anda menerangkan sekurang-kurangnya satu halaman dan sehingga 20.
+Kehadiran memaparkan sesuatu yang berbeza pada setiap jenis halaman: video, carian, profil. Pada langkah **Halaman yang dikesan**, anda menerangkan sekurang-kurangnya satu halaman dan sehingga 100.
 
 > Pencipta ini masih dalam **beta**. Tangkapan skrin menunjukkan pratonton pembangunan Nowly dalam bahasa Inggeris dengan data simulasi, bukan sambungan Discord sebenar.
 

@@ -7,7 +7,7 @@ updated: 2026-12-03
 related: presence-creator-page-content, presence-creator-test-troubleshooting, create-presence-without-code, presence-creator-page-address
 ---
 
-Bir varlık, sayfa türüne göre farklı bir şey gösterir: video, arama, profil. **Algılanan sayfalar** adımında en az bir, en fazla 20 sayfa tanımlarsın.
+Bir varlık, sayfa türüne göre farklı bir şey gösterir: video, arama, profil. **Algılanan sayfalar** adımında en az bir, en fazla 100 sayfa tanımlarsın.
 
 > Oluşturucu **beta** aşamasında. Ekran görüntüleri Nowly'nin İngilizce geliştirme önizlemesini örnek verilerle gösterir, gerçek bir Discord bağlantısı değildir.
 

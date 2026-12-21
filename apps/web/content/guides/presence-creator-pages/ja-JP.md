@@ -7,7 +7,7 @@ updated: 2026-12-03
 related: presence-creator-page-content, presence-creator-test-troubleshooting, create-presence-without-code, presence-creator-page-address
 ---
 
-プレゼンスは、動画、検索、プロフィールなど、ページの種類ごとに違う内容を表示します。**検出するページ** ステップでは、ページを 1 つ以上、最大 20 個まで定義します。
+プレゼンスは、動画、検索、プロフィールなど、ページの種類ごとに違う内容を表示します。**検出するページ** ステップでは、ページを 1 つ以上、最大 100 個まで定義します。
 
 > 作成機能は**ベータ版**です。スクリーンショットは模擬データを使った Nowly の英語版開発プレビューで、実際の Discord 接続ではありません。
 

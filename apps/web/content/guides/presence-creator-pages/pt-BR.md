@@ -7,7 +7,7 @@ updated: 2026-12-03
 related: presence-creator-page-content, presence-creator-test-troubleshooting, create-presence-without-code, presence-creator-page-address
 ---
 
-Uma presença mostra algo diferente em cada tipo de página: um vídeo, uma busca, um perfil. Na etapa **Páginas detectadas**, você descreve pelo menos uma página e no máximo 20.
+Uma presença mostra algo diferente em cada tipo de página: um vídeo, uma busca, um perfil. Na etapa **Páginas detectadas**, você descreve pelo menos uma página e no máximo 100.
 
 > O criador está em **beta**. As capturas mostram a prévia de desenvolvimento do Nowly em inglês, com dados simulados, não uma conexão real com o Discord.
 

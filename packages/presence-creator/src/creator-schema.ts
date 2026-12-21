@@ -10,7 +10,7 @@ import { CREATOR_CONDITION_OPERATORS, CREATOR_STEPS, type CreatorDraft } from ".
 import { DESCRIPTION_MAX_LENGTH, LONG_DESCRIPTION_MAX_LENGTH } from "./creator-validation";
 
 export const CREATOR_ID_PATTERN = /^[A-Za-z0-9]{8}$/;
-export const PAGES_MAX = 20;
+export const PAGES_MAX = 100;
 export const VARIABLES_PER_PAGE_MAX = 50;
 export const PAGE_NAME_MAX_LENGTH = 40;
 export const SELECTOR_MAX_LENGTH = 300;
