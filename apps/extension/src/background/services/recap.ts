@@ -5,18 +5,10 @@ import { getCurrentActivity, getPresences } from "@/background/storage/presences
 import { getStoredRecap, updateStoredRecap } from "@/background/storage/recap.store";
 import { getSettings } from "@/background/storage/settings.store";
 import { broadcastSlugs } from "@/shared/broadcast";
-import { addRecapMinute, isRecapCounting, isRecapEnabled, recapYearAt, summarizeRecap, type RecapState } from "@/shared/recap";
+import { addRecapMinute, isRecapCounting, recapYearAt, summarizeRecap, type RecapState } from "@/shared/recap";
 
 export const RECAP_ALARM = "recap-tick";
 export const RECAP_PERIOD_MINUTES = 1;
-
-const recapEnabled = async (): Promise<boolean> => {
-  const [settings, consent] = await Promise.all([
-    getSettings(),
-    getAnalyticsConsent()
-  ]);
-  return isRecapEnabled(settings.recapEnabled, consent);
-};
 
 export const countRecapMinute = async (now = new Date()): Promise<void> => {
   if (!isRecapCounting(now)) return;
@@ -24,7 +16,7 @@ export const countRecapMinute = async (now = new Date()): Promise<void> => {
   const native = getNativeStatus();
 
   if (!native.connected || !native.discordConnected) return;
-  if ((await getSettings()).presencePaused || !(await recapEnabled())) return;
+  if ((await getSettings()).presencePaused || !(await getAnalyticsConsent())) return;
 
   const [current, tabs, presences] = await Promise.all([
     getCurrentActivity(),
@@ -58,7 +50,7 @@ export const getRecapState = async (now = new Date()): Promise<RecapState> => {
   const year = recapYearAt(now);
   const [stored, enabled] = await Promise.all([
     getStoredRecap(),
-    recapEnabled()
+    getAnalyticsConsent()
   ]);
 
   return {

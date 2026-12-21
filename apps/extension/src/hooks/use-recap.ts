@@ -12,7 +12,7 @@ export const useRecap = (): RecapState | null => {
     if (!due) return;
 
     void sendMessage("GET_RECAP").then(setRecap);
-  }, [due, state.settings.recapEnabled, state.analyticsConsent]);
+  }, [due, state.analyticsConsent]);
 
   return recap;
 };

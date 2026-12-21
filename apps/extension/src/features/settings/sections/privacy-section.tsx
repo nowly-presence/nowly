@@ -2,7 +2,6 @@ import { exportDeviceData } from "@/features/settings/export-device-data";
 import { useExtensionState } from "@/hooks/extension-state-provider";
 import { useI18n } from "@/hooks/i18n-provider";
 import { sendMessage } from "@/lib/messages";
-import { isRecapEnabled } from "@/shared/recap";
 import { Button } from "@/ui/button";
 import { Group } from "@/ui/card";
 import { Row, SwitchRow } from "@/ui/row";
@@ -13,7 +12,7 @@ import { RiDownload2Line } from "@remixicon/react";
 import { useState } from "react";
 
 export const PrivacySection = () => {
-  const { state, refresh, updateSettings } = useExtensionState();
+  const { state, refresh } = useExtensionState();
   const { t } = useI18n();
   const { toast } = useToast();
   const [busy, setBusy] = useState<"export" | "delete" | null>(null);
@@ -21,7 +20,6 @@ export const PrivacySection = () => {
 
   const setConsent = async (granted: boolean) => {
     await sendMessage("SET_ANALYTICS_CONSENT", { granted });
-    await updateSettings({ recapEnabled: granted });
     await refresh.consent();
   };
 
@@ -52,7 +50,7 @@ export const PrivacySection = () => {
               <span>{t("settings.analyticsRecapNote")}</span>
             </span>
           }
-          checked={isRecapEnabled(state.settings.recapEnabled, state.analyticsConsent) && state.analyticsConsent}
+          checked={state.analyticsConsent}
           label={t("settings.analytics")}
           onChange={(checked) => void setConsent(checked)}
         />

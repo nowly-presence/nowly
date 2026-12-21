@@ -52,8 +52,6 @@ export type RecapState = {
   summary: RecapSummary | null;
 };
 
-export const isRecapEnabled = (setting: boolean | undefined, analyticsConsent: boolean): boolean => setting ?? analyticsConsent;
-
 const isRecapOpen = (date: Date): boolean => date.getMonth() === DECEMBER && date.getDate() >= RECAP_OPENING_DAY;
 
 export const isRecapCounting = (date: Date): boolean => date.getFullYear() >= RECAP_FIRST_YEAR && !isRecapOpen(date);

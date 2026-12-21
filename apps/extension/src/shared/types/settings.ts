@@ -36,5 +36,4 @@ export type ExtensionSettings = {
   preserveSiteTimer?: boolean;
   showCustomActivitiesInActivity?: boolean;
   multiActivity?: boolean;
-  recapEnabled?: boolean;
 };

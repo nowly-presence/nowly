@@ -8,7 +8,7 @@ import type { RecapState } from "@/shared/recap";
 export const RecapView = ({ onClose }: {
   onClose: () => void;
 }) => {
-  const { updateSettings } = useExtensionState();
+  const { refresh } = useExtensionState();
   const [recap, setRecap] = useState<RecapState | null>(null);
 
   useEffect(() => {
@@ -16,12 +16,14 @@ export const RecapView = ({ onClose }: {
     void sendMessage("MARK_RECAP_SEEN");
   }, []);
 
-  const enable = () => {
-    void updateSettings({ recapEnabled: true }).then(onClose);
+  const enable = async () => {
+    await sendMessage("SET_ANALYTICS_CONSENT", { granted: true });
+    await refresh.consent();
+    onClose();
   };
 
   if (!recap || recap.year === null) return <div className="h-full bg-(--recap-bg)" />;
   if (recap.summary) return <RecapStory summary={recap.summary} onClose={onClose} />;
 
-  return <RecapMissed year={recap.year} enabled={recap.enabled} onEnable={enable} onClose={onClose} />;
+  return <RecapMissed year={recap.year} enabled={recap.enabled} onEnable={() => void enable()} onClose={onClose} />;
 };
