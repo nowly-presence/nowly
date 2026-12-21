@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
-import { RiArrowDownSLine, RiCheckLine } from "@remixicon/react";
+import { RiArrowDownSLine, RiCheckLine, RiErrorWarningFill } from "@remixicon/react";
 import { cn } from "@/ui/cn";
 import { useFieldIds } from "@/ui/field";
 
@@ -9,6 +9,7 @@ export type SelectOption = {
   label: string;
   hint?: string;
   icon?: ReactNode;
+  invalid?: string;
 };
 
 type SelectProps = {
@@ -184,6 +185,7 @@ export const Select = ({ value, options, onChange, className, disabled, bare = f
       >
         {selected?.icon}
         {!iconOnly && <span className={cn("min-w-0 truncate", !bare && "flex-1")}>{selected?.label}</span>}
+        {selected?.invalid && <RiErrorWarningFill className="size-4 shrink-0 text-danger" role="img" aria-label={selected.invalid} />}
         <RiArrowDownSLine className={cn("shrink-0 text-muted transition-transform duration-200", open && "rotate-180")} />
       </button>
       {open &&
@@ -220,6 +222,7 @@ export const Select = ({ value, options, onChange, className, disabled, bare = f
                   aria-selected={isSelected}
                   onPointerMove={() => setActive(index)}
                   onClick={() => choose(index)}
+                  title={option.invalid}
                   className={cn(
                     "flex min-h-8 cursor-pointer items-center gap-2 rounded-[8px] px-2.5 py-1.5 text-body-sm select-none",
                     index === active ? "bg-hover" : "",
@@ -231,6 +234,7 @@ export const Select = ({ value, options, onChange, className, disabled, bare = f
                     <span className="truncate">{option.label}</span>
                     {option.hint && <span className="truncate text-label-sm font-normal text-muted">{option.hint}</span>}
                   </span>
+                  {option.invalid && <RiErrorWarningFill className="size-4 shrink-0 text-danger" role="img" aria-label={option.invalid} />}
                   {isSelected && <RiCheckLine className="shrink-0 text-primary" />}
                 </div>
               );

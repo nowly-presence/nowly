@@ -7,7 +7,7 @@ import type { CreatorDraft, CreatorPage, LocalizedText } from "@nowly/presence-c
 import { issuesForStep, validateDraft } from "@nowly/presence-creator/creator-validation";
 import type { LongLocale } from "@/shared/locales";
 import { Frame } from "@/ui/frame";
-import { CreatorLocaleTabs, useEditLocale } from "@/features/creator/locale-tabs";
+import { CreatorLocaleSelect, useEditLocale } from "@/features/creator/locale-tabs";
 import { TemplateFields } from "@/features/creator/pages/template-input";
 
 const TEXT_MAX_LENGTH = 128;
@@ -25,7 +25,7 @@ export const PageTexts = ({ draft, page, onChange }: {
   const { t } = useI18n();
   const base = draft.baseLocale;
   const locales = writtenLocales(draft);
-  const [active, setLocale] = useEditLocale(`page:${page.id}`, locales, base);
+  const [active, setLocale] = useEditLocale(locales, base);
   const incomplete = useMemo(() =>
     new Set(issuesForStep(validateDraft(draft), "pages").flatMap((issue) => (issue.page === page.name && issue.locale ? [issue.locale] : []))), [
     draft,
@@ -37,8 +37,11 @@ export const PageTexts = ({ draft, page, onChange }: {
   const placeholderFor = (text: LocalizedText, fallback: string) => (active !== base ? textIn(text, base) || fallback : fallback);
 
   return (
-    <Frame title={t("creator.texts.discordTitle")} description={t("creator.texts.discordHint")}>
-      {locales.length > 1 && <CreatorLocaleTabs locales={locales} value={active} base={base} onChange={setLocale} incomplete={incomplete} />}
+    <Frame
+      title={t("creator.texts.discordTitle")}
+      description={t("creator.texts.discordHint")}
+      action={<CreatorLocaleSelect locales={locales} value={active} onChange={setLocale} incomplete={incomplete} />}
+    >
       <TemplateFields
         variables={textVariables}
         fields={[

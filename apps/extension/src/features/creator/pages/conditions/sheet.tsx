@@ -65,7 +65,7 @@ export const ConditionSheet = ({ draft, page: saved, conditionId, fresh, onSave,
 
   const base = draft.baseLocale;
   const locales = writtenLocales(draft);
-  const [locale, setLocale] = useEditLocale(`page:${page.id}`, locales, base);
+  const [locale, setLocale] = useEditLocale(locales, base);
   const condition = page.conditions.find((entry) => entry.id === conditionId);
 
   const setCondition = (next: CreatorCondition, nextPage: CreatorPage = page) =>

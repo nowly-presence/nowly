@@ -16,7 +16,7 @@ import { Input } from "@/ui/input";
 import { NumberInput } from "@/ui/number-input";
 import { SwitchRow } from "@/ui/row";
 import { Select } from "@/ui/select";
-import { CreatorLocaleTabs, useEditLocale } from "@/features/creator/locale-tabs";
+import { CreatorLocaleSelect, useEditLocale } from "@/features/creator/locale-tabs";
 import { Tool } from "@/components/shared/tool";
 
 const IDENTIFIER_MAX_LENGTH = 32;
@@ -43,7 +43,7 @@ export const OptionEditor = ({ draft, option, onChange }: {
   const { t } = useI18n();
   const base = draft.baseLocale;
   const locales = writtenLocales(draft);
-  const [active, setLocale] = useEditLocale("options", locales, base);
+  const [active, setLocale] = useEditLocale(locales, base);
   const incomplete = useMemo(() => new Set(issuesForStep(validateDraft(draft), "options").flatMap((issue) => (issue.locale ? [issue.locale] : []))), [draft]);
   const translating = active !== base;
   const hint = (text: LocalizedText) => (translating ? textIn(text, base) : "");
@@ -60,8 +60,6 @@ export const OptionEditor = ({ draft, option, onChange }: {
 
   return (
     <div className="flex flex-col gap-3">
-      <CreatorLocaleTabs locales={locales} value={active} base={base} onChange={setLocale} incomplete={incomplete} />
-
       <Tool name="add_option">
         <Frame title={t("creator.options.typeTitle")} description={t("creator.options.typeHint")}>
           <Field label={t("creator.options.typeField")}>
@@ -99,7 +97,11 @@ export const OptionEditor = ({ draft, option, onChange }: {
         </Frame>
       </Tool>
 
-      <Frame title={t("creator.options.displayTitle")} description={t("creator.options.displayHint")}>
+      <Frame
+        title={t("creator.options.displayTitle")}
+        description={t("creator.options.displayHint")}
+        action={<CreatorLocaleSelect locales={locales} value={active} onChange={setLocale} incomplete={incomplete} />}
+      >
         <Field label={t("creator.options.label")}>
           <Input
             value={option.label[active] ?? ""}

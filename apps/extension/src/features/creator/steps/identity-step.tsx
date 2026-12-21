@@ -18,7 +18,7 @@ import { Field } from "@/ui/field";
 import { Frame } from "@/ui/frame";
 import { InputGroup, InputGroupBlock, InputGroupButton, InputGroupCounter, InputGroupFooter, InputGroupInput, InputGroupTextarea } from "@/ui/input-group";
 import { Select } from "@/ui/select";
-import { CreatorLocaleTabs, useEditLocale } from "@/features/creator/locale-tabs";
+import { CreatorLocaleSelect, useEditLocale } from "@/features/creator/locale-tabs";
 import type { DraftUpdate } from "@/features/creator/use-draft-editor";
 
 const NAME_MAX_LENGTH = 40;
@@ -40,7 +40,7 @@ export const IdentityStep = ({ draft, update }: {
   const [domainInput, setDomainInput] = useState("");
   const base = draft.baseLocale;
   const locales = writtenLocales(draft);
-  const [active, setLocale] = useEditLocale("identity", locales, base);
+  const [active, setLocale] = useEditLocale(locales, base);
   const incomplete = useMemo(() => new Set(issuesForStep(validateDraft(draft), "identity").flatMap((issue) => (issue.locale ? [issue.locale] : []))), [draft]);
   const currentHost = state.tab.hostname;
   const suggestHost =
@@ -63,14 +63,15 @@ export const IdentityStep = ({ draft, update }: {
     setDomainInput("");
   };
 
+  const localeSelect = <CreatorLocaleSelect locales={locales} value={active} onChange={setLocale} incomplete={incomplete} />;
+
   return (
     <div className="flex flex-col gap-3">
-      <CreatorLocaleTabs locales={locales} value={active} base={base} onChange={setLocale} incomplete={incomplete} />
       {draft.translationMode === "auto" && locales.length > 1 && (
         <p className="rounded-md bg-primary-soft px-3 py-2.5 text-label-md text-primary">{t("creator.texts.autoNotice")}</p>
       )}
 
-      <Frame title={t("creator.identity.basics")} description={t("creator.identity.basicsHint")}>
+      <Frame title={t("creator.identity.basics")} description={t("creator.identity.basicsHint")} action={localeSelect}>
         <Tool name="set_name">
           <Field label={t("creator.identity.name")} hint={t(draft.baseRevision === undefined ? "creator.identity.nameHint" : "creator.identity.nameLocked")}>
             <InputGroup>
@@ -212,6 +213,7 @@ export const IdentityStep = ({ draft, update }: {
         <Frame
           title={t("creator.texts.features")}
           description={t("creator.texts.featuresHint", { max: FEATURES_MAX })}
+          action={localeSelect}
           footer={
             <>
               <Button

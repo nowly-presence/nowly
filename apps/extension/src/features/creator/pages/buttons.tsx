@@ -11,7 +11,7 @@ import { Frame } from "@/ui/frame";
 import { IconTile } from "@/ui/icon-tile";
 import { Row } from "@/ui/row";
 import { Sheet } from "@/ui/sheet";
-import { CreatorLocaleTabs, useEditLocale } from "@/features/creator/locale-tabs";
+import { CreatorLocaleSelect, useEditLocale } from "@/features/creator/locale-tabs";
 import { TemplateInput } from "@/features/creator/pages/template-input";
 import { UrlSourceField, type UrlSource } from "@/features/creator/pages/url-source-field";
 
@@ -29,7 +29,7 @@ export const PageButtons = ({ draft, page: saved, onChange: commit }: {
   const { t } = useI18n();
   const base = draft.baseLocale;
   const locales = writtenLocales(draft);
-  const [active, setLocale] = useEditLocale(`page:${saved.id}`, locales, base);
+  const [active, setLocale] = useEditLocale(locales, base);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [fresh, setFresh] = useState<CreatorButton | null>(null);
   const [work, setWork] = useState<CreatorPage | null>(null);
@@ -124,9 +124,9 @@ export const PageButtons = ({ draft, page: saved, onChange: commit }: {
       >
         {editing && (
           <div className="flex flex-col gap-5">
-            <CreatorLocaleTabs locales={locales} value={active} base={base} onChange={setLocale} />
             <TemplateInput
               label={t("creator.buttons.label")}
+              leading={locales.length > 1 ? <CreatorLocaleSelect addon locales={locales} value={active} onChange={setLocale} /> : undefined}
               value={editing.label[active] ?? ""}
               placeholder={active !== base ? textIn(editing.label, base) || t("creator.texts.buttonPlaceholder") : t("creator.texts.buttonPlaceholder")}
               maxLength={BUTTON_MAX_LENGTH}

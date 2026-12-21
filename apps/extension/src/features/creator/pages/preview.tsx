@@ -31,7 +31,7 @@ export const PagePreview = ({ draft, page }: {
   page: CreatorPage;
 }) => {
   const { t } = useI18n();
-  const [locale] = useEditLocale(`page:${page.id}`, writtenLocales(draft), draft.baseLocale);
+  const [locale] = useEditLocale(writtenLocales(draft), draft.baseLocale);
   const { running, toggle, state, discord, setDiscord, discordError } = usePageTest(draft, page, locale);
   const ready = state.status === "ready" ? state : null;
   const payload: PresencePayload | null = ready
