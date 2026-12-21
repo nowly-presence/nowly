@@ -2,6 +2,7 @@ import { useState } from "react";
 import { BackHeader, ScreenBody, ScreenTitle } from "@/components/shared/screen";
 import { useI18n } from "@/hooks/i18n-provider";
 import { aiPanel } from "@/hooks/ai-panel";
+import { HistorySection } from "@/features/ai-builder/history-section";
 import { ServerCard } from "@/features/ai-builder/server-card";
 import { GROUP_ICONS } from "@/features/ai-builder/tool-meta";
 import { ToolGroupSheet } from "@/features/ai-builder/tool-group-sheet";
@@ -38,6 +39,8 @@ export const AiBuilderView = () => {
             ))}
           </div>
         </Section>
+
+        <HistorySection />
       </ScreenBody>
       {group && <ToolGroupSheet key={group} group={group} onClose={() => setGroup(null)} />}
     </>

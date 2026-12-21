@@ -1,5 +1,7 @@
 import { signOutLocally } from "@/background/services/account-sync";
 import { getEffectiveApiUrl } from "@/background/services/api-state";
+import { loadAiHistory, markAiHistorySent } from "@/background/storage/ai-history.store";
+import { unsentCalls } from "@/shared/builder/history";
 import { getAccount } from "@/background/storage/account.store";
 import { parseSubmission, SUBMISSION_REFUSALS, type CreatorAccount, type CreatorSubmissionPayload, type CreatorSubmitResult } from "@nowly/presence-creator/creator-submission";
 import type { CreatorSubmission } from "@nowly/presence-creator/creator-types";
@@ -51,6 +53,8 @@ export const submitPresence = async (payload: CreatorSubmissionPayload): Promise
   };
 
   try {
+    const { shareAiHistory, ...rest } = payload;
+    const aiCalls = shareAiHistory ? unsentCalls((await loadAiHistory())[payload.definition.id]) : [];
     const response = await fetch(`${getEffectiveApiUrl()}/me/presence-submissions`, {
       method: "POST",
       cache: "no-store",
@@ -58,7 +62,7 @@ export const submitPresence = async (payload: CreatorSubmissionPayload): Promise
         Authorization: `Bearer ${account.token}`,
         "Content-Type": "application/json"
       },
-      body: JSON.stringify(payload)
+      body: JSON.stringify({ ...rest, aiCalls })
     });
 
     if (response.status === HTTP_UNAUTHORIZED) {
@@ -94,6 +98,9 @@ export const submitPresence = async (payload: CreatorSubmissionPayload): Promise
     };
 
     const submission = response.ok ? parseSubmission(body) : null;
+
+    if (submission && aiCalls.length > 0) await markAiHistorySent(payload.definition.id, Math.max(...aiCalls.map((call) => call.at))).catch(() => undefined);
+
     return submission ? { ok: true, submission } : { ok: false, error: "UNAVAILABLE" };
   } catch {
     return {

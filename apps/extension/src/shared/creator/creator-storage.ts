@@ -1,4 +1,5 @@
 import { normalizeDraft } from "@nowly/presence-creator/creator-draft";
+import { AI_HISTORY_KEY, parseAiHistory } from "@/shared/builder/history";
 import type { CreatorDraft } from "@nowly/presence-creator/creator-types";
 
 export const CREATOR_DRAFTS_KEY = "creatorDrafts";
@@ -50,7 +51,10 @@ export const deleteDraft = async (id: string): Promise<void> => {
   const { [id]: _removed, ...rest } = await loadDrafts();
 
   const tombstones = await loadTombstones();
+
+  const { [id]: _log, ...history } = parseAiHistory((await chrome.storage.local.get(AI_HISTORY_KEY))[AI_HISTORY_KEY]);
   await chrome.storage.local.set({
+    [AI_HISTORY_KEY]: history,
     [CREATOR_DRAFTS_KEY]: rest,
     [CREATOR_TOMBSTONES_KEY]: {
       ...tombstones,

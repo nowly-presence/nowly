@@ -5,6 +5,8 @@ import { createSerialQueue } from "@/background/storage/serial-queue";
 import { AI_CATALOG, focusOf } from "@/shared/builder/catalog";
 import { AI_CALLS_MAX, AI_SERVER_KEY, AI_SESSION_KEY, emptyAiSession, NO_AI_SCOPES, normalizeAiSession, type AiCall, type AiCommand, type AiMode, type AiScopes, type AiSession } from "@/shared/builder/session";
 import { getAccount } from "@/background/storage/account.store";
+import { recordAiCall } from "@/background/storage/ai-history.store";
+import { clipLogText } from "@/shared/builder/history";
 import { loadDrafts } from "@/shared/creator/creator-storage";
 import type { NativeResponse } from "@/shared/types";
 
@@ -270,6 +272,29 @@ const execute = async (tool: string, input: unknown, session: AiSession, onOp?: 
 };
 
 const handleCall = async (callId: string, tool: string, input: unknown): Promise<void> => {
+  const presenceIdOf = (tool: string, input: unknown, result: AiToolResult): string => {
+    const id =
+      input && typeof input === "object"
+        ? (
+            input as {
+              presenceId?: unknown;
+            }
+          ).presenceId
+        : undefined;
+
+    if (typeof id === "string" && id) return id;
+
+    const created =
+      result.ok && tool === "create_presence" && result.data && typeof result.data === "object"
+        ? (
+            result.data as {
+              id?: unknown;
+            }
+          ).id
+        : undefined;
+    return typeof created === "string" ? created : "";
+  };
+
   const started = Date.now();
   const call: AiCall = {
     id: callId,
@@ -316,6 +341,16 @@ const handleCall = async (callId: string, tool: string, input: unknown): Promise
   }));
 
   if (following && opIndex === 0) await pause(FOLLOW_CALL_MS);
+  const presenceId = presenceIdOf(tool, input, result);
+
+  if (presenceId) await recordAiCall(presenceId, {
+    tool: clipLogText(tool),
+    target: clipLogText(target),
+    status: result.ok ? "ok" : "error",
+    ms: Date.now() - started,
+    at: started,
+    summary: clipLogText(result.ok ? result.summary : result.error)
+  }).catch(() => undefined);
 
   if (tool === "stop_follow" && result.ok) await patchSession({ following: false });
 

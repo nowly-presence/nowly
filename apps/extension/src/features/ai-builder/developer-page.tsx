@@ -4,6 +4,7 @@ import { useExtensionState } from "@/hooks/extension-state-provider";
 import { useResolvedTheme } from "@/hooks/use-theme";
 import { useAiSession } from "@/features/ai-builder/session";
 import { DeveloperAuthorize } from "@/features/ai-builder/developer-authorize";
+import { DeveloperHistory } from "@/features/ai-builder/developer-history";
 import { DeveloperDashboard } from "@/features/ai-builder/developer-dashboard";
 import { DeveloperWaiting } from "@/features/ai-builder/developer-waiting";
 
@@ -11,6 +12,7 @@ export const DeveloperPage = () => {
   const { t } = useI18n();
   const theme = useResolvedTheme(useExtensionState().state.settings.appearance);
   const { host } = useAiSession();
+  const presenceId = new URLSearchParams(window.location.search).get("presence");
 
   return (
     <div className="flex min-h-dvh flex-col bg-canvas text-ink">
@@ -18,10 +20,13 @@ export const DeveloperPage = () => {
         <Wordmark theme={theme} className="h-8" />
       </header>
       <main className="flex-1">
-        {host === "waiting" && <DeveloperWaiting />}
-        {host === "authorize" && <DeveloperAuthorize />}
-        {host === "live" && <DeveloperDashboard />}
-        {(host === "ready" || host === "unsupported") && <p className="mx-auto max-w-md px-5 py-24 text-center text-body-sm text-muted">{t("ai.page.idle")}</p>}
+        {presenceId && <DeveloperHistory presenceId={presenceId} />}
+        {!presenceId && host === "waiting" && <DeveloperWaiting />}
+        {!presenceId && host === "authorize" && <DeveloperAuthorize />}
+        {!presenceId && host === "live" && <DeveloperDashboard />}
+        {!presenceId && (host === "ready" || host === "unsupported") && (
+          <p className="mx-auto max-w-md px-5 py-24 text-center text-body-sm text-muted">{t("ai.page.idle")}</p>
+        )}
       </main>
     </div>
   );

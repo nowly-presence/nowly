@@ -20,6 +20,7 @@ export type CreatorSubmissionPayload = {
   translate: boolean;
   baseRevision?: number;
   test?: CreatorTestReport;
+  shareAiHistory?: boolean;
   files: CreatorTextFile[];
   assets: {
     logo: string;

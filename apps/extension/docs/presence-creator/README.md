@@ -146,6 +146,7 @@ Body (`CreatorSubmissionPayload`):
 {
   "definition": { "id": "a1b2c3d4", "name": "Example Tube", "domains": ["example.com"], "pages": [], "…": "see the appendix" },
   "translate": true,
+  "aiCalls": [{ "tool": "set_name", "target": "Example Tube", "status": "ok", "ms": 12, "at": 1700000000000, "summary": "Named" }],
   "files": [{ "path": "src/E/Example Tube/metadata.json", "content": "…" }],
   "assets": {
     "logo": "data:image/png;base64,…",
@@ -155,6 +156,8 @@ Body (`CreatorSubmissionPayload`):
   }
 }
 ```
+
+`aiCalls` is optional: the AI tool calls made since the previous send (at most 1000, each text clipped to 200 characters, never the user's messages). The extension sends it only when the author leaves "Attach the AI history" on. A malformed list is dropped, not refused. It is stored on the revision (`ai_calls`) and read only through `GET /presence-submissions/:id/ai-history` (staff `review`), which merges every author of the slug by date.
 
 Processing:
 

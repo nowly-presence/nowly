@@ -10,7 +10,9 @@ import { authorFromAccount, canEditSubmission, sameAuthor, type CreatorSubmitErr
 import type { CreatorDraft, SubmissionStatus } from "@nowly/presence-creator/creator-types";
 import { useSubmissionDetail } from "@/hooks/use-submission-detail";
 import { Button } from "@/ui/button";
-import { Row } from "@/ui/row";
+import { Row, SwitchRow } from "@/ui/row";
+import { useAiHistory } from "@/hooks/use-ai-history";
+import { unsentCalls } from "@/shared/builder/history";
 import { creatorSignature } from "@/shared/creator/creator-signature";
 import { SubmissionFeedback } from "@/features/creator/review/submission-feedback";
 import { NotifyRow } from "@/features/creator/review/notify-row";
@@ -52,6 +54,8 @@ export const SubmitPanel = ({ draft, update, blocked }: {
   const isUpdate = draft.baseRevision !== undefined;
   const thread = useSubmissionDetail(submission?.id ?? null);
   const [confirming, setConfirming] = useState(false);
+  const [shareAi, setShareAi] = useState(true);
+  const aiCalls = unsentCalls(useAiHistory()[draft.id]).length;
   const unused = useMemo(() =>
     draft.pages.flatMap((page) => {
       const variables = unusedVariables(page);
@@ -119,6 +123,7 @@ export const SubmitPanel = ({ draft, update, blocked }: {
       translate: sent.translationMode === "auto",
       baseRevision: sent.baseRevision,
       test: testReport(sent),
+      shareAiHistory: shareAi,
       files: buildTextFiles(sent),
       assets: {
         logo,
@@ -204,6 +209,15 @@ export const SubmitPanel = ({ draft, update, blocked }: {
           ) : undefined
         }
       />
+      {editable && aiCalls > 0 && (
+        <SwitchRow
+          title={t("creator.submit.aiTitle")}
+          description={t("creator.submit.aiText")}
+          checked={shareAi}
+          onChange={setShareAi}
+          label={t("creator.submit.aiTitle")}
+        />
+      )}
       {submission && (
         <div className="flex flex-col gap-3 px-4 pb-4">
           <SubmissionFeedback submission={submission} reviews={thread.detail?.reviews ?? []} actionable={editable} />
