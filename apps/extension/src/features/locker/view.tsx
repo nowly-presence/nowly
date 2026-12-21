@@ -2,7 +2,7 @@ import { useState } from "react";
 import { RiKey2Line, RiVipDiamondFill } from "@remixicon/react";
 import type { CosmeticItem } from "@nowly/shared/cosmetic-offers";
 import { BackHeader, ScreenBody, ScreenTitle } from "@/components/shared/screen";
-import { BoostSheet } from "@/features/locker/boost-sheet";
+import { BOOST_OFFER_KEYS, BoostSheet } from "@/features/locker/boost-sheet";
 import { CosmeticInfoSheet } from "@/features/locker/cosmetic-info-sheet";
 import { LockerCard } from "@/features/locker/card";
 import { useCosmetics } from "@/hooks/cosmetics-provider";
@@ -23,7 +23,8 @@ export const LockerView = ({ onBack }: {
   onBack?: () => void;
 }) => {
   const { t, locale } = useI18n();
-  const { owned, equipped, packages, variants, toggle, selectVariant } = useCosmetics();
+  const { owned, equipped, packages, variants, toggle, selectVariant, itemOf } = useCosmetics();
+  const boostClaimed = BOOST_OFFER_KEYS.every((key) => itemOf(key));
   const [picked, setSlot] = useState<Slot>("theme");
   const [redeemOpen, setRedeemOpen] = useState(false);
   const [boostOpen, setBoostOpen] = useState(false);
@@ -35,9 +36,11 @@ export const LockerView = ({ onBack }: {
 
   const actions = (
     <div className="flex items-center gap-1.5">
-      <Button size="sm" variant="secondary" icon={<RiVipDiamondFill className="size-4" />} onClick={() => setBoostOpen(true)}>
-        {t("locker.boost.title")}
-      </Button>
+      {!boostClaimed && (
+        <Button size="sm" variant="secondary" icon={<RiVipDiamondFill className="size-4" />} onClick={() => setBoostOpen(true)}>
+          {t("locker.boost.title")}
+        </Button>
+      )}
       <Button size="sm" icon={<RiKey2Line className="size-4" />} onClick={() => setRedeemOpen(true)}>
         {t("locker.redeem.button")}
       </Button>

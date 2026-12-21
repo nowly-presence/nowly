@@ -5,7 +5,7 @@ import { useI18n, type MessageKey } from "@/hooks/i18n-provider";
 import { Button } from "@/ui/button";
 import { Sheet } from "@/ui/sheet";
 
-const BOOST_OFFER_KEYS = ["server-boost-theme", "server-boost-logo"];
+export const BOOST_OFFER_KEYS = ["server-boost-theme", "server-boost-logo"];
 
 type Outcome = "done" | "SIGN_IN_REQUIRED" | "CONDITION_NOT_MET" | "UNAVAILABLE" | "FAILED" | "NETWORK";
 
