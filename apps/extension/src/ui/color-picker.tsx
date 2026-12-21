@@ -97,10 +97,10 @@ export const ColorPicker = ({ value, onChange, placeholder, label, hueLabel }: C
     const escape = (event: KeyboardEvent) => {
       if (event.key === "Escape") setOpen(false);
     };
-    document.addEventListener("pointerdown", close);
+    document.addEventListener("pointerdown", close, true);
     document.addEventListener("keydown", escape);
     return () => {
-      document.removeEventListener("pointerdown", close);
+      document.removeEventListener("pointerdown", close, true);
       document.removeEventListener("keydown", escape);
     };
   }, [open]);
