@@ -679,6 +679,8 @@
   "creator.home.importLarge": "Αυτό το αρχείο είναι πολύ μεγάλο.",
   "creator.home.deleteTitle": "Διαγραφή του {name};",
   "creator.home.deleteDescription": "Το πρόχειρο και οι εικόνες του διαγράφονται από αυτό το πρόγραμμα περιήγησης. Δεν αναιρείται.",
+  "creator.home.deleteRejectedDescription": "Αυτή η απορριφθείσα παρουσία αφαιρείται από τον λογαριασμό σου και από όλες τις συσκευές που συγχρονίζεις. Δεν θα μπορείς να το ανακτήσεις. Οι ελεγκτές κρατούν δικό τους ιστορικό.",
+  "creator.home.deleteForever": "Οριστική διαγραφή",
   "creator.status.draft": "Πρόχειρο",
   "creator.status.submitted": "Αναμένει έλεγχο",
   "creator.status.changesRequested": "Ζητήθηκαν αλλαγές",

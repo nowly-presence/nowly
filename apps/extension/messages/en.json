@@ -679,6 +679,8 @@
   "creator.home.importLarge": "This file is too large.",
   "creator.home.deleteTitle": "Delete {name}?",
   "creator.home.deleteDescription": "The draft and its images are removed from this browser. This can't be undone.",
+  "creator.home.deleteRejectedDescription": "This refused presence is removed from your account and from every device you sync. You will not be able to recover it. Reviewers keep their own record.",
+  "creator.home.deleteForever": "Delete permanently",
   "creator.status.draft": "Draft",
   "creator.status.submitted": "Awaiting review",
   "creator.status.changesRequested": "Changes requested",

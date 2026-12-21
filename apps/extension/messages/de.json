@@ -679,6 +679,8 @@
   "creator.home.importLarge": "Diese Datei ist zu groß.",
   "creator.home.deleteTitle": "{name} löschen?",
   "creator.home.deleteDescription": "Der Entwurf und seine Bilder werden aus diesem Browser entfernt. Das lässt sich nicht rückgängig machen.",
+  "creator.home.deleteRejectedDescription": "Diese abgelehnte Präsenz wird aus deinem Konto und von allen synchronisierten Geräten entfernt. Du kannst sie nicht wiederherstellen. Die Prüfer behalten ihren eigenen Verlauf.",
+  "creator.home.deleteForever": "Endgültig löschen",
   "creator.status.draft": "Entwurf",
   "creator.status.submitted": "Wartet auf Prüfung",
   "creator.status.changesRequested": "Änderungen angefragt",

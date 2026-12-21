@@ -679,6 +679,8 @@
   "creator.home.importLarge": "Fail ini terlalu besar.",
   "creator.home.deleteTitle": "Padam {name}?",
   "creator.home.deleteDescription": "Draf dan imejnya dipadam daripada pelayar ini. Tindakan ini tidak boleh dibatalkan.",
+  "creator.home.deleteRejectedDescription": "Kehadiran yang ditolak ini dibuang daripada akaun anda dan semua peranti yang disegerakkan. Anda tidak boleh memulihkannya. Penyemak menyimpan rekod mereka sendiri.",
+  "creator.home.deleteForever": "Padam secara kekal",
   "creator.status.draft": "Draf",
   "creator.status.submitted": "Menunggu semakan",
   "creator.status.changesRequested": "Perubahan diminta",

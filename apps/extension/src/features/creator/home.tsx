@@ -107,7 +107,7 @@ const DraftRow = ({ draft, onOpen, onExport, onDelete }: {
           >
             <RiDownload2Line className="size-4" />
           </Button>
-          {!draft.submission && (
+          {(!draft.submission || draft.submission.status === "rejected") && (
             <Button
               size="icon-sm"
               variant="ghost"
@@ -244,7 +244,7 @@ export const CreatorHome = ({ drafts, published, onOpenPublished, ready, onCreat
         open={Boolean(pendingDelete)}
         onClose={() => setPendingDelete(null)}
         title={t("creator.home.deleteTitle", { name: pendingDelete?.name.trim() || t("creator.untitled") })}
-        description={t("creator.home.deleteDescription")}
+        description={t(pendingDelete?.submission ? "creator.home.deleteRejectedDescription" : "creator.home.deleteDescription")}
         closeLabel={t("action.close")}
         footer={
           <>
@@ -259,7 +259,7 @@ export const CreatorHome = ({ drafts, published, onOpenPublished, ready, onCreat
                 setPendingDelete(null);
               }}
             >
-              {t("creator.home.delete")}
+              {t(pendingDelete?.submission ? "creator.home.deleteForever" : "creator.home.delete")}
             </Button>
           </>
         }

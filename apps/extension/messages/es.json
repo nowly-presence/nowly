@@ -679,6 +679,8 @@
   "creator.home.importLarge": "Este archivo es demasiado grande.",
   "creator.home.deleteTitle": "¿Eliminar {name}?",
   "creator.home.deleteDescription": "El borrador y sus imágenes se borran de este navegador. No se puede deshacer.",
+  "creator.home.deleteRejectedDescription": "Esta presencia rechazada se elimina de tu cuenta y de todos los dispositivos sincronizados. No podrás recuperarla. Los revisores conservan su propio historial.",
+  "creator.home.deleteForever": "Eliminar definitivamente",
   "creator.status.draft": "Borrador",
   "creator.status.submitted": "Pendiente de revisión",
   "creator.status.changesRequested": "Cambios solicitados",

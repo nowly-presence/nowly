@@ -679,6 +679,8 @@
   "creator.home.importLarge": "Ce fichier est trop volumineux.",
   "creator.home.deleteTitle": "Supprimer {name} ?",
   "creator.home.deleteDescription": "Le brouillon et ses images sont effacés de ce navigateur. C'est définitif.",
+  "creator.home.deleteRejectedDescription": "Cette présence refusée est retirée de votre compte et de tous vos appareils synchronisés. Vous ne pourrez pas la récupérer. Les relecteurs gardent leur propre historique.",
+  "creator.home.deleteForever": "Supprimer définitivement",
   "creator.status.draft": "Brouillon",
   "creator.status.submitted": "En attente de validation",
   "creator.status.changesRequested": "Modifications demandées",

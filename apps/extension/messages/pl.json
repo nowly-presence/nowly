@@ -679,6 +679,8 @@
   "creator.home.importLarge": "Ten plik jest za duży.",
   "creator.home.deleteTitle": "Usunąć {name}?",
   "creator.home.deleteDescription": "Szkic i jego obrazy zostaną usunięte z tej przeglądarki. Tego nie da się cofnąć.",
+  "creator.home.deleteRejectedDescription": "Ta odrzucona obecność zostanie usunięta z Twojego konta i ze wszystkich zsynchronizowanych urządzeń. Nie będzie można jej odzyskać. Recenzenci zachowują własną historię.",
+  "creator.home.deleteForever": "Usuń na stałe",
   "creator.status.draft": "Szkic",
   "creator.status.submitted": "Czeka na weryfikację",
   "creator.status.changesRequested": "Poproszono o zmiany",

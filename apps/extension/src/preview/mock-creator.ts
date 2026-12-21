@@ -67,6 +67,7 @@ export const createMockCreatorHandlers = (account: MockCreatorAccount): MockHand
       };
     },
     CREATOR_SYNC_DRAFTS: () => undefined,
+    CREATOR_DISMISS_SUBMISSION: () => true,
     CREATOR_FETCH_SUBMISSIONS: ({ ids }) =>
       ids.flatMap((id) => {
         const current = submissions.get(id);

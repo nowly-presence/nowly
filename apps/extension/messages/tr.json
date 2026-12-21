@@ -679,6 +679,8 @@
   "creator.home.importLarge": "Bu dosya çok büyük.",
   "creator.home.deleteTitle": "{name} silinsin mi?",
   "creator.home.deleteDescription": "Taslak ve görselleri bu tarayıcıdan silinir. Bu işlem geri alınamaz.",
+  "creator.home.deleteRejectedDescription": "Reddedilen bu varlık hesabından ve senkronize ettiğin tüm cihazlardan kaldırılır. Geri alamazsın. İnceleyenler kendi kayıtlarını tutar.",
+  "creator.home.deleteForever": "Kalıcı olarak sil",
   "creator.status.draft": "Taslak",
   "creator.status.submitted": "İnceleme bekliyor",
   "creator.status.changesRequested": "Değişiklik istendi",

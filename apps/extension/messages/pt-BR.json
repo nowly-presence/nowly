@@ -679,6 +679,8 @@
   "creator.home.importLarge": "Este arquivo é grande demais.",
   "creator.home.deleteTitle": "Excluir {name}?",
   "creator.home.deleteDescription": "O rascunho e as imagens são apagados deste navegador. Não dá para desfazer.",
+  "creator.home.deleteRejectedDescription": "Esta presença recusada é removida da sua conta e de todos os dispositivos sincronizados. Você não poderá recuperá-la. Os revisores mantêm o próprio histórico.",
+  "creator.home.deleteForever": "Excluir definitivamente",
   "creator.status.draft": "Rascunho",
   "creator.status.submitted": "Aguardando revisão",
   "creator.status.changesRequested": "Alterações solicitadas",

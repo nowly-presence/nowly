@@ -679,6 +679,8 @@
   "creator.home.importLarge": "이 파일은 너무 큽니다.",
   "creator.home.deleteTitle": "{name}을(를) 삭제할까요?",
   "creator.home.deleteDescription": "초안과 이미지가 이 브라우저에서 삭제돼요. 되돌릴 수 없어요.",
+  "creator.home.deleteRejectedDescription": "거절된 이 프레즌스는 계정과 동기화된 모든 기기에서 삭제돼요. 복구할 수 없어요. 검토자는 자체 기록을 보관해요.",
+  "creator.home.deleteForever": "영구 삭제",
   "creator.status.draft": "초안",
   "creator.status.submitted": "검토 대기 중",
   "creator.status.changesRequested": "수정 요청됨",

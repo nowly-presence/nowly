@@ -679,6 +679,8 @@
   "creator.home.importLarge": "このファイルは大きすぎます。",
   "creator.home.deleteTitle": "{name} を削除しますか？",
   "creator.home.deleteDescription": "下書きと画像はこのブラウザから削除されます。元に戻せません。",
+  "creator.home.deleteRejectedDescription": "この却下されたプレゼンスは、アカウントと同期中のすべての端末から削除されます。復元はできません。レビュアー側の記録は残ります。",
+  "creator.home.deleteForever": "完全に削除",
   "creator.status.draft": "下書き",
   "creator.status.submitted": "審査待ち",
   "creator.status.changesRequested": "修正依頼あり",
