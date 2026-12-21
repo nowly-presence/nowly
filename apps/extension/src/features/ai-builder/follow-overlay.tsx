@@ -114,19 +114,22 @@ export const FollowOverlay = () => {
   }, []);
 
   return (
-    <svg className="ai-fx" aria-hidden>
-      <defs>
-        <linearGradient ref={gradientRef} id="ai-fx-beam" gradientUnits="userSpaceOnUse" x1="0" y1="0">
-          {BEAM_STOPS.map((stop, index) => (
-            <stop key={stop} offset={index / (BEAM_STOPS.length - 1)} stopColor={`var(--ai-beam-${stop})`} />
-          ))}
-        </linearGradient>
-        <filter id="ai-fx-blur" x="-20%" y="-20%" width="140%" height="140%">
-          <feGaussianBlur stdDeviation="12" />
-        </filter>
-      </defs>
-      <path ref={glowRef} fill="none" stroke="url(#ai-fx-beam)" strokeWidth="28" opacity="0.45" filter="url(#ai-fx-blur)" />
-      <path ref={beamRef} fill="none" stroke="url(#ai-fx-beam)" strokeWidth={STROKE} />
-    </svg>
+    <>
+      <div className="fixed inset-0 z-[43]" aria-hidden />
+      <svg className="ai-fx" aria-hidden>
+        <defs>
+          <linearGradient ref={gradientRef} id="ai-fx-beam" gradientUnits="userSpaceOnUse" x1="0" y1="0">
+            {BEAM_STOPS.map((stop, index) => (
+              <stop key={stop} offset={index / (BEAM_STOPS.length - 1)} stopColor={`var(--ai-beam-${stop})`} />
+            ))}
+          </linearGradient>
+          <filter id="ai-fx-blur" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation="12" />
+          </filter>
+        </defs>
+        <path ref={glowRef} fill="none" stroke="url(#ai-fx-beam)" strokeWidth="28" opacity="0.45" filter="url(#ai-fx-blur)" />
+        <path ref={beamRef} fill="none" stroke="url(#ai-fx-beam)" strokeWidth={STROKE} />
+      </svg>
+    </>
   );
 };
