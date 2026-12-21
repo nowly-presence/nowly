@@ -197,6 +197,12 @@
     "staff-link": "Espacio del equipo"
   },
   "staff": {
+    "ai-history-title": "Historial de IA",
+    "ai-history-description": "Llamadas a herramientas que hizo la IA al crear esta presencia, de todos los autores, de la más antigua a la más reciente. Solo lo ve el equipo. Nunca se publica.",
+    "ai-history-none": "No se adjuntó historial de IA a esta presencia.",
+    "ai-history-block": "Revisión {revision} de {author}",
+    "ai-history-range": "{count} llamadas, del {from} al {to}",
+    "ai-history-error": "No se pudo cargar el historial de IA.",
     "cosmetics-rarity": "Rareza",
     "cosmetics-rarity-common": "Común",
     "cosmetics-rarity-uncommon": "Poco común",

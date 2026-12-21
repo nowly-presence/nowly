@@ -197,6 +197,12 @@
     "staff-link": "Χώρος ομάδας"
   },
   "staff": {
+    "ai-history-title": "Ιστορικό AI",
+    "ai-history-description": "Κλήσεις εργαλείων της AI κατά τη δημιουργία αυτού του presence, από όλους τους δημιουργούς, από το παλαιότερο. Το βλέπει μόνο η ομάδα. Δεν δημοσιεύεται ποτέ.",
+    "ai-history-none": "Δεν επισυνάφθηκε ιστορικό AI σε αυτό το presence.",
+    "ai-history-block": "Αναθεώρηση {revision} από {author}",
+    "ai-history-range": "{count} κλήσεις, {from} έως {to}",
+    "ai-history-error": "Δεν ήταν δυνατή η φόρτωση του ιστορικού AI.",
     "cosmetics-rarity": "Σπανιότητα",
     "cosmetics-rarity-common": "Κοινό",
     "cosmetics-rarity-uncommon": "Ασυνήθιστο",

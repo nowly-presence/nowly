@@ -197,6 +197,12 @@
     "staff-link": "Espace équipe"
   },
   "staff": {
+    "ai-history-title": "Historique IA",
+    "ai-history-description": "Appels d'outils faits par l'IA pour construire cette présence, tous auteurs confondus, du plus ancien au plus récent. Visible par l'équipe uniquement, jamais publié.",
+    "ai-history-none": "Aucun historique IA n'a été joint à cette présence.",
+    "ai-history-block": "Révision {revision} par {author}",
+    "ai-history-range": "{count} appels, du {from} au {to}",
+    "ai-history-error": "L'historique IA n'a pas pu être chargé.",
     "badge": "Équipe",
     "nav-label": "Navigation de l'équipe",
     "nav-overview": "Vue d'ensemble",

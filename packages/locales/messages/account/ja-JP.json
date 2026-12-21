@@ -197,6 +197,12 @@
     "staff-link": "チームスペース"
   },
   "staff": {
+    "ai-history-title": "AI履歴",
+    "ai-history-description": "全作成者を通じて、このプレゼンスの作成中にAIが実行したツール呼び出し（古い順）。スタッフのみ閲覧でき、公開されません。",
+    "ai-history-none": "このプレゼンスにはAI履歴が添付されていません。",
+    "ai-history-block": "リビジョン{revision}（{author}）",
+    "ai-history-range": "{count}件、{from}から{to}",
+    "ai-history-error": "AI履歴を読み込めませんでした。",
     "cosmetics-rarity": "レア度",
     "cosmetics-rarity-common": "コモン",
     "cosmetics-rarity-uncommon": "アンコモン",

@@ -11,6 +11,7 @@ import { useSubmission } from "@/features/account/lib/use-submission";
 import { Frame } from "@/features/shell/components/frame";
 import { ReviewSectionCard } from "@/features/staff/review/review-section-card";
 import { REVIEW_SECTIONS, SECTION_FIELD, type ReviewSection, type SectionVerdict } from "@/features/staff/review/review-sections";
+import { AiHistory } from "@/features/staff/review/ai-history";
 import { AuthorTest } from "@/features/staff/review/author-test";
 import { TestInExtension } from "@/features/staff/review/test-in-extension";
 import { Link } from "@/i18n/navigation";
@@ -178,6 +179,7 @@ export const ReviewDetail = ({ id }: {
                 ))
               : null}
             <AuthorTest test={detail.revisions.at(-1)?.test} />
+            {reviewer ? <AiHistory id={id} /> : null}
             <SubmissionChanges revisions={detail.revisions} />
             <SubmissionFiles files={detail.files} />
           </div>

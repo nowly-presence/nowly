@@ -176,6 +176,32 @@ export const fetchReviewQueue = async (status: QueueFilter = "pending"): Promise
 export const fetchSubmission = async (id: string): Promise<SubmissionDetail> =>
   readJson<SubmissionDetail>(await request(`/presence-submissions/${encodeURIComponent(id)}`));
 
+export type AiHistoryCall = {
+  tool: string;
+  target: string;
+  status: "ok" | "error";
+  ms: number;
+  at: number;
+  summary: string;
+};
+
+export type AiHistoryBlock = {
+  submissionId: string;
+  revision: number;
+  author: SubmissionPerson;
+  from: string;
+  to: string;
+  sentAt: string;
+  calls: AiHistoryCall[];
+};
+
+export const fetchAiHistory = async (id: string): Promise<AiHistoryBlock[]> =>
+  (
+    await readJson<{
+      blocks: AiHistoryBlock[];
+    }>(await request(`/presence-submissions/${encodeURIComponent(id)}/ai-history`))
+  ).blocks;
+
 export const sendReview = async (id: string, review: {
   revision: number;
   verdict: ReviewVerdict;

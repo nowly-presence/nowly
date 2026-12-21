@@ -197,6 +197,12 @@
     "staff-link": "Team space"
   },
   "staff": {
+    "ai-history-title": "AI history",
+    "ai-history-description": "Tool calls the AI made while building this presence, across every author, oldest first. Only staff see this. It is never published.",
+    "ai-history-none": "No AI history was attached to this presence.",
+    "ai-history-block": "Revision {revision} by {author}",
+    "ai-history-range": "{count} calls, {from} to {to}",
+    "ai-history-error": "The AI history could not be loaded.",
     "badge": "Team",
     "nav-label": "Team navigation",
     "nav-overview": "Overview",
