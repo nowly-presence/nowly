@@ -12,6 +12,7 @@ import { hasCapability } from "@nowly/shared/roles";
 import { Hono, type Context } from "hono";
 import { assertCodeUnchanged } from "./submission-code-check";
 import { SubmissionError } from "./submission-errors";
+import { getAiHistory } from "./ai-history.service";
 import { getCreatorPresence, getSubmissionAuthorId, getSubmissionDetail, countReviewQueue, listOwnCreations, listOwnPublishedCreations, listReviewQueue } from "./submission-detail.service";
 import { openPendingPullRequests, openSubmissionPullRequest } from "./submission-pull-request";
 import { verifyPublication } from "./submission-verify";
@@ -78,6 +79,7 @@ export const presenceSubmissionRoutes = new Hono<AppEnv>()
           translate: body.data.translate,
           baseRevision: body.data.baseRevision,
           test: body.data.test,
+          aiCalls: body.data.aiCalls,
           assets: body.data.assets
         }),
         201
@@ -172,6 +174,14 @@ export const presenceSubmissionRoutes = new Hono<AppEnv>()
 
     c.header("Cache-Control", "no-store");
     return c.json(await getSubmissionDetail(id));
+  })
+  .get("/presence-submissions/:id/ai-history", requireCapability("review"), async (c) => {
+    const history = await getAiHistory(c.req.param("id"));
+
+    if (!history) return c.json({ error: "SUBMISSION_NOT_FOUND" }, 404);
+
+    c.header("Cache-Control", "no-store");
+    return c.json(history);
   })
   .post("/presence-submissions/:id/reviews", requireCapability("review"), async (c) => {
     const body = ReviewBodySchema.safeParse(await jsonBody(c));

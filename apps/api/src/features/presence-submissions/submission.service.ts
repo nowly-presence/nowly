@@ -14,6 +14,7 @@ import { contentRefusal } from "@nowly/shared/content-rules";
 import { accountDiscordId } from "./submission-account";
 import { assertCodeUnchanged } from "./submission-code-check";
 import { SubmissionError } from "./submission-errors";
+import type { AiCall } from "./submission.schemas";
 import { checkCreatorImages, type CreatorImage, type CreatorImageKind } from "./submission-images";
 import { removeCreatorImages, storedKeys, storeCreatorImages } from "./submission-storage";
 import { toSummary, type SubmissionSummary } from "./submission-summary";
@@ -141,6 +142,7 @@ export const submitPresence = async (input: {
   translate: boolean;
   baseRevision?: number;
   test?: CreatorTestReport;
+  aiCalls?: AiCall[];
   assets: Record<CreatorImageKind, string>;
 }): Promise<SubmissionSummary> => {
   const db = getDb();
@@ -279,6 +281,7 @@ export const submitPresence = async (input: {
         files,
         changes: diffDefinitions(before, definition),
         test: input.test ?? null,
+        aiCalls: input.aiCalls ?? [],
         assets
       });
       await tx.insert(presenceSubmissionEvent).values({

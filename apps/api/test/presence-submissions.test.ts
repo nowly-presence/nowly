@@ -192,6 +192,113 @@ describe("submitting a presence", () => {
     expect((await detail(AUTHOR, id)).json().revisions[1].test).toBeNull();
   });
 
+  it("keeps the AI tool calls on the revision, for reviewers only, and drops a malformed log", async () => {
+    const calls = [
+      {
+        tool: "set_name",
+        target: "Demo",
+        status: "ok",
+        ms: 12,
+        at: 1700000000000,
+        summary: "Named"
+      },
+      {
+        tool: "add_page",
+        target: "Demo",
+        status: "error",
+        ms: 30,
+        at: 1700000005000,
+        summary: "Failed"
+      }
+    ];
+    const { id } = (
+      await submit(creator, {
+        definition: definition(),
+        aiCalls: calls
+      })
+    ).json();
+
+    const history = await asSession(MODERATOR, { url: `/presence-submissions/${id}/ai-history` });
+    expect(history.statusCode).toBe(200);
+    expect(history.json()).toMatchObject({
+      slug,
+      blocks: [
+        {
+          submissionId: id,
+          revision: 1,
+          author: { id: AUTHOR },
+          from: new Date(1700000000000).toISOString(),
+          to: new Date(1700000005000).toISOString(),
+          calls
+        }
+      ]
+    });
+    expect(JSON.stringify((await detail(AUTHOR, id)).json())).not.toContain("add_page");
+    expect((await asSession(AUTHOR, { url: `/presence-submissions/${id}/ai-history` })).statusCode).toBe(403);
+    expect((await asSession(MODERATOR, { url: "/presence-submissions/aaaaaaaaaaaaaaaaaaaaaaaa/ai-history" })).statusCode).toBe(404);
+
+    await review(MODERATOR, id, {
+      revision: 1,
+      verdict: "request_changes",
+      message: "Again"
+    });
+    const resent = await submit(creator, {
+      definition: definition(),
+      aiCalls: [{ tool: 42 }]
+    });
+    expect(resent.statusCode).toBe(201);
+    expect((await asSession(MODERATOR, { url: `/presence-submissions/${id}/ai-history` })).json().blocks).toHaveLength(1);
+  });
+
+  it("merges the AI history of every author of a presence in time order", async () => {
+    const entry = (id: string, authorId: string, at: number) => ({
+      id,
+      authorId,
+      at,
+      call: {
+        tool: "set_name",
+        target: "",
+        status: "ok",
+        ms: 1,
+        at,
+        summary: id
+      }
+    });
+    const later = entry("b".repeat(24), OTHER, 1800000000000);
+    const first = entry("a".repeat(24), AUTHOR, 1700000000000);
+
+    for (const item of [later, first]) {
+      await database.db.insert(presenceSubmission).values({
+        id: item.id,
+        draftId: `draft-${item.authorId}`,
+        authorId: item.authorId,
+        kind: "create",
+        slug,
+        status: "published",
+        revision: 1
+      });
+      await database.db.insert(presenceSubmissionRevision).values({
+        id: `rev-${item.id}`,
+        submissionId: item.id,
+        number: 1,
+        authorId: item.authorId,
+        definition: SAMPLE,
+        aiCalls: [item.call]
+      });
+    }
+
+    const history = (await asSession(MODERATOR, { url: `/presence-submissions/${later.id}/ai-history` })).json();
+    expect(
+      history.blocks.map(
+        (block: {
+          author: {
+            id: string;
+          };
+        }) => block.author.id
+      )
+    ).toEqual([AUTHOR, OTHER]);
+  });
+
   it("needs a creator token and a linked Discord account", async () => {
     expect((await submit({})).statusCode).toBe(401);
     expect(

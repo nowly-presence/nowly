@@ -221,7 +221,35 @@ export const listOwnPublishedCreations = async (userId: string) =>
 export const exportAuthoredSubmissions = async (userId: string) => {
   const db = getDb();
   const rows = await db.select().from(presenceSubmission).where(eq(presenceSubmission.authorId, userId)).orderBy(desc(presenceSubmission.createdAt));
-  return Promise.all(rows.map(async (row) => getSubmissionDetail(row.id)));
+
+  const calls = rows.length
+    ? await db
+        .select({
+          submissionId: presenceSubmissionRevision.submissionId,
+          revision: presenceSubmissionRevision.number,
+          aiCalls: presenceSubmissionRevision.aiCalls
+        })
+        .from(presenceSubmissionRevision)
+        .where(
+          inArray(
+            presenceSubmissionRevision.submissionId,
+            rows.map((row) => row.id)
+          )
+        )
+        .orderBy(asc(presenceSubmissionRevision.number))
+    : [];
+
+  return Promise.all(
+    rows.map(async (row) => ({
+      ...(await getSubmissionDetail(row.id)),
+      aiHistory: calls
+        .filter((entry) => entry.submissionId === row.id && Array.isArray(entry.aiCalls) && entry.aiCalls.length > 0)
+        .map((entry) => ({
+          revision: entry.revision,
+          calls: entry.aiCalls
+        }))
+    }))
+  );
 };
 
 export const eraseAuthoredSubmissionImages = async (userId: string): Promise<void> => {

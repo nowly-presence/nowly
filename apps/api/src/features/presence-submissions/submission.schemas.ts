@@ -25,7 +25,22 @@ const TestReportSchema = z.object({
     .max(TEST_PAGES_MAX)
 });
 
+export const AI_CALLS_MAX = 1000;
+const AI_TEXT_MAX = 200;
+
+export const AiCallSchema = z.strictObject({
+  tool: z.string().max(AI_TEXT_MAX),
+  target: z.string().max(AI_TEXT_MAX),
+  status: z.enum(["ok", "error"]),
+  ms: z.number().int().nonnegative(),
+  at: z.number().int().nonnegative(),
+  summary: z.string().max(AI_TEXT_MAX)
+});
+
+export type AiCall = z.infer<typeof AiCallSchema>;
+
 export const SubmitBodySchema = z.object({
+  aiCalls: z.array(AiCallSchema).max(AI_CALLS_MAX).catch([]),
   test: TestReportSchema.optional().catch(undefined),
   definition: z.unknown(),
   translate: z.boolean().default(false),
