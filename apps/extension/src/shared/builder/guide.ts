@@ -15,6 +15,7 @@ export const AI_GUIDE = [
   "Visuals: do not look for logos or images yourself unless the user asks. The user confirms the image rights; you never do.",
   "Following: the user may watch your edits live. When you have finished, call stop_follow with the draft id: it releases their view and opens the review step. Do not keep editing after it.",
   "Custom activities: list_activities, then create_activity with at least a name, then refine with update_activity (only the fields to change). Images can only be a https link or an icon with a colour. Check with validate_activity. Never turn an activity on or share it: the user does that.",
+  "Translation: drafts you create are set to 'Translate myself' (translation manual). Nowly never translates for you: write every text (name, description, long description, features, page lines) yourself in the base locale and in English, which is required, plus any other locale the user asks for. Never switch a draft to automatic translation unless the user asks.",
   "Rules: ask the user which site to build if it is unclear. Write texts in the user's language for the base locale. Never invent a selector: test it first. Only open pages the user asked for."
 ].join("\n");
 

@@ -106,17 +106,21 @@ export const IDENTITY_TOOLS = [
   defineTool({
     name: "set_locales",
     group: "identity",
-    description: "Chooses the base locale and the translated locales.",
+    description:
+      "Chooses the base locale, the translated locales and how translation is done. translation 'auto' lets Nowly translate the base locale before publication (locales is ignored). translation 'manual' means the user writes every locale themselves: English is always added. Omit translation to keep the current mode.",
     input: z.object({
       base: locale,
-      locales: z.array(locale).max(SUPPORTED_LOCALES.length).default([])
+      locales: z.array(locale).max(SUPPORTED_LOCALES.length).default([]),
+      translation: z.enum(["auto", "manual"]).optional()
     }),
-    run: (draft, { base, locales }) => {
-      const all = [...new Set([base, ...locales])];
+    run: (draft, { base, locales, translation }) => {
+      const mode = translation ?? draft.translationMode;
+      const all = [...new Set(mode === "auto" ? [base] : [base, ...locales, ...(translation === "manual" ? ["en-US" as const] : [])])];
       return {
         draft: {
           ...draft,
           baseLocale: base,
+          translationMode: mode,
           locales: all
         },
         summary: all.join(", ")

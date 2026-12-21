@@ -218,7 +218,11 @@ const runPresenceTool = async (name: keyof typeof AI_PRESENCE_TOOLS, raw: unknow
 
       if ("error" in named) return failure(named.error);
 
-      await saveDraft(named.draft);
+      await saveDraft({
+        ...named.draft,
+        translationMode: "manual",
+        locales: [...new Set([named.draft.baseLocale, "en-US" as const])]
+      });
       return {
         ok: true,
         summary: named.draft.name || "Untitled",
