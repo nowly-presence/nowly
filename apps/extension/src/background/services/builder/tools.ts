@@ -37,9 +37,14 @@ const describeDraft = (draft: CreatorDraft) => ({
     name: option.name,
     type: option.type
   })),
+  folders: draft.folders.map((folder) => ({
+    id: folder.id,
+    name: folder.name
+  })),
   pages: draft.pages.map((page) => ({
     id: page.id,
     name: page.name,
+    folderId: page.folderId,
     match: page.match,
     variables: page.variables.map((variable) => ({
       id: variable.id,
