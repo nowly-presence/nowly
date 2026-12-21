@@ -260,6 +260,7 @@ export const submitPresence = async (input: {
               kind: base ? "update" : "create",
               baseRevision: base?.revision ?? null,
               note: null,
+              dismissedAt: null,
               updatedAt: now
             })
             .where(eq(presenceSubmission.id, existing.id))
@@ -304,6 +305,23 @@ export const submitPresence = async (input: {
       await removeCreatorImages(storedKeys(assets)).catch(() => undefined);
       throw error;
     });
+};
+
+export const dismissSubmission = async (userId: string, id: string): Promise<void> => {
+  const db = getDb();
+
+  await db.transaction(async (tx) => {
+    const [row] = await tx
+      .select({ status: presenceSubmission.status })
+      .from(presenceSubmission)
+      .where(and(eq(presenceSubmission.id, id), eq(presenceSubmission.authorId, userId)))
+      .for("update");
+
+    if (!row) throw new SubmissionError("SUBMISSION_NOT_FOUND", "Submission not found.");
+    if (row.status !== "rejected") throw new SubmissionError("INVALID_TRANSITION", "Only a refused submission can be removed.");
+
+    await tx.update(presenceSubmission).set({ dismissedAt: new Date() }).where(eq(presenceSubmission.id, id));
+  });
 };
 
 export const listOwnSubmissions = async (userId: string, ids: string[]): Promise<SubmissionSummary[]> => {

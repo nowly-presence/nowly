@@ -694,6 +694,31 @@ describe("creator presences", () => {
   });
 });
 
+describe("dismissing a refused submission", () => {
+  const dismiss = async (id: string) =>
+    inject(await app(), {
+      method: "DELETE",
+      url: `/me/presence-submissions/${id}`,
+      headers: creator
+    });
+
+  it("hides it from its author only once refused, and keeps it for staff", async () => {
+    const { id } = (await submit()).json();
+
+    expect((await dismiss(id)).statusCode).toBe(409);
+
+    await review(MODERATOR, id, {
+      revision: 1,
+      verdict: "reject",
+      message: "Not suitable"
+    });
+    expect((await dismiss("unknown")).statusCode).toBe(404);
+    expect((await dismiss(id)).statusCode).toBe(204);
+    expect((await asSession(AUTHOR, { url: "/me/creations" })).json().items).toEqual([]);
+    expect((await asSession(MODERATOR, { url: "/presence-submissions/queue?status=rejected" })).json().items).toHaveLength(1);
+  });
+});
+
 describe("account creations", () => {
   it("lists only the signed-in author's creations with their name", async () => {
     const { id } = (await submit()).json();

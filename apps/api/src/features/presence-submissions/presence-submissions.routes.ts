@@ -18,7 +18,7 @@ import { openPendingPullRequests, openSubmissionPullRequest } from "./submission
 import { verifyPublication } from "./submission-verify";
 import { markPullRequestClosed, markSubmissionPublished, publishSubmission, reviewSubmission } from "./submission-review.service";
 import { PUBLISHED_DRAFTS_PER_HOUR, ProposalBodySchema, PublishBodySchema, PublishedWebhookSchema, QueueFilterSchema, PullRequestClosedWebhookSchema, ReviewBodySchema, SubmitBodySchema, SUBMISSION_BODY_LIMIT, SUBMISSIONS_PER_HOUR, SubmissionIdsSchema } from "./submission.schemas";
-import { listOwnSubmissions, submitPresence } from "./submission.service";
+import { dismissSubmission, listOwnSubmissions, submitPresence } from "./submission.service";
 
 const SUBMIT_RATE_LIMIT = rateLimit({
   name: "presence-submissions",
@@ -95,6 +95,14 @@ export const presenceSubmissionRoutes = new Hono<AppEnv>()
     if (!ids.success) return c.json({ error: "INVALID_QUERY" }, 400);
 
     return c.json(await listOwnSubmissions(accountOf(c).userId, ids.data));
+  })
+  .delete("/me/presence-submissions/:id", requireExtensionToken("creator"), async (c) => {
+    try {
+      await dismissSubmission(accountOf(c).userId, c.req.param("id"));
+      return c.body(null, 204);
+    } catch (error) {
+      return failure(c, error);
+    }
   })
   .get("/me/creations", requireSession, async (c) => {
     c.header("Cache-Control", "no-store");

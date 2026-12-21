@@ -1,7 +1,7 @@
 import { getDb } from "@/db/client";
 import { user } from "@nowly/database/schema/auth";
 import { creatorPresence, presenceSubmission, presenceSubmissionEvent, presenceSubmissionReview, presenceSubmissionRevision } from "@nowly/database/schema/creator";
-import { asc, count, desc, eq, inArray } from "drizzle-orm";
+import { and, asc, count, desc, eq, inArray, isNull } from "drizzle-orm";
 import { buildTextFiles, normalizeDraft, parseCreatorDefinition } from "@nowly/presence-creator";
 import { QUEUE_FILTERS, queueStatuses, type QueueFilter } from "@nowly/presence-creator/creator-submission-policy";
 import { accountDiscordId } from "./submission-account";
@@ -201,7 +201,7 @@ export const listOwnCreations = async (userId: string) => {
   const rows = await getDb()
     .select()
     .from(presenceSubmission)
-    .where(eq(presenceSubmission.authorId, userId))
+    .where(and(eq(presenceSubmission.authorId, userId), isNull(presenceSubmission.dismissedAt)))
     .orderBy(desc(presenceSubmission.updatedAt))
     .limit(CREATIONS_LIMIT);
 

@@ -1,0 +1,1 @@
+ALTER TABLE "presence_submissions" ADD COLUMN "dismissed_at" timestamp (6) with time zone;
