@@ -38,7 +38,8 @@ const failure = (c: Context, error: unknown) => {
   if (error instanceof SubmissionError) return c.json(
     {
       error: error.code,
-      message: error.detail
+      message: error.detail,
+      ...error.extra
     },
     error.status
   );

@@ -43,11 +43,13 @@ export class SubmissionError extends Error {
   readonly code: SubmissionErrorCode;
   readonly status: 403 | 404 | 409 | 422 | 503;
   readonly detail: string;
+  readonly extra: Record<string, unknown>;
 
-  constructor(code: SubmissionErrorCode, detail: string) {
+  constructor(code: SubmissionErrorCode, detail: string, extra: Record<string, unknown> = {}) {
     super(code);
     this.code = code;
     this.status = STATUS_BY_CODE[code];
     this.detail = detail;
+    this.extra = extra;
   }
 }

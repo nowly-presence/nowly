@@ -3,7 +3,7 @@ import type { Executor } from "@nowly/database/client";
 import { user } from "@nowly/database/schema/auth";
 import { creatorPresence, presenceSubmission, presenceSubmissionEvent, presenceSubmissionReview, presenceSubmissionRevision } from "@nowly/database/schema/creator";
 import { presence } from "@nowly/database/schema/presence";
-import { buildTextFiles, diffDefinitions, normalizeDraft, parseCreatorDefinition, presenceSlug, validateDraft, type CreatorDefinition, type CreatorDraft } from "@nowly/presence-creator";
+import { buildTextFiles, diffDefinitions, explainDefinition, normalizeDraft, parseCreatorDefinition, presenceSlug, validateDraft, type CreatorDefinition, type CreatorDraft } from "@nowly/presence-creator";
 import type { CreatorTestReport } from "@nowly/presence-creator/creator-types";
 import { isEditableSubmissionStatus, OPEN_STATUSES } from "@nowly/presence-creator/creator-submission-policy";
 import { and, desc, eq, inArray, sql } from "drizzle-orm";
@@ -39,7 +39,12 @@ const asDraft = (definition: CreatorDefinition, images: CreatorImage[]): Creator
 const verifiedImages = async (assets: Record<CreatorImageKind, string>): Promise<CreatorImage[]> => {
   const check = await checkCreatorImages(assets);
 
-  if (!check.ok) throw new SubmissionError("INVALID_IMAGE", `The ${check.kind} image is invalid (${check.reason}).`);
+  if (!check.ok) throw new SubmissionError("INVALID_IMAGE", `The ${check.kind} image is invalid (${check.reason}).`, {
+    image: {
+      kind: check.kind,
+      reason: check.reason
+    }
+  });
 
   return check.images;
 };
@@ -161,7 +166,7 @@ export const submitPresence = async (input: {
 
   const parsed = parseCreatorDefinition(input.definition);
 
-  if (!parsed) throw new SubmissionError("INVALID_DEFINITION", "The presence definition is invalid.");
+  if (!parsed) throw new SubmissionError("INVALID_DEFINITION", "The presence definition is invalid.", { problems: explainDefinition(input.definition) });
 
   const slug = presenceSlug(parsed.name);
   const base = await publishedPresence(slug, input.baseRevision);
@@ -189,7 +194,8 @@ export const submitPresence = async (input: {
       `The presence is not ready: ${issues
         .slice(0, ISSUES_IN_MESSAGE)
         .map((issue) => issue.code)
-        .join(", ")}.`
+        .join(", ")}.`,
+      { issues: issues.slice(0, 10) }
     );
   }
 

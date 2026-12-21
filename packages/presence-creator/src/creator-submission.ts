@@ -1,5 +1,6 @@
 import type { CreatorTextFile } from "./creator-export";
-import type { CreatorDefinition } from "./creator-schema";
+import type { CreatorDefinition, DefinitionProblem } from "./creator-schema";
+import type { CreatorIssue } from "./creator-validation";
 import { isEditableSubmissionStatus } from "./creator-submission-policy";
 import type { CreatorAuthor, CreatorDraft, CreatorSubmission, CreatorTestReport, SubmissionStatus } from "./creator-types";
 
@@ -37,12 +38,14 @@ export const SUBMISSION_REFUSALS = [
   "SUBMISSION_PENDING",
   "ADULT_SITE",
   "MALICIOUS_SITE",
-  "DISCORD_APP_RESERVED"
+  "DISCORD_APP_RESERVED",
+  "SUBMISSION_LOCKED",
+  "NOT_CREATOR_PRESENCE"
 ] as const;
 
 export type SubmissionRefusal = (typeof SUBMISSION_REFUSALS)[number];
 
-export type CreatorSubmitError = "UNAUTHORIZED" | "CREATOR_REQUIRED" | "UNAVAILABLE" | "INVALID" | "NETWORK" | SubmissionRefusal;
+export type CreatorSubmitError = "UNAUTHORIZED" | "CREATOR_REQUIRED" | "UNAVAILABLE" | "INVALID" | "NETWORK" | "TOO_LARGE" | "RATE_LIMITED" | SubmissionRefusal;
 
 export type PublishedPresenceError = "UNAUTHORIZED" | "NOT_FOUND" | "CODE_CHANGED" | "UNAVAILABLE" | "NETWORK";
 
@@ -55,6 +58,11 @@ export type PublishedPresenceResult = {
   error: PublishedPresenceError;
 };
 
+export type SubmissionImageProblem = {
+  kind: "logo" | "icon" | "thumbnail";
+  reason: "format" | "size" | "dimensions" | "transparency";
+};
+
 export type CreatorSubmitResult = {
   ok: true;
   submission: CreatorSubmission;
@@ -62,6 +70,9 @@ export type CreatorSubmitResult = {
   ok: false;
   error: CreatorSubmitError;
   message?: string;
+  problems?: DefinitionProblem[];
+  issues?: CreatorIssue[];
+  image?: SubmissionImageProblem;
 };
 
 export const SUBMISSION_STATUSES: readonly SubmissionStatus[] = ["submitted", "changes_requested", "approved", "in_progress", "published", "rejected"];

@@ -12,6 +12,9 @@ import { useSubmissionDetail } from "@/hooks/use-submission-detail";
 import { Button } from "@/ui/button";
 import { Row, SwitchRow } from "@/ui/row";
 import { useAiHistory } from "@/hooks/use-ai-history";
+import type { DefinitionProblem } from "@nowly/presence-creator/creator-schema";
+import type { SubmissionImageProblem } from "@nowly/presence-creator/creator-submission";
+import { useIssueText } from "@/features/creator/issue-list";
 import { unsentCalls } from "@/shared/builder/history";
 import { creatorSignature } from "@/shared/creator/creator-signature";
 import { SubmissionFeedback } from "@/features/creator/review/submission-feedback";
@@ -37,7 +40,96 @@ const SUBMIT_ERROR_KEYS: Record<CreatorSubmitError, MessageKey> = {
   SUBMISSION_PENDING: "creator.submit.errorPending",
   ADULT_SITE: "content.submitAdult",
   MALICIOUS_SITE: "content.refusedMalicious",
-  DISCORD_APP_RESERVED: "content.refusedDiscordApp"
+  DISCORD_APP_RESERVED: "content.refusedDiscordApp",
+  SUBMISSION_LOCKED: "creator.submit.errorLocked",
+  NOT_CREATOR_PRESENCE: "creator.submit.errorNotCreator",
+  TOO_LARGE: "creator.submit.errorTooLarge",
+  RATE_LIMITED: "creator.submit.errorRateLimited"
+};
+
+const IMAGE_PROBLEM_KEYS: Record<SubmissionImageProblem["reason"], MessageKey> = {
+  format: "creator.submit.imageProblem.format",
+  size: "creator.submit.imageProblem.size",
+  dimensions: "creator.submit.imageProblem.dimensions",
+  transparency: "creator.submit.imageProblem.transparency"
+};
+
+const IMAGE_KIND_KEYS: Record<SubmissionImageProblem["kind"], MessageKey> = {
+  logo: "creator.submit.imageKind.logo",
+  icon: "creator.submit.imageKind.icon",
+  thumbnail: "creator.submit.imageKind.thumbnail"
+};
+
+const FIELD_LABELS = [
+  "name",
+  "domains",
+  "color",
+  "category",
+  "baseLocale",
+  "locales",
+  "description",
+  "longDescription",
+  "features",
+  "options",
+  "folders",
+  "pages",
+  "discordAppId",
+  "author",
+  "github",
+  "discord",
+  "match",
+  "mode",
+  "path",
+  "extraPaths",
+  "activityType",
+  "variables",
+  "source",
+  "selector",
+  "sample",
+  "steps",
+  "details",
+  "state",
+  "largeImage",
+  "smallImage",
+  "template",
+  "timestamps",
+  "buttons",
+  "label",
+  "link",
+  "conditions",
+  "extraChecks",
+  "value",
+  "valueMax",
+  "actions",
+  "elseActions",
+  "defaultValue",
+  "choices",
+  "min",
+  "max",
+  "step",
+  "text",
+  "pattern",
+  "separator",
+  "index",
+  "count",
+  "find",
+  "start",
+  "end",
+  "folderId"
+] as const;
+
+const fieldLabelKey = (field: string): MessageKey | null => {
+  const leaf = field.split(".").pop() ?? field;
+  return (FIELD_LABELS as readonly string[]).includes(leaf) ? (`creator.submit.field.${leaf}` as MessageKey) : null;
+};
+
+const PROBLEM_KEYS: Record<DefinitionProblem["reason"], MessageKey> = {
+  tooMany: "creator.submit.problem.tooMany",
+  tooLong: "creator.submit.problem.tooLong",
+  tooShort: "creator.submit.problem.tooShort",
+  required: "creator.submit.problem.required",
+  format: "creator.submit.problem.format",
+  invalid: "creator.submit.problem.invalid"
 };
 
 export const SubmitPanel = ({ draft, update, blocked }: {
@@ -46,6 +138,7 @@ export const SubmitPanel = ({ draft, update, blocked }: {
   blocked: boolean;
 }) => {
   const { t } = useI18n();
+  const issueText = useIssueText(true);
   const { push } = useNav();
   const { account, refresh } = useCreatorAccount();
   const [sending, setSending] = useState(false);
@@ -142,7 +235,30 @@ export const SubmitPanel = ({ draft, update, blocked }: {
       await thread.reload();
     } else {
       if (result.error === "CREATOR_REQUIRED" || result.error === "UNAUTHORIZED") void refresh();
-      if (result.error !== "UNAUTHORIZED") setError(result.error === "INVALID" && result.message ? result.message : t(SUBMIT_ERROR_KEYS[result.error]));
+      if (result.error === "UNAUTHORIZED") return;
+
+      const lines =
+        result.error === "INVALID"
+          ? [
+              ...(result.image ? [t(IMAGE_PROBLEM_KEYS[result.image.reason], { image: t(IMAGE_KIND_KEYS[result.image.kind]) })] : []),
+              ...(result.issues ?? []).map(issueText),
+              ...(result.problems ?? []).map((problem) => {
+                const labelKey = fieldLabelKey(problem.field);
+                const message = t(PROBLEM_KEYS[problem.reason], {
+                  field: labelKey ? t(labelKey) : problem.field,
+                  limit: problem.limit ?? 0
+                });
+                return problem.page
+                  ? t("creator.submit.problem.inPage", {
+                      page: problem.page,
+                      message
+                    })
+                  : message;
+              })
+            ]
+          : [];
+
+      setError(lines.length > 0 ? lines.join("\n") : t(SUBMIT_ERROR_KEYS[result.error]));
     }
   };
 
@@ -195,7 +311,7 @@ export const SubmitPanel = ({ draft, update, blocked }: {
       <Row
         leading={leading}
         title={t("creator.submit.title")}
-        description={error ? <span className="text-danger">{error}</span> : editable ? hint : undefined}
+        description={error ? <span className="whitespace-pre-line text-danger">{error}</span> : editable ? hint : undefined}
         trailing={
           editable ? (
             <Button

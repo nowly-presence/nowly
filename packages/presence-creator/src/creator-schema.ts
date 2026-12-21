@@ -351,3 +351,72 @@ export const parseCreatorDefinition = (value: unknown): CreatorDefinition | null
   const parsed = creatorDefinitionSchema.safeParse(upgradeLegacyDefinition(value));
   return parsed.success ? parsed.data : null;
 };
+
+export type DefinitionProblemReason = "tooMany" | "tooLong" | "tooShort" | "required" | "format" | "invalid";
+
+export type DefinitionProblem = {
+  field: string;
+  reason: DefinitionProblemReason;
+  limit?: number;
+  page?: string;
+};
+
+const PROBLEMS_MAX = 10;
+
+const problemReason = (issue: z.core.$ZodIssue): {
+  reason: DefinitionProblemReason;
+  limit?: number;
+} => {
+  if (issue.code === "too_big") return {
+    reason: issue.origin === "array" ? "tooMany" : "tooLong",
+    limit: Number(issue.maximum)
+  };
+  if (issue.code === "too_small") return {
+    reason: "tooShort",
+    limit: Number(issue.minimum)
+  };
+  if (issue.code === "invalid_format") return {
+    reason: "format"
+  };
+  if (issue.code === "invalid_type" && issue.input === undefined) return {
+    reason: "required"
+  };
+
+  return {
+    reason: "invalid"
+  };
+};
+
+export const explainDefinition = (value: unknown): DefinitionProblem[] => {
+  const parsed = creatorDefinitionSchema.safeParse(upgradeLegacyDefinition(value));
+
+  if (parsed.success) return [];
+
+  const pages = isRecord(value) && Array.isArray(value.pages) ? value.pages : [];
+  const seen = new Set<string>();
+  const problems: DefinitionProblem[] = [];
+
+  for (const issue of parsed.error.issues) {
+    const path = issue.path.filter((part): part is string | number => typeof part !== "symbol");
+
+    const field = path.filter((part) => typeof part === "string" && !(SUPPORTED_LOCALES as readonly string[]).includes(part)).join(".");
+    const [root, index] = path;
+    const page =
+      root === "pages" && typeof index === "number" && isRecord(pages[index]) && typeof pages[index].name === "string" ? pages[index].name : undefined;
+    const problem: DefinitionProblem = {
+      field: field || "definition",
+      page,
+      ...problemReason(issue)
+    };
+    const key = `${problem.field}|${problem.reason}|${page ?? ""}`;
+
+    if (seen.has(key)) continue;
+
+    seen.add(key);
+    problems.push(problem);
+
+    if (problems.length >= PROBLEMS_MAX) break;
+  }
+
+  return problems;
+};

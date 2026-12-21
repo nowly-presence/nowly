@@ -3,8 +3,10 @@ import { getEffectiveApiUrl } from "@/background/services/api-state";
 import { loadAiHistory, markAiHistorySent } from "@/background/storage/ai-history.store";
 import { unsentCalls } from "@/shared/builder/history";
 import { getAccount } from "@/background/storage/account.store";
-import { parseSubmission, SUBMISSION_REFUSALS, type CreatorAccount, type CreatorSubmissionPayload, type CreatorSubmitResult } from "@nowly/presence-creator/creator-submission";
+import { parseSubmission, SUBMISSION_REFUSALS, type CreatorAccount, type CreatorSubmissionPayload, type CreatorSubmitResult, type SubmissionImageProblem } from "@nowly/presence-creator/creator-submission";
 import type { CreatorSubmission } from "@nowly/presence-creator/creator-types";
+import type { DefinitionProblem } from "@nowly/presence-creator/creator-schema";
+import type { CreatorIssue } from "@nowly/presence-creator/creator-validation";
 import type { StoredAccount } from "@/shared/types";
 
 const HTTP_UNAUTHORIZED = 401;
@@ -12,6 +14,8 @@ const HTTP_FORBIDDEN = 403;
 const HTTP_NOT_FOUND = 404;
 const HTTP_CONFLICT = 409;
 const HTTP_UNPROCESSABLE = 422;
+const HTTP_TOO_LARGE = 413;
+const HTTP_RATE_LIMITED = 429;
 
 const isCreatorAccount = (account: StoredAccount | null): account is StoredAccount => Boolean(account?.scopes.includes("creator") && account.user.discordId);
 
@@ -34,6 +38,16 @@ const errorMessage = (body: unknown): string | undefined =>
         }
       ).message
     : undefined;
+
+const listOf = <T>(body: unknown, key: string): T[] | undefined => {
+  const value = body && typeof body === "object" ? (body as Record<string, unknown>)[key] : undefined;
+  return Array.isArray(value) ? (value as T[]) : undefined;
+};
+
+const imageOf = (body: unknown): SubmissionImageProblem | undefined => {
+  const value = body && typeof body === "object" ? (body as Record<string, unknown>).image : undefined;
+  return value && typeof value === "object" ? (value as SubmissionImageProblem) : undefined;
+};
 
 const refusal = (body: unknown) => {
   const code = body && typeof body === "object" && "error" in body ? body.error : null;
@@ -77,6 +91,14 @@ export const submitPresence = async (payload: CreatorSubmissionPayload): Promise
       ok: false,
       error: "CREATOR_REQUIRED"
     };
+    if (response.status === HTTP_TOO_LARGE) return {
+      ok: false,
+      error: "TOO_LARGE"
+    };
+    if (response.status === HTTP_RATE_LIMITED) return {
+      ok: false,
+      error: "RATE_LIMITED"
+    };
     if (response.status === HTTP_NOT_FOUND) return {
       ok: false,
       error: "UNAVAILABLE"
@@ -87,7 +109,10 @@ export const submitPresence = async (payload: CreatorSubmissionPayload): Promise
     if (response.status === HTTP_UNPROCESSABLE) return {
       ok: false,
       error: "INVALID",
-      message: errorMessage(body)
+      message: errorMessage(body),
+      problems: listOf<DefinitionProblem>(body, "problems"),
+      issues: listOf<CreatorIssue>(body, "issues"),
+      image: imageOf(body)
     };
 
     const refused = response.status === HTTP_CONFLICT ? refusal(body) : undefined;
