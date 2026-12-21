@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { touch } from "./creator-draft";
 import { CONDITION_TOOLS } from "./creator-tools-conditions";
+import { FOLDER_TOOLS } from "./creator-tools-folders";
 import { IDENTITY_TOOLS } from "./creator-tools-identity";
 import { PAGE_TOOLS } from "./creator-tools-pages";
 import { VARIABLE_TOOLS } from "./creator-tools-variables";
@@ -9,7 +10,7 @@ import type { CreatorDraft } from "./creator-types";
 
 export type { CreatorTool, CreatorToolGroup, CreatorToolOutcome } from "./creator-tool-kit";
 
-export const CREATOR_TOOLS: CreatorTool[] = [...IDENTITY_TOOLS, ...PAGE_TOOLS, ...VARIABLE_TOOLS, ...CONDITION_TOOLS];
+export const CREATOR_TOOLS: CreatorTool[] = [...IDENTITY_TOOLS, ...PAGE_TOOLS, ...FOLDER_TOOLS, ...VARIABLE_TOOLS, ...CONDITION_TOOLS];
 
 export const findCreatorTool = (name: string): CreatorTool | undefined => CREATOR_TOOLS.find((tool) => tool.name === name);
 

@@ -81,6 +81,68 @@ describe("creator tools", () => {
     expect(runCreatorTool(draft, "delete_page", { page: "Nope" })).toHaveProperty("error");
   });
 
+  it("organises pages in folders", () => {
+    let draft = createDraft("en-US");
+
+    for (const name of ["Watch", "Search", "Profile"]) draft = apply(draft, "add_page", { name });
+
+    draft = apply(draft, "add_page", {
+      name: "Other",
+      mode: "any"
+    });
+    draft = apply(draft, "add_folder", {
+      name: "Browsing",
+      pages: ["Search", "Profile"]
+    });
+
+    const folderId = draft.folders[0].id;
+
+    expect(draft.pages.map((page) => [page.name, page.folderId])).toEqual([
+      ["Watch", undefined],
+      ["Search", folderId],
+      ["Profile", folderId],
+      ["Other", undefined]
+    ]);
+
+    draft = apply(draft, "reorder_page", {
+      page: "Profile",
+      target: "Search",
+      place: "before"
+    });
+    expect(draft.pages.map((page) => page.name)).toEqual(["Watch", "Profile", "Search", "Other"]);
+
+    draft = apply(draft, "move_page", {
+      page: "Other",
+      folder: "browsing"
+    });
+    expect(draft.pages.at(-1)).toMatchObject({
+      name: "Other",
+      folderId
+    });
+
+    draft = apply(draft, "rename_folder", {
+      folder: "Browsing",
+      name: "Explore"
+    });
+    draft = apply(draft, "delete_folder", { folder: "Explore" });
+    expect(draft.folders).toEqual([]);
+    expect(draft.pages.every((page) => !page.folderId)).toBe(true);
+    expect(draft.pages.at(-1)?.name).toBe("Other");
+
+    expect(
+      runCreatorTool(draft, "move_page", {
+        page: "Watch",
+        folder: "Nope"
+      })
+    ).toHaveProperty("error");
+    expect(
+      runCreatorTool(draft, "add_folder", {
+        name: "X",
+        pages: ["Nope"]
+      })
+    ).toHaveProperty("error");
+  });
+
   it("duplicates a page with fresh ids", () => {
     let draft = apply(createDraft("en-US"), "add_page", { name: "Watch" });
     draft = apply(draft, "add_variable_from_meta", {
