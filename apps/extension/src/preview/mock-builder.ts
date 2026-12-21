@@ -229,7 +229,8 @@ export const createMockAiHandlers = (): MockHandlers => {
       if (command === "revoke") {
         stopTicking();
         await write({
-          host: "authorize",
+          host: "waiting",
+          client: "",
           following: false,
           scopes: NO_AI_SCOPES,
           calls: []

@@ -222,7 +222,8 @@ export const runAiCommand = async (request: AiCommand): Promise<void> => {
       await saveGrant((await readSession()).client, null);
       if (!(await isCloud())) setScopes(null);
       await patchSession({
-        host: "authorize",
+        host: "waiting",
+        client: "",
         following: false,
         scopes: NO_AI_SCOPES,
         calls: []
@@ -271,30 +272,30 @@ const execute = async (tool: string, input: unknown, session: AiSession, onOp?: 
   }));
 };
 
+const presenceIdOf = (tool: string, input: unknown, result: AiToolResult): string => {
+  const id =
+    input && typeof input === "object"
+      ? (
+          input as {
+            presenceId?: unknown;
+          }
+        ).presenceId
+      : undefined;
+
+  if (typeof id === "string" && id) return id;
+
+  const created =
+    result.ok && tool === "create_presence" && result.data && typeof result.data === "object"
+      ? (
+          result.data as {
+            id?: unknown;
+          }
+        ).id
+      : undefined;
+  return typeof created === "string" ? created : "";
+};
+
 const handleCall = async (callId: string, tool: string, input: unknown): Promise<void> => {
-  const presenceIdOf = (tool: string, input: unknown, result: AiToolResult): string => {
-    const id =
-      input && typeof input === "object"
-        ? (
-            input as {
-              presenceId?: unknown;
-            }
-          ).presenceId
-        : undefined;
-
-    if (typeof id === "string" && id) return id;
-
-    const created =
-      result.ok && tool === "create_presence" && result.data && typeof result.data === "object"
-        ? (
-            result.data as {
-              id?: unknown;
-            }
-          ).id
-        : undefined;
-    return typeof created === "string" ? created : "";
-  };
-
   const started = Date.now();
   const call: AiCall = {
     id: callId,
@@ -340,7 +341,6 @@ const handleCall = async (callId: string, tool: string, input: unknown): Promise
     )
   }));
 
-  if (following && opIndex === 0) await pause(FOLLOW_CALL_MS);
   const presenceId = presenceIdOf(tool, input, result);
 
   if (presenceId) await recordAiCall(presenceId, {
@@ -352,6 +352,7 @@ const handleCall = async (callId: string, tool: string, input: unknown): Promise
     summary: clipLogText(result.ok ? result.summary : result.error)
   }).catch(() => undefined);
 
+  if (following && opIndex === 0) await pause(FOLLOW_CALL_MS);
   if (tool === "stop_follow" && result.ok) await patchSession({ following: false });
 
   if (session.mode === "cloud") await sendCloudResult(callId, result);

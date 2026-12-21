@@ -66,6 +66,9 @@ export const DeveloperDashboard = () => {
         <div className="w-44 overflow-hidden rounded-md border border-line bg-surface">
           <SwitchRow compact title={t("ai.live.follow")} checked={following} onChange={aiSession.follow} label={t("ai.live.follow")} />
         </div>
+        <Button variant="secondary" onClick={aiSession.revoke}>
+          {t("ai.page.connect")}
+        </Button>
         <Button variant="secondary" onClick={aiSession.stop}>
           {t("ai.page.stop")}
         </Button>
