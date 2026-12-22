@@ -3,6 +3,7 @@
 import { SubmissionStatusBadge } from "@/features/account/components/submission-status-badge";
 import { fetchReviewQueue, type QueueItem, type SubmissionStatus } from "@/features/account/lib/submission-api";
 import { PageHeader } from "@/features/shell/components/page-header";
+import { useStaffNotifications } from "@/features/staff/notifications/provider";
 import { PeekPanel } from "@/features/staff/review/peek-panel";
 import { PresenceBanner } from "@/features/staff/presences/presence-banner";
 import { Button, DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuGroup, DropdownMenuLabel, DropdownMenuTrigger } from "@nowly/ui";
@@ -18,6 +19,7 @@ export const ReviewBoard = () => {
   const t = useTranslations("staff");
   const account = useTranslations("accountPage");
   const format = useFormatter();
+  const { lastEventAt } = useStaffNotifications();
   const [items, setItems] = useState<QueueItem[] | null>(null);
   const [failed, setFailed] = useState(false);
   const [columns, setColumns] = useState<readonly SubmissionStatus[]>(DEFAULT_COLUMNS);
@@ -30,7 +32,7 @@ export const ReviewBoard = () => {
       .catch(() => setFailed(true));
   }, []);
 
-  useEffect(load, [load]);
+  useEffect(load, [load, lastEventAt]);
 
   const toggleColumn = (status: SubmissionStatus, checked: boolean): void =>
     setColumns(BOARD_STATUSES.filter((entry) => (entry === status ? checked : columns.includes(entry))));

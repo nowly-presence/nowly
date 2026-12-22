@@ -19,6 +19,14 @@ export default tseslint.config(
     },
   },
   {
+    files: ["public/sw.js"],
+    languageOptions: {
+      globals: {
+        self: "readonly",
+      },
+    },
+  },
+  {
     ignores: [".next/**", "node_modules/**", "dist/**"],
   },
 );
