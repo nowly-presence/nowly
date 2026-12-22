@@ -10,8 +10,13 @@ export const handleCheckLegalDocuments: Handler<"CHECK_LEGAL_DOCUMENTS"> = async
   return state;
 };
 
+const CONFIRMATION_PAGES = ["sidepanel/index.html", "popup/index.html"];
+
+// The framed popup carries its frame key in the hash.
+const isConfirmationPage = (url?: string): boolean => CONFIRMATION_PAGES.some((page) => url?.split("#")[0] === chrome.runtime.getURL(page));
+
 export const handleAcceptLegalDocuments: Handler<"ACCEPT_LEGAL_DOCUMENTS"> = async (input, sender) => {
-  if (sender.id !== chrome.runtime.id || sender.url !== chrome.runtime.getURL("sidepanel/index.html")) {
+  if (sender.id !== chrome.runtime.id || !isConfirmationPage(sender.url)) {
     return {
       ok: false,
       state: await getLegalState(),
