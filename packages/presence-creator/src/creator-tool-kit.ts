@@ -68,3 +68,23 @@ export const textFor = (draft: CreatorDraft, text: LocalizedText, value: string,
   ...text,
   [locale ?? draft.baseLocale]: value
 });
+
+export const resolveRef = <Result>(current: CreatorPage, input: {
+  kind: string;
+  variable?: string;
+}):
+  | Result
+  | {
+      error: string;
+    } => {
+  if (input.kind !== "variable") return input as Result;
+
+  const found = variableIn(current, input.variable ?? "");
+
+  return found
+    ? ({
+        kind: "variable",
+        variableId: found.id
+      } as Result)
+    : fail(`No variable "${input.variable}" on this page.`);
+};

@@ -48,7 +48,8 @@ export const AI_PRESENCE_TOOLS = {
   },
   get_presence: {
     scope: "list",
-    description: "Returns a compact summary of one draft: identity, options, pages with their variables and conditions.",
+    description:
+      "Returns the whole draft: identity, texts in every locale, features, options, folders and every page with its variables, texts, images, buttons and conditions with their ids. Images are reported as present or not.",
     input: z.object({ presenceId })
   },
   create_presence: {
@@ -75,6 +76,19 @@ export const AI_PRESENCE_TOOLS = {
     description:
       "Runs the presence test on the real site: opens each testable page of the draft in a background tab and checks that its address matches and its elements are read. Returns the status of every page. You can run it as often as you want; run it before telling the user the presence is ready, because publishing requires a test.",
     input: z.object({ presenceId })
+  },
+  set_presence_image: {
+    scope: "edit",
+    description:
+      "Sets the presence thumbnail (1920x1080), logo (300x300) or icon (128x128, transparent png recommended) from an https image address (png, jpeg or webp), resized for you. Omit url to remove the image. This never confirms the thumbnail rights: the user does that themselves.",
+    input: z.object({
+      presenceId,
+      kind: z.enum(["thumbnail", "logo", "icon"]),
+      url: z
+        .url({ protocol: /^https$/ })
+        .max(2000)
+        .optional()
+    })
   },
   apply_ops: {
     scope: "edit",
@@ -161,6 +175,19 @@ export const AI_ACTIVITY_TOOLS = {
     scope: "edit",
     description: "Changes some fields of a custom activity. Send only the fields to change; buttons replaces the whole list.",
     input: activityFields.partial().extend({ activityId })
+  },
+  set_activity_active: {
+    scope: "edit",
+    description: "Turns a custom activity on or off on the user's Discord profile (the Show on Discord switch). Only one activity can be on at a time.",
+    input: z.object({
+      activityId,
+      active: z.boolean()
+    })
+  },
+  delete_activity: {
+    scope: "edit",
+    description: "Deletes a custom activity for good. Fails if it is published: the user unpublishes it first.",
+    input: z.object({ activityId })
   },
   validate_activity: {
     scope: "list",
@@ -258,6 +285,10 @@ const STEP_BY_GROUP: Partial<Record<AiToolGroup, CreatorStep>> = {
 
 const STEP_BY_TOOL: Record<string, CreatorStep> = {
   add_option: "options",
+  update_option: "options",
+  remove_option: "options",
+  set_browsing_fallback: "pages",
+  set_discord_app_id: "identity",
   set_locales: "language",
   stop_follow: "review"
 };

@@ -1,10 +1,12 @@
 import { SUPPORTED_LOCALES } from "@nowly/locales";
-import { createDraft } from "@nowly/presence-creator/creator-draft";
+import { createDraft, touch } from "@nowly/presence-creator/creator-draft";
 import { findCreatorTool, runCreatorTool } from "@nowly/presence-creator/creator-tools";
 import type { CreatorDraft } from "@nowly/presence-creator/creator-types";
+import type { CreatorAssetKind } from "@/shared/creator/asset-specs";
 import { validateDraft } from "@nowly/presence-creator/creator-validation";
 import { z } from "zod";
 import { handleCreatorProbePage } from "@/background/router/handlers/creator.handlers";
+import { fitAsset } from "@/background/services/builder/asset-fit";
 import { isActivityTool, runActivityTool } from "@/background/services/builder/activity-tools";
 import { isPageTool, runPageTool } from "@/background/services/builder/page-tools";
 import { createSerialQueue } from "@/background/storage/serial-queue";
@@ -25,38 +27,15 @@ export type AiToolResult = {
 
 const queue = createSerialQueue();
 
-const describeDraft = (draft: CreatorDraft) => ({
-  id: draft.id,
-  name: draft.name,
-  color: draft.color,
-  category: draft.category,
-  domains: draft.domains,
-  baseLocale: draft.baseLocale,
-  locales: draft.locales,
-  options: draft.options.map((option) => ({
-    name: option.name,
-    type: option.type
-  })),
-  folders: draft.folders.map((folder) => ({
-    id: folder.id,
-    name: folder.name
-  })),
-  pages: draft.pages.map((page) => ({
-    id: page.id,
-    name: page.name,
-    folderId: page.folderId,
-    match: page.match,
-    variables: page.variables.map((variable) => ({
-      id: variable.id,
-      name: variable.name,
-      source: variable.source.kind
-    })),
-    conditions: page.conditions.map((condition) => ({
-      id: condition.id,
-      variableId: condition.variableId,
-      operator: condition.operator
-    }))
-  }))
+const describeDraft = ({ assets, sentSignature: _signature, review: _review, ...draft }: CreatorDraft) => ({
+  ...draft,
+  assets: {
+    thumbnail: Boolean(assets.thumbnail),
+    logo: Boolean(assets.logo),
+    icon: Boolean(assets.icon),
+    iconTransparent: assets.iconTransparent,
+    thumbnailRightsConfirmed: assets.thumbnailRightsConfirmed
+  }
 });
 
 const failure = (error: string): AiToolResult => ({
@@ -199,6 +178,33 @@ const runPresenceTool = async (name: keyof typeof AI_PRESENCE_TOOLS, raw: unknow
           data: describeDraft(draft)
         }
       }));
+    case "set_presence_image": {
+      const kind = input.kind as CreatorAssetKind;
+      const url = typeof input.url === "string" ? input.url : undefined;
+      const fitted = url
+        ? await fitAsset(url, kind).catch((error: unknown) => (error instanceof Error ? error : new Error("Could not read the image.")))
+        : null;
+
+      if (fitted instanceof Error) return failure(fitted.message);
+
+      return withDraft(String(input.presenceId), (draft) => {
+        const assets = {
+          ...draft.assets,
+          [kind]: fitted?.dataUrl,
+          ...(kind === "icon" ? { iconTransparent: fitted?.transparent } : {})
+        };
+        return {
+          draft: touch({ ...draft, assets }),
+          result: {
+            ok: true,
+            summary: `${kind} ${fitted ? "set" : "removed"}`,
+            ...(kind === "icon" && fitted && !fitted.transparent
+              ? { data: "The icon has no transparent edge: Discord shows it best on a transparent background." }
+              : {})
+          }
+        };
+      });
+    }
     case "stop_follow":
       return {
         ok: true,

@@ -170,6 +170,48 @@ export const IDENTITY_TOOLS = [
     }
   }),
   defineTool({
+    name: "remove_feature",
+    group: "identity",
+    description: "Deletes a feature (index from 1).",
+    input: z.object({ index: z.number().int().min(1).max(FEATURES_MAX) }),
+    run: (draft, { index }) =>
+      draft.features[index - 1]
+        ? {
+            draft: {
+              ...draft,
+              features: draft.features.filter((_, position) => position !== index - 1)
+            },
+            summary: String(index)
+          }
+        : fail(`No feature at index ${index}: there are ${draft.features.length}.`)
+  }),
+  defineTool({
+    name: "set_browsing_fallback",
+    group: "pages",
+    description: "Turns on or off the generic 'Browsing' presence shown on the domains when no page matches.",
+    input: z.object({ enabled: z.boolean() }),
+    run: (draft, { enabled }) => ({
+      draft: {
+        ...draft,
+        browsingFallback: enabled
+      },
+      summary: String(enabled)
+    })
+  }),
+  defineTool({
+    name: "set_discord_app_id",
+    group: "identity",
+    description: "Sets the Discord application id (17 to 20 digits) the presence runs under. Send an empty string to use the default one.",
+    input: z.object({ id: z.string().regex(/^(\d{17,20})?$/) }),
+    run: (draft, { id }) => ({
+      draft: {
+        ...draft,
+        discordAppId: id || undefined
+      },
+      summary: id || "default"
+    })
+  }),
+  defineTool({
     name: "add_option",
     group: "identity",
     description:

@@ -1,5 +1,5 @@
 import type { AiToolResult } from "@/background/services/builder/tools";
-import { saveCustomActivity } from "@/background/managers/custom-activity-manager";
+import { deleteCustomActivity, saveCustomActivity, setActiveCustomActivity } from "@/background/managers/custom-activity-manager";
 import { getCustomActivities } from "@/background/storage/custom-activities.store";
 import { AI_ACTIVITY_TOOLS } from "@/shared/builder/catalog";
 import { emptyCustomActivityDraft, validateCustomActivity } from "@/shared/custom-activity";
@@ -64,6 +64,24 @@ export const runActivityTool = async (name: ActivityToolName, raw: unknown): Pro
     summary: existing.name,
     data: draftOf(existing)
   };
+
+  if (name === "set_activity_active") {
+    const on = input.active === true;
+
+    if (on) await setActiveCustomActivity(existing.id);
+    else if ((await getCustomActivities()).activeId === existing.id) await setActiveCustomActivity(null);
+
+    return {
+      ok: true,
+      summary: on ? "on" : "off"
+    };
+  }
+
+  if (name === "delete_activity") {
+    const removed = await deleteCustomActivity(existing.id);
+
+    return removed.ok ? { ok: true, summary: existing.name } : failure(`Could not delete: ${removed.error ?? "unknown error"}.`);
+  }
 
   if (name === "validate_activity") {
     const errors = validateCustomActivity(draftOf(existing));

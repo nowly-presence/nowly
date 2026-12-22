@@ -158,4 +158,115 @@ describe("creator tools", () => {
     expect(copy.id).not.toBe(first.id);
     expect(copy.variables[0].id).not.toBe(first.variables[0].id);
   });
+
+  it("edits what already exists", () => {
+    let draft = createDraft("en-US");
+    draft = apply(draft, "add_page", { name: "Watch" });
+    draft = apply(draft, "add_variable_from_element", {
+      page: "Watch",
+      name: "poster",
+      selector: "img.poster",
+      read: "image"
+    });
+    draft = apply(draft, "add_variable_from_page", {
+      page: "Watch",
+      name: "title",
+      from: "tabTitle"
+    });
+    draft = apply(draft, "update_variable", {
+      page: "Watch",
+      variable: "poster",
+      selector: "img.cover",
+      sample: "https://x.test/a.png"
+    });
+    draft = apply(draft, "add_button", {
+      page: "Watch",
+      label: "Open"
+    });
+    draft = apply(draft, "update_button", {
+      page: "Watch",
+      button: "1",
+      label: "Ouvrir",
+      locale: "fr-FR"
+    });
+    draft = apply(draft, "add_condition", {
+      page: "Watch",
+      variable: "title",
+      operator: "contains",
+      value: "x",
+      join: "or"
+    });
+    draft = apply(draft, "add_condition_check", {
+      page: "Watch",
+      condition: draft.pages[0].conditions[0].id,
+      variable: "title",
+      operator: "notEmpty"
+    });
+    draft = apply(draft, "add_condition_action", {
+      page: "Watch",
+      condition: draft.pages[0].conditions[0].id,
+      action: {
+        kind: "smallImage",
+        image: {
+          kind: "variable",
+          variable: "poster"
+        }
+      }
+    });
+    draft = apply(draft, "add_condition_action", {
+      page: "Watch",
+      condition: draft.pages[0].conditions[0].id,
+      action: {
+        kind: "hideButton",
+        button: "1"
+      },
+      otherwise: true
+    });
+    draft = apply(draft, "add_option", {
+      name: "showName",
+      type: "boolean"
+    });
+    draft = apply(draft, "update_option", {
+      option: "showName",
+      label: "Afficher",
+      locale: "fr-FR"
+    });
+
+    const page = draft.pages[0];
+    const poster = page.variables[0];
+
+    expect(poster.source).toMatchObject({ selector: "img.cover" });
+    expect(page.buttons[0].label).toMatchObject({
+      "en-US": "Open",
+      "fr-FR": "Ouvrir"
+    });
+    expect(page.conditions[0]).toMatchObject({
+      join: "or",
+      extraChecks: [{ operator: "notEmpty" }]
+    });
+    expect(page.conditions[0].actions[0]).toMatchObject({
+      kind: "smallImage",
+      image: {
+        kind: "variable",
+        variableId: poster.id
+      }
+    });
+    expect(draft.options[0].label).toMatchObject({ "fr-FR": "Afficher" });
+
+    draft = apply(draft, "remove_button", {
+      page: "Watch",
+      button: "1"
+    });
+
+    expect(draft.pages[0].conditions[0].elseActions).toEqual([]);
+    expect(
+      runCreatorTool(draft, "update_option", {
+        option: "showName",
+        choices: [
+          { value: "a" },
+          { value: "b" }
+        ]
+      })
+    ).toHaveProperty("error");
+  });
 });

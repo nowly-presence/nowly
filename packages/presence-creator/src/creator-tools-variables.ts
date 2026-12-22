@@ -123,6 +123,83 @@ export const VARIABLE_TOOLS = [
       })
   }),
   defineTool({
+    name: "add_variable_from_page",
+    group: "variables",
+    description: "Creates a variable from the page itself: its address (url), the browser tab title (tabTitle) or the media being played (playing).",
+    input: z.object({
+      page,
+      name,
+      from: z.enum(["url", "tabTitle", "playing"]),
+      sample
+    }),
+    run: (draft, input) => editPage(draft, input.page, (current) => addSourced(current, input.name, { kind: input.from }, input.sample))
+  }),
+  defineTool({
+    name: "update_variable",
+    group: "variables",
+    description:
+      "Changes how a variable is read, keeping its name and its uses. Send only what applies to its source: selector and read (element), property (meta), segment or query (address), steps (derived), and sample for any.",
+    input: z.object({
+      page,
+      variable: z.string().min(1),
+      sample: z.string().max(SAMPLE_MAX_LENGTH).optional(),
+      selector: z.string().min(1).max(SELECTOR_MAX_LENGTH).optional(),
+      read: z.enum(["text", "image", "link"]).optional(),
+      property: z.enum(["og:title", "og:description", "og:image"]).optional(),
+      segment: z.number().int().min(0).max(20).optional(),
+      query: z.string().min(1).max(64).optional(),
+      steps: z.array(stepSchema).min(1).max(TEXT_STEPS_MAX).optional()
+    }),
+    run: (draft, input) =>
+      editPage(draft, input.page, (current) => {
+        const found = variableIn(current, input.variable);
+
+        if (!found) return fail(`No variable "${input.variable}" on this page.`);
+
+        const { source } = found;
+        let next: CreatorSource = source;
+
+        if (source.kind === "element")
+          next = {
+            ...source,
+            selector: input.selector ?? source.selector,
+            read: input.read ?? source.read
+          };
+        else if (source.kind === "meta")
+          next = {
+            ...source,
+            property: input.property ?? source.property
+          };
+        else if (source.kind === "addressSegment" && input.query === undefined)
+          next = {
+            ...source,
+            index: input.segment ?? source.index
+          };
+        else if (source.kind === "addressQuery" && input.segment === undefined)
+          next = {
+            ...source,
+            name: input.query ?? source.name
+          };
+        else if (source.kind === "derived") next = {
+          ...source,
+          steps: input.steps ?? source.steps
+        };
+
+        const changed = {
+          ...found,
+          source: next,
+          sample: input.sample ?? found.sample
+        };
+        return {
+          page: {
+            ...current,
+            variables: current.variables.map((entry) => (entry.id === found.id ? changed : entry))
+          },
+          summary: found.name
+        };
+      })
+  }),
+  defineTool({
     name: "rename_variable",
     group: "variables",
     description: "Renames a variable and updates every {reference} to it.",
