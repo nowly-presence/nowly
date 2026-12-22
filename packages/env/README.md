@@ -35,6 +35,9 @@ Typed environment access for the Nowly monorepo.
 | `STATUS_CRON_SECRET` | No | - |
 | `STATUS_CHECK_INTERVAL_HOURS` | No | `1` |
 | `STATUS_SAMPLE_LIMIT` | No | `168` |
+| `VAPID_PUBLIC_KEY` | No | - |
+| `VAPID_PRIVATE_KEY` | No | - |
+| `VAPID_SUBJECT` | No | `mailto:hello@nowly.me` |
 | `CREATOR_WEBHOOK_SECRET` | No | - |
 | `NOLO_APP_ID` | No | - |
 | `NOLO_PRIVATE_KEY` | No | - |

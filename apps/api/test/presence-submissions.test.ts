@@ -1,6 +1,7 @@
 import { adminAuditEvent } from "@nowly/database/schema/admin";
 import { user } from "@nowly/database/schema/auth";
 import { creatorPresence, presenceSubmission, presenceSubmissionEvent, presenceSubmissionRevision } from "@nowly/database/schema/creator";
+import { staffNotification } from "@nowly/database/schema/notification";
 import { presence } from "@nowly/database/schema/presence";
 import { creatorDefinition, presenceFolder, presenceSlug } from "@nowly/presence-creator";
 import { sampleCreatorDraft } from "@nowly/presence-creator/creator-fixtures";
@@ -373,6 +374,61 @@ describe("submitting a presence", () => {
     });
     const reserved = await submit(creator, { definition: definition({ discordAppId: "111111111111111111" }) });
     expect(reserved.json().error).toBe("DISCORD_APP_RESERVED");
+  });
+
+  it("notifies staff when a presence enters the submitted column, including resubmissions", async () => {
+    const { id } = (await submit()).json();
+
+    const first = await database.db.select().from(staffNotification);
+    expect(first.map((row) => row.userId).sort()).toEqual([ADMIN, MODERATOR].sort());
+    expect(first[0]).toMatchObject({
+      kind: "submission_submitted",
+      targetId: id,
+      subject: SAMPLE.name,
+      actorName: AUTHOR,
+      readAt: null
+    });
+    expect(first[0].details).toMatchObject({
+      submissionKind: "create",
+      revision: 1
+    });
+
+    await review(MODERATOR, id, {
+      revision: 1,
+      verdict: "request_changes",
+      message: "Again"
+    });
+    await submit(creator, {
+      definition: definition({ color: "#123456" }),
+      translate: true
+    });
+
+    const notifications = await database.db.select().from(staffNotification).where(eq(staffNotification.targetId, id));
+    expect(notifications).toHaveLength(4);
+    expect(
+      notifications.filter(
+        (row) =>
+          row.kind === "submission_submitted" &&
+          (
+            row.details as {
+              revision?: number;
+            }
+          ).revision === 2
+      )
+    ).toHaveLength(2);
+    expect(
+      notifications.find(
+        (row) =>
+          (
+            row.details as {
+              revision?: number;
+            }
+          ).revision === 2
+      )
+    ).toMatchObject({
+      subject: SAMPLE.name,
+      actorName: AUTHOR
+    });
   });
 
   it("answers 422 with a readable message for an invalid definition", async () => {
