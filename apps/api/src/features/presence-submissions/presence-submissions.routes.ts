@@ -202,7 +202,8 @@ export const presenceSubmissionRoutes = new Hono<AppEnv>()
         await reviewSubmission({
           ...body.data,
           reviewerId: accountOf(c).userId,
-          submissionId: c.req.param("id")
+          submissionId: c.req.param("id"),
+          allowSelfReview: c.get("staff").capabilities.includes("manage")
         })
       );
     } catch (error) {
@@ -211,8 +212,9 @@ export const presenceSubmissionRoutes = new Hono<AppEnv>()
   })
   .post("/presence-submissions/:id/proposals", requireExtensionToken("creator"), limitBody(SUBMISSION_BODY_LIMIT), async (c) => {
     const reviewerId = accountOf(c).userId;
+    const role = await getUserRole(reviewerId);
 
-    if (!hasCapability(await getUserRole(reviewerId), "review")) return c.json({ error: "FORBIDDEN" }, 403);
+    if (!hasCapability(role, "review")) return c.json({ error: "FORBIDDEN" }, 403);
 
     const body = ProposalBodySchema.safeParse(await jsonBody(c));
     const definition = body.success ? parseCreatorDefinition(body.data.definition) : null;
@@ -228,7 +230,8 @@ export const presenceSubmissionRoutes = new Hono<AppEnv>()
           verdict: "request_changes",
           message: body.data.message,
           comments: [],
-          definition
+          definition,
+          allowSelfReview: hasCapability(role, "manage")
         })
       );
     } catch (error) {

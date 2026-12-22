@@ -26,6 +26,7 @@ export type ReviewInput = {
   message: string;
   comments: FieldComment[];
   definition?: CreatorDefinition;
+  allowSelfReview: boolean;
 };
 
 const lockSubmission = async (tx: Transaction, id: string, revision: number) => {
@@ -41,7 +42,7 @@ export const reviewSubmission = async (input: ReviewInput): Promise<SubmissionSu
   getDb().transaction(async (tx) => {
     const row = await lockSubmission(tx, input.submissionId, input.revision);
 
-    if (row.authorId === input.reviewerId) throw new SubmissionError("OWN_SUBMISSION", "You cannot review your own submission.");
+    if (row.authorId === input.reviewerId && !input.allowSelfReview) throw new SubmissionError("OWN_SUBMISSION", "You cannot review your own submission.");
 
     const target = verdictTarget(input.verdict, row.status);
 

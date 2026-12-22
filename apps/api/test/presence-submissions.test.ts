@@ -808,6 +808,69 @@ describe("reviewing and publishing", () => {
     expect((await database.db.select().from(adminAuditEvent)).map((event) => event.action)).toEqual(["submission.review", "submission.publish"]);
   });
 
+  it("lets an admin review and publish their own submission", async () => {
+    await database.db.update(user).set({ discordId: "9999" }).where(eq(user.id, ADMIN));
+    const adminCreator = {
+      authorization: `Bearer ${await seedExtensionToken({
+        userId: ADMIN,
+        scopes: ["creator"]
+      })}`
+    };
+    const { id } = (await submit(adminCreator)).json();
+
+    const proposed = await inject(await app(), {
+      method: "POST",
+      url: `/presence-submissions/${id}/proposals`,
+      headers: adminCreator,
+      payload: {
+        revision: 1,
+        message: "Changed the color",
+        definition: definition({ color: "#123456" })
+      }
+    });
+    expect(proposed.json().status).toBe("changes_requested");
+
+    const resent = await submit(adminCreator, {
+      definition: definition({ color: "#123456" }),
+      translate: true
+    });
+    expect(resent.json()).toMatchObject({
+      id,
+      status: "submitted",
+      revision: 2
+    });
+    expect(
+      (
+        await review(ADMIN, id, {
+          revision: 2,
+          verdict: "approve"
+        })
+      ).json()
+    ).toMatchObject({ status: "approved" });
+    expect((await publish(ADMIN, id, 2)).json()).toMatchObject({
+      status: "in_progress",
+      withoutReview: false
+    });
+  });
+
+  it("refuses a moderator reviewing their own submission", async () => {
+    await database.db.update(user).set({ discordId: "7777" }).where(eq(user.id, MODERATOR));
+    const moderatorCreator = {
+      authorization: `Bearer ${await seedExtensionToken({
+        userId: MODERATOR,
+        scopes: ["creator"]
+      })}`
+    };
+    const { id } = (await submit(moderatorCreator)).json();
+
+    const res = await review(MODERATOR, id, {
+      revision: 1,
+      verdict: "approve"
+    });
+    expect(res.statusCode).toBe(403);
+    expect(res.json().error).toBe("OWN_SUBMISSION");
+  });
+
   it("marks a direct admin publication as published without review", async () => {
     const { id } = (await submit()).json();
     expect((await publish(ADMIN, id, 1)).json().withoutReview).toBe(true);
