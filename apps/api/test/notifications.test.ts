@@ -7,9 +7,7 @@ import { inject, mount } from "./http";
 
 const push = vi.hoisted(() => ({ sendNotification: vi.fn(async () => undefined) }));
 
-vi.mock("web-push", () => ({
-  default: { sendNotification: push.sendNotification }
-}));
+vi.mock("web-push", () => ({ sendNotification: push.sendNotification }));
 
 const MODERATOR = "moderator-1";
 const ADMIN = "admin-1";

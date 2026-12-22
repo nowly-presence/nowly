@@ -6,7 +6,7 @@ import { pushSubscription } from "@nowly/database/schema/notification";
 import { serverEnv } from "@nowly/env/server";
 import { and, eq, inArray } from "drizzle-orm";
 import { randomUUID } from "node:crypto";
-import webPush from "web-push";
+import { sendNotification } from "web-push";
 
 const PUSH_TTL_SECONDS = 86_400;
 const STALE_STATUS_CODES = [404, 410];
@@ -138,7 +138,7 @@ export const sendPushNotifications = async (entries: readonly DeliveredNotificat
         const payload = await payloadFor(locale, entry.notification);
 
         try {
-          await webPush.sendNotification(
+          await sendNotification(
             {
               endpoint: subscription.endpoint,
               keys: {
