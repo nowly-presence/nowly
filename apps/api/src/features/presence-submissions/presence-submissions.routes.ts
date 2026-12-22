@@ -73,18 +73,17 @@ export const presenceSubmissionRoutes = new Hono<AppEnv>()
     );
 
     try {
-      return c.json(
-        await submitPresence({
-          userId: accountOf(c).userId,
-          definition: body.data.definition,
-          translate: body.data.translate,
-          baseRevision: body.data.baseRevision,
-          test: body.data.test,
-          aiCalls: body.data.aiCalls,
-          assets: body.data.assets
-        }),
-        201
-      );
+      const summary = await submitPresence({
+        userId: accountOf(c).userId,
+        definition: body.data.definition,
+        translate: body.data.translate,
+        baseRevision: body.data.baseRevision,
+        test: body.data.test,
+        aiCalls: body.data.aiCalls,
+        assets: body.data.assets
+      });
+      if (summary.prUrl) void openSubmissionPullRequest(summary.id).catch(() => undefined);
+      return c.json(summary, 201);
     } catch (error) {
       return failure(c, error);
     }

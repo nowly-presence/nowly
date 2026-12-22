@@ -24,7 +24,7 @@ Contract with the extension: `apps/extension/docs/presence-creator/README.md`.
 ## Pull request job
 
 - Pending work is a query (`pr_revision` behind `revision`) claimed with a lease (`pr_claimed_at`). Keep it idempotent, no queue.
-- A new revision force-pushes the same branch and reuses the open pull request.
+- A new revision adds a commit on the same branch and reuses the open pull request, never force-pushes. A resubmission with an existing pull request updates it immediately, before publishing again.
 - A failure stores `pr_error` and releases the claim.
 - User text in the pull request body goes in inline code, so it cannot mention anyone or inject Markdown.
 - Translation applies to the pull request only, never to the stored revision. Protect `{name}` tokens, URLs, code and names; fall back to the base text when a translation is missing or its tokens differ.

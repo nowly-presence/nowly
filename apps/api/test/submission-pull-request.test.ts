@@ -67,7 +67,7 @@ const github = {
   calls: [] as Call[],
   existing: new Set<string>(),
   folderTrees: new Map<string, string>(),
-  branches: new Set<string>(),
+  branches: new Map<string, string>(),
   openPulls: new Map<string, number>(),
   closedPulls: new Map<
     string,
@@ -134,6 +134,15 @@ const fakeGithub = async (input: string | URL | Request, init?: RequestInit): Pr
   if (method === "GET" && path === `${repo}/git/ref/heads/stable`) return json(200, {
     object: { sha: "base-commit" }
   });
+  if (method === "GET" && path.startsWith(`${repo}/git/ref/heads/`)) {
+    const branch = path.slice(`${repo}/git/ref/heads/`.length);
+    const sha = github.branches.get(branch);
+    return sha
+      ? json(200, {
+          object: { sha }
+        })
+      : json(404, { message: "Not Found" });
+  }
   if (method === "GET" && path === `${repo}/git/commits/base-commit`) return json(200, {
     tree: { sha: "base-tree" }
   });
@@ -169,10 +178,13 @@ const fakeGithub = async (input: string | URL | Request, init?: RequestInit): Pr
 
     if (github.branches.has(branch)) return json(422, { message: "Reference already exists" });
 
-    github.branches.add(branch);
+    github.branches.set(branch, String(body?.sha));
     return json(201, {});
   }
-  if (method === "PATCH" && path.startsWith(`${repo}/git/refs/heads/`)) return json(200, {});
+  if (method === "PATCH" && path.startsWith(`${repo}/git/refs/heads/`)) {
+    github.branches.set(path.slice(`${repo}/git/refs/heads/`.length), String(body?.sha));
+    return json(200, {});
+  }
   if (method === "GET" && path === `${repo}/pulls`) {
     const head = (url.searchParams.get("head") ?? "").split(":")[1];
 
@@ -288,7 +300,7 @@ beforeEach(async () => {
     calls: [],
     existing: new Set(),
     folderTrees: new Map(),
-    branches: new Set(),
+    branches: new Map(),
     openPulls: new Map(),
     closedPulls: new Map(),
     failTrees: false
@@ -413,18 +425,54 @@ describe("Nolo pull request job", { timeout: 15_000 }, () => {
     expect((await stored()).prError).toBeNull();
   });
 
-  it("force-pushes a new revision to the same branch and reuses the open pull request", async () => {
+  it("adds a new commit on the branch and updates the open pull request", async () => {
     await runJob();
+    const branch = `creator/${slug}-${SUBMISSION.slice(0, 8)}`;
+    const firstCommit = github.branches.get(branch);
     await addRevision(2);
     github.calls = [];
 
     expect((await runJob()).opened).toBe(1);
-    expect(callsTo("PATCH", `/git/refs/heads/creator/${slug}-${SUBMISSION.slice(0, 8)}`)[0].body).toMatchObject({ force: true });
+    expect(callsTo("POST", "/git/commits")[0].body).toMatchObject({
+      parents: [firstCommit]
+    });
+    expect(callsTo("POST", "/git/trees")[0].body).toMatchObject({ base_tree: `tree-${firstCommit}` });
+    expect(callsTo("PATCH", `/git/refs/heads/${branch}`)[0].body).toMatchObject({ force: false });
     expect(callsTo("POST", "/pulls")).toEqual([]);
+    expect(github.branches.get(branch)).not.toBe(firstCommit);
     expect(await stored()).toMatchObject({
       prNumber: PR_NUMBER,
       prRevision: 2
     });
+  });
+
+  it("updates the open pull request as soon as a resubmission has a new revision", async () => {
+    await runJob();
+    await addRevision(2, "submitted");
+    github.calls = [];
+
+    expect((await runJob()).opened).toBe(1);
+    expect(callsTo("POST", "/git/commits")).toHaveLength(1);
+    expect(callsTo("PATCH", `/git/refs/heads/creator/${slug}-${SUBMISSION.slice(0, 8)}`)[0].body).toMatchObject({ force: false });
+    expect(callsTo("PATCH", `/pulls/${PR_NUMBER}`)).toHaveLength(1);
+    expect(callsTo("POST", "/pulls")).toEqual([]);
+    expect(await stored()).toMatchObject({
+      status: "submitted",
+      prNumber: PR_NUMBER,
+      prRevision: 2
+    });
+  });
+
+  it("does not open a pull request for a submission that was never sent to publishing", async () => {
+    await database.db.update(presenceSubmission).set({ status: "submitted" }).where(eq(presenceSubmission.id, SUBMISSION));
+
+    expect(await runJob()).toEqual({
+      opened: 0,
+      collision: 0,
+      skipped: 0,
+      failed: 0
+    });
+    expect(github.calls).toEqual([]);
   });
 
   it("reopens the closed pull request of the branch instead of opening another one", async () => {

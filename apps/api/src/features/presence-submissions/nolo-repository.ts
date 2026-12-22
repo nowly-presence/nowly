@@ -95,8 +95,8 @@ export const deletedEntry = (path: string): TreeEntry => ({
 
 export const fileExists = (github: GithubClient, path: string): Promise<boolean> => github("GET", onBase(path)).then(() => true, notFoundAs(false));
 
-export const listFolderFiles = (github: GithubClient, path: string): Promise<string[]> =>
-  github("GET", onBase(path)).then(
+export const listFolderFiles = (github: GithubClient, path: string, ref?: string): Promise<string[]> =>
+  github("GET", ref ? atRef(path, ref) : onBase(path)).then(
     (body) =>
       ContentListSchema.parse(body)
         .filter((item) => item.type === "file")
@@ -165,9 +165,11 @@ export const uploadBlob = async (github: GithubClient, path: string, bytes: Buff
   };
 };
 
-export const commitOnBase = async (github: GithubClient, tree: TreeEntry[], message: string): Promise<string> => {
-  const baseSha = RefSchema.parse(await github("GET", repoPath(`/git/ref/heads/${encodePath(serverEnv.NOLO_BASE_BRANCH)}`))).object.sha;
-  const baseTree = CommitSchema.parse(await github("GET", repoPath(`/git/commits/${baseSha}`))).tree.sha;
+export const branchHead = (github: GithubClient, branch: string): Promise<string | null> =>
+  github("GET", repoPath(`/git/ref/heads/${encodePath(branch)}`)).then((body) => RefSchema.parse(body).object.sha, notFoundAs(null));
+
+export const commitOnParent = async (github: GithubClient, parentSha: string, tree: TreeEntry[], message: string): Promise<string> => {
+  const baseTree = CommitSchema.parse(await github("GET", repoPath(`/git/commits/${encodePath(parentSha)}`))).tree.sha;
   const treeSha = ShaSchema.parse(
     await github("POST", repoPath("/git/trees"), {
       base_tree: baseTree,
@@ -178,22 +180,26 @@ export const commitOnBase = async (github: GithubClient, tree: TreeEntry[], mess
     await github("POST", repoPath("/git/commits"), {
       message,
       tree: treeSha,
-      parents: [baseSha]
+      parents: [parentSha]
     })
   ).sha;
 };
 
-export const pushBranch = async (github: GithubClient, branch: string, sha: string): Promise<void> => {
+export const commitOnBase = async (github: GithubClient, tree: TreeEntry[], message: string): Promise<string> =>
+  commitOnParent(github, await baseCommitSha(github), tree, message);
+
+export const pushBranch = async (github: GithubClient, branch: string, sha: string, exists: boolean): Promise<void> => {
+  if (exists) {
+    await github("PATCH", repoPath(`/git/refs/heads/${encodePath(branch)}`), {
+      sha,
+      force: false
+    });
+    return;
+  }
+
   await github("POST", repoPath("/git/refs"), {
     ref: `refs/heads/${branch}`,
     sha
-  }).catch(async (error: unknown) => {
-    if (!(error instanceof GithubError) || error.status !== HTTP_UNPROCESSABLE) throw error;
-
-    await github("PATCH", repoPath(`/git/refs/heads/${encodePath(branch)}`), {
-      sha,
-      force: true
-    });
   });
 };
 

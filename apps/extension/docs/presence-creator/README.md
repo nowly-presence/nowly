@@ -406,7 +406,7 @@ If the folder already exists in the repository (name collision), never overwrite
 
 Environment variables in `packages/env` (server context): `NOLO_APP_ID`, `NOLO_PRIVATE_KEY`, `NOLO_INSTALLATION_ID`, `NOLO_REPOSITORY`, `NOLO_BASE_BRANCH`, `CREATOR_WEBHOOK_SECRET` (the R2 credentials already exist).
 
-Built in `apps/api/src/features/presence-submissions/submission-pull-request.ts`. In this version the job starts on admin publish (status `in_progress`), not on approval, and the PR is tracked by `pr_revision` so a new revision updates the same branch and pull request (rules in that folder's `AGENTS.md`).
+Built in `apps/api/src/features/presence-submissions/submission-pull-request.ts`. In this version the job starts on admin publish (status `in_progress`), not on approval, and the PR is tracked by `pr_revision` so a new revision adds a commit on the same branch and updates the same pull request. When a reviewer requests changes after a PR was opened and the author resends the presence, that existing PR is updated immediately with a new commit instead of waiting for another publish (rules in that folder's `AGENTS.md`).
 
 ## 13. Publication and CI webhook
 
