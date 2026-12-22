@@ -208,7 +208,7 @@ export const translateHtml =
     if (!texts.length || !to.length) return texts.map(() => []);
 
     const url = `${TRANSLATE_URL}&${new URLSearchParams([
-      ["from", from],
+      ...(from === "auto" ? [] : [["from", from] as [string, string]]),
       ...to.map((language) => ["to", language])
     ])}`;
     const results: string[][] = [];

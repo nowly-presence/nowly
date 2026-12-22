@@ -6,13 +6,18 @@ import { limitBody } from "@/middleware/body-limit";
 import { MINUTE_MS, rateLimit } from "@/middleware/rate-limit";
 import { jsonBody } from "@/shared/request-body";
 import { serverEnv } from "@nowly/env/server";
+import { SUPPORTED_LOCALES } from "@nowly/locales";
 import { Hono, type Context } from "hono";
+import { z } from "zod";
 import { REPORT_ATTACHMENTS_BODY_LIMIT, REPORT_KEY_HEADER, REPORT_KEY_MAX_LENGTH, REPORT_KEY_MIN_LENGTH, REPORT_IP_PER_WINDOW, REPORT_MESSAGES_PER_WINDOW } from "./report.constants";
 import { removeReportAttachments, storeReportAttachments } from "./report-attachments";
 import { sanitizeReportMessage, submitPresenceReport } from "@/features/presence/presence-report";
 import { ReportError } from "./report-errors";
 import { AssigneeSchema, CreateReportSchema, NotifySchema, ReporterMessageSchema, StaffMessageSchema, StaffQuerySchema, StatusSchema, UpdatesQuerySchema } from "./report.schemas";
 import { assertReporterOwns, closeStaleReports, countStaffReports, createReport, deleteReport, getReporterReport, getStaffReport, hashReporterKey, listReporterReports, listStaffReports, postReporterMessage, postStaffMessage, reporterUpdates, setReporterClosed, setReporterNotify, setStaffAssignee, type Reporter } from "./report.service";
+import { ReportTranslationUnavailableError, translateReportMessage } from "./report-translation";
+
+const TranslateSchema = z.strictObject({ locale: z.enum(SUPPORTED_LOCALES) });
 
 const REPORT_WINDOW_MS = 10 * MINUTE_MS;
 const requireSchedulerSecret = requireSecret(() => serverEnv.CREATOR_WEBHOOK_SECRET, "CREATOR_WEBHOOK_SECRET_MISSING");
@@ -247,6 +252,20 @@ export const presenceReportRoutes = new Hono<AppEnv>()
     } catch (error) {
       await removeReportAttachments(attachments).catch(() => undefined);
       return failure(c, error);
+    }
+  })
+  .post("/admin/presence-reports/:id/messages/:messageId/translate", requireCapability("review"), async (c) => {
+    const body = TranslateSchema.safeParse(await jsonBody(c));
+
+    if (!body.success) return invalid(c);
+
+    try {
+      return c.json({ text: await translateReportMessage(c.req.param("id"), c.req.param("messageId"), body.data.locale) });
+    } catch (error) {
+      if (error instanceof ReportTranslationUnavailableError) return c.json({ error: "TRANSLATION_UNAVAILABLE" }, 503);
+      if (error instanceof ReportError) return failure(c, error);
+
+      return c.json({ error: "TRANSLATION_FAILED" }, 502);
     }
   })
   .put("/admin/presence-reports/:id/status", requireCapability("review"), async (c) => {

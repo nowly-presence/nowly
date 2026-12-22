@@ -17,7 +17,7 @@ const PREVIEW_MAX = 120;
 export const ReportsPage = () => {
   const t = useTranslations("staff");
   const format = useFormatter();
-  const [filter, setFilter] = useState<ReportFilter>("todo");
+  const [filter, setFilter] = useState<ReportFilter>("all");
   const load = useCallback(() => fetchReports(filter), [filter]);
   const { data: reports, failed } = useReportPoll(load);
 
