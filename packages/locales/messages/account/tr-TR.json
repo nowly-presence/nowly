@@ -149,7 +149,7 @@
     "files-title": "Oluşturulan dosyalar",
     "files-description": "Sunucunun tanımdan oluşturduğu dosyalar. Yayınlanacak olanlar bunlardır.",
     "thread-title": "İnceleme akışı",
-    "thread-description": "İncelemeler, yorumlar ve durum değişiklikleri, eskiden yeniye.",
+    "thread-description": "İncelemeler, yorumlar ve durum değişiklikleri, yeniden eskiye.",
     "thread-empty": "Henüz hiçbir şey olmadı.",
     "event-submitted": "Gönderildi",
     "event-resubmitted": "Yeniden gönderildi",

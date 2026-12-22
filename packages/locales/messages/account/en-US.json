@@ -149,7 +149,7 @@
     "files-title": "Generated files",
     "files-description": "The files the server built from the definition. These are the files that would be published.",
     "thread-title": "Review thread",
-    "thread-description": "Reviews, comments and status changes, oldest first.",
+    "thread-description": "Reviews, comments and status changes, newest first.",
     "thread-empty": "Nothing has happened yet.",
     "event-submitted": "Submitted",
     "event-resubmitted": "Sent again",

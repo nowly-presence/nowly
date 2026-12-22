@@ -36,10 +36,10 @@ export const AuthorTest = ({ test }: {
         untested: count("untested")
       })}
     >
-      <ul className="flex flex-col gap-1.5">
+      <ul className="flex min-w-0 flex-col gap-1.5">
         {test.pages.map((page, index) => (
-          <li key={`${page.name}-${index}`} className="flex items-center justify-between gap-3 text-sm">
-            <span className="min-w-0 truncate text-foreground">{page.name}</span>
+          <li key={`${page.name}-${index}`} className="flex min-w-0 items-center justify-between gap-3 text-sm">
+            <span className="min-w-0 break-words text-foreground [overflow-wrap:anywhere]">{page.name}</span>
             <Badge variant={VARIANTS[page.status]}>{t(`author-test-${page.status}`)}</Badge>
           </li>
         ))}

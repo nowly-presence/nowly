@@ -45,8 +45,8 @@ export const AiHistory = ({ id }: {
     <Frame title={t("ai-history-title")} description={t("ai-history-description")} padded={false}>
       {blocks.map((block) => (
         <div key={`${block.submissionId}-${block.revision}`} className="flex flex-col">
-          <div className="flex flex-col gap-0.5 bg-foreground/4 px-4 py-2">
-            <span className="text-sm font-medium text-foreground">
+          <div className="flex min-w-0 flex-col gap-0.5 bg-foreground/4 px-4 py-2">
+            <span className="break-words text-sm font-medium text-foreground [overflow-wrap:anywhere]">
               {t("ai-history-block", {
                 revision: block.revision,
                 author: block.author?.name ?? "?"
@@ -60,9 +60,9 @@ export const AiHistory = ({ id }: {
               })}
             </span>
           </div>
-          <ul className="max-h-80 divide-y divide-border overflow-auto">
+          <ul className="max-h-80 max-w-full divide-y divide-border overflow-auto">
             {block.calls.map((call, index) => (
-              <li key={`${call.at}-${index}`} className="flex items-center gap-3 px-4 py-1.5 font-mono text-xs">
+              <li key={`${call.at}-${index}`} className="flex min-w-0 items-center gap-3 px-4 py-1.5 font-mono text-xs">
                 <span className="shrink-0 text-muted-foreground tabular-nums">{new Date(call.at).toLocaleString(locale)}</span>
                 <span className="shrink-0 text-foreground">{call.tool}</span>
                 <span className="min-w-0 flex-1 truncate text-muted-foreground" title={call.summary}>
