@@ -737,6 +737,7 @@
   "creator.identity.useCurrent": "{domain} を使用",
   "creator.identity.color": "メインカラー",
   "creator.identity.colorHint": "ロゴから提案されたカラーです。アイコンの背景やライブラリで使われます。",
+  "creator.identity.pickColor": "画面から色を取得",
   "creator.identity.category": "カテゴリ",
   "creator.language.title": "言語",
   "creator.language.description": "書く言語を選び、Nowly に翻訳を任せるかどうかを決めます。",

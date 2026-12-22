@@ -737,6 +737,7 @@
   "creator.identity.useCurrent": "Użyj {domain}",
   "creator.identity.color": "Kolor główny",
   "creator.identity.colorHint": "Zaproponowany na podstawie logo. Używany pod ikoną i w bibliotece.",
+  "creator.identity.pickColor": "Pobierz kolor z ekranu",
   "creator.identity.category": "Kategoria",
   "creator.language.title": "Język",
   "creator.language.description": "Wybierz język, w którym piszesz, oraz czy Nowly ma tłumaczyć za ciebie.",

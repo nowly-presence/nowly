@@ -737,6 +737,7 @@
   "creator.identity.useCurrent": "{domain} verwenden",
   "creator.identity.color": "Hauptfarbe",
   "creator.identity.colorHint": "Aus dem Logo vorgeschlagen. Wird hinter dem Symbol und in der Bibliothek verwendet.",
+  "creator.identity.pickColor": "Farbe vom Bildschirm aufnehmen",
   "creator.identity.category": "Kategorie",
   "creator.language.title": "Sprache",
   "creator.language.description": "Wähle die Sprache, in der du schreibst, und ob Nowly für dich übersetzt.",

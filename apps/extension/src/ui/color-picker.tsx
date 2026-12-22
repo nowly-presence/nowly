@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type PointerEvent } from "react";
+import { RiDropperLine } from "@remixicon/react";
 import { cn } from "@/ui/cn";
-import { Input } from "@/ui/input";
+import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@/ui/input-group";
 
 type Hsv = {
   h: number;
@@ -14,6 +15,24 @@ type ColorPickerProps = {
   placeholder?: string;
   label: string;
   hueLabel: string;
+  pickLabel: string;
+};
+
+type EyeDropperConstructor = new () => {
+  open: () => Promise<{
+    sRGBHex: string;
+  }>;
+};
+
+const eyeDropperConstructor = (): EyeDropperConstructor | null => {
+  if (typeof window === "undefined") return null;
+
+  const ctor = (
+    window as Window & {
+      EyeDropper?: EyeDropperConstructor;
+    }
+  ).EyeDropper;
+  return typeof ctor === "function" ? ctor : null;
 };
 
 const HEX = /^#[0-9a-fA-F]{6}$/;
@@ -79,9 +98,11 @@ const useDrag = (onMove: (x: number, y: number) => void) => {
   };
 };
 
-export const ColorPicker = ({ value, onChange, placeholder, label, hueLabel }: ColorPickerProps) => {
+export const ColorPicker = ({ value, onChange, placeholder, label, hueLabel, pickLabel }: ColorPickerProps) => {
   const [hsv, setHsv] = useState<Hsv>(HEX.test(value) ? hexToHsv(value) : AREA_FALLBACK);
   const [open, setOpen] = useState(false);
+  const [picking, setPicking] = useState(false);
+  const [supportsPicker] = useState(() => eyeDropperConstructor() !== null);
   const root = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -124,24 +145,55 @@ export const ColorPicker = ({ value, onChange, placeholder, label, hueLabel }: C
   );
   const current = HEX.test(value) ? value : hsvToHex(hsv);
 
+  const pickFromScreen = async () => {
+    const EyeDropper = eyeDropperConstructor();
+
+    if (!EyeDropper) return;
+
+    setPicking(true);
+
+    try {
+      const result = await new EyeDropper().open();
+
+      if (HEX.test(result.sRGBHex)) onChange(result.sRGBHex.toLowerCase());
+    } catch {
+      setPicking(false);
+      return;
+    }
+
+    setPicking(false);
+  };
+
   return (
-    <div ref={root} className="relative flex items-center gap-2">
-      <button
-        type="button"
-        aria-label={label}
-        aria-expanded={open}
-        onClick={() => setOpen((state) => !state)}
-        className={cn("size-9 shrink-0 cursor-pointer rounded-md border transition-colors", open ? "border-primary" : "border-line hover:border-line-strong")}
-        style={{ backgroundColor: current }}
-      />
-      <Input
-        aria-label={label}
-        value={value}
-        onChange={(event) => onChange(event.target.value.trim())}
-        placeholder={placeholder}
-        spellCheck={false}
-        maxLength={7}
-      />
+    <div ref={root} className="relative">
+      <InputGroup>
+        <InputGroupAddon className="pr-0">
+          <button
+            type="button"
+            aria-label={label}
+            aria-expanded={open}
+            onClick={() => setOpen((state) => !state)}
+            className={cn(
+              "size-5 shrink-0 cursor-pointer rounded-full border transition-colors",
+              open ? "border-primary" : "border-line-strong hover:border-primary"
+            )}
+            style={{ backgroundColor: current }}
+          />
+        </InputGroupAddon>
+        <InputGroupInput
+          aria-label={label}
+          value={value}
+          onChange={(event) => onChange(event.target.value.trim())}
+          placeholder={placeholder}
+          spellCheck={false}
+          maxLength={7}
+        />
+        {supportsPicker && (
+          <InputGroupButton label={pickLabel} onClick={pickFromScreen} disabled={picking}>
+            <RiDropperLine className="size-4" />
+          </InputGroupButton>
+        )}
+      </InputGroup>
       {open && (
         <div className="absolute top-full left-0 z-30 mt-2 flex w-64 max-w-full flex-col gap-3 rounded-lg border border-line bg-surface p-3 shadow-lg">
           <div

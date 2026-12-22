@@ -737,6 +737,7 @@
   "creator.identity.useCurrent": "{domain} kullan",
   "creator.identity.color": "Ana renk",
   "creator.identity.colorHint": "Logodan önerildi. Simgenin arkasında ve kitaplıkta kullanılır.",
+  "creator.identity.pickColor": "Ekrandan renk seç",
   "creator.identity.category": "Kategori",
   "creator.language.title": "Dil",
   "creator.language.description": "Yazdığın dili seç, ardından Nowly'nin senin için çevirip çevirmeyeceğini belirle.",

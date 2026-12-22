@@ -737,6 +737,7 @@
   "creator.identity.useCurrent": "Χρήση {domain}",
   "creator.identity.color": "Κύριο χρώμα",
   "creator.identity.colorHint": "Προτείνεται από το λογότυπο. Χρησιμοποιείται πίσω από το εικονίδιο και στη βιβλιοθήκη.",
+  "creator.identity.pickColor": "Λήψη χρώματος από την οθόνη",
   "creator.identity.category": "Κατηγορία",
   "creator.language.title": "Γλώσσα",
   "creator.language.description": "Διάλεξε τη γλώσσα στην οποία γράφεις και αν το Nowly θα μεταφράζει για σένα.",

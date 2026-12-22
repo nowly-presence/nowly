@@ -737,6 +737,7 @@
   "creator.identity.useCurrent": "{domain} 사용",
   "creator.identity.color": "대표 색상",
   "creator.identity.colorHint": "로고에서 추천한 색상이에요. 아이콘 배경과 라이브러리에 쓰여요.",
+  "creator.identity.pickColor": "화면에서 색상 추출",
   "creator.identity.category": "카테고리",
   "creator.language.title": "언어",
   "creator.language.description": "글을 쓸 언어를 고르고, Nowly가 번역할지 정하세요.",

@@ -737,6 +737,7 @@
   "creator.identity.useCurrent": "Guna {domain}",
   "creator.identity.color": "Warna utama",
   "creator.identity.colorHint": "Dicadangkan daripada logo. Digunakan di belakang ikon dan dalam pustaka.",
+  "creator.identity.pickColor": "Ambil warna dari skrin",
   "creator.identity.category": "Kategori",
   "creator.language.title": "Bahasa",
   "creator.language.description": "Pilih bahasa yang anda gunakan untuk menulis, kemudian sama ada Nowly menterjemah untuk anda.",
