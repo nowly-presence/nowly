@@ -68,6 +68,25 @@ const latestNames = async (ids: string[]): Promise<Map<string, string>> => {
   return found;
 };
 
+const latestAssets = async (ids: string[]): Promise<Map<string, ReturnType<typeof assetUrls>>> => {
+  if (!ids.length) return new Map();
+
+  const rows = await getDb()
+    .select({
+      submissionId: presenceSubmissionRevision.submissionId,
+      assets: presenceSubmissionRevision.assets
+    })
+    .from(presenceSubmissionRevision)
+    .where(inArray(presenceSubmissionRevision.submissionId, ids))
+    .orderBy(asc(presenceSubmissionRevision.number));
+
+  const found = new Map<string, ReturnType<typeof assetUrls>>();
+
+  for (const row of rows) found.set(row.submissionId, assetUrls(row.assets));
+
+  return found;
+};
+
 const person = (id: string | null, byId: Map<string, string>) => (id ? { id, name: byId.get(id) ?? null } : null);
 
 const originalAuthor = async (kind: string, definition: unknown, submitterId: string): Promise<string | null> => {
@@ -184,16 +203,18 @@ export const listReviewQueue = async (filter: QueueFilter = "pending") => {
     .orderBy(filter === "pending" ? asc(presenceSubmission.updatedAt) : desc(presenceSubmission.updatedAt))
     .limit(QUEUE_LIMIT);
 
-  const [byId, titles] = await Promise.all([
+  const [byId, titles, assets] = await Promise.all([
     names(rows.map((row) => row.authorId)),
-    latestNames(rows.map((row) => row.id))
+    latestNames(rows.map((row) => row.id)),
+    latestAssets(rows.map((row) => row.id))
   ]);
   return rows.map((row) => ({
     ...toSummary(row),
     kind: row.kind,
     slug: row.slug,
     name: titles.get(row.id) ?? row.slug,
-    author: person(row.authorId, byId)
+    author: person(row.authorId, byId),
+    assets: assets.get(row.id) ?? {}
   }));
 };
 

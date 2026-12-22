@@ -212,6 +212,8 @@
     "notification-report-created-title": "Νέα αναφορά: {name}",
     "notification-report-message-title": "Νέο μήνυμα: {name}",
     "notification-report-body": "{author}: {preview}",
+    "col-kind": "Τύπος",
+    "col-revision": "Έκδοση",
     "reports-new-messages": "Νέα μηνύματα",
     "reports-translate": "Μετάφραση",
     "reports-translating": "Μετάφραση...",

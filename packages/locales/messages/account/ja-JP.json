@@ -212,6 +212,8 @@
     "notification-report-created-title": "新しい通報: {name}",
     "notification-report-message-title": "新しいメッセージ: {name}",
     "notification-report-body": "{author}: {preview}",
+    "col-kind": "種類",
+    "col-revision": "リビジョン",
     "reports-new-messages": "新しいメッセージ",
     "reports-translate": "翻訳",
     "reports-translating": "翻訳中...",

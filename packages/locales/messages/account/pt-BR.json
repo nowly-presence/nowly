@@ -212,6 +212,8 @@
     "notification-report-created-title": "Novo relato: {name}",
     "notification-report-message-title": "Nova mensagem: {name}",
     "notification-report-body": "{author}: {preview}",
+    "col-kind": "Tipo",
+    "col-revision": "Revisão",
     "reports-new-messages": "Novas mensagens",
     "reports-translate": "Traduzir",
     "reports-translating": "Traduzindo...",

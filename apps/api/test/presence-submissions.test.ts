@@ -817,11 +817,17 @@ describe("account creations", () => {
     expect((await inject(await app(), { url: "/me/published-presences" })).statusCode).toBe(401);
   });
 
-  it("names queue items and the detail view", async () => {
+  it("names queue items and the detail view and exposes the submission assets in the queue", async () => {
     const { id } = (await submit()).json();
 
-    expect((await asSession(MODERATOR, { url: "/presence-submissions/queue" })).json().items[0]).toMatchObject({ name: SAMPLE.name });
-    expect((await detail(AUTHOR, id)).json()).toMatchObject({ name: SAMPLE.name });
+    const item = (await asSession(MODERATOR, { url: "/presence-submissions/queue" })).json().items[0];
+    const view = (await detail(AUTHOR, id)).json();
+    expect(item).toMatchObject({ name: SAMPLE.name });
+    expect(view).toMatchObject({ name: SAMPLE.name });
+    expect(item.assets).toEqual(view.assets);
+    expect(item.assets.thumbnail).toMatch(/^https:\/\/cdn\.test\//);
+    expect(item.assets.logo).toMatch(/^https:\/\/cdn\.test\//);
+    expect(item.assets.icon).toMatch(/^https:\/\/cdn\.test\//);
   });
 });
 

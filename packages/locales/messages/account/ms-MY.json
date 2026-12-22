@@ -212,6 +212,8 @@
     "notification-report-created-title": "Laporan baharu: {name}",
     "notification-report-message-title": "Mesej baharu: {name}",
     "notification-report-body": "{author}: {preview}",
+    "col-kind": "Jenis",
+    "col-revision": "Revisi",
     "reports-new-messages": "Mesej baharu",
     "reports-translate": "Terjemah",
     "reports-translating": "Menterjemah...",

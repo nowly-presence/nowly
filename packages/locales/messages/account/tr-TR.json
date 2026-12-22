@@ -212,6 +212,8 @@
     "notification-report-created-title": "Yeni bildirim: {name}",
     "notification-report-message-title": "Yeni mesaj: {name}",
     "notification-report-body": "{author}: {preview}",
+    "col-kind": "Tür",
+    "col-revision": "Sürüm",
     "reports-new-messages": "Yeni mesajlar",
     "reports-translate": "Çevir",
     "reports-translating": "Çevriliyor...",

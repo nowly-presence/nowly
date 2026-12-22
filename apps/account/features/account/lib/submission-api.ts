@@ -75,6 +75,7 @@ export type SubmissionListItem = {
 
 export type QueueItem = SubmissionListItem & {
   author: SubmissionPerson;
+  assets: SubmissionAssets;
 };
 
 export type FieldComment = {

@@ -212,6 +212,8 @@
     "notification-report-created-title": "새 신고: {name}",
     "notification-report-message-title": "새 메시지: {name}",
     "notification-report-body": "{author}: {preview}",
+    "col-kind": "유형",
+    "col-revision": "리비전",
     "reports-new-messages": "새 메시지",
     "reports-translate": "번역",
     "reports-translating": "번역 중...",
