@@ -131,10 +131,29 @@ export const IDENTITY_TOOLS = [
     name: "add_feature",
     group: "identity",
     description:
-      "Adds a feature: one short line saying what the presence does for the user (for example 'Shows the product you are viewing'). At least one is required, at most five, in the base locale.",
-    input: z.object({ text: z.string().min(1).max(FEATURE_MAX_LENGTH) }),
-    run: (draft, { text }) => {
+      "Adds a feature: one short line saying what the presence does for the user (for example 'Shows the product you are viewing'). At least one is required, at most five. Without index it adds a new feature in the base locale (or in locale if given). With index (1-based, an existing feature) and locale it writes that feature's text for that locale, to translate it.",
+    input: z.object({
+      text: z.string().min(1).max(FEATURE_MAX_LENGTH),
+      locale: locale.optional(),
+      index: z.number().int().min(1).max(FEATURES_MAX).optional()
+    }),
+    run: (draft, { text, locale: target, index }) => {
       const filled = draft.features.filter((feature) => Object.values(feature).some((value) => value?.trim()));
+
+      const language = target ?? draft.baseLocale;
+
+      if (index !== undefined) {
+        const existing = filled[index - 1];
+        return existing
+          ? {
+              draft: {
+                ...draft,
+                features: filled.map((feature, position) => (position === index - 1 ? { ...feature, [language]: text } : feature))
+              },
+              summary: `${index}, ${language}: ${text}`
+            }
+          : fail(`No feature at index ${index}: there are ${filled.length}.`);
+      }
 
       return filled.length >= FEATURES_MAX
         ? fail(`At most ${FEATURES_MAX} features.`)
@@ -143,7 +162,7 @@ export const IDENTITY_TOOLS = [
               ...draft,
               features: [
                 ...filled,
-                { [draft.baseLocale]: text }
+                { [language]: text }
               ]
             },
             summary: text
