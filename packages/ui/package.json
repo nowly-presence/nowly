@@ -35,6 +35,7 @@
     "./button-link": "./src/button-link.tsx",
     "./button-variants": "./src/button-variants.ts",
     "./card": "./src/card.tsx",
+    "./floating-footer-actions": "./src/floating-footer-actions.tsx",
     "./footer": "./src/footer.tsx",
     "./fonts": "./src/fonts.ts",
     "./icons": "./src/icons.ts",

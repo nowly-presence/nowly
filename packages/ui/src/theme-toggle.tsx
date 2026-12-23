@@ -6,7 +6,9 @@ import { useTranslations } from "next-intl";
 import { useTheme } from "next-themes";
 import { useEffect, useState } from "react";
 
-export const ThemeToggle = () => {
+export const ThemeToggle = ({ className }: {
+  className?: string;
+}) => {
   const t = useTranslations("theme");
   const { resolvedTheme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
@@ -22,6 +24,7 @@ export const ThemeToggle = () => {
       type="button"
       variant="ghost"
       size="icon"
+      className={className}
       aria-label={t("toggle")}
       title={mounted ? (isDark ? t("light") : t("dark")) : t("toggle")}
       onClick={() => setTheme(isDark ? "light" : "dark")}

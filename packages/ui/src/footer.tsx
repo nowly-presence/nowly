@@ -3,6 +3,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
 import { BackToTop } from "./back-to-top";
 import { CANARY_ACCENT } from "./brand";
+import { FloatingFooterActions } from "./floating-footer-actions";
 import { Separator } from "./separator";
 import { SocialIcon } from "./social-icon";
 import { cn } from "./utils";
@@ -263,7 +264,8 @@ export const Footer = async ({ brand, actions }: FooterProps) => {
   return (
     <>
       <BackToTop />
-      <footer className="relative overflow-hidden border-t border-border/70 px-5 pt-12 pb-8 sm:px-8 lg:px-9">
+      {actions ? <FloatingFooterActions footerId="site-footer" /> : null}
+      <footer id="site-footer" className="relative overflow-hidden border-t border-border/70 px-5 pt-12 pb-8 sm:px-8 lg:px-9">
         <div className="mx-auto max-w-[1280px]">
           <div className="flex flex-col gap-10 lg:flex-row lg:items-start lg:justify-between">
             <div className="max-w-xs">

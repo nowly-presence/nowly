@@ -4,6 +4,7 @@ import { LocaleFlag } from "./locale-flag";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "./select";
 import { SUPPORTED_LOCALES, type LocaleString } from "@nowly/locales";
 import { usePathname, useRouter } from "@nowly/locales/navigation";
+import { cn } from "./utils";
 import { useLocale, useTranslations } from "next-intl";
 
 const localeLabelKey: Record<LocaleString, string> = {
@@ -20,7 +21,10 @@ const localeLabelKey: Record<LocaleString, string> = {
   "el-GR": "greek"
 };
 
-export const LocaleSelector = () => {
+export const LocaleSelector = ({ compact = false, className }: {
+  compact?: boolean;
+  className?: string;
+}) => {
   const locale = useLocale() as LocaleString;
   const pathname = usePathname();
   const router = useRouter();
@@ -43,11 +47,23 @@ export const LocaleSelector = () => {
         router.replace(pathname, { locale: value as LocaleString });
       }}
     >
-      <SelectTrigger className="min-w-[148px]" aria-label={t("language-label")}>
-        <span className="flex min-w-0 flex-1 items-center gap-2">
+      <SelectTrigger
+        className={cn(
+          "min-w-[148px]",
+          compact &&
+            "size-11 min-w-0 justify-center gap-0 border-border bg-background p-0 shadow-lg hover:bg-muted data-[size=default]:h-11 sm:size-12 sm:data-[size=default]:h-12 dark:bg-background dark:hover:bg-muted [&>svg:last-child]:hidden",
+          className
+        )}
+        aria-label={t("language-label")}
+      >
+        {compact ? (
           <LocaleFlag locale={locale} />
-          <SelectValue />
-        </span>
+        ) : (
+          <span className="flex min-w-0 flex-1 items-center gap-2">
+            <LocaleFlag locale={locale} />
+            <SelectValue />
+          </span>
+        )}
       </SelectTrigger>
       <SelectContent align="start" alignItemWithTrigger={false}>
         <SelectGroup>
