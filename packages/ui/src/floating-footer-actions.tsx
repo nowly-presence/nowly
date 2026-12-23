@@ -25,17 +25,19 @@ export const FloatingFooterActions = ({ footerId }: {
   }, [footerId]);
 
   return (
-    <div className="fixed right-5 bottom-[max(1.25rem,env(safe-area-inset-bottom))] z-50 grid grid-cols-[auto_auto] overflow-hidden rounded-[10px] border border-border bg-background/50 shadow-lg backdrop-blur-xl [&:empty]:hidden sm:right-8 sm:bottom-8">
+    <div className="fixed right-5 bottom-[max(1.25rem,env(safe-area-inset-bottom))] z-50 flex flex-col overflow-hidden rounded-[10px] border border-border bg-background/50 shadow-lg backdrop-blur-xl [&:empty]:hidden sm:right-8 sm:bottom-8">
       {visible ? (
         <>
           <LocaleSelector
             compact
             className="size-11 rounded-none border-0 bg-transparent shadow-none hover:bg-muted dark:bg-transparent dark:hover:bg-muted sm:size-12"
           />
-          <ThemeToggle className="relative size-11 rounded-none border-0 bg-transparent shadow-none before:pointer-events-none before:absolute before:inset-y-0 before:left-0 before:w-px before:bg-border hover:bg-muted sm:size-12" />
+          <ThemeToggle className="relative size-11 rounded-none border-0 bg-transparent shadow-none before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-border hover:bg-muted sm:size-12" />
         </>
       ) : null}
-      <BackToTopButton className="col-start-2 before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-border" />
+      <BackToTopButton
+        className={visible ? "before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-border" : undefined}
+      />
     </div>
   );
 };

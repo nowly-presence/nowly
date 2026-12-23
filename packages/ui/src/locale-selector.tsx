@@ -65,7 +65,7 @@ export const LocaleSelector = ({ compact = false, className }: {
           </span>
         )}
       </SelectTrigger>
-      <SelectContent align="start" alignItemWithTrigger={false}>
+      <SelectContent side={compact ? "left" : "bottom"} align={compact ? "end" : "start"} alignItemWithTrigger={false} sideOffset={compact ? 8 : 4}>
         <SelectGroup>
           {items.map((item) => (
             <SelectItem key={item.value} value={item.value}>
