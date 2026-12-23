@@ -254,26 +254,12 @@
   },
   "community": {
     "eyebrow": "Communauté",
-    "title": "Rejoignez la communauté Nowly",
-    "description": "Posez vos questions, proposez de nouvelles plateformes et échangez des astuces avec les autres utilisateurs de Nowly.",
+    "title": "Rejoindre le Discord Nowly",
+    "description": "Posez vos questions, proposez de nouvelles plateformes et partagez vos astuces avec les personnes qui construisent et utilisent Nowly.",
     "cta": "Rejoindre le Discord",
     "members": "{count, plural, one {# membre} other {# membres}}",
     "online": "{count, number} en ligne",
-    "support": "Nowly est gratuit. <link>Soutenir le projet</link>",
-    "items": [
-      {
-        "title": "Une aide humaine",
-        "description": "Un souci d’installation ou une présence qui ne s’affiche pas ? Ouvrez un ticket et parlez directement à l’équipe."
-      },
-      {
-        "title": "Façonnez la suite",
-        "description": "Une plateforme manquante, une présence cassée ou une bonne idée ? Dites-le-nous directement sur Discord."
-      },
-      {
-        "title": "Rencontrez les autres utilisateurs",
-        "description": "Partagez votre setup, échangez des astuces et suivez les nouveautés de Nowly."
-      }
-    ]
+    "support": "Nowly est gratuit. <link>Soutenir le projet</link>"
   },
   "libraryPage": {
     "eyebrow": "Bibliothèque",
@@ -647,68 +633,6 @@
       "canary-ink": "Encre Canary"
     }
   },
-  "supportPage": {
-    "eyebrow": "Support",
-    "title": "Aide et contact",
-    "description": "Discord est le plus rapide pour obtenir de l'aide, GitHub garde une trace publique, et le formulaire écrit à l'équipe en privé.",
-    "contact": {
-      "title": "Contacter l’équipe",
-      "description": "Envoyez-nous un message privé et nous vous répondrons par email.",
-      "required-note": "Les champs marqués d’un * sont obligatoires.",
-      "name": "Nom (facultatif)",
-      "name-placeholder": "Votre nom",
-      "email": "Email",
-      "email-placeholder": "vous@exemple.com",
-      "subject": "Sujet",
-      "subject-placeholder": "Comment pouvons-nous vous aider ?",
-      "message": "Message",
-      "message-placeholder": "Décrivez-nous votre problème...",
-      "submit": "Envoyer le message",
-      "sending": "Envoi...",
-      "success": "Votre message a été envoyé.",
-      "error": "Message non envoyé. Réessayez dans un instant ou contactez-nous sur Discord."
-    },
-    "donate": {
-      "title": "Soutenir Nowly",
-      "description": "L'extension et l'application de bureau sont gratuites, sans pub ni abonnement. Les dons financent les serveurs, le CDN et le temps de développement, pour que ça reste ainsi."
-    },
-    "sections": {
-      "community": "Communauté",
-      "presences": "Présences",
-      "technical": "Technique"
-    },
-    "discord": {
-      "title": "Ticket Discord",
-      "description": "Rejoignez le serveur Nowly et créez un ticket pour parler avec l’équipe."
-    },
-    "docs": {
-      "title": "Dépannage",
-      "description": "Correctifs pour l’application de bureau, Discord Desktop, une activité manquante et les autorisations."
-    },
-    "broken": {
-      "title": "Présence cassée",
-      "description": "Signalez une plateforme qui ne détecte plus l’activité, affiche de mauvaises infos, ou se coupe toute seule."
-    },
-    "request": {
-      "title": "Demander une présence",
-      "description": "Proposez une nouvelle plateforme à ajouter à la bibliothèque Nowly."
-    },
-    "bug": {
-      "title": "Signaler un bug",
-      "description": "Signalez un problème sur le site, l’extension, l’API ou l’application de bureau."
-    },
-    "feature": {
-      "title": "Suggérer une amélioration",
-      "description": "Partagez une idée pour l’expérience, les réglages ou les outils autour de Nowly."
-    },
-    "other": {
-      "title": "Autre demande",
-      "description": "Ouvrez une issue libre si votre sujet ne rentre pas dans les formulaires proposés."
-    },
-    "email": "Vous préférez l'e-mail ? Écrivez à <link>{email}</link>.",
-    "privacy": "Pour exporter ou supprimer les données que Nowly conserve pour votre appareil, passez par <link>Vos données</link>.",
-    "publisher": "Nowly est édité par K.Ring, une entreprise individuelle immatriculée en France. L'adresse, le numéro d'immatriculation et l'hébergeur figurent dans les <link>mentions légales</link>."
-  },
   "statusPage": {
     "eyebrow": "Statut",
     "title": "Statut des services Nowly",
@@ -766,10 +690,6 @@
       "title": "Nowly Canary",
       "description": "Téléchargez la build unpacked Chrome ou Firefox destinée aux tests."
     },
-    "support": {
-      "title": "Aide et contact",
-      "description": "Obtenez de l'aide sur Discord, signalez un bug ou une présence cassée sur GitHub, ou écrivez à l'équipe en privé."
-    },
     "branding": {
       "title": "Charte graphique",
       "description": "Logos et couleurs de la marque Nowly."
@@ -805,6 +725,18 @@
     "create-with-ai": {
       "title": "Créer des présences avec l'IA",
       "description": "Connectez votre client IA à Nowly et laissez-le créer une présence Discord pour n'importe quel site."
+    },
+    "contact": {
+      "title": "Nous contacter",
+      "description": "Obtenez de l'aide pour Nowly, signalez un bug ou une présence manquante, ou écrivez à l'équipe en privé."
+    },
+    "discord": {
+      "title": "Rejoindre le Discord Nowly",
+      "description": "Obtenez de l'aide de l'équipe et des autres utilisateurs, suivez les nouveautés et partagez des idées de présences et de fonctionnalités."
+    },
+    "donate": {
+      "title": "Soutenir Nowly",
+      "description": "Nowly est gratuit, sans pub ni abonnement. Découvrez à quoi servent les dons et soutenez le projet sur Ko-fi ou GitHub Sponsors."
     }
   },
   "roadmapPage": {
@@ -1160,7 +1092,7 @@
       },
       {
         "title": "Contact",
-        "body": "Courriel : <a href=\"mailto:{publisherEmail}\">{publisherEmail}</a> ou utilisez le formulaire privé de la <a href=\"/support\">page support</a>. Voir les <a href=\"/legal-notice\">mentions légales</a>."
+        "body": "Courriel : <a href=\"mailto:{publisherEmail}\">{publisherEmail}</a> ou utilisez le formulaire privé de la <a href=\"/contact\">page contact</a>. Voir les <a href=\"/legal-notice\">mentions légales</a>."
       }
     ]
   },
@@ -1566,6 +1498,78 @@
       ],
       "done": "Terminé. C'est un brouillon : relisez-le et publiez quand vous êtes prêt.",
       "compatible": "Compatible avec tout client MCP"
+    }
+  },
+  "contactPage": {
+    "eyebrow": "Contact",
+    "title": "Nous contacter",
+    "description": "Une question, un problème ou une idée ? Choisissez le bon canal, ou envoyez un message privé à l'équipe.",
+    "channels": {
+      "title": "Choisir un canal",
+      "discord": {
+        "title": "Discord",
+        "description": "Questions rapides et aide en direct avec l'équipe et la communauté."
+      },
+      "email": {
+        "title": "Email",
+        "description": "Écrivez à {email} et nous vous répondrons par email."
+      },
+      "github": {
+        "title": "GitHub",
+        "description": "Signalez un bug, proposez une fonctionnalité ou signalez une présence cassée publiquement."
+      }
+    },
+    "contact": {
+      "title": "Contacter l’équipe",
+      "description": "Envoyez-nous un message privé et nous vous répondrons par email.",
+      "required-note": "Les champs marqués d’un * sont obligatoires.",
+      "name": "Nom (facultatif)",
+      "name-placeholder": "Votre nom",
+      "email": "Email",
+      "email-placeholder": "vous@exemple.com",
+      "subject": "Sujet",
+      "subject-placeholder": "Comment pouvons-nous vous aider ?",
+      "message": "Message",
+      "message-placeholder": "Décrivez-nous votre problème...",
+      "submit": "Envoyer le message",
+      "sending": "Envoi...",
+      "success": "Votre message a été envoyé.",
+      "error": "Message non envoyé. Réessayez dans un instant ou contactez-nous sur Discord."
+    },
+    "privacy": "Pour exporter ou supprimer les données que Nowly conserve pour votre appareil, passez par <link>Vos données</link>."
+  },
+  "discordPage": {
+    "eyebrow": "Communauté",
+    "title": "Rejoindre le Discord Nowly",
+    "description": "Posez vos questions, proposez de nouvelles plateformes et partagez vos astuces avec les personnes qui construisent et utilisent Nowly.",
+    "cta": "Rejoindre le serveur",
+    "members": "{count, plural, one {# membre} other {# membres}}",
+    "online": "{count, number} en ligne"
+  },
+  "donatePage": {
+    "title": "Soutenir Nowly",
+    "description": "L'extension et l'application bureau sont gratuites, sans pub ni abonnement. Les dons financent les serveurs et le développement.",
+    "where": {
+      "title": "À quoi servent les dons",
+      "description": "Chaque contribution aide Nowly à tourner et à rester indépendant.",
+      "items": [
+        {
+          "title": "Serveurs et API",
+          "description": "Hébergement du site, de la bibliothèque de présences et du formulaire de contact."
+        },
+        {
+          "title": "CDN et téléchargements",
+          "description": "Distribution rapide et fiable des mises à jour de l'extension, des installateurs et des fichiers de présences."
+        },
+        {
+          "title": "Temps de développement",
+          "description": "Plus de temps pour les nouvelles présences, les correctifs et les améliorations de l'extension et de l'application bureau."
+        },
+        {
+          "title": "Gratuit pour tout le monde",
+          "description": "Sans pub ni abonnement, pour que Nowly reste accessible à chaque utilisateur."
+        }
+      ]
     }
   }
 }

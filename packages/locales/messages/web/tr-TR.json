@@ -254,26 +254,12 @@
   },
   "community": {
     "eyebrow": "Topluluk",
-    "title": "Nowly topluluğuna katıl",
-    "description": "Sorular sor, yeni platformlar öner ve Nowly kullanan diğer kişilerle ipuçlarını paylaş.",
+    "title": "Nowly Discord'a katıl",
+    "description": "Soru sor, yeni platformlar öner ve Nowly'yi geliştiren ve kullanan kişilerle ipuçları paylaş.",
     "cta": "Discord'a katıl",
     "members": "{count, plural, one {# üye} other {# üye}}",
     "online": "{count, number} çevrimiçi",
-    "support": "Nowly ücretsizdir. <link>Projeyi destekle</link>",
-    "items": [
-      {
-        "title": "Gerçek insanlardan yardım",
-        "description": "Kurulumda sorun mu var ya da bir varlık görünmüyor mu? Bir bilet aç ve doğrudan ekiple konuş."
-      },
-      {
-        "title": "Sıradakini şekillendir",
-        "description": "Eksik bir platform, bozuk bir varlık ya da iyi bir fikir mi var? Bize doğrudan Discord'da yaz."
-      },
-      {
-        "title": "Diğer kullanıcılarla tanış",
-        "description": "Kurulumunu paylaş, ipuçlarını değiş tokuş et ve Nowly'deki yenilikleri takip et."
-      }
-    ]
+    "support": "Nowly ücretsizdir. <link>Projeyi destekle</link>"
   },
   "libraryPage": {
     "eyebrow": "Kitaplık",
@@ -647,68 +633,6 @@
       "canary-ink": "Canary yazı rengi"
     }
   },
-  "supportPage": {
-    "eyebrow": "Destek",
-    "contact": {
-      "title": "Ekiple iletişime geçin",
-      "description": "Bize özel bir mesaj gönderin, size e-posta ile yanıt verelim.",
-      "required-note": "* ile işaretlenen alanlar zorunludur.",
-      "name": "Ad (isteğe bağlı)",
-      "name-placeholder": "Adınız",
-      "email": "E-posta",
-      "email-placeholder": "siz@ornek.com",
-      "subject": "Konu",
-      "subject-placeholder": "Nasıl yardımcı olabiliriz?",
-      "message": "Mesaj",
-      "message-placeholder": "Hangi konuda yardıma ihtiyacınız olduğunu anlatın...",
-      "submit": "Mesaj gönder",
-      "sending": "Gönderiliyor...",
-      "success": "Mesajınız gönderildi.",
-      "error": "Mesajınız gönderilemedi. Lütfen tekrar deneyin."
-    },
-    "title": "Yardım ve iletişim",
-    "description": "Yardım almanın en hızlı yolu Discord'dur, GitHub herkese açık bir kayıt tutar ve form ekibe özel olarak ulaşır.",
-    "donate": {
-      "title": "Nowly'yi destekle",
-      "description": "Uzantı ve masaüstü uygulaması ücretsizdir, reklam ve abonelik yoktur. Bağışlar sunucuları, CDN'i ve geliştirme zamanını karşılar, böylece bu şekilde kalır."
-    },
-    "sections": {
-      "community": "Topluluk",
-      "presences": "Varlıklar",
-      "technical": "Teknik"
-    },
-    "discord": {
-      "title": "Discord talebi",
-      "description": "Nowly sunucusuna katıl ve ekiple konuşmak için bir talep aç."
-    },
-    "docs": {
-      "title": "Sorun giderme",
-      "description": "Masaüstü uygulaması, Discord Desktop, eksik etkinlik ve izinler için çözümler."
-    },
-    "broken": {
-      "title": "Bozuk varlık",
-      "description": "Artık etkinlik algılamayan, yanlış bilgi gösteren veya kendini sıfırlayan bir platformu bildir."
-    },
-    "request": {
-      "title": "Bir varlık talep et",
-      "description": "Nowly kitaplığına eklenecek yeni bir platform öner."
-    },
-    "bug": {
-      "title": "Hata bildir",
-      "description": "Web sitesi, uzantı, API veya masaüstü uygulamasıyla ilgili bir sorunu bildir."
-    },
-    "feature": {
-      "title": "İyileştirme öner",
-      "description": "Nowly deneyimi, ayarları veya araçları hakkında bir fikir paylaş."
-    },
-    "other": {
-      "title": "Diğer talep",
-      "description": "Konun rehberli formlardan hiçbirine uymuyorsa boş bir issue aç."
-    },
-    "email": "E-postayı mı tercih ediyorsun? <link>{email}</link> adresine yaz.",
-    "privacy": "Nowly'nin cihazın için sakladığı verileri dışa aktarmak veya silmek için <link>Verilerin</link> sayfasına git.",
-    "publisher": "Nowly, Fransa'da kayıtlı bir şahıs işletmesi olan K.Ring tarafından yayımlanır. Adres, kayıt numarası ve barındırma bilgileri <link>yasal bildirimde</link> yer alır."
-  },
   "statusPage": {
     "eyebrow": "Durum",
     "title": "Nowly hizmet durumu",
@@ -766,10 +690,6 @@
       "title": "Nowly Canary",
       "description": "Test için kullanılan paketlenmemiş Chrome veya Firefox derlemesini indir."
     },
-    "support": {
-      "title": "Yardım ve iletişim",
-      "description": "Discord'da Nowly ile ilgili yardım al, GitHub'da bir hatayı veya bozuk bir varlığı bildir ya da ekibe özel olarak yaz."
-    },
     "branding": {
       "title": "Marka kimliği",
       "description": "Nowly için logo düzenlemeleri ve marka renkleri."
@@ -805,6 +725,18 @@
     "create-with-ai": {
       "title": "Yapay zekayla presence oluştur",
       "description": "Yapay zeka istemcini Nowly'ye bağla ve herhangi bir web sitesi için Discord presence'ı kurmasına izin ver."
+    },
+    "contact": {
+      "title": "İletişim",
+      "description": "Nowly ile ilgili yardım al, bir hata veya eksik varlık bildir ya da ekibe özel bir mesaj gönder."
+    },
+    "discord": {
+      "title": "Nowly Discord'a katıl",
+      "description": "Ekipten ve diğer kullanıcılardan yardım al, yenilikleri takip et, varlıklar ve özellikler için fikirlerini paylaş."
+    },
+    "donate": {
+      "title": "Nowly'yi destekle",
+      "description": "Nowly ücretsizdir, reklam ve abonelik yoktur. Bağışların nereye gittiğini gör ve Ko-fi ya da GitHub Sponsors ile projeyi destekle."
     }
   },
   "roadmapPage": {
@@ -1566,6 +1498,78 @@
       ],
       "done": "Tamam. Bu bir taslak: gözden geçir ve hazır olduğunda yayınla.",
       "compatible": "Her MCP istemcisiyle uyumlu"
+    }
+  },
+  "contactPage": {
+    "eyebrow": "İletişim",
+    "title": "İletişim",
+    "description": "Bir soru, sorun veya fikrin mi var? Sana uygun kanalı seç ya da ekibe özel bir mesaj gönder.",
+    "channels": {
+      "title": "Bir kanal seç",
+      "discord": {
+        "title": "Discord",
+        "description": "Ekip ve topluluktan hızlı soru-cevap ve canlı yardım."
+      },
+      "email": {
+        "title": "E-posta",
+        "description": "{email} adresine yaz, e-posta ile yanıtlayalım."
+      },
+      "github": {
+        "title": "GitHub",
+        "description": "Hata bildir, özellik iste veya bozuk bir varlığı herkese açık bildir."
+      }
+    },
+    "contact": {
+      "title": "Ekiple iletişime geçin",
+      "description": "Bize özel bir mesaj gönderin, size e-posta ile yanıt verelim.",
+      "required-note": "* ile işaretlenen alanlar zorunludur.",
+      "name": "Ad (isteğe bağlı)",
+      "name-placeholder": "Adınız",
+      "email": "E-posta",
+      "email-placeholder": "siz@ornek.com",
+      "subject": "Konu",
+      "subject-placeholder": "Nasıl yardımcı olabiliriz?",
+      "message": "Mesaj",
+      "message-placeholder": "Hangi konuda yardıma ihtiyacınız olduğunu anlatın...",
+      "submit": "Mesaj gönder",
+      "sending": "Gönderiliyor...",
+      "success": "Mesajınız gönderildi.",
+      "error": "Mesajınız gönderilemedi. Lütfen tekrar deneyin."
+    },
+    "privacy": "Nowly'nin cihazın için sakladığı verileri dışa aktarmak veya silmek için <link>Verilerin</link> sayfasına git."
+  },
+  "discordPage": {
+    "eyebrow": "Topluluk",
+    "title": "Nowly Discord'a katıl",
+    "description": "Soru sor, yeni platformlar öner ve Nowly'yi geliştiren ve kullanan kişilerle ipuçları paylaş.",
+    "cta": "Sunucuya katıl",
+    "members": "{count, plural, one {# üye} other {# üye}}",
+    "online": "{count, number} çevrimiçi"
+  },
+  "donatePage": {
+    "title": "Nowly'yi destekle",
+    "description": "Uzantı ve masaüstü uygulaması reklamsız ve aboneliksiz ücretsizdir. Bağışlar sunucuları, CDN'i ve geliştirmeyi karşılar.",
+    "where": {
+      "title": "Bağışın nereye gidiyor",
+      "description": "Her katkı Nowly'yi çalışır ve bağımsız tutmaya yardımcı olur.",
+      "items": [
+        {
+          "title": "Sunucular ve API",
+          "description": "Web sitesi, varlık kitaplığı ve iletişim formu için barındırma."
+        },
+        {
+          "title": "CDN ve indirmeler",
+          "description": "Uzantı güncellemeleri, yükleyiciler ve varlık dosyalarının hızlı ve güvenilir dağıtımı."
+        },
+        {
+          "title": "Geliştirme zamanı",
+          "description": "Yeni varlıklar, düzeltmeler ve uzantı ile masaüstü uygulaması iyileştirmeleri için daha fazla zaman."
+        },
+        {
+          "title": "Herkes için ücretsiz",
+          "description": "Reklam ve abonelik olmadan Nowly her kullanıcı için erişilebilir kalır."
+        }
+      ]
     }
   }
 }

@@ -51,4 +51,4 @@ PreMiD et Nowly sont open source. Les dépôts publics de Nowly (application, pr
 3. Installez depuis la [bibliothèque](/library) les présences qui remplacent celles que vous utilisiez.
 4. Vérifiez le diagnostic dans le panneau latéral, puis votre profil Discord.
 
-S'il manque dans la bibliothèque une plateforme que vous utilisiez sur PreMiD, demandez-la depuis la [page d'aide](/support) : de nouvelles présences arrivent régulièrement, et chacun peut en écrire une avec le [guide développeur](/guides/create-your-first-presence).
+S'il manque dans la bibliothèque une plateforme que vous utilisiez sur PreMiD, demandez-la depuis la [page d'aide](/contact) : de nouvelles présences arrivent régulièrement, et chacun peut en écrire une avec le [guide développeur](/guides/create-your-first-presence).

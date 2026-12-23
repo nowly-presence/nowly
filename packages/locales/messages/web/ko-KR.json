@@ -254,26 +254,12 @@
   },
   "community": {
     "eyebrow": "커뮤니티",
-    "title": "Nowly 커뮤니티에 참여하세요",
-    "description": "질문하고, 새로운 플랫폼을 제안하고, 다른 Nowly 사용자와 팁을 나눠 보세요.",
+    "title": "Nowly Discord 참여하기",
+    "description": "질문하고, 새 플랫폼을 제안하고, Nowly를 만들고 사용하는 사람들과 팁을 나눠 보세요.",
     "cta": "Discord 참여하기",
     "members": "{count, plural, other {멤버 #명}}",
     "online": "{count, number}명 온라인",
-    "support": "Nowly는 무료예요. <link>프로젝트 후원하기</link>",
-    "items": [
-      {
-        "title": "사람이 직접 도와드려요",
-        "description": "설치에 문제가 있거나 프레즌스가 표시되지 않나요? 티켓을 열고 팀과 직접 이야기해 보세요."
-      },
-      {
-        "title": "다음 업데이트를 함께 만들어요",
-        "description": "빠진 플랫폼, 고장 난 프레즌스, 좋은 아이디어가 있다면 Discord에서 바로 알려 주세요."
-      },
-      {
-        "title": "다른 사용자 만나기",
-        "description": "내 설정을 공유하고, 팁을 주고받고, Nowly의 새로운 소식을 확인해 보세요."
-      }
-    ]
+    "support": "Nowly는 무료예요. <link>프로젝트 후원하기</link>"
   },
   "libraryPage": {
     "eyebrow": "라이브러리",
@@ -647,68 +633,6 @@
       "canary-ink": "Canary 잉크색"
     }
   },
-  "supportPage": {
-    "eyebrow": "지원",
-    "contact": {
-      "title": "팀에 문의하기",
-      "description": "비공개 메시지를 보내주시면 이메일로 답변해 드립니다.",
-      "required-note": "* 표시가 있는 항목은 필수입니다.",
-      "name": "이름 (선택 사항)",
-      "name-placeholder": "이름",
-      "email": "이메일",
-      "email-placeholder": "you@example.com",
-      "subject": "제목",
-      "subject-placeholder": "무엇을 도와드릴까요?",
-      "message": "메시지",
-      "message-placeholder": "도움이 필요한 내용을 알려주세요...",
-      "submit": "메시지 보내기",
-      "sending": "전송 중...",
-      "success": "메시지를 보냈습니다.",
-      "error": "메시지를 보내지 못했습니다. 다시 시도해 주세요."
-    },
-    "title": "도움말 및 문의",
-    "description": "도움을 받으려면 Discord가 가장 빠릅니다. GitHub는 공개 기록을 남기고, 양식은 팀에 비공개로 전달됩니다.",
-    "donate": {
-      "title": "Nowly 후원하기",
-      "description": "확장 프로그램과 데스크톱 앱은 광고도 구독도 없는 무료예요. 후원금은 서버, CDN, 개발 시간에 쓰여 지금처럼 유지하는 데 도움이 돼요."
-    },
-    "sections": {
-      "community": "커뮤니티",
-      "presences": "프레즌스",
-      "technical": "기술"
-    },
-    "discord": {
-      "title": "Discord 티켓",
-      "description": "Nowly 서버에 참여해 티켓을 열고 팀과 대화하세요."
-    },
-    "docs": {
-      "title": "문제 해결",
-      "description": "데스크톱 앱, Discord Desktop, 누락된 활동, 권한에 대한 해결책."
-    },
-    "broken": {
-      "title": "작동하지 않는 프레즌스",
-      "description": "더 이상 활동을 감지하지 못하거나, 잘못된 정보를 표시하거나, 스스로 초기화되는 플랫폼을 신고하세요."
-    },
-    "request": {
-      "title": "프레즌스 요청",
-      "description": "Nowly 라이브러리에 추가할 새로운 플랫폼을 제안하세요."
-    },
-    "bug": {
-      "title": "버그 신고",
-      "description": "웹사이트, 확장 프로그램, API, 데스크톱 앱의 문제를 신고하세요."
-    },
-    "feature": {
-      "title": "개선 제안",
-      "description": "Nowly의 경험, 설정, 도구에 대한 아이디어를 공유하세요."
-    },
-    "other": {
-      "title": "기타 요청",
-      "description": "가이드된 양식 중 어느 것에도 맞지 않는다면 빈 이슈를 열어주세요."
-    },
-    "email": "이메일이 편하신가요? <link>{email}</link>로 보내 주세요.",
-    "privacy": "Nowly가 이 기기에 대해 저장한 데이터를 내보내거나 삭제하려면 <link>내 데이터</link>로 이동하세요.",
-    "publisher": "Nowly는 프랑스에 등록된 개인 사업체 K.Ring이 발행해요. 주소, 등록 번호, 호스팅 정보는 <link>법적 고지</link>에 있어요."
-  },
   "statusPage": {
     "eyebrow": "상태",
     "title": "Nowly 서비스 상태",
@@ -766,10 +690,6 @@
       "title": "Nowly Canary",
       "description": "테스트용 패키징되지 않은 Chrome 또는 Firefox 빌드를 다운로드하세요."
     },
-    "support": {
-      "title": "도움말 및 문의",
-      "description": "Discord에서 Nowly 도움을 받고, GitHub에서 버그나 고장 난 프레즌스를 신고하거나, 팀에 비공개로 문의하세요."
-    },
     "branding": {
       "title": "브랜딩",
       "description": "Nowly의 로고 조합과 브랜드 색상."
@@ -805,6 +725,18 @@
     "create-with-ai": {
       "title": "AI로 프레즌스 만들기",
       "description": "AI 클라이언트를 Nowly에 연결해 어떤 웹사이트든 Discord 프레즌스를 만들게 하세요."
+    },
+    "contact": {
+      "title": "문의하기",
+      "description": "Nowly 도움을 받거나 버그, 누락된 프레즌스를 신고하거나 팀에 비공개 메시지를 보내세요."
+    },
+    "discord": {
+      "title": "Nowly Discord 참여하기",
+      "description": "팀과 다른 사용자에게 도움을 받고, 새로운 소식을 확인하고, 프레즌스와 기능 아이디어를 공유하세요."
+    },
+    "donate": {
+      "title": "Nowly 후원하기",
+      "description": "Nowly는 광고도 구독도 없는 무료 도구입니다. 후원금이 어디에 쓰이는지 확인하고 Ko-fi 또는 GitHub Sponsors로 프로젝트를 후원하세요."
     }
   },
   "roadmapPage": {
@@ -1571,6 +1503,78 @@
       ],
       "done": "완료했습니다. 초안이니 검토한 뒤 준비되면 게시하세요.",
       "compatible": "모든 MCP 클라이언트와 호환"
+    }
+  },
+  "contactPage": {
+    "eyebrow": "문의",
+    "title": "문의하기",
+    "description": "질문, 문제, 아이디어가 있나요? 알맞은 채널을 선택하거나 팀에 비공개 메시지를 보내세요.",
+    "channels": {
+      "title": "채널 선택",
+      "discord": {
+        "title": "Discord",
+        "description": "팀과 커뮤니티의 빠른 질문 답변과 실시간 도움."
+      },
+      "email": {
+        "title": "이메일",
+        "description": "{email}로 보내주시면 이메일로 답변해 드립니다."
+      },
+      "github": {
+        "title": "GitHub",
+        "description": "버그 신고, 기능 요청, 작동하지 않는 프레즌스 신고를 공개로 할 수 있습니다."
+      }
+    },
+    "contact": {
+      "title": "팀에 문의하기",
+      "description": "비공개 메시지를 보내주시면 이메일로 답변해 드립니다.",
+      "required-note": "* 표시가 있는 항목은 필수입니다.",
+      "name": "이름 (선택 사항)",
+      "name-placeholder": "이름",
+      "email": "이메일",
+      "email-placeholder": "you@example.com",
+      "subject": "제목",
+      "subject-placeholder": "무엇을 도와드릴까요?",
+      "message": "메시지",
+      "message-placeholder": "도움이 필요한 내용을 알려주세요...",
+      "submit": "메시지 보내기",
+      "sending": "전송 중...",
+      "success": "메시지를 보냈습니다.",
+      "error": "메시지를 보내지 못했습니다. 다시 시도해 주세요."
+    },
+    "privacy": "Nowly가 이 기기에 대해 저장한 데이터를 내보내거나 삭제하려면 <link>내 데이터</link>로 이동하세요."
+  },
+  "discordPage": {
+    "eyebrow": "커뮤니티",
+    "title": "Nowly Discord 참여하기",
+    "description": "질문하고, 새 플랫폼을 제안하고, Nowly를 만들고 사용하는 사람들과 팁을 나눠 보세요.",
+    "cta": "서버 참여",
+    "members": "{count, plural, other {#명의 멤버}}",
+    "online": "{count, number}명 온라인"
+  },
+  "donatePage": {
+    "title": "Nowly 후원하기",
+    "description": "확장 프로그램과 데스크톱 앱은 광고와 구독 없이 무료예요. 후원금은 서버, CDN, 개발 비용에 쓰여요.",
+    "where": {
+      "title": "후원금은 어디에 쓰이나요",
+      "description": "모든 후원이 Nowly를 운영하고 독립적으로 유지하는 데 힘이 됩니다.",
+      "items": [
+        {
+          "title": "서버와 API",
+          "description": "웹사이트, 프레즌스 라이브러리, 문의 양식을 위한 호스팅."
+        },
+        {
+          "title": "CDN과 다운로드",
+          "description": "확장 프로그램 업데이트, 설치 파일, 프레즌스 파일을 빠르고 안정적으로 제공."
+        },
+        {
+          "title": "개발 시간",
+          "description": "새 프레즌스, 버그 수정, 확장 프로그램과 데스크톱 앱 개선에 더 많은 시간을 사용."
+        },
+        {
+          "title": "모두에게 무료",
+          "description": "광고와 구독 없이 모든 사용자가 Nowly를 사용할 수 있도록 유지."
+        }
+      ]
     }
   }
 }

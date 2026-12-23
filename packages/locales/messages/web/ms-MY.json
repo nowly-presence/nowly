@@ -254,26 +254,12 @@
   },
   "community": {
     "eyebrow": "Komuniti",
-    "title": "Sertai komuniti Nowly",
-    "description": "Tanya soalan, cadangkan platform baharu dan kongsi petua dengan pengguna Nowly yang lain.",
+    "title": "Sertai Discord Nowly",
+    "description": "Tanya soalan, cadangkan platform baharu dan kongsi petua dengan mereka yang membina dan menggunakan Nowly.",
     "cta": "Sertai Discord",
     "members": "{count, plural, other {# ahli}}",
     "online": "{count, number} dalam talian",
-    "support": "Nowly percuma. <link>Sokong projek ini</link>",
-    "items": [
-      {
-        "title": "Bantuan daripada insan sebenar",
-        "description": "Masalah pemasangan atau kehadiran yang tidak muncul? Buka tiket dan bercakap terus dengan pasukan."
-      },
-      {
-        "title": "Bentuk apa yang seterusnya",
-        "description": "Platform tiada, kehadiran rosak atau ada idea bagus? Beritahu kami terus di Discord."
-      },
-      {
-        "title": "Kenali pengguna lain",
-        "description": "Kongsi persediaan anda, tukar petua dan ikuti perkembangan terkini Nowly."
-      }
-    ]
+    "support": "Nowly percuma. <link>Sokong projek ini</link>"
   },
   "libraryPage": {
     "eyebrow": "Perpustakaan",
@@ -647,68 +633,6 @@
       "canary-ink": "Dakwat Canary"
     }
   },
-  "supportPage": {
-    "eyebrow": "Sokongan",
-    "contact": {
-      "title": "Hubungi pasukan",
-      "description": "Hantar mesej peribadi kepada kami dan kami akan membalas melalui e-mel.",
-      "required-note": "Medan bertanda * adalah wajib.",
-      "name": "Nama (pilihan)",
-      "name-placeholder": "Nama anda",
-      "email": "E-mel",
-      "email-placeholder": "anda@contoh.com",
-      "subject": "Subjek",
-      "subject-placeholder": "Bagaimana kami boleh membantu?",
-      "message": "Mesej",
-      "message-placeholder": "Beritahu kami perkara yang anda perlukan bantuan...",
-      "submit": "Hantar mesej",
-      "sending": "Menghantar...",
-      "success": "Mesej anda telah dihantar.",
-      "error": "Mesej anda tidak dapat dihantar. Sila cuba lagi."
-    },
-    "title": "Bantuan dan hubungan",
-    "description": "Discord ialah cara paling pantas untuk mendapatkan bantuan, GitHub menyimpan rekod awam, dan borang ini sampai kepada pasukan secara peribadi.",
-    "donate": {
-      "title": "Sokong Nowly",
-      "description": "Sambungan dan aplikasi desktop adalah percuma, tanpa iklan atau langganan. Derma membiayai pelayan, CDN dan masa pembangunan supaya ia kekal begitu."
-    },
-    "sections": {
-      "community": "Komuniti",
-      "presences": "Kehadiran",
-      "technical": "Teknikal"
-    },
-    "discord": {
-      "title": "Tiket Discord",
-      "description": "Sertai pelayan Nowly dan buka tiket untuk bercakap dengan pasukan."
-    },
-    "docs": {
-      "title": "Penyelesaian masalah",
-      "description": "Pembetulan untuk aplikasi desktop, Discord Desktop, aktiviti yang hilang, dan kebenaran."
-    },
-    "broken": {
-      "title": "Kehadiran rosak",
-      "description": "Laporkan platform yang tidak lagi mengesan aktiviti, menunjukkan maklumat yang salah, atau mengosongkan diri sendiri."
-    },
-    "request": {
-      "title": "Minta kehadiran",
-      "description": "Cadangkan platform baharu untuk ditambah ke perpustakaan Nowly."
-    },
-    "bug": {
-      "title": "Laporkan pepijat",
-      "description": "Laporkan isu dengan laman web, sambungan, API, atau aplikasi desktop."
-    },
-    "feature": {
-      "title": "Cadangkan penambahbaikan",
-      "description": "Kongsikan idea untuk pengalaman, tetapan, atau alat sekitar Nowly."
-    },
-    "other": {
-      "title": "Permintaan lain",
-      "description": "Buka isu kosong jika topik anda tidak sepadan dengan mana-mana borang berpandu."
-    },
-    "email": "Lebih suka e-mel? Tulis kepada <link>{email}</link>.",
-    "privacy": "Untuk mengeksport atau memadam data yang disimpan oleh Nowly untuk peranti anda, pergi ke <link>Data anda</link>.",
-    "publisher": "Nowly diterbitkan oleh K.Ring, sebuah perniagaan milikan tunggal yang berdaftar di Perancis. Alamat, nombor pendaftaran dan butiran pengehosan ada dalam <link>notis undang-undang</link>."
-  },
   "statusPage": {
     "eyebrow": "Status",
     "title": "Status perkhidmatan Nowly",
@@ -766,10 +690,6 @@
       "title": "Nowly Canary",
       "description": "Muat turun pembinaan Chrome atau Firefox yang tidak dibungkus digunakan untuk ujian."
     },
-    "support": {
-      "title": "Bantuan dan hubungan",
-      "description": "Dapatkan bantuan dengan Nowly di Discord, laporkan pepijat atau kehadiran yang rosak di GitHub, atau tulis kepada pasukan secara peribadi."
-    },
     "branding": {
       "title": "Penjenamaan",
       "description": "Susunan logo dan warna jenama untuk Nowly."
@@ -805,6 +725,18 @@
     "create-with-ai": {
       "title": "Cipta presence dengan AI",
       "description": "Sambungkan klien AI anda ke Nowly dan biar ia membina presence Discord untuk mana-mana laman web."
+    },
+    "contact": {
+      "title": "Hubungi",
+      "description": "Dapatkan bantuan dengan Nowly, laporkan pepijat atau kehadiran yang hilang, atau hantar mesej peribadi kepada pasukan."
+    },
+    "discord": {
+      "title": "Sertai Discord Nowly",
+      "description": "Dapatkan bantuan daripada pasukan dan pengguna lain, ikuti berita terkini dan kongsi idea untuk kehadiran dan ciri."
+    },
+    "donate": {
+      "title": "Sokong Nowly",
+      "description": "Nowly percuma, tanpa iklan atau langganan. Lihat ke mana derma pergi dan sokong projek di Ko-fi atau GitHub Sponsors."
     }
   },
   "roadmapPage": {
@@ -1566,6 +1498,78 @@
       ],
       "done": "Siap. Ini draf: semak dan terbitkan apabila anda bersedia.",
       "compatible": "Serasi dengan sebarang klien MCP"
+    }
+  },
+  "contactPage": {
+    "eyebrow": "Hubungi",
+    "title": "Hubungi kami",
+    "description": "Ada soalan, masalah atau idea? Pilih saluran yang sesuai atau hantar mesej peribadi kepada pasukan.",
+    "channels": {
+      "title": "Pilih saluran",
+      "discord": {
+        "title": "Discord",
+        "description": "Soalan pantas dan bantuan langsung daripada pasukan dan komuniti."
+      },
+      "email": {
+        "title": "E-mel",
+        "description": "Tulis kepada {email} dan kami akan membalas melalui e-mel."
+      },
+      "github": {
+        "title": "GitHub",
+        "description": "Laporkan pepijat, minta ciri atau laporkan kehadiran rosak secara awam."
+      }
+    },
+    "contact": {
+      "title": "Hubungi pasukan",
+      "description": "Hantar mesej peribadi kepada kami dan kami akan membalas melalui e-mel.",
+      "required-note": "Medan bertanda * adalah wajib.",
+      "name": "Nama (pilihan)",
+      "name-placeholder": "Nama anda",
+      "email": "E-mel",
+      "email-placeholder": "anda@contoh.com",
+      "subject": "Subjek",
+      "subject-placeholder": "Bagaimana kami boleh membantu?",
+      "message": "Mesej",
+      "message-placeholder": "Beritahu kami perkara yang anda perlukan bantuan...",
+      "submit": "Hantar mesej",
+      "sending": "Menghantar...",
+      "success": "Mesej anda telah dihantar.",
+      "error": "Mesej anda tidak dapat dihantar. Sila cuba lagi."
+    },
+    "privacy": "Untuk mengeksport atau memadam data yang disimpan oleh Nowly untuk peranti anda, pergi ke <link>Data anda</link>."
+  },
+  "discordPage": {
+    "eyebrow": "Komuniti",
+    "title": "Sertai Discord Nowly",
+    "description": "Tanya soalan, cadangkan platform baharu dan kongsi petua dengan mereka yang membina dan menggunakan Nowly.",
+    "cta": "Sertai pelayan",
+    "members": "{count, plural, other {# ahli}}",
+    "online": "{count, number} dalam talian"
+  },
+  "donatePage": {
+    "title": "Sokong Nowly",
+    "description": "Sambungan dan aplikasi desktop adalah percuma, tanpa iklan atau langganan. Derma membiayai pelayan, CDN dan pembangunan.",
+    "where": {
+      "title": "Ke mana derma anda pergi",
+      "description": "Setiap sumbangan membantu Nowly terus berjalan dan kekal bebas.",
+      "items": [
+        {
+          "title": "Pelayan dan API",
+          "description": "Pengehosan untuk laman web, pustaka kehadiran dan borang hubungan."
+        },
+        {
+          "title": "CDN dan muat turun",
+          "description": "Penghantaran kemas kini sambungan, pemasang dan fail kehadiran yang pantas dan boleh dipercayai."
+        },
+        {
+          "title": "Masa pembangunan",
+          "description": "Lebih banyak masa untuk kehadiran baharu, pembaikan dan penambahbaikan pada sambungan dan aplikasi desktop."
+        },
+        {
+          "title": "Percuma untuk semua",
+          "description": "Tanpa iklan dan langganan, supaya Nowly kekal boleh diakses oleh setiap pengguna."
+        }
+      ]
     }
   }
 }

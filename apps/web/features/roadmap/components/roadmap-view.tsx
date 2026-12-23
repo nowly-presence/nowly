@@ -86,7 +86,7 @@ export const RoadmapView = async () => {
 
         <div className="mt-14 flex flex-col items-start gap-4 rounded-[16px] bg-foreground/[0.04] p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
           <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground">{t("note")}</p>
-          <ButtonLink href="/support" variant="inverted" className="shrink-0">
+          <ButtonLink href="/contact" variant="inverted" className="shrink-0">
             {t("feedback")}
           </ButtonLink>
         </div>

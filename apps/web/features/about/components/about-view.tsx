@@ -57,7 +57,7 @@ export const AboutView = async () => {
               </section>
             ))}
             <div className="flex flex-wrap gap-3 border-t border-border pt-8">
-              <ButtonLink href="/support#contact" variant="inverted">
+              <ButtonLink href="/contact" variant="inverted">
                 {t("links.contact")}
                 <RiArrowRightLine data-icon="inline-end" />
               </ButtonLink>

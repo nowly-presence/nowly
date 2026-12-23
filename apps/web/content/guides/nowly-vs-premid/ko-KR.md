@@ -51,4 +51,4 @@ PreMiD와 Nowly는 오픈 소스입니다. Nowly의 공개 앱, 프레즌스, SD
 3. 이전에 쓰던 프레즌스에 해당하는 항목을 [라이브러리](/library)에서 설치하세요.
 4. 사이드 패널의 진단 결과와 Discord 프로필을 확인하세요.
 
-PreMiD에서 사용하던 플랫폼이 라이브러리에 없다면 [지원 페이지](/support)에서 요청하세요. 새 프레즌스가 정기적으로 추가되고 누구나 [개발자 가이드](/guides/create-your-first-presence)를 참고해 만들 수 있습니다.
+PreMiD에서 사용하던 플랫폼이 라이브러리에 없다면 [지원 페이지](/contact)에서 요청하세요. 새 프레즌스가 정기적으로 추가되고 누구나 [개발자 가이드](/guides/create-your-first-presence)를 참고해 만들 수 있습니다.
