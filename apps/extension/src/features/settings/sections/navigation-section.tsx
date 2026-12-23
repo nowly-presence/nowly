@@ -1,4 +1,4 @@
-import { RiEyeLine, RiEyeOffLine } from "@remixicon/react";
+import { RiEyeLine, RiEyeOffLine, RiLayoutBottomLine } from "@remixicon/react";
 import { Dock } from "@/components/shared/dock";
 import { DOCK_TAB_ICONS } from "@/components/shared/dock-tab-icons";
 import { useExtensionState } from "@/hooks/extension-state-provider";
@@ -11,8 +11,11 @@ import { Button } from "@/ui/button";
 import { Group } from "@/ui/card";
 import { FieldRow } from "@/ui/field-row";
 import { Section } from "@/ui/section";
+import { SettingsIcon } from "@/features/settings/icon";
 
 type DockTabName = (typeof DOCK_TABS)[number];
+
+const ICON_CLASS = "size-[18px] text-muted";
 
 export const NavigationSection = () => {
   const { state, updateSettings } = useExtensionState();
@@ -80,7 +83,11 @@ export const NavigationSection = () => {
   return (
     <Section title={t("settings.navigation")}>
       <Group>
-        <FieldRow title={t("settings.dockLayout")} description={t("settings.dockLayoutHint")}>
+        <FieldRow
+          leading={<SettingsIcon icon={<RiLayoutBottomLine className={ICON_CLASS} />} />}
+          title={t("settings.dockLayout")}
+          description={t("settings.dockLayoutHint")}
+        >
           <Button
             size="sm"
             variant="secondary"

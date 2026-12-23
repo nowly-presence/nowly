@@ -1,9 +1,11 @@
 import { RiTimeLine } from "@remixicon/react";
-import { SettingsIcon } from "@/features/settings/icon";
 import { DEFAULT_SCHEDULE, ScheduleEditor } from "@/components/shared/schedule-editor";
 import { useExtensionState } from "@/hooks/extension-state-provider";
 import { useI18n } from "@/hooks/i18n-provider";
+import { SettingsIcon } from "@/features/settings/icon";
 import { SwitchRow } from "@/ui/row";
+
+const ICON_CLASS = "size-[18px] text-muted";
 
 export const ScheduleRows = () => {
   const { state, updateSettings } = useExtensionState();
@@ -13,7 +15,7 @@ export const ScheduleRows = () => {
   return (
     <>
       <SwitchRow
-        leading={<SettingsIcon icon={<RiTimeLine className="size-[18px] text-muted" />} />}
+        leading={<SettingsIcon icon={<RiTimeLine className={ICON_CLASS} />} />}
         title={t("settings.scheduleToggle")}
         description={t("settings.scheduleHint")}
         checked={scheduleEnabled === true}

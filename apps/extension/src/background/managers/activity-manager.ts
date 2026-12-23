@@ -110,7 +110,7 @@ export const shouldHoldDiscord = async (presence: StoredPresence): Promise<boole
 
   if (settings.presencePaused) return true;
   if (presence.snoozeUntil && presence.snoozeUntil > Date.now()) return true;
-  if (settings.scheduleEnabled === false) return false;
+  if (settings.scheduleEnabled !== true) return false;
 
   const schedule = presence.schedule ?? settings.globalSchedule;
 

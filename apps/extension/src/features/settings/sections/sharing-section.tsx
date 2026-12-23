@@ -1,3 +1,4 @@
+import { RiEyeLine, RiEyeOffLine, RiFireLine, RiLayoutColumnLine, RiLightbulbLine, RiPauseCircleLine, RiShapesLine, RiStackLine, RiTimerLine } from "@remixicon/react";
 import { FeatureReveal } from "@/components/shared/feature-reveal";
 import { useNav } from "@/hooks/navigation-provider";
 import { HIDE_INSTALLED_REVEAL, PRESENCE_SHEET_REVEAL } from "@/shared/feature-reveal";
@@ -13,6 +14,10 @@ import { SwitchRow } from "@/ui/row";
 import { Section } from "@/ui/section";
 import { Segmented } from "@/ui/segmented";
 import { SortableList } from "@/ui/sortable-list";
+import { ScheduleRows } from "@/features/settings/sections/schedule-section";
+import { SettingsIcon } from "@/features/settings/icon";
+
+const ICON_CLASS = "size-[18px] text-muted";
 
 export const SharingSection = () => {
   const { state, updateSettings } = useExtensionState();
@@ -26,6 +31,7 @@ export const SharingSection = () => {
     <Section title={t("settings.sharing")}>
       <Group>
         <SwitchRow
+          leading={<SettingsIcon icon={<RiPauseCircleLine className={ICON_CLASS} />} />}
           title={t("settings.pause")}
           description={t("settings.pauseHint", { shortcut: keyboardShortcuts().togglePause })}
           checked={settings.presencePaused === true}
@@ -33,6 +39,7 @@ export const SharingSection = () => {
           onChange={(checked) => void updateSettings({ presencePaused: checked })}
         />
         <SwitchRow
+          leading={<SettingsIcon icon={<RiShapesLine className={ICON_CLASS} />} />}
           title={t("settings.showCustomActivitiesInActivity")}
           description={t("settings.showCustomActivitiesInActivityHint")}
           checked={settings.showCustomActivitiesInActivity !== false}
@@ -40,6 +47,7 @@ export const SharingSection = () => {
           onChange={(checked) => void updateSettings({ showCustomActivitiesInActivity: checked })}
         />
         <SwitchRow
+          leading={<SettingsIcon icon={<RiLightbulbLine className={ICON_CLASS} />} />}
           title={t("settings.suggestPresences")}
           description={t("settings.suggestPresencesHint")}
           checked={settings.suggestPresences !== false}
@@ -47,6 +55,7 @@ export const SharingSection = () => {
           onChange={(checked) => void updateSettings({ suggestPresences: checked })}
         />
         <SwitchRow
+          leading={<SettingsIcon icon={<RiFireLine className={ICON_CLASS} />} />}
           title={t("settings.showTrending")}
           description={t("settings.showTrendingHint")}
           checked={settings.showTrending !== false}
@@ -63,6 +72,7 @@ export const SharingSection = () => {
             hint={t("reveal.hideInstalledHint")}
           >
             <SwitchRow
+              leading={<SettingsIcon icon={<RiEyeOffLine className={ICON_CLASS} />} />}
               title={t("settings.hideInstalled")}
               description={t("settings.hideInstalledHint")}
               checked={settings.hideInstalledInLibrary === true}
@@ -73,6 +83,7 @@ export const SharingSection = () => {
         </div>
         {settings.suggestPresences !== false && (settings.hiddenSuggestions?.length ?? 0) > 0 && (
           <FieldRow
+            leading={<SettingsIcon icon={<RiEyeLine className={ICON_CLASS} />} />}
             title={t("settings.hiddenSuggestions", { count: settings.hiddenSuggestions?.length ?? 0 })}
             description={t("settings.hiddenSuggestionsHint")}
           >
@@ -90,6 +101,7 @@ export const SharingSection = () => {
           </FieldRow>
         )}
         <SwitchRow
+          leading={<SettingsIcon icon={<RiStackLine className={ICON_CLASS} />} />}
           title={t("settings.multiActivity")}
           description={t("settings.multiActivityHint")}
           checked={settings.multiActivity !== false}
@@ -97,13 +109,16 @@ export const SharingSection = () => {
           onChange={(checked) => void updateSettings({ multiActivity: checked })}
         />
         <SwitchRow
+          leading={<SettingsIcon icon={<RiTimerLine className={ICON_CLASS} />} />}
           title={t("settings.preserveSiteTimer")}
           description={t("settings.preserveSiteTimerHint")}
           checked={settings.preserveSiteTimer === true}
           label={t("settings.preserveSiteTimer")}
           onChange={(checked) => void updateSettings({ preserveSiteTimer: checked })}
         />
+        <ScheduleRows />
         <FieldRow
+          leading={<SettingsIcon icon={<RiLayoutColumnLine className={ICON_CLASS} />} />}
           title={t("settings.selection")}
           description={t("settings.selectionHint")}
           layout="stacked"

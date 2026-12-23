@@ -12,13 +12,12 @@ export const PresenceScheduleSection = ({ slug, stored }: {
   slug: string;
   stored: StoredPresence;
 }) => {
-  const { state, updateSettings } = useExtensionState();
+  const { state } = useExtensionState();
   const { t } = useI18n();
   const actions = usePresenceActions();
 
   const toggleSchedule = (enabled: boolean) => {
     void actions.setSchedule(slug, enabled ? (state.settings.globalSchedule ?? DEFAULT_SCHEDULE) : undefined);
-    if (enabled && state.settings.scheduleEnabled !== true) void updateSettings({ scheduleEnabled: true });
   };
 
   return (

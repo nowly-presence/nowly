@@ -16,7 +16,7 @@ export const updateSettings = async (partial: Partial<ExtensionSettings>): Promi
   void syncDeviceState();
   addRuntimeLog("info", "settings", "settings changed", {
     customApiEnabled: Boolean(settings.customApiBaseUrl),
-    scheduleEnabled: settings.scheduleEnabled !== false
+    scheduleEnabled: settings.scheduleEnabled === true
   });
 
   if (typeof partial.presencePaused === "boolean" && partial.presencePaused !== previousSettings.presencePaused) {

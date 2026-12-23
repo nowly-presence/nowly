@@ -139,7 +139,7 @@ export const PresenceDetailView = ({ slug, report = false }: {
           <>
             <PresenceSettingsSection view={view} />
             <PresenceSnoozeSection slug={slug} name={view.name} stored={stored} />
-            <PresenceScheduleSection slug={slug} stored={stored} />
+            {state.settings.scheduleEnabled === true && <PresenceScheduleSection slug={slug} stored={stored} />}
           </>
         )}
 

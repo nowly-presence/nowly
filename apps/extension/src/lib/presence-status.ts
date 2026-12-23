@@ -49,7 +49,7 @@ export const presenceStatus = (slug: string, stored: StoredPresence, settings: E
   if (settings.presencePaused) return {
     kind: "paused"
   };
-  if (settings.scheduleEnabled !== false && isOutsideSchedule(stored.schedule ?? settings.globalSchedule, new Date(now))) {
+  if (settings.scheduleEnabled === true && isOutsideSchedule(stored.schedule ?? settings.globalSchedule, new Date(now))) {
     return {
       kind: "schedule"
     };

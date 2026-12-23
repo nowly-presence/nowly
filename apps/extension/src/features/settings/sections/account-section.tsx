@@ -14,10 +14,12 @@ import { Row } from "@/ui/row";
 import { Section } from "@/ui/section";
 import { Sheet } from "@/ui/sheet";
 import { useToast } from "@/ui/toast";
-import { RiExternalLinkLine, RiRefreshLine } from "@remixicon/react";
+import { RiCloudLine, RiDeleteBinLine, RiExternalLinkLine, RiLogoutBoxRLine, RiRefreshLine, RiUserLine } from "@remixicon/react";
 import { useState, type ReactNode } from "react";
+import { SettingsIcon } from "@/features/settings/icon";
 
 const MINUTE_MS = 60_000;
+const ICON_CLASS = "size-[18px] text-muted";
 
 type Busy = "sync" | "signOut" | "stop" | null;
 
@@ -126,6 +128,7 @@ export const AccountSection = ({ title, lead, footer }: {
         {!account.signedIn ? (
           <Row
             align="start"
+            leading={<SettingsIcon icon={<RiCloudLine className={ICON_CLASS} />} />}
             title={<span className="whitespace-normal">{t("account.signedOutTitle")}</span>}
             description={t("account.signedOutHint")}
             trailing={<AccountConnectButton size="sm">{t("connection.connect")}</AccountConnectButton>}
@@ -134,6 +137,7 @@ export const AccountSection = ({ title, lead, footer }: {
           <>
             <AccountIdentityRow user={account.user} />
             <Row
+              leading={<SettingsIcon icon={<RiRefreshLine className={ICON_CLASS} />} />}
               title={<SyncStatus account={account} />}
               trailing={
                 account.pendingChoice ? (
@@ -155,9 +159,15 @@ export const AccountSection = ({ title, lead, footer }: {
                 )
               }
             />
-            <Row title={t("account.manage")} onClick={() => openUrl(siteUrl("/account"))} trailing={<RiExternalLinkLine className="text-muted" />} />
+            <Row
+              leading={<SettingsIcon icon={<RiUserLine className={ICON_CLASS} />} />}
+              title={t("account.manage")}
+              onClick={() => openUrl(siteUrl("/account"))}
+              trailing={<RiExternalLinkLine className="text-muted" />}
+            />
             <Row
               align="start"
+              leading={<SettingsIcon icon={<RiLogoutBoxRLine className={ICON_CLASS} />} />}
               title={<span className="whitespace-normal">{t("account.signOutTitle")}</span>}
               description={t("account.signOutHint")}
               trailing={
@@ -168,6 +178,7 @@ export const AccountSection = ({ title, lead, footer }: {
             />
             <Row
               align="start"
+              leading={<SettingsIcon icon={<RiDeleteBinLine className={ICON_CLASS} />} />}
               title={<span className="whitespace-normal">{t("account.stop")}</span>}
               description={t("account.stopHint")}
               trailing={
