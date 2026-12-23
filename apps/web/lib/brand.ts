@@ -1,2 +1,1 @@
-export const CANARY_ACCENT = "#CFEE22";
-export const CANARY_INK = "#07080C";
+export { CANARY_ACCENT, CANARY_INK } from "@nowly/ui/brand";

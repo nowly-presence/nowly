@@ -1,3 +1,6 @@
+export const CANARY_ACCENT = "#CFEE22";
+export const CANARY_INK = "#07080C";
+
 const CDN_BRAND = "https://cdn.nowly.me/brand";
 
 const brandLockup = (variant: "blue" | "dark" | "white" | "canary", ext: "svg" | "png" = "svg"): string => `${CDN_BRAND}/lockup/${variant}.${ext}`;

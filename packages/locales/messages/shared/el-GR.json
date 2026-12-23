@@ -3,9 +3,9 @@
     "skip-content": "Μετάβαση στο περιεχόμενο",
     "docs": "Τεκμηρίωση",
     "library": "Βιβλιοθήκη",
-    "roadmap": "Οδικός χάρτης",
     "open-menu": "Άνοιγμα μενού",
-    "guides": "Οδηγοί"
+    "guides": "Οδηγοί",
+    "changelog": "Σημειώσεις έκδοσης"
   },
   "store": {
     "download-chrome": "Λήψη για Chrome",
@@ -41,7 +41,6 @@
     "docs": "Τεκμηρίωση",
     "changelog": "Σημειώσεις έκδοσης",
     "canary": "Canary",
-    "support": "Υποστήριξη",
     "status": "Κατάσταση",
     "branding": "Ταυτότητα",
     "community": "Κοινότητα",
@@ -58,6 +57,8 @@
     "guides": "Οδηγοί",
     "company": "Nowly",
     "about": "Σχετικά",
-    "contact": "Επικοινωνία"
+    "contact": "Επικοινωνία",
+    "donate": "Δωρεά",
+    "create-with-ai": "Δημιουργία με AI"
   }
 }

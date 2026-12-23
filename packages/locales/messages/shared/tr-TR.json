@@ -3,9 +3,9 @@
     "skip-content": "İçeriğe geç",
     "docs": "Dokümantasyon",
     "library": "Kitaplık",
-    "roadmap": "Yol haritası",
     "open-menu": "Menüyü aç",
-    "guides": "Rehberler"
+    "guides": "Rehberler",
+    "changelog": "Sürüm notları"
   },
   "store": {
     "download-chrome": "Chrome için indir",
@@ -41,7 +41,6 @@
     "docs": "Dokümantasyon",
     "changelog": "Sürüm notları",
     "canary": "Canary",
-    "support": "Destek",
     "status": "Durum",
     "branding": "Marka kimliği",
     "community": "Topluluk",
@@ -58,6 +57,8 @@
     "guides": "Rehberler",
     "company": "Nowly",
     "about": "Hakkında",
-    "contact": "İletişim"
+    "contact": "İletişim",
+    "donate": "Bağış yap",
+    "create-with-ai": "Yapay zekayla oluştur"
   }
 }

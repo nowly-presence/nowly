@@ -3,9 +3,9 @@
     "skip-content": "Langkau ke kandungan",
     "docs": "Dokumentasi",
     "library": "Perpustakaan",
-    "roadmap": "Pelan hala tuju",
     "open-menu": "Buka menu",
-    "guides": "Panduan"
+    "guides": "Panduan",
+    "changelog": "Nota keluaran"
   },
   "store": {
     "download-chrome": "Muat turun untuk Chrome",
@@ -41,7 +41,6 @@
     "docs": "Dokumentasi",
     "changelog": "Nota keluaran",
     "canary": "Canary",
-    "support": "Sokongan",
     "status": "Status",
     "branding": "Penjenamaan",
     "community": "Komuniti",
@@ -58,6 +57,8 @@
     "guides": "Panduan",
     "company": "Nowly",
     "about": "Perihal",
-    "contact": "Hubungi"
+    "contact": "Hubungi",
+    "donate": "Derma",
+    "create-with-ai": "Cipta dengan AI"
   }
 }

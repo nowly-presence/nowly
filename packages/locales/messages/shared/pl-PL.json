@@ -3,9 +3,9 @@
     "skip-content": "Przejdź do treści",
     "docs": "Dokumentacja",
     "library": "Biblioteka",
-    "roadmap": "Mapa drogowa",
     "open-menu": "Otwórz menu",
-    "guides": "Poradniki"
+    "guides": "Poradniki",
+    "changelog": "Informacje o wydaniu"
   },
   "store": {
     "download-chrome": "Pobierz dla Chrome",
@@ -41,7 +41,6 @@
     "docs": "Dokumentacja",
     "changelog": "Informacje o wydaniu",
     "canary": "Canary",
-    "support": "Wsparcie",
     "status": "Status",
     "branding": "Branding",
     "community": "Społeczność",
@@ -58,6 +57,8 @@
     "guides": "Poradniki",
     "company": "Nowly",
     "about": "O nas",
-    "contact": "Kontakt"
+    "contact": "Kontakt",
+    "donate": "Wesprzyj",
+    "create-with-ai": "Twórz z AI"
   }
 }

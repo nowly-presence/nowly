@@ -3,9 +3,9 @@
     "skip-content": "本文へ移動",
     "docs": "ドキュメント",
     "library": "ライブラリ",
-    "roadmap": "ロードマップ",
     "open-menu": "メニューを開く",
-    "guides": "ガイド"
+    "guides": "ガイド",
+    "changelog": "リリースノート"
   },
   "store": {
     "download-chrome": "Chrome版をダウンロード",
@@ -41,7 +41,6 @@
     "docs": "ドキュメント",
     "changelog": "リリースノート",
     "canary": "Canary",
-    "support": "サポート",
     "status": "ステータス",
     "branding": "ブランディング",
     "community": "コミュニティ",
@@ -58,6 +57,8 @@
     "guides": "ガイド",
     "company": "Nowly",
     "about": "Nowly について",
-    "contact": "お問い合わせ"
+    "contact": "お問い合わせ",
+    "donate": "寄付",
+    "create-with-ai": "AIで作成"
   }
 }

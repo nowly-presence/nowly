@@ -3,9 +3,9 @@
     "skip-content": "본문으로 건너뛰기",
     "docs": "문서",
     "library": "라이브러리",
-    "roadmap": "로드맵",
     "open-menu": "메뉴 열기",
-    "guides": "가이드"
+    "guides": "가이드",
+    "changelog": "릴리스 노트"
   },
   "store": {
     "download-chrome": "Chrome용 다운로드",
@@ -41,7 +41,6 @@
     "docs": "문서",
     "changelog": "릴리스 노트",
     "canary": "Canary",
-    "support": "지원",
     "status": "상태",
     "branding": "브랜딩",
     "community": "커뮤니티",
@@ -58,6 +57,8 @@
     "guides": "가이드",
     "company": "Nowly",
     "about": "소개",
-    "contact": "문의"
+    "contact": "문의",
+    "donate": "후원",
+    "create-with-ai": "AI로 만들기"
   }
 }

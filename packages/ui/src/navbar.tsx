@@ -30,8 +30,13 @@ export const Navbar = ({ site, docsOrigin, brand, storeButton, accountLinks }: {
   const pathname = usePathname();
   const siteLinks = [
     {
-      href: webHref("/roadmap"),
-      label: t("roadmap"),
+      href: webHref("/library"),
+      label: t("library"),
+      external: site !== "web"
+    },
+    {
+      href: webHref("/guides"),
+      label: t("guides"),
       external: site !== "web"
     },
     {
@@ -40,13 +45,8 @@ export const Navbar = ({ site, docsOrigin, brand, storeButton, accountLinks }: {
       external: site !== "docs"
     },
     {
-      href: webHref("/guides"),
-      label: t("guides"),
-      external: site !== "web"
-    },
-    {
-      href: webHref("/library"),
-      label: t("library"),
+      href: webHref("/changelog"),
+      label: t("changelog"),
       external: site !== "web"
     }
   ];

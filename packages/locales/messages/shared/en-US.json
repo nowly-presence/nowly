@@ -3,9 +3,9 @@
     "skip-content": "Skip to content",
     "docs": "Documentation",
     "library": "Library",
-    "roadmap": "Roadmap",
     "open-menu": "Open menu",
-    "guides": "Guides"
+    "guides": "Guides",
+    "changelog": "Release notes"
   },
   "store": {
     "download-chrome": "Download for Chrome",
@@ -41,7 +41,6 @@
     "docs": "Documentation",
     "changelog": "Release notes",
     "canary": "Canary",
-    "support": "Support",
     "status": "Status",
     "branding": "Branding",
     "community": "Community",
@@ -58,6 +57,8 @@
     "guides": "Guides",
     "company": "Nowly",
     "about": "About",
-    "contact": "Contact"
+    "contact": "Contact",
+    "donate": "Donate",
+    "create-with-ai": "Create with AI"
   }
 }

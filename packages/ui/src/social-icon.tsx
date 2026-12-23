@@ -1,4 +1,4 @@
-import { RiBlueskyFill, RiGithubFill, RiGlobalLine, RiInstagramFill, RiLinkedinBoxFill, RiRedditFill, RiTiktokFill, RiTwitchFill, RiTwitterXFill, RiYoutubeFill } from "@remixicon/react";
+import { RiBlueskyFill, RiDiscordFill, RiGithubFill, RiGlobalLine, RiInstagramFill, RiLinkedinBoxFill, RiRedditFill, RiTiktokFill, RiTwitchFill, RiTwitterXFill, RiYoutubeFill } from "@remixicon/react";
 import type { ComponentType } from "react";
 
 type IconComponent = ComponentType<{
@@ -6,6 +6,7 @@ type IconComponent = ComponentType<{
 }>;
 
 const SOCIAL_ICONS: Readonly<Record<string, IconComponent>> = {
+  discord: RiDiscordFill,
   github: RiGithubFill,
   x: RiTwitterXFill,
   bluesky: RiBlueskyFill,
