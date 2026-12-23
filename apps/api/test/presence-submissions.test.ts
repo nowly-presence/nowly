@@ -2,7 +2,7 @@ import { adminAuditEvent } from "@nowly/database/schema/admin";
 import { user } from "@nowly/database/schema/auth";
 import { creatorPresence, presenceSubmission, presenceSubmissionEvent, presenceSubmissionRevision } from "@nowly/database/schema/creator";
 import { staffNotification } from "@nowly/database/schema/notification";
-import { presence } from "@nowly/database/schema/presence";
+import { presence, presenceAnnouncement } from "@nowly/database/schema/presence";
 import { creatorDefinition, presenceFolder, presenceSlug } from "@nowly/presence-creator";
 import { sampleCreatorDraft } from "@nowly/presence-creator/creator-fixtures";
 import { eq } from "drizzle-orm";
@@ -943,6 +943,74 @@ describe("reviewing and publishing", () => {
       actor: { id: ADMIN },
       details: { withoutReview: true }
     });
+  });
+
+  it("shows the scheduled announcement on the review detail and lets an admin publish it now", async () => {
+    const { id } = (await submit()).json();
+    await database.db.update(presenceSubmission).set({ status: "in_progress" }).where(eq(presenceSubmission.id, id));
+    const scheduledFor = new Date(Date.now() + 60 * 60 * 1000);
+    await database.db.insert(presence).values({ slug });
+    await database.db.insert(presenceAnnouncement).values({
+      id: "announcement-1",
+      slug,
+      version: "1.0.0",
+      kind: "published",
+      payload: {
+        slug,
+        name: SAMPLE.name,
+        version: "1.0.0",
+        kind: "published",
+        changelog: "First release."
+      },
+      scheduledFor
+    });
+
+    expect((await detail(MODERATOR, id)).json().announcement).toMatchObject({
+      id: "announcement-1",
+      scheduledFor: scheduledFor.toISOString(),
+      status: "scheduled",
+      sentAt: null
+    });
+
+    const url = `/presence-submissions/${id}/announcement/publish-now`;
+    expect(
+      (
+        await asSession(MODERATOR, {
+          method: "POST",
+          url
+        })
+      ).statusCode
+    ).toBe(403);
+    vi.stubEnv("DISCORD_WEBHOOK_PRESENCE_URL", "https://discord.com/api/webhooks/test/token");
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (input: string | URL | Request) => {
+        if (String(input).includes("cdn.nowly.me")) return new Response(null, { status: 404 });
+
+        return new Response(null, { status: 204 });
+      })
+    );
+
+    const published = await asSession(ADMIN, {
+      method: "POST",
+      url
+    });
+    expect(published.statusCode).toBe(200);
+    expect(published.json()).toMatchObject({
+      id: "announcement-1",
+      status: "sent"
+    });
+    expect((await detail(ADMIN, id)).json().announcement).toMatchObject({
+      id: "announcement-1",
+      status: "sent"
+    });
+
+    const again = await asSession(ADMIN, {
+      method: "POST",
+      url
+    });
+    expect(again.statusCode).toBe(409);
+    expect(again.json().error).toBe("ANNOUNCEMENT_NOT_SCHEDULED");
   });
 
   it("refuses stale revisions, own reviews, invalid transitions and empty change requests", async () => {

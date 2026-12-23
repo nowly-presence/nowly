@@ -16,7 +16,7 @@ import { getAiHistory } from "./ai-history.service";
 import { getCreatorPresence, getSubmissionAuthorId, getSubmissionDetail, countReviewQueue, listOwnCreations, listOwnPublishedCreations, listReviewQueue } from "./submission-detail.service";
 import { openPendingPullRequests, openSubmissionPullRequest } from "./submission-pull-request";
 import { verifyPublication } from "./submission-verify";
-import { markPullRequestClosed, markSubmissionPublished, publishSubmission, reviewSubmission } from "./submission-review.service";
+import { markPullRequestClosed, markSubmissionPublished, publishSubmission, publishSubmissionAnnouncement, reviewSubmission } from "./submission-review.service";
 import { PUBLISHED_DRAFTS_PER_HOUR, ProposalBodySchema, PublishBodySchema, PublishedWebhookSchema, QueueFilterSchema, PullRequestClosedWebhookSchema, ReviewBodySchema, SubmitBodySchema, SUBMISSION_BODY_LIMIT, SUBMISSIONS_PER_HOUR, SubmissionIdsSchema } from "./submission.schemas";
 import { dismissSubmission, listOwnSubmissions, submitPresence } from "./submission.service";
 
@@ -250,6 +250,18 @@ export const presenceSubmissionRoutes = new Hono<AppEnv>()
       });
       void openSubmissionPullRequest(published.id).catch(() => undefined);
       return c.json(published);
+    } catch (error) {
+      return failure(c, error);
+    }
+  })
+  .post("/presence-submissions/:id/announcement/publish-now", requireCapability("publish"), async (c) => {
+    try {
+      return c.json(
+        await publishSubmissionAnnouncement({
+          adminId: accountOf(c).userId,
+          submissionId: c.req.param("id")
+        })
+      );
     } catch (error) {
       return failure(c, error);
     }

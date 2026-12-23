@@ -1,5 +1,5 @@
 import { haloOpacity, paletteFor, warpTile } from "@/features/presence/announcement/card";
-import { announcePresence, buildPresenceAnnouncement } from "@/features/presence/presence-announcement";
+import { buildPresenceAnnouncement, postPresenceAnnouncement } from "@/features/presence/presence-announcement";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("@nowly/env/server", async (importOriginal) => {
@@ -24,7 +24,10 @@ const input = {
 } as const;
 
 describe("presence announcement", () => {
-  afterEach(() => vi.restoreAllMocks());
+  afterEach(() => {
+    vi.restoreAllMocks();
+    vi.unstubAllGlobals();
+  });
 
   it("posts the title, name, changelog and page link", () => {
     const message = buildPresenceAnnouncement(input, true);
@@ -103,10 +106,10 @@ describe("presence announcement", () => {
     expect(out[3]).toBe(0);
   });
 
-  it("swallows a webhook failure", async () => {
+  it("rejects when the webhook fails", async () => {
     vi.spyOn(console, "warn").mockImplementation(() => undefined);
     vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("down")));
 
-    await expect(announcePresence(input)).resolves.toBeUndefined();
+    await expect(postPresenceAnnouncement(input)).rejects.toThrow("down");
   });
 });

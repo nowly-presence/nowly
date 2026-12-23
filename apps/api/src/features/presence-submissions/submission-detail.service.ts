@@ -1,4 +1,5 @@
 import { getDb } from "@/db/client";
+import { latestPresenceAnnouncement } from "@/features/presence/announcement/queue";
 import { user } from "@nowly/database/schema/auth";
 import { creatorPresence, presenceSubmission, presenceSubmissionEvent, presenceSubmissionReview, presenceSubmissionRevision } from "@nowly/database/schema/creator";
 import { and, asc, count, desc, eq, inArray, isNull } from "drizzle-orm";
@@ -111,10 +112,11 @@ export const getSubmissionDetail = async (id: string) => {
 
   if (!row) return null;
 
-  const [revisions, reviews, events] = await Promise.all([
+  const [revisions, reviews, events, announcement] = await Promise.all([
     db.select().from(presenceSubmissionRevision).where(eq(presenceSubmissionRevision.submissionId, id)).orderBy(asc(presenceSubmissionRevision.number)),
     db.select().from(presenceSubmissionReview).where(eq(presenceSubmissionReview.submissionId, id)).orderBy(asc(presenceSubmissionReview.createdAt)),
-    db.select().from(presenceSubmissionEvent).where(eq(presenceSubmissionEvent.submissionId, id)).orderBy(asc(presenceSubmissionEvent.createdAt))
+    db.select().from(presenceSubmissionEvent).where(eq(presenceSubmissionEvent.submissionId, id)).orderBy(asc(presenceSubmissionEvent.createdAt)),
+    latestPresenceAnnouncement(row.slug)
   ]);
 
   const byId = await names([
@@ -145,6 +147,7 @@ export const getSubmissionDetail = async (id: string) => {
       revision: row.prRevision,
       error: row.prError
     },
+    announcement: row.status === "in_progress" || row.status === "published" ? announcement : null,
     revisions: revisions.map((item) => ({
       number: item.number,
       author: person(item.authorId, byId),
