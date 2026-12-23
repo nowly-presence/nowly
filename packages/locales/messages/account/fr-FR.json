@@ -807,6 +807,12 @@
     "blocks-field-message-hint": "Écrit en anglais, traduit automatiquement dans les autres langues.",
     "blocks-field-note": "Note interne",
     "blocks-field-note-hint": "Visible uniquement par l'équipe.",
-    "blocks-save": "Enregistrer"
+    "blocks-save": "Enregistrer",
+    "announcement-title": "Annonce Discord",
+    "announcement-description": "Créneau d'envoi de l'image d'annonce de cette présence.",
+    "announcement-scheduled": "Prévue le {date}",
+    "announcement-sent": "Publiée le {date}",
+    "announcement-publish-now": "Publier maintenant",
+    "audit-presence-announcement-publish": "a publié une annonce de présence"
   }
 }

@@ -236,6 +236,12 @@
     "cosmetics-rarity-exotic": "이국적",
     "cosmetics-rarity-transcendent": "초월적",
     "cosmetics-rarity-unique": "고유",
-    "cosmetics-rarity-exclusive": "한정"
+    "cosmetics-rarity-exclusive": "한정",
+    "announcement-title": "Discord 공지",
+    "announcement-description": "이 프레즌스의 공지 이미지를 게시할 시간대입니다.",
+    "announcement-scheduled": "{date}에 예약됨",
+    "announcement-sent": "{date}에 게시됨",
+    "announcement-publish-now": "지금 게시",
+    "audit-presence-announcement-publish": "프레즌스 공지를 게시했습니다"
   }
 }

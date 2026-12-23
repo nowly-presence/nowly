@@ -236,6 +236,12 @@
     "cosmetics-rarity-exotic": "Εξωτικό",
     "cosmetics-rarity-transcendent": "Υπερβατικό",
     "cosmetics-rarity-unique": "Μοναδικό",
-    "cosmetics-rarity-exclusive": "Αποκλειστικό"
+    "cosmetics-rarity-exclusive": "Αποκλειστικό",
+    "announcement-title": "Ανακοίνωση Discord",
+    "announcement-description": "Χρονική θέση για την εικόνα ανακοίνωσης αυτής της παρουσίας.",
+    "announcement-scheduled": "Προγραμματισμένη για {date}",
+    "announcement-sent": "Δημοσιεύτηκε στις {date}",
+    "announcement-publish-now": "Δημοσίευση τώρα",
+    "audit-presence-announcement-publish": "δημοσίευσε μια ανακοίνωση παρουσίας"
   }
 }

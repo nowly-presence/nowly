@@ -236,6 +236,12 @@
     "cosmetics-rarity-exotic": "Eksotik",
     "cosmetics-rarity-transcendent": "Transenden",
     "cosmetics-rarity-unique": "Unik",
-    "cosmetics-rarity-exclusive": "Eksklusif"
+    "cosmetics-rarity-exclusive": "Eksklusif",
+    "announcement-title": "Pengumuman Discord",
+    "announcement-description": "Slot untuk imej pengumuman kehadiran ini.",
+    "announcement-scheduled": "Dijadualkan pada {date}",
+    "announcement-sent": "Diterbitkan pada {date}",
+    "announcement-publish-now": "Terbitkan sekarang",
+    "audit-presence-announcement-publish": "menerbitkan pengumuman kehadiran"
   }
 }

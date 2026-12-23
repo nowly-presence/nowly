@@ -236,6 +236,12 @@
     "cosmetics-rarity-exotic": "Egzotik",
     "cosmetics-rarity-transcendent": "Aşkın",
     "cosmetics-rarity-unique": "Benzersiz",
-    "cosmetics-rarity-exclusive": "Özel"
+    "cosmetics-rarity-exclusive": "Özel",
+    "announcement-title": "Discord duyurusu",
+    "announcement-description": "Bu varlığın duyuru görselinin yayınlanacağı zaman aralığı.",
+    "announcement-scheduled": "{date} için planlandı",
+    "announcement-sent": "{date} tarihinde yayınlandı",
+    "announcement-publish-now": "Şimdi yayınla",
+    "audit-presence-announcement-publish": "bir varlık duyurusu yayınladı"
   }
 }

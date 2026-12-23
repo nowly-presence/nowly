@@ -236,6 +236,12 @@
     "cosmetics-rarity-exotic": "Exotisch",
     "cosmetics-rarity-transcendent": "Transzendent",
     "cosmetics-rarity-unique": "Einzigartig",
-    "cosmetics-rarity-exclusive": "Exklusiv"
+    "cosmetics-rarity-exclusive": "Exklusiv",
+    "announcement-title": "Discord-Ankündigung",
+    "announcement-description": "Zeitfenster für das Ankündigungsbild dieser Präsenz.",
+    "announcement-scheduled": "Geplant für {date}",
+    "announcement-sent": "Veröffentlicht am {date}",
+    "announcement-publish-now": "Jetzt veröffentlichen",
+    "audit-presence-announcement-publish": "hat eine Präsenzankündigung veröffentlicht"
   }
 }

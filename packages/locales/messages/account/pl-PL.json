@@ -236,6 +236,12 @@
     "cosmetics-rarity-exotic": "Egzotyczny",
     "cosmetics-rarity-transcendent": "Transcendentny",
     "cosmetics-rarity-unique": "Unikatowy",
-    "cosmetics-rarity-exclusive": "Ekskluzywny"
+    "cosmetics-rarity-exclusive": "Ekskluzywny",
+    "announcement-title": "Ogłoszenie na Discordzie",
+    "announcement-description": "Termin publikacji obrazu ogłoszenia tej obecności.",
+    "announcement-scheduled": "Zaplanowano na {date}",
+    "announcement-sent": "Opublikowano {date}",
+    "announcement-publish-now": "Opublikuj teraz",
+    "audit-presence-announcement-publish": "opublikował ogłoszenie obecności"
   }
 }

@@ -236,6 +236,12 @@
     "cosmetics-rarity-exotic": "Exótico",
     "cosmetics-rarity-transcendent": "Trascendente",
     "cosmetics-rarity-unique": "Único",
-    "cosmetics-rarity-exclusive": "Exclusivo"
+    "cosmetics-rarity-exclusive": "Exclusivo",
+    "announcement-title": "Anuncio de Discord",
+    "announcement-description": "Franja para la imagen de anuncio de esta presencia.",
+    "announcement-scheduled": "Programado para {date}",
+    "announcement-sent": "Publicado el {date}",
+    "announcement-publish-now": "Publicar ahora",
+    "audit-presence-announcement-publish": "publicó un anuncio de presencia"
   }
 }

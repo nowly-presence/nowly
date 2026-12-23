@@ -236,6 +236,12 @@
     "cosmetics-rarity-exotic": "エキゾチック",
     "cosmetics-rarity-transcendent": "トランセンデント",
     "cosmetics-rarity-unique": "ユニーク",
-    "cosmetics-rarity-exclusive": "限定"
+    "cosmetics-rarity-exclusive": "限定",
+    "announcement-title": "Discord でのお知らせ",
+    "announcement-description": "このプレゼンスのお知らせ画像を投稿する時間枠です。",
+    "announcement-scheduled": "{date} に予定",
+    "announcement-sent": "{date} に公開済み",
+    "announcement-publish-now": "今すぐ公開",
+    "audit-presence-announcement-publish": "プレゼンスのお知らせを公開しました"
   }
 }
