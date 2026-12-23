@@ -1,3 +1,4 @@
+import { FaqGroupedAccordion } from "@/features/faq/components/accordion";
 import { JsonLd } from "@/features/seo/components/json-ld";
 import { Link } from "@/i18n/navigation";
 import { getTranslations } from "next-intl/server";
@@ -13,11 +14,24 @@ export const FaqPageView = async () => {
     getTranslations("faqPage"),
     getTranslations("pages.library"),
     getTranslations("pages.desktop"),
-    getTranslations("pages.support")
+    getTranslations("pages.contact")
   ]);
 
   const items = t.raw("items") as FaqItem[];
   const categories = [...new Set(items.map((item) => item.category))];
+  const groups = categories
+    .map((category) => ({
+      id: category,
+      title: t(`categories.${category}`),
+      items: items
+        .filter((item) => item.category === category)
+        .map((item, index) => ({
+          id: `${category}-${index}`,
+          question: item.question,
+          answer: item.answer
+        }))
+    }))
+    .filter((group) => group.items.length > 0);
 
   return (
     <>
@@ -48,42 +62,14 @@ export const FaqPageView = async () => {
             <Link href="/desktop" className="underline underline-offset-4 hover:text-foreground">
               {desktop("title")}
             </Link>
-            <Link href="/support" className="underline underline-offset-4 hover:text-foreground">
+            <Link href="/contact" className="underline underline-offset-4 hover:text-foreground">
               {support("title")}
             </Link>
           </nav>
         </header>
 
         <main className="mx-auto mt-16 w-full max-w-7xl px-5 sm:mt-24 sm:px-10">
-          <div className="max-w-4xl space-y-14">
-            {categories.map((category) => {
-              const categoryItems = items.filter((item) => item.category === category);
-
-              if (categoryItems.length === 0) return null;
-
-              return (
-                <section key={category} aria-labelledby={`faq-${category}`}>
-                  <h2 id={`faq-${category}`} className="mb-5 text-2xl font-medium tracking-tight text-foreground sm:text-3xl">
-                    {t(`categories.${category}`)}
-                  </h2>
-                  <div className="divide-y divide-border rounded-2xl border border-border bg-card">
-                    {categoryItems.map((item) => (
-                      <details key={item.question} suppressHydrationWarning className="group px-5 py-5 first:rounded-t-2xl last:rounded-b-2xl sm:px-7">
-                        <summary className="flex cursor-pointer list-none items-start justify-between gap-4 text-lg font-medium text-foreground marker:hidden focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent [&::-webkit-details-marker]:hidden">
-                          <span>{item.question}</span>
-                          <span aria-hidden className="shrink-0 text-2xl font-normal leading-none text-accent">
-                            <span className="group-open:hidden">+</span>
-                            <span className="hidden group-open:inline">−</span>
-                          </span>
-                        </summary>
-                        <p className="max-w-3xl pt-4 text-base leading-relaxed text-muted-foreground">{item.answer}</p>
-                      </details>
-                    ))}
-                  </div>
-                </section>
-              );
-            })}
-          </div>
+          <FaqGroupedAccordion groups={groups} />
         </main>
       </div>
     </>

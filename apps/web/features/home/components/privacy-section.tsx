@@ -14,8 +14,8 @@ export const PrivacySection = async () => {
 
   return (
     <section className="home-section-deferred bg-section-alt px-5 py-28 sm:px-10 sm:py-36">
-      <div className="mx-auto grid w-full max-w-300 items-start gap-12 lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)] lg:gap-20">
-        <div>
+      <div className="mx-auto grid w-full max-w-300 items-start gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,491px)] lg:gap-16">
+        <div className="max-w-[26rem]">
           <p className="mb-3 text-[0.7rem] font-medium uppercase tracking-[0.2em] text-accent">{t("eyebrow")}</p>
           <h2 className="text-pretty text-[26px] font-normal leading-tight text-foreground sm:text-[2.15rem]">{t("title")}</h2>
           <p className="mt-2 text-base leading-relaxed text-muted-foreground sm:text-lg">{t("description")}</p>

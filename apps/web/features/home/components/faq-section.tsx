@@ -1,9 +1,9 @@
 import { ButtonLink } from "@/components/button-link";
+import { FaqAccordion } from "@/features/faq/components/accordion";
 import { homeSectionAltClass } from "@/features/home/components/section-heading";
 import { JsonLd } from "@/features/seo/components/json-ld";
 import { Link } from "@/i18n/navigation";
 import { DISCORD_INVITE_URL } from "@/lib/constants";
-import { Card, CardContent, CardDescription, CardTitle } from "@nowly/ui/card";
 import { cn } from "@nowly/ui/utils";
 import { RiArrowRightLine } from "@remixicon/react";
 import { getTranslations } from "next-intl/server";
@@ -35,8 +35,8 @@ export const FaqSection = async () => {
         }}
       />
       <section id="faq" className={cn("home-section-deferred px-5 py-28 sm:px-10 sm:py-36", homeSectionAltClass)}>
-        <div className="mx-auto grid w-full max-w-300 items-start gap-12 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] lg:gap-16">
-          <div>
+        <div className="mx-auto grid w-full max-w-300 items-start gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,32rem)] lg:gap-16">
+          <div className="max-w-[28rem]">
             <p className="mb-3 text-[0.7rem] font-medium uppercase tracking-[0.2em] text-accent">{t("eyebrow")}</p>
             <h2 className="text-pretty text-[26px] font-normal leading-tight text-foreground sm:text-[2.15rem]">{t("title")}</h2>
             <p className="mt-2 text-base leading-relaxed text-muted-foreground sm:text-lg">{t("description")}</p>
@@ -62,17 +62,14 @@ export const FaqSection = async () => {
             </p>
           </div>
 
-          <div className="grid gap-4">
-            {items.map((item, index) => (
-              <Card key={item.question}>
-                <CardContent>
-                  <span className="mb-3 block font-mono text-sm font-bold text-accent">{String(index + 1).padStart(2, "0")}</span>
-                  <CardTitle className="text-lg">{item.question}</CardTitle>
-                  <CardDescription className="mt-2">{item.answer}</CardDescription>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
+          <FaqAccordion
+            defaultOpenId="faq-0"
+            items={items.map((item, index) => ({
+              id: `faq-${index}`,
+              question: item.question,
+              answer: item.answer
+            }))}
+          />
         </div>
       </section>
     </>

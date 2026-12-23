@@ -13,7 +13,7 @@ export const OpenSourceSection = async () => {
 
   return (
     <section className="home-section-deferred px-5 py-28 sm:px-10 sm:py-36">
-      <div className="mx-auto grid w-full max-w-[1200px] items-center gap-12 lg:grid-cols-[minmax(0,24rem)_minmax(0,1fr)] lg:gap-16">
+      <div className="mx-auto grid w-full max-w-300 items-center gap-12 lg:grid-cols-[minmax(0,24rem)_minmax(0,1fr)] lg:gap-16">
         <div>
           <p className="mb-3 text-[0.7rem] font-medium uppercase tracking-[0.2em] text-accent">{t("eyebrow")}</p>
           <h2 className="text-pretty text-[26px] font-normal leading-tight text-foreground sm:text-[2.15rem]">{t("title")}</h2>
@@ -26,7 +26,7 @@ export const OpenSourceSection = async () => {
           </div>
         </div>
 
-        <div className="overflow-hidden rounded-[16px] bg-code-surface shadow-[0_0_0_1px_var(--border)]">
+        <div className="w-full max-w-[459px] justify-self-end overflow-hidden rounded-[16px] bg-code-surface shadow-[0_0_0_1px_var(--border)]">
           <div className="flex items-center gap-2 border-b border-border px-4 py-2.5">
             <span className="size-2 rounded-full bg-foreground/20" />
             <span className="size-2 rounded-full bg-foreground/20" />
