@@ -1,6 +1,7 @@
 import { FALLBACK_LOCALE, LOCALE_SHORT_MAP, getValidLocale, type LocaleString } from "@nowly/locales";
 import { getLocale, getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
+import { BackToTop } from "./back-to-top";
 import { CANARY_ACCENT } from "./brand";
 import { Separator } from "./separator";
 import { SocialIcon } from "./social-icon";
@@ -260,45 +261,48 @@ export const Footer = async ({ brand, actions }: FooterProps) => {
   ];
 
   return (
-    <footer className="relative overflow-hidden border-t border-border/70 px-5 pt-12 pb-8 sm:px-8 lg:px-9">
-      <div className="mx-auto max-w-[1280px]">
-        <div className="flex flex-col gap-10 lg:flex-row lg:items-start lg:justify-between">
-          <div className="max-w-xs">
-            {brand}
-            <p className="mt-3 max-w-56 text-sm leading-relaxed text-muted-foreground">{labels.tagline}</p>
-            {actions ? <div className="mt-5 flex items-center gap-2">{actions}</div> : null}
+    <>
+      <BackToTop />
+      <footer className="relative overflow-hidden border-t border-border/70 px-5 pt-12 pb-8 sm:px-8 lg:px-9">
+        <div className="mx-auto max-w-[1280px]">
+          <div className="flex flex-col gap-10 lg:flex-row lg:items-start lg:justify-between">
+            <div className="max-w-xs">
+              {brand}
+              <p className="mt-3 max-w-56 text-sm leading-relaxed text-muted-foreground">{labels.tagline}</p>
+              {actions ? <div className="mt-5 flex items-center gap-2">{actions}</div> : null}
+            </div>
+
+            <div className="grid grid-cols-2 gap-x-6 gap-y-9 sm:grid-cols-4 sm:gap-x-8 lg:ml-auto lg:w-[min(100%,48rem)] lg:gap-x-10">
+              {columns.map((column) => (
+                <div key={column.title} className="min-w-0 text-sm leading-relaxed text-muted-foreground">
+                  <p className="text-[0.7rem] font-medium uppercase tracking-[0.16em] text-foreground/70">{column.title}</p>
+                  <ul className="mt-3.5 flex flex-col gap-2">
+                    {column.links.map((link) => (
+                      <li key={link.href}>
+                        <FooterAnchor link={link} />
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-x-6 gap-y-9 sm:grid-cols-4 sm:gap-x-8 lg:ml-auto lg:w-[min(100%,48rem)] lg:gap-x-10">
-            {columns.map((column) => (
-              <div key={column.title} className="min-w-0 text-sm leading-relaxed text-muted-foreground">
-                <p className="text-[0.7rem] font-medium uppercase tracking-[0.16em] text-foreground/70">{column.title}</p>
-                <ul className="mt-3.5 flex flex-col gap-2">
-                  {column.links.map((link) => (
-                    <li key={link.href}>
-                      <FooterAnchor link={link} />
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+          <Separator className="mt-14" />
+          <div className="mt-5 flex flex-col gap-4 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex flex-col gap-1">
+              <p>{labels.copyright}</p>
+              <p className="text-muted-foreground/70">{labels.trademark}</p>
+            </div>
+            <nav className="flex flex-wrap gap-x-4 gap-y-1 sm:justify-end">
+              {legalLinks.map((link) => (
+                <FooterAnchor key={link.href} link={link} className="hover:opacity-80" />
+              ))}
+            </nav>
           </div>
         </div>
-
-        <Separator className="mt-14" />
-        <div className="mt-5 flex flex-col gap-4 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex flex-col gap-1">
-            <p>{labels.copyright}</p>
-            <p className="text-muted-foreground/70">{labels.trademark}</p>
-          </div>
-          <nav className="flex flex-wrap gap-x-4 gap-y-1 sm:justify-end">
-            {legalLinks.map((link) => (
-              <FooterAnchor key={link.href} link={link} className="hover:opacity-80" />
-            ))}
-          </nav>
-        </div>
-      </div>
-    </footer>
+      </footer>
+    </>
   );
 };
 

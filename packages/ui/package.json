@@ -28,6 +28,7 @@
   "types": "./src/index.ts",
   "exports": {
     ".": "./src/index.ts",
+    "./back-to-top": "./src/back-to-top.tsx",
     "./brand": "./src/brand.ts",
     "./brand-lockup": "./src/brand-lockup.tsx",
     "./button": "./src/button.tsx",
