@@ -1,5 +1,6 @@
 "use client";
 
+import { previewSurfaceClass } from "@/components/preview-surface";
 import { cn } from "@nowly/ui/utils";
 import { RiArrowDownSLine, RiArrowUpSLine } from "@nowly/ui/icons";
 import { useState } from "react";
@@ -24,7 +25,7 @@ const AccordionItem = ({ item, open, onToggle }: { item: FaqAccordionItem; open:
       aria-expanded={open}
       aria-controls={`faq-panel-${item.id}`}
       onClick={onToggle}
-      className="flex w-full cursor-pointer items-start justify-between gap-4 px-5 py-5 text-left text-base font-medium text-foreground outline-offset-2 transition-colors hover:text-foreground sm:px-7 sm:text-lg"
+      className="flex w-full cursor-pointer items-start justify-between gap-4 px-5 py-5 text-left text-base font-medium text-foreground outline-offset-2 transition-colors hover:text-foreground sm:px-6"
     >
       <span>{item.question}</span>
       <span aria-hidden className="mt-0.5 shrink-0 text-accent">
@@ -42,7 +43,7 @@ const AccordionItem = ({ item, open, onToggle }: { item: FaqAccordionItem; open:
       )}
     >
       <div className="overflow-hidden">
-        <p className="max-w-3xl px-5 pb-5 text-base leading-relaxed text-muted-foreground sm:px-7 sm:pb-6">{item.answer}</p>
+        <p className="max-w-3xl px-5 pb-5 text-sm leading-relaxed text-muted-foreground sm:px-6 sm:pb-6">{item.answer}</p>
       </div>
     </div>
   </div>
@@ -56,7 +57,7 @@ export const FaqAccordion = ({ items, defaultOpenId = null, className }: {
   const [openId, setOpenId] = useState<string | null>(defaultOpenId);
 
   return (
-    <div className={cn("divide-y divide-border overflow-hidden rounded-2xl border border-border bg-card", className)}>
+    <div className={cn(previewSurfaceClass, "divide-y divide-border", className)}>
       {items.map((item) => (
         <AccordionItem key={item.id} item={item} open={openId === item.id} onToggle={() => setOpenId((current) => (current === item.id ? null : item.id))} />
       ))}
@@ -76,7 +77,7 @@ export const FaqGroupedAccordion = ({ groups }: {
           <h2 id={`faq-${group.id}`} className="mb-5 text-2xl font-medium tracking-tight text-foreground sm:text-3xl">
             {group.title}
           </h2>
-          <div className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-card">
+          <div className={cn(previewSurfaceClass, "divide-y divide-border")}>
             {group.items.map((item) => (
               <AccordionItem
                 key={item.id}

@@ -254,7 +254,7 @@
   },
   "community": {
     "eyebrow": "コミュニティ",
-    "title": "Nowly の Discord に参加",
+    "title": "コミュニティに参加",
     "description": "質問をしたり、新しいプラットフォームを提案したり、Nowly を作り使う人たちとヒントを交換しましょう。",
     "cta": "Discordに参加",
     "members": "{count, plural, other {#人のメンバー}}",

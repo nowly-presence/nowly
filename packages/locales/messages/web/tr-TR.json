@@ -254,7 +254,7 @@
   },
   "community": {
     "eyebrow": "Topluluk",
-    "title": "Nowly Discord'a katıl",
+    "title": "Topluluğa katıl",
     "description": "Soru sor, yeni platformlar öner ve Nowly'yi geliştiren ve kullanan kişilerle ipuçları paylaş.",
     "cta": "Discord'a katıl",
     "members": "{count, plural, one {# üye} other {# üye}}",

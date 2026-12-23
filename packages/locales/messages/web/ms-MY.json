@@ -254,7 +254,7 @@
   },
   "community": {
     "eyebrow": "Komuniti",
-    "title": "Sertai Discord Nowly",
+    "title": "Sertai komuniti",
     "description": "Tanya soalan, cadangkan platform baharu dan kongsi petua dengan mereka yang membina dan menggunakan Nowly.",
     "cta": "Sertai Discord",
     "members": "{count, plural, other {# ahli}}",

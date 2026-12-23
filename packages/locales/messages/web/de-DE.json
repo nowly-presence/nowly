@@ -254,7 +254,7 @@
   },
   "community": {
     "eyebrow": "Community",
-    "title": "Nowly auf Discord beitreten",
+    "title": "Der Community beitreten",
     "description": "Stelle Fragen, schlage neue Plattformen vor und teile Tipps mit den Menschen, die Nowly bauen und nutzen.",
     "cta": "Discord beitreten",
     "members": "{count, plural, one {# Mitglied} other {# Mitglieder}}",
