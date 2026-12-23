@@ -10,6 +10,7 @@ export const BackToTopButton = ({ className }: {
 }) => {
   const t = useTranslations("footer");
   const fillRef = useRef<HTMLSpanElement>(null);
+  const progressRef = useRef(0);
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -17,6 +18,8 @@ export const BackToTopButton = ({ className }: {
       const max = document.documentElement.scrollHeight - window.innerHeight;
       const scrollY = window.scrollY;
       const progress = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
+
+      progressRef.current = progress;
 
       if (fillRef.current) {
         fillRef.current.style.transform = `scaleY(${progress})`;
@@ -54,12 +57,22 @@ export const BackToTopButton = ({ className }: {
         className
       )}
     >
-      <span ref={fillRef} aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-full origin-bottom scale-y-0 bg-accent/20" />
+      <span
+        ref={(node) => {
+          fillRef.current = node;
+
+          if (node) {
+            node.style.transform = `scaleY(${progressRef.current})`;
+          }
+        }}
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-full origin-bottom bg-accent/20"
+      />
       <RiArrowUpLine className="relative size-4" />
     </button>
   );
 };
 
 export const BackToTop = () => (
-  <BackToTopButton className="fixed right-5 bottom-[max(1.25rem,env(safe-area-inset-bottom))] z-50 rounded-[10px] border border-border bg-background shadow-lg sm:right-8 sm:bottom-8" />
+  <BackToTopButton className="fixed right-5 bottom-[max(1.25rem,env(safe-area-inset-bottom))] z-50 rounded-[10px] border border-border bg-background/50 shadow-lg backdrop-blur-xl sm:right-8 sm:bottom-8" />
 );
