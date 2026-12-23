@@ -16,8 +16,6 @@ const SUPERSAMPLE = 2;
 const TEXT_X = 101;
 const TEXT_MAX_WIDTH = 820;
 const BASELINES = [399, 532, 665, 733];
-const WHITE = "#E4F2FF";
-const GREY = "#808E9B";
 const TITLE_CAP = 78.8;
 const SUB_CAP = 35.8;
 const NAME_LIMIT = 24;
@@ -37,11 +35,55 @@ const font = (weight: Weight): opentype.Font => {
   return loaded;
 };
 
+type Palette = {
+  background: string;
+  text: string;
+  muted: string;
+  ghostOpacity: number;
+};
+
+const DARK_PALETTE: Palette = {
+  background: "#07080C",
+  text: "#E4F2FF",
+  muted: "#808E9B",
+  ghostOpacity: 0.4
+};
+
+const LIGHT_PALETTE: Palette = {
+  background: "#EEF5FC",
+  text: "#07080C",
+  muted: "#4A5560",
+  ghostOpacity: 0.035
+};
+
 const luma = (hex: string): number => {
   const value = Number.parseInt(hex.slice(1), 16);
 
   return (0.299 * ((value >> 16) & 255) + 0.587 * ((value >> 8) & 255) + 0.114 * (value & 255)) / 255;
 };
+
+const channelLuminance = (value: number): number => {
+  const normalized = value / 255;
+
+  return normalized <= 0.04045 ? normalized / 12.92 : ((normalized + 0.055) / 1.055) ** 2.4;
+};
+
+const luminance = (hex: string): number => {
+  const value = Number.parseInt(hex.slice(1), 16);
+
+  return 0.2126 * channelLuminance((value >> 16) & 255) + 0.7152 * channelLuminance((value >> 8) & 255) + 0.0722 * channelLuminance(value & 255);
+};
+
+const contrast = (a: string, b: string): number => {
+  const first = luminance(a);
+  const second = luminance(b);
+
+  return (Math.max(first, second) + 0.05) / (Math.min(first, second) + 0.05);
+};
+
+// A dark accent switches the card to a light background so its text keeps enough contrast.
+export const paletteFor = (accent: string): Palette =>
+  contrast(accent, DARK_PALETTE.background) >= contrast(accent, LIGHT_PALETTE.background) ? DARK_PALETTE : LIGHT_PALETTE;
 
 // 0.5 up to the luminance of the original red accent, fading to 0.18 for white.
 export const haloOpacity = (accent: string): number => Math.round((0.5 - (Math.max(0, luma(accent) - 0.33) * 0.32) / 0.67) * 1000) / 1000;
@@ -54,7 +96,7 @@ export const normalizeAccent = (color: string | undefined | null): string | null
   return `#${match.length === 3 ? [...match].map((c) => c + c).join("") : match}`.toLowerCase();
 };
 
-const line = (segments: Segment[], baseline: number, accent: string, scale: number): {
+const line = (segments: Segment[], baseline: number, accent: string, scale: number, palette: Palette): {
   svg: string;
   width: number;
 } => {
@@ -67,7 +109,7 @@ const line = (segments: Segment[], baseline: number, accent: string, scale: numb
     const face = font(weight);
     const cap = (((title ? TITLE_CAP : SUB_CAP) * scale) / ((face.tables.os2?.sCapHeight as number | undefined) ?? 700)) * face.unitsPerEm;
     const text = [...raw].filter((char) => face.charToGlyphIndex(char) !== 0).join("");
-    const fill = style === "white" ? WHITE : style === "grey" ? GREY : accent;
+    const fill = style === "white" ? palette.text : style === "grey" ? palette.muted : accent;
 
     paths.push(`<path d="${face.getPath(text, x, baseline, cap).toPathData(2)}" fill="${fill}"/>`);
     x += face.getAdvanceWidth(text, cap);
@@ -103,13 +145,13 @@ const lines = (kind: CardKind, name: string): Segment[][] =>
         [["Add it in Nowly and try it.", "grey"]]
       ];
 
-export const buildText = (kind: CardKind, rawName: string, accent: string): string => {
+export const buildText = (kind: CardKind, rawName: string, accent: string, palette = paletteFor(accent)): string => {
   const name = rawName.trim().slice(0, NAME_LIMIT) || "Presence";
   const drawn = lines(kind, name).map((segments, index) => {
-    const first = line(segments, BASELINES[index], accent, 1);
+    const first = line(segments, BASELINES[index], accent, 1, palette);
 
     // A long name shrinks to stay clear of the tile.
-    return first.width > TEXT_MAX_WIDTH ? line(segments, BASELINES[index], accent, TEXT_MAX_WIDTH / first.width).svg : first.svg;
+    return first.width > TEXT_MAX_WIDTH ? line(segments, BASELINES[index], accent, TEXT_MAX_WIDTH / first.width, palette).svg : first.svg;
   });
 
   return drawn.join("\n");
@@ -204,6 +246,7 @@ export const renderCard = async (input: {
   accent?: string | null;
 }): Promise<Buffer> => {
   const accent = normalizeAccent(input.accent) ?? (await logoAccent(input.logo));
+  const palette = paletteFor(accent);
   const size = TILE_SIZE * SUPERSAMPLE;
   const warped = warpTile(await flatTile(input.logo), TILE_SIZE, size);
   const tile = await sharp(warped, {
@@ -219,7 +262,9 @@ export const renderCard = async (input: {
   const svg = CARD_TEMPLATE.replace("{{TILE}}", tile.toString("base64"))
     .replaceAll("{{ACCENT}}", accent)
     .replaceAll("{{OPACITY}}", String(haloOpacity(accent)))
-    .replace("</g>\n<defs>", `${buildText(input.kind, input.name, accent)}\n</g>\n<defs>`);
+    .replaceAll("{{BACKGROUND}}", palette.background)
+    .replaceAll("{{GHOST_OPACITY}}", String(palette.ghostOpacity))
+    .replace("</g>\n<defs>", `${buildText(input.kind, input.name, accent, palette)}\n</g>\n<defs>`);
 
   return sharp(Buffer.from(svg)).resize(WIDTH, HEIGHT).png().toBuffer();
 };
