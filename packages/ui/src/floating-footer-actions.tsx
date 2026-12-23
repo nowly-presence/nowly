@@ -1,10 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { BackToTopButton } from "./back-to-top";
 import { LocaleSelector } from "./locale-selector";
 import { ThemeToggle } from "./theme-toggle";
-
-const BUTTON_CLASS = "size-11 border border-border bg-background shadow-lg hover:bg-muted sm:size-12";
 
 export const FloatingFooterActions = ({ footerId }: {
   footerId: string;
@@ -25,12 +24,18 @@ export const FloatingFooterActions = ({ footerId }: {
     return () => observer.disconnect();
   }, [footerId]);
 
-  if (!visible) return null;
-
   return (
-    <div className="fixed right-5 bottom-[calc(max(1.25rem,env(safe-area-inset-bottom))+3.25rem)] z-50 flex flex-col items-center gap-2 sm:right-8 sm:bottom-[calc(2rem+3.5rem)]">
-      <LocaleSelector compact className={BUTTON_CLASS} />
-      <ThemeToggle className={BUTTON_CLASS} />
+    <div className="fixed right-5 bottom-[max(1.25rem,env(safe-area-inset-bottom))] z-50 flex flex-col divide-y divide-border overflow-hidden rounded-[10px] border border-border bg-background/85 shadow-lg backdrop-blur-xl [&:empty]:hidden sm:right-8 sm:bottom-8">
+      {visible ? (
+        <>
+          <LocaleSelector
+            compact
+            className="size-11 rounded-none border-0 bg-transparent shadow-none hover:bg-muted dark:bg-transparent dark:hover:bg-muted sm:size-12"
+          />
+          <ThemeToggle className="size-11 rounded-none border-0 bg-transparent shadow-none hover:bg-muted sm:size-12" />
+        </>
+      ) : null}
+      <BackToTopButton />
     </div>
   );
 };

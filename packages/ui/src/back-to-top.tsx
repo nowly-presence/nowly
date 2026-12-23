@@ -2,37 +2,39 @@
 
 import { RiArrowUpLine } from "@remixicon/react";
 import { useTranslations } from "next-intl";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { cn } from "./utils";
 
-export const BackToTop = () => {
+export const BackToTopButton = ({ className }: {
+  className?: string;
+}) => {
   const t = useTranslations("footer");
-  const [progress, setProgress] = useState(0);
+  const fillRef = useRef<HTMLSpanElement>(null);
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    let frame = 0;
     const update = () => {
-      frame = 0;
       const max = document.documentElement.scrollHeight - window.innerHeight;
       const scrollY = window.scrollY;
-      setProgress(max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0);
+      const progress = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
+
+      if (fillRef.current) {
+        fillRef.current.style.transform = `scaleY(${progress})`;
+      }
+
       setVisible(scrollY > 180);
     };
-    const schedule = () => {
-      if (frame) return;
 
-      frame = requestAnimationFrame(update);
-    };
     update();
-    window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", schedule);
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
     return () => {
-      if (frame) cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", schedule);
-      window.removeEventListener("resize", schedule);
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
     };
   }, []);
+
+  if (!visible) return null;
 
   const scrollToTop = () => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -47,19 +49,17 @@ export const BackToTop = () => {
       type="button"
       onClick={scrollToTop}
       aria-label={t("back-to-top")}
-      aria-hidden={!visible}
-      tabIndex={visible ? undefined : -1}
       className={cn(
-        "fixed right-5 bottom-[max(1.25rem,env(safe-area-inset-bottom))] z-50 flex size-11 cursor-pointer items-center justify-center overflow-hidden rounded-[10px] border border-border bg-background text-foreground shadow-lg transition-[opacity,transform,background-color] duration-200 hover:bg-muted motion-reduce:transition-none sm:right-8 sm:bottom-8 sm:size-12",
-        visible ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-2 opacity-0"
+        "relative flex size-11 cursor-pointer items-center justify-center overflow-hidden text-foreground transition-colors hover:bg-muted sm:size-12",
+        className
       )}
     >
-      <span
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 bottom-0 bg-accent/20 transition-[height] duration-150 ease-out motion-reduce:transition-none"
-        style={{ height: `${progress * 100}%` }}
-      />
+      <span ref={fillRef} aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-full origin-bottom scale-y-0 bg-accent/20" />
       <RiArrowUpLine className="relative size-4" />
     </button>
   );
 };
+
+export const BackToTop = () => (
+  <BackToTopButton className="fixed right-5 bottom-[max(1.25rem,env(safe-area-inset-bottom))] z-50 rounded-[10px] border border-border bg-background shadow-lg sm:right-8 sm:bottom-8" />
+);

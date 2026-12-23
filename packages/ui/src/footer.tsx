@@ -263,8 +263,7 @@ export const Footer = async ({ brand, actions }: FooterProps) => {
 
   return (
     <>
-      <BackToTop />
-      {actions ? <FloatingFooterActions footerId="site-footer" /> : null}
+      {actions ? <FloatingFooterActions footerId="site-footer" /> : <BackToTop />}
       <footer id="site-footer" className="relative overflow-hidden border-t border-border/70 px-5 pt-12 pb-8 sm:px-8 lg:px-9">
         <div className="mx-auto max-w-[1280px]">
           <div className="flex flex-col gap-10 lg:flex-row lg:items-start lg:justify-between">
