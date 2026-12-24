@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { readFileSync, readdirSync, type Dirent } from "node:fs";
+import { existsSync, readFileSync, readdirSync, type Dirent } from "node:fs";
 import { join, extname } from "node:path";
 
 const ROOT = process.cwd();
@@ -108,15 +108,30 @@ const walk = (dir: string): string[] => {
 const isMessageTree = (value: unknown): value is Record<string, unknown> =>
   value !== null && typeof value === "object" && !Array.isArray(value);
 
+const readJson = (path: string): Record<string, unknown> => {
+  const tree: unknown = JSON.parse(readFileSync(join(ROOT, path), "utf-8"));
+  if (!isMessageTree(tree)) throw new Error(`Invalid message tree: ${path}`);
+  return tree;
+};
+
+// A catalog is either <dir>/<base> or split into <dir>/<feature>/<base>.
+const readCatalog = (dir: string, base: string): Record<string, unknown> => {
+  if (existsSync(join(ROOT, dir, base))) return readJson(join(dir, base));
+  const messages: Record<string, unknown> = {};
+  for (const entry of readdirSync(join(ROOT, dir), { withFileTypes: true })) {
+    if (!entry.isDirectory()) continue;
+    const part = readCatalog(join(dir, entry.name), base);
+    const duplicates = Object.keys(part).filter((key) => key in messages);
+    if (duplicates.length) throw new Error(`Duplicate keys in ${dir}/${entry.name}: ${duplicates.join(", ")}`);
+    Object.assign(messages, part);
+  }
+  return messages;
+};
+
 const readMessages = (app: AppConfig): Record<string, unknown> => {
-  const messages: unknown = JSON.parse(
-    readFileSync(join(ROOT, app.messagesDir, app.base), "utf-8"),
-  );
-  if (!isMessageTree(messages))
-    throw new Error(`Invalid message tree: ${app.messagesDir}/${app.base}`);
+  const messages = readCatalog(app.messagesDir, app.base);
   if (!app.sharedMessagesDir) return messages;
-  const shared: unknown = JSON.parse(readFileSync(join(ROOT, app.sharedMessagesDir, app.base), "utf-8"));
-  if (!isMessageTree(shared)) throw new Error(`Invalid shared message tree: ${app.sharedMessagesDir}/${app.base}`);
+  const shared = readCatalog(app.sharedMessagesDir, app.base);
   const duplicates = Object.keys(messages).filter((key) => key in shared);
   if (duplicates.length) throw new Error(`Shared namespaces duplicated in ${app.messagesDir}: ${duplicates.join(", ")}`);
   return { ...messages, ...shared };
@@ -306,7 +321,7 @@ const results = new Map(APPS.map((app) => [app.name, app.mode === "nested" ? che
 
 for (const app of APPS) {
   const original = results.get(app.name)!;
-  const sharedKeys = app.sharedMessagesDir ? flatten(JSON.parse(readFileSync(join(ROOT, app.sharedMessagesDir, app.base), "utf-8"))) : [];
+  const sharedKeys = app.sharedMessagesDir ? flatten(readCatalog(app.sharedMessagesDir, app.base)) : [];
   const consumers = APPS.filter((other) => app.sharedMessagesDir && other.sharedMessagesDir === app.sharedMessagesDir);
   const result = {
     ...original,
