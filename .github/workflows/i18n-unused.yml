@@ -31,4 +31,6 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 22
+      - run: node --experimental-strip-types packages/locales/scripts/gen-locale-catalogs.ts --check
+      - run: node --experimental-strip-types apps/extension/scripts/gen-messages.ts --check
       - run: node --experimental-strip-types scripts/check-i18n-unused.ts

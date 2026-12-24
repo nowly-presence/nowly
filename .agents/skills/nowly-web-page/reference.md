@@ -37,7 +37,7 @@ With data: fetch in the page (or in the RSC view) with `Promise.all`, pass props
 
 ## Messages
 
-`packages/locales/messages/web/en-US.json` (mirror in all 11 locales; shared UI text belongs in `packages/locales/messages/shared`):
+`packages/locales/messages/web/<feature>/en-US.json` (mirror in all 11 locales; a new feature folder needs `pnpm --filter @nowly/locales gen`; the `pages` entry goes in `seo/`; shared UI text belongs in `packages/locales/messages/shared`):
 
 ```json
 "pages": {

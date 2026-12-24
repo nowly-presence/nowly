@@ -1,0 +1,20 @@
+{
+  "consentPage": {
+    "eyebrow": "Gizlilik",
+    "title": "Verilerin",
+    "description": "Kalıcı ziyaretçi kimliği olmadan isteğe bağlı sayfa ve indirme tıklaması sayımları. Uzantıdan ayrı bir seçimdir. İsteğe bağlı özellik ve etkinlik kategorisi sayımları. Dönüş işaretleri cihazda kalır, kapatıldığında silinir. Gezinilen içerik gönderilmez.",
+    "checking": "Nowly uzantısı aranıyor...",
+    "not-detected-title": "Uzantı algılanmadı",
+    "not-detected-description": "Rızanı ve verilerini yönetmek için bu sayfayı Nowly'nin yüklü olduğu tarayıcıda aç.",
+    "toggle-title": "Uzantı istatistikleri",
+    "toggle-description": "İsteğe bağlı özellik ve etkinlik kategorisi sayımları. Dönüş işaretleri cihazda kalır, kapatıldığında silinir. Gezinilen içerik gönderilmez.",
+    "data-title": "Verilerin",
+    "data-description": "Cihaz hizmet verilerini dışa aktarın veya silin. Yeni Umami toplu verilerinde cihaz kimliği yoktur ve cihaz dışa aktarımına dahil değildir.",
+    "export": "Verilerimi dışa aktar",
+    "delete": "Verilerimi sil",
+    "delete-confirm": "Bu, Nowly'nin bu cihaz için sakladığı her şeyi kalıcı olarak siler. Bu işlem geri alınamaz.",
+    "export-success": "Verilerin indirildi.",
+    "delete-success": "Verilerin silindi.",
+    "action-error": "İşlem tamamlanamadı. Tekrar dene; sorun devam ederse destek ekibiyle iletişime geç."
+  }
+}

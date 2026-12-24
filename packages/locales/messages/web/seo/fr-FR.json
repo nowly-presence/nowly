@@ -1,0 +1,90 @@
+{
+  "metadata": {
+    "title": "Nowly | Discord Rich Presence pour tous vos sites",
+    "description": "Nowly transforme ce que vous regardez, écoutez ou jouez en présence Discord riche et en direct.",
+    "keywords": [
+      "Discord Rich Presence",
+      "activité Discord",
+      "Nowly",
+      "extension navigateur",
+      "YouTube Discord",
+      "Spotify Discord",
+      "Netflix Discord"
+    ]
+  },
+  "pages": {
+    "library": {
+      "title": "Bibliothèque",
+      "description": "Parcourez les plateformes que Nowly peut afficher sur Discord."
+    },
+    "desktop": {
+      "title": "Application de bureau",
+      "description": "Téléchargez l’application de bureau pour envoyer votre activité à Discord."
+    },
+    "extension": {
+      "title": "Extension de navigateur",
+      "description": "Ajoutez l’extension Nowly à Chrome ou Firefox pour détecter ce que vous regardez, écoutez ou jouez."
+    },
+    "changelog": {
+      "title": "Notes de mise à jour",
+      "description": "Découvrez les nouveautés de Nowly."
+    },
+    "canary": {
+      "title": "Nowly Canary",
+      "description": "Téléchargez la build unpacked Chrome ou Firefox destinée aux tests."
+    },
+    "branding": {
+      "title": "Charte graphique",
+      "description": "Logos et couleurs de la marque Nowly."
+    },
+    "status": {
+      "title": "Statut",
+      "description": "Statut en direct du site Nowly, de l’API, de la bibliothèque de présences et des téléchargements de Nowly Host."
+    },
+    "uninstall": {
+      "title": "L’extension a été retirée",
+      "description": "On espère vous revoir. Dites-nous ce qui n’a pas marché, ça nous aide à améliorer Nowly."
+    },
+    "consent": {
+      "title": "Vos données",
+      "description": "Gérez le consentement analytics optionnel, et consultez, exportez ou supprimez les données que Nowly a stockées pour votre appareil."
+    },
+    "roadmap": {
+      "title": "Feuille de route",
+      "description": "Découvrez ce qui arrive pour Nowly et les priorités sur lesquelles nous travaillons."
+    },
+    "extensionConnect": {
+      "title": "Connecter l’extension",
+      "description": "Connectez-vous avec Discord pour synchroniser Nowly entre vos navigateurs."
+    },
+    "guides": {
+      "title": "Guides",
+      "description": "Des guides pour installer Nowly, réparer Discord Rich Presence, protéger votre vie privée et créer votre propre présence."
+    },
+    "about": {
+      "title": "À propos",
+      "description": "Qui fait Nowly, pourquoi il existe, comment il fonctionne et comment il est financé."
+    },
+    "create-with-ai": {
+      "title": "Créer des présences avec l'IA",
+      "description": "Connectez votre client IA à Nowly et laissez-le créer une présence Discord pour n'importe quel site."
+    },
+    "contact": {
+      "title": "Nous contacter",
+      "description": "Obtenez de l'aide pour Nowly, signalez un bug ou une présence manquante, ou écrivez à l'équipe en privé."
+    },
+    "discord": {
+      "title": "Rejoindre le Discord Nowly",
+      "description": "Obtenez de l'aide de l'équipe et des autres utilisateurs, suivez les nouveautés et partagez des idées de présences et de fonctionnalités."
+    },
+    "donate": {
+      "title": "Soutenir Nowly",
+      "description": "Nowly est gratuit, sans pub ni abonnement. Découvrez à quoi servent les dons et soutenez le projet sur Ko-fi ou GitHub Sponsors."
+    }
+  },
+  "not-found": {
+    "title": "Page introuvable",
+    "description": "Cette page n’existe pas ou a été déplacée.",
+    "home": "Retour à l’accueil"
+  }
+}

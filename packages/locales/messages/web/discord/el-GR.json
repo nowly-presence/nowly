@@ -1,0 +1,10 @@
+{
+  "discordPage": {
+    "eyebrow": "Κοινότητα",
+    "title": "Μπες στο Discord του Nowly",
+    "description": "Κάνε ερωτήσεις, πρότεινε νέες πλατφόρμες και μοιράσου συμβουλές με όσους φτιάχνουν και χρησιμοποιούν το Nowly.",
+    "cta": "Μπες στον server",
+    "members": "{count, plural, other {# μέλη}}",
+    "online": "{count, number} σε σύνδεση"
+  }
+}

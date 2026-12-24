@@ -1,0 +1,73 @@
+{
+  "aiCreatorPage": {
+    "title-before": "Demandez une présence.",
+    "title-accent": "Votre IA la crée.",
+    "description": "Connectez Claude ou n'importe quel client IA à Nowly. Il <b>crée une présence Discord</b> pour n'importe quel site, sous vos yeux.",
+    "how": {
+      "eyebrow": "Comment ça marche",
+      "title": "Prêt en trois étapes",
+      "description": "D'une page vide à une présence qui fonctionne, en quelques minutes.",
+      "items": [
+        {
+          "title": "Activez la connexion IA",
+          "text": "Dans l'onglet <b>Créer</b> de l'extension."
+        },
+        {
+          "title": "Copiez la configuration",
+          "text": "Collez-la dans votre client IA. Comptez <b>une minute</b>."
+        },
+        {
+          "title": "Demandez et regardez",
+          "text": "Dites <b>« fais-moi une présence pour lego.com »</b> et suivez le travail."
+        }
+      ]
+    },
+    "see": {
+      "eyebrow": "Sur le vrai site",
+      "title": "Elle teste sur le vrai site",
+      "description": "L'IA <b>voit la page</b>, ferme les pop-ups et bandeaux cookies, puis trouve les bons éléments. Elle teste autant qu'il le faut."
+    },
+    "control": {
+      "eyebrow": "Mode Suivre",
+      "title": "Vous voyez chaque modification",
+      "description": "L'extension va à l'étape modifiée et <b>met le champ en évidence</b>. Rien n'est en ligne sans vous : <b>seul vous publiez</b>.",
+      "field": "Nom",
+      "only": "Vous seul",
+      "publish": "Publier"
+    },
+    "connect": {
+      "eyebrow": "Connexion",
+      "title": "Cloud ou local",
+      "description": "Choisissez comment votre client IA accède à Nowly.",
+      "items": [
+        {
+          "title": "Cloud",
+          "text": "Connectez-vous avec votre compte Nowly. L'adresse reste la même et survit aux redémarrages. Le contenu des pages <b>ne fait que transiter</b>, sans être stocké.",
+          "badge": "Recommandé"
+        },
+        {
+          "title": "Local",
+          "text": "Lance un serveur sur votre ordinateur. Pratique pour essayer.",
+          "badge": "Expérimental"
+        }
+      ],
+      "privacy": "Aucune donnée d'activité ne quitte votre appareil. <b>Arrêtez quand vous voulez</b>."
+    },
+    "cta": {
+      "title": "Testez la création avec l'IA"
+    },
+    "mock": {
+      "line1": "Regarde Millennium Falcon",
+      "line2": "Sur lego.com",
+      "tested": "Testé",
+      "prompt": "Fais-moi une présence pour lego.com",
+      "steps": [
+        "A ouvert lego.com et lu la page",
+        "A créé la présence « LEGO »",
+        "L'a testée sur le vrai site"
+      ],
+      "done": "Terminé. C'est un brouillon : relisez-le et publiez quand vous êtes prêt.",
+      "compatible": "Compatible avec tout client MCP"
+    }
+  }
+}

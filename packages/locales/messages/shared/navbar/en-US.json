@@ -1,0 +1,10 @@
+{
+  "navbar": {
+    "skip-content": "Skip to content",
+    "docs": "Documentation",
+    "library": "Library",
+    "open-menu": "Open menu",
+    "guides": "Guides",
+    "changelog": "Release notes"
+  }
+}

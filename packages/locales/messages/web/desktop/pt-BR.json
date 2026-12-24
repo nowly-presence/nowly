@@ -1,0 +1,93 @@
+{
+  "desktopPage": {
+    "eyebrow": "App de desktop",
+    "title": "A ponte local com o Discord",
+    "description": "A extensão lê a aba. O app de desktop envia seu status para o Discord. Título, plataforma e reprodução nunca saem do seu PC.",
+    "detected": "Detectado",
+    "version": "Versão {version}",
+    "card-title": "Baixar para {platform}",
+    "platforms": {
+      "windows": "Windows",
+      "macos": "macOS",
+      "linux": "Linux"
+    },
+    "windows-installer": "Instalador do Windows (.exe)",
+    "windows-portable": "Arquivo portátil (.zip)",
+    "macos-dmg": "Imagem de disco (.dmg)",
+    "macos-archive": "Arquivo (.tar.gz)",
+    "linux-deb": "Pacote Debian (.deb)",
+    "linux-archive": "Arquivo (.tar.gz)",
+    "open-source": "Código aberto",
+    "lightweight": "Leve",
+    "unsigned-title": "Build não assinado",
+    "unsigned-desc": "O Windows pode mostrar um aviso do SmartScreen. Abra \"Mais informações\" e depois \"Executar mesmo assim\", apenas se você baixou o arquivo desta página.",
+    "virustotal-link": "Ver a análise no VirusTotal",
+    "signing-title": "Code signing policy",
+    "signing-status": "As versões para Windows ainda não são assinadas. O projeto vai usar o SignPath Foundation para a assinatura de código:",
+    "signing-committers": "Colaboradores e revisores",
+    "signing-approvers": "Aprovadores",
+    "signing-privacy": "Privacidade: consulte nossa <privacy>política de privacidade</privacy>.",
+    "signed-title": "Notarizado pela Apple",
+    "signed-desc": "Os builds de macOS são notarizados. O Gatekeeper deve aceitar a imagem de disco.",
+    "linux-title": "Debian/Ubuntu: instale o .deb",
+    "linux-desc": "No Debian, Ubuntu ou Mint, use o pacote .deb acima - ele se instala sozinho, sem precisar de terminal. Em outras distros, extraia o arquivo e execute o script de instalação:",
+    "trust-title": "O que ele faz",
+    "trust-items": [
+      {
+        "title": "Fica na sua máquina",
+        "text": "A extensão vê a aba. O app de desktop conversa com o Discord localmente. Nada é enviado ao nowly.me."
+      },
+      {
+        "title": "Fala a língua do Discord",
+        "text": "O Discord só aceita essa ponte local. Por isso a extensão do navegador sozinha não é suficiente."
+      },
+      {
+        "title": "Discreto em segundo plano",
+        "text": "É pequeno, não tem janela para acompanhar e só roda para manter seu status atualizado."
+      }
+    ],
+    "guide-title": "Instale",
+    "guide-items": [
+      {
+        "title": "Baixe o arquivo certo",
+        "text": "Use o instalador do seu sistema. O arquivo portátil está lá se você preferir não rodar um assistente de instalação."
+      },
+      {
+        "title": "Abra o arquivo baixado",
+        "text": "Execute o app e siga a configuração. No Windows, leia o aviso do SmartScreen se aparecer um alerta de proteção."
+      },
+      {
+        "title": "Instale uma presença",
+        "text": "Na biblioteca, adicione algo como YouTube para conferir se a extensão e o app de desktop conversam entre si."
+      },
+      {
+        "title": "Verifique o Discord",
+        "text": "Mantenha o app de desktop do Discord aberto, acesse um site suportado e confira se o seu status atualiza."
+      }
+    ],
+    "guide-library": "Abrir biblioteca",
+    "req-title": "Requisitos",
+    "req": {
+      "os": "Sistema operacional",
+      "arch": "Arquitetura",
+      "discord": "Discord",
+      "browser": "Navegador",
+      "storage": "Armazenamento",
+      "os-windows": "Windows 10 ou Windows 11",
+      "os-macos": "macOS 11 Big Sur ou posterior",
+      "os-linux": "Linux 2.6.32+ / glibc 2.17+",
+      "arch-windows": "64 bits (x64)",
+      "arch-macos": "Intel x64 / Apple Silicon (ARM64)",
+      "arch-linux": "64 bits (x64)",
+      "discord-windows": "App de desktop do Discord instalado e em execução",
+      "discord-macos": "App de desktop do Discord instalado e em execução",
+      "discord-linux": "App de desktop do Discord instalado e em execução",
+      "browser-windows": "Navegador Chromium (Chrome, Edge, Brave, Opera) ou Firefox",
+      "browser-macos": "Navegador Chromium (Chrome, Edge, Brave, Opera) ou Firefox",
+      "browser-linux": "Navegador Chromium (Chrome, Edge, Brave, Opera) ou Firefox",
+      "storage-windows": "Cerca de 4 MB",
+      "storage-macos": "Cerca de 4 MB",
+      "storage-linux": "Cerca de 2 MB"
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "logs.title": "Journaux d'exécution",
+  "logs.copy": "Copier les journaux",
+  "logs.clear": "Effacer les journaux",
+  "logs.empty": "Aucun journal",
+  "logs.emptyHint": "Les événements des présences, de l'application de bureau et de l'API s'affichent ici.",
+  "logs.filter.all": "Tout",
+  "logs.filter.presence": "Présences",
+  "logs.filter.native": "Bureau",
+  "logs.filter.api": "API",
+  "logs.filter.settings": "Réglages"
+}

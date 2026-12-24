@@ -1,0 +1,15 @@
+{
+  "announcements.subtitle": "Ogłoszenia, komunikaty o usługach i informacje o wydaniach.",
+  "announcements.pinned": "Przypięte ogłoszenie",
+  "announcements.started": "Początek: {date}",
+  "announcements.estimatedEnd": "Szacowany koniec: {date}",
+  "announcements.expires": "Wygasa: {date}",
+  "announcements.offline": "Zapisana kopia. Brak połączenia lub błąd odświeżania. Komunikaty mogły się zmienić.",
+  "announcements.updated": "Ostatnio sprawdzono: {date}",
+  "announcements.loading": "Sprawdzanie aktualności…",
+  "announcements.refresh": "Odśwież aktualności",
+  "announcements.empty": "Brak aktualności",
+  "announcements.emptyHint": "Tutaj pojawią się opublikowane ogłoszenia i informacje o wydaniach. Odśwież, aby spróbować ponownie.",
+  "announcements.unavailable": "Ten komunikat nie jest już dostępny",
+  "announcements.unavailableHint": "Mógł się zakończyć lub wygasnąć. Aktualne komunikaty znajdziesz w Aktualnościach."
+}

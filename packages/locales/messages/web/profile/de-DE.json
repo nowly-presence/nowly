@@ -1,0 +1,12 @@
+{
+  "profilePage": {
+    "created-title": "Erstellte Presences",
+    "liked-title": "Gefallene Presences",
+    "empty": "Noch nichts anzuzeigen.",
+    "meta-title": "{name} auf Nowly",
+    "meta-description": "Von {name} erstellte und gemochte Presences auf Nowly.",
+    "verified": "Verifiziertes Konto",
+    "role-admin": "Administrator",
+    "role-moderator": "Moderator"
+  }
+}

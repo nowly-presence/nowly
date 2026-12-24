@@ -1,0 +1,73 @@
+{
+  "aiCreatorPage": {
+    "title-before": "Minta presence.",
+    "title-accent": "AI anda yang membinanya.",
+    "description": "Sambungkan Claude atau mana-mana klien AI ke Nowly. Ia <b>membina presence Discord</b> untuk mana-mana laman web sementara anda melihat.",
+    "how": {
+      "eyebrow": "Cara ia berfungsi",
+      "title": "Siap dalam tiga langkah",
+      "description": "Dari halaman kosong kepada presence yang berfungsi dalam beberapa minit.",
+      "items": [
+        {
+          "title": "Hidupkan sambungan AI",
+          "text": "Ia ada dalam tab <b>Cipta</b> pada sambungan."
+        },
+        {
+          "title": "Salin tetapan",
+          "text": "Tampal dalam klien AI anda. Hanya <b>seminit</b>."
+        },
+        {
+          "title": "Minta dan lihat",
+          "text": "Katakan <b>\"buatkan saya presence untuk lego.com\"</b> dan ikuti prosesnya."
+        }
+      ]
+    },
+    "see": {
+      "eyebrow": "Di laman sebenar",
+      "title": "Ia menguji di laman web sebenar",
+      "description": "AI <b>melihat halaman</b>, menutup pop timbul dan sepanduk kuki, kemudian mencari elemen yang betul. Ia menguji seberapa kerap yang perlu."
+    },
+    "control": {
+      "eyebrow": "Mod Ikut",
+      "title": "Anda nampak setiap perubahan",
+      "description": "Sambungan melompat ke langkah yang sedang disunting dan <b>menyerlahkan medan</b>. Tiada apa diterbitkan tanpa anda: <b>hanya anda yang menerbitkan</b>.",
+      "field": "Nama",
+      "only": "Hanya anda",
+      "publish": "Terbitkan"
+    },
+    "connect": {
+      "eyebrow": "Sambungan",
+      "title": "Awan atau tempatan",
+      "description": "Pilih cara klien AI anda mencapai Nowly.",
+      "items": [
+        {
+          "title": "Cloud",
+          "text": "Log masuk dengan akaun Nowly. Alamatnya kekal sama dan bertahan selepas dimulakan semula. Kandungan halaman <b>hanya melalui</b>, tidak disimpan.",
+          "badge": "Disyorkan"
+        },
+        {
+          "title": "Setempat",
+          "text": "Menjalankan pelayan pada komputer anda. Sesuai untuk mencuba.",
+          "badge": "Eksperimen"
+        }
+      ],
+      "privacy": "Tiada data aktiviti keluar dari peranti anda. <b>Berhenti bila-bila masa</b>."
+    },
+    "cta": {
+      "title": "Cuba cipta dengan AI"
+    },
+    "mock": {
+      "line1": "Melihat Millennium Falcon",
+      "line2": "Di lego.com",
+      "tested": "Diuji",
+      "prompt": "Buatkan saya presence untuk lego.com",
+      "steps": [
+        "Membuka lego.com dan membaca halaman",
+        "Mencipta presence “LEGO”",
+        "Mengujinya di laman sebenar"
+      ],
+      "done": "Siap. Ini draf: semak dan terbitkan apabila anda bersedia.",
+      "compatible": "Serasi dengan sebarang klien MCP"
+    }
+  }
+}

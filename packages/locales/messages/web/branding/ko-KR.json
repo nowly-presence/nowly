@@ -1,0 +1,26 @@
+{
+  "brandingPage": {
+    "eyebrow": "브랜딩",
+    "title": "브랜드 자료",
+    "description": "Nowly의 로고 조합과 브랜드 색상입니다. 로고를 왜곡하거나, 색을 바꾸거나, 변형하지 말아 주세요.",
+    "logo": "로고",
+    "icon": "아이콘",
+    "colors": "색상",
+    "download-svg": "SVG",
+    "download-png": "PNG",
+    "variants": {
+      "blue": "블루",
+      "dark": "다크 (밝은 배경용)",
+      "white": "화이트 (어두운 배경용)",
+      "canary": "Canary"
+    },
+    "swatches": {
+      "primary-light": "기본 (라이트)",
+      "primary-dark": "기본 (다크)",
+      "background-light": "배경 (라이트)",
+      "background-dark": "배경 (다크)",
+      "canary-accent": "Canary 강조색",
+      "canary-ink": "Canary 잉크색"
+    }
+  }
+}

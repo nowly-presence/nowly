@@ -1,0 +1,93 @@
+{
+  "desktopPage": {
+    "eyebrow": "Aplikacja desktopowa",
+    "title": "Lokalny most do Discorda",
+    "description": "Rozszerzenie odczytuje kartę. Aplikacja desktopowa wysyła Twój status do Discorda. Tytuł, platforma i odtwarzanie nigdy nie opuszczają Twojego komputera.",
+    "detected": "Wykryto",
+    "version": "Wersja {version}",
+    "card-title": "Pobierz dla {platform}",
+    "platforms": {
+      "windows": "Windows",
+      "macos": "macOS",
+      "linux": "Linux"
+    },
+    "windows-installer": "Instalator Windows (.exe)",
+    "windows-portable": "Archiwum przenośne (.zip)",
+    "macos-dmg": "Obraz dysku (.dmg)",
+    "macos-archive": "Archiwum (.tar.gz)",
+    "linux-deb": "Pakiet Debian (.deb)",
+    "linux-archive": "Archiwum (.tar.gz)",
+    "open-source": "Otwarte źródło",
+    "lightweight": "Niewielki rozmiar",
+    "unsigned-title": "Niepodpisany build",
+    "unsigned-desc": "Windows może wyświetlić ostrzeżenie SmartScreen. Otwórz „Więcej informacji”, a potem „Uruchom mimo to”, tylko jeśli pobrałeś plik z tej strony.",
+    "virustotal-link": "Zobacz analizę w VirusTotal",
+    "signing-title": "Code signing policy",
+    "signing-status": "Wersje dla Windows nie są jeszcze podpisane. Projekt będzie korzystać z SignPath Foundation do podpisywania kodu:",
+    "signing-committers": "Autorzy zmian i recenzenci",
+    "signing-approvers": "Zatwierdzający",
+    "signing-privacy": "Prywatność: zobacz naszą <privacy>politykę prywatności</privacy>.",
+    "signed-title": "Notaryzowane przez Apple",
+    "signed-desc": "Buildy dla macOS są notaryzowane. Gatekeeper powinien zaakceptować obraz dysku.",
+    "linux-title": "Debian/Ubuntu: zainstaluj plik .deb",
+    "linux-desc": "Na Debianie, Ubuntu lub Mint użyj powyższego pakietu .deb - instaluje się samodzielnie, bez terminala. Na innych dystrybucjach rozpakuj archiwum i uruchom skrypt instalacyjny:",
+    "trust-title": "Co robi",
+    "trust-items": [
+      {
+        "title": "Zostaje na Twoim urządzeniu",
+        "text": "Rozszerzenie widzi kartę. Aplikacja desktopowa rozmawia z Discordem lokalnie. Nic nie jest wysyłane do nowly.me."
+      },
+      {
+        "title": "Mówi językiem Discorda",
+        "text": "Discord akceptuje tylko ten lokalny most. Dlatego samo rozszerzenie przeglądarki nie wystarcza."
+      },
+      {
+        "title": "Ciche działanie w tle",
+        "text": "Jest małe, nie ma okna do pilnowania i działa tylko po to, by Twój status mógł się aktualizować."
+      }
+    ],
+    "guide-title": "Zainstaluj",
+    "guide-items": [
+      {
+        "title": "Pobierz odpowiedni plik",
+        "text": "Użyj instalatora dla swojego systemu. Archiwum przenośne jest dostępne, jeśli wolisz nie uruchamiać kreatora instalacji."
+      },
+      {
+        "title": "Otwórz pobrany plik",
+        "text": "Uruchom aplikację i postępuj zgodnie z instrukcją. W Windows przeczytaj informację o SmartScreen, jeśli pojawi się monit ochronny."
+      },
+      {
+        "title": "Zainstaluj obecność",
+        "text": "Z biblioteki dodaj coś takiego jak YouTube, aby sprawdzić, czy rozszerzenie i aplikacja desktopowa się komunikują."
+      },
+      {
+        "title": "Sprawdź Discorda",
+        "text": "Trzymaj aplikację desktopową Discorda otwartą, uruchom obsługiwaną stronę, a następnie sprawdź, czy Twój status się aktualizuje."
+      }
+    ],
+    "guide-library": "Otwórz bibliotekę",
+    "req-title": "Wymagania",
+    "req": {
+      "os": "System operacyjny",
+      "arch": "Architektura",
+      "discord": "Discord",
+      "browser": "Przeglądarka",
+      "storage": "Pamięć",
+      "os-windows": "Windows 10 lub Windows 11",
+      "os-macos": "macOS 11 Big Sur lub nowszy",
+      "os-linux": "Linux 2.6.32+ / glibc 2.17+",
+      "arch-windows": "64-bit (x64)",
+      "arch-macos": "Intel x64 / Apple Silicon (ARM64)",
+      "arch-linux": "64-bit (x64)",
+      "discord-windows": "Zainstalowana i uruchomiona aplikacja desktopowa Discorda",
+      "discord-macos": "Zainstalowana i uruchomiona aplikacja desktopowa Discorda",
+      "discord-linux": "Zainstalowana i uruchomiona aplikacja desktopowa Discorda",
+      "browser-windows": "Przeglądarka Chromium (Chrome, Edge, Brave, Opera) lub Firefox",
+      "browser-macos": "Przeglądarka Chromium (Chrome, Edge, Brave, Opera) lub Firefox",
+      "browser-linux": "Przeglądarka Chromium (Chrome, Edge, Brave, Opera) lub Firefox",
+      "storage-windows": "Około 4 MB",
+      "storage-macos": "Około 4 MB",
+      "storage-linux": "Około 2 MB"
+    }
+  }
+}

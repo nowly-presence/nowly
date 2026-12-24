@@ -1,0 +1,20 @@
+{
+  "consentPage": {
+    "eyebrow": "Confidentialité",
+    "title": "Vos données",
+    "description": "Comptages facultatifs de pages et de clics de téléchargement, sans identifiant persistant. Ce choix est distinct de celui de l’extension. Comptages facultatifs des fonctions et catégories de présences. Les repères de retour restent sur cet appareil et sont effacés au retrait. Aucun contenu consulté n’est envoyé.",
+    "checking": "Recherche de l'extension Nowly...",
+    "not-detected-title": "Extension non détectée",
+    "not-detected-description": "Ouvrez cette page depuis le navigateur où Nowly est installée pour gérer votre consentement et vos données.",
+    "toggle-title": "Statistiques de l’extension",
+    "toggle-description": "Comptages facultatifs des fonctions et catégories de présences. Les repères de retour restent sur cet appareil et sont effacés au retrait. Aucun contenu consulté n’est envoyé.",
+    "data-title": "Vos données",
+    "data-description": "Exportez ou effacez les données de service liées à l’appareil. Les nouveaux agrégats Umami, sans identifiant d’appareil, ne figurent pas dans cet export.",
+    "export": "Exporter mes données",
+    "delete": "Supprimer mes données",
+    "delete-confirm": "Cette action supprime définitivement tout ce que Nowly a stocké pour cet appareil. C'est irréversible.",
+    "export-success": "Vos données ont été téléchargées.",
+    "delete-success": "Vos données ont été supprimées.",
+    "action-error": "Impossible de terminer cette opération. Réessayez. Si le problème persiste, contactez l’assistance."
+  }
+}

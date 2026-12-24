@@ -1,0 +1,55 @@
+{
+  "docs": {
+    "documentation": "Documentação",
+    "on-this-page": "Nesta página",
+    "toc": "Sumário",
+    "open-table-of-contents": "Abrir sumário",
+    "previous": "Anterior",
+    "next": "Próximo",
+    "menu": "Menu",
+    "minutes": "{count} min de leitura"
+  },
+  "docsUi": {
+    "search-placeholder": "Pesquisar documentação...",
+    "searching": "Pesquisando...",
+    "no-results": "Nenhum resultado encontrado.",
+    "type-to-search": "Digite para pesquisar...",
+    "results": "{count, plural, one {# resultado} other {# resultados}}",
+    "field": "Campo",
+    "type": "Tipo",
+    "description": "Descrição",
+    "default": "Padrão",
+    "language": "Idioma",
+    "code": "Código",
+    "yes": "Sim",
+    "method": "Método",
+    "returns": "Retorna",
+    "status": "Status",
+    "error": "Erro",
+    "solution": "Solução",
+    "no-data": "Nenhum dado disponível.",
+    "edit-on-github": "Editar no GitHub",
+    "open-in": "Abrir em",
+    "open-in-service": "Abrir em {service}",
+    "ask-about": "Leia {url}, quero fazer perguntas sobre isso.",
+    "copied": "Copiado",
+    "copy-code": "Copiar código"
+  },
+  "docsMetadata": {
+    "title": "Documentação do Nowly",
+    "description": "Instale o Nowly, crie presences e publique integrações do Discord Rich Presence.",
+    "not-found": "Não encontrado",
+    "changelog": "Registro de alterações",
+    "changelog-description": "Notas de versão do Nowly.",
+    "documentation": "Documentação",
+    "documentation-description": "Documentação do Nowly para configuração do Discord Rich Presence e desenvolvimento de presences.",
+    "resources": "Recursos",
+    "github": "Repositório do GitHub",
+    "doc-description": "Documentação de {title}"
+  },
+  "docsHome": {
+    "eyebrow": "Documentação",
+    "title": "Tudo para usar o Nowly e criar presenças",
+    "description": "Instale o Nowly, corrija um status que não aparece e escreva seus próprios scripts de Rich Presence do Discord."
+  }
+}

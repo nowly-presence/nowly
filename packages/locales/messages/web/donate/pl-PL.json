@@ -1,0 +1,28 @@
+{
+  "donatePage": {
+    "title": "Wesprzyj Nowly",
+    "description": "Rozszerzenie i aplikacja desktopowa są darmowe, bez reklam i subskrypcji. Darowizny finansują serwery, CDN i rozwój.",
+    "where": {
+      "title": "Na co idą darowizny",
+      "description": "Każda wpłata pomaga utrzymać Nowly w działaniu i zachować niezależność.",
+      "items": [
+        {
+          "title": "Serwery i API",
+          "description": "Hosting strony, biblioteki obecności i formularza kontaktowego."
+        },
+        {
+          "title": "CDN i pobieranie",
+          "description": "Szybkie i niezawodne dostarczanie aktualizacji rozszerzenia, instalatorów i plików obecności."
+        },
+        {
+          "title": "Czas pracy",
+          "description": "Więcej czasu na nowe obecności, poprawki i ulepszenia rozszerzenia oraz aplikacji desktopowej."
+        },
+        {
+          "title": "Darmowe dla wszystkich",
+          "description": "Bez reklam i subskrypcji, żeby Nowly pozostało dostępne dla każdego użytkownika."
+        }
+      ]
+    }
+  }
+}

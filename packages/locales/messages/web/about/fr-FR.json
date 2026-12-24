@@ -1,0 +1,58 @@
+{
+  "authorPage": {
+    "badge": "Auteur",
+    "back": "Retour à la bibliothèque",
+    "description": "{count, plural, one {# présence} other {# présences}}",
+    "meta-description": "Présences Nowly de {name}.",
+    "view-in-library": "Voir dans la bibliothèque"
+  },
+  "aboutPage": {
+    "eyebrow": "À propos",
+    "title": "À propos de Nowly",
+    "description": "Nowly affiche sur Discord ce que vous regardez, écoutez et consultez, sans envoyer votre activité ailleurs qu'à Discord. Voici qui le fait, pourquoi, et comment il est financé.",
+    "sections": [
+      {
+        "title": "Pourquoi Nowly existe",
+        "body": "Discord affiche le jeu auquel vous jouez, mais une grande partie de ce que l'on fait sur un ordinateur se passe dans un navigateur : séries, musique, lives, outils. Des outils pour l'afficher sur Discord existaient déjà. Nous en voulions un qui s'installe en quelques minutes, explique ce qu'il fait et considère votre activité comme la vôtre. La première version stable de Nowly est sortie en juin 2026."
+      },
+      {
+        "title": "Qui le fait",
+        "body": "Nowly est un projet indépendant fait en France par une petite équipe, avec des présences écrites par des membres de sa communauté. Il est édité par K.Ring, une entreprise individuelle française, et tous les détails sont dans les mentions légales. Aucun investisseur derrière, et aucun modèle économique fondé sur vos données."
+      },
+      {
+        "title": "Comment il fonctionne",
+        "body": "Une extension de navigateur lit les pages prises en charge grâce à de petits scripts appelés présences, un par site. Une application de bureau transmet le résultat à l'application Discord par sa connexion locale. Votre activité ne passe jamais par les serveurs de Nowly : ils ne servent que le site, la bibliothèque et des fonctions facultatives comme la synchronisation du compte."
+      },
+      {
+        "title": "Ce qui compte pour nous",
+        "body": "La vie privée par défaut : l'activité de navigation est désactivée sur la plupart des présences, et les statistiques d'utilisation sont coupées tant que vous ne les activez pas. La sécurité : chaque présence officielle est relue et signée avant de vous parvenir. L'honnêteté : le code est public, la politique de confidentialité est écrite simplement, et les guides de ce site décrivent ce que le produit fait vraiment."
+      },
+      {
+        "title": "Comment Nowly est financé",
+        "body": "L'extension, l'application de bureau et toutes les présences sont gratuites et sans publicité. Celles et ceux qui souhaitent soutenir le projet peuvent faire un don volontaire sur Ko-fi ou GitHub Sponsors, pour contribuer aux coûts des serveurs, du CDN et du développement. Sur le site, quelques publicités clairement signalées peuvent aussi apparaître sur les articles des guides, jamais sur les pages de téléchargement ni dans l'extension."
+      },
+      {
+        "title": "Open source et licences",
+        "body": "Les dépôts publics de Nowly (application, présences, SDK, CLI et bot) sont open source sous licence MIT. Chacun peut consulter, modifier et partager leur code selon ses conditions. Le CLI interne privé de publication et les contenus tiers n’en font pas partie."
+      }
+    ],
+    "facts": {
+      "title": "Nowly en bref",
+      "presences": "{count} présences dans la bibliothèque",
+      "languages": "Site et extension en 11 langues",
+      "systems": "Application de bureau pour Windows, macOS et Linux",
+      "browsers": "Extension pour Chrome, Firefox, Edge, Brave et Opera",
+      "launch": "Première version stable en juin 2026",
+      "origin": "Fait en France"
+    },
+    "team": {
+      "title": "L'équipe",
+      "community": "Sans oublier chaque auteur de présence, crédité sur sa page de la <link>bibliothèque</link>."
+    },
+    "links": {
+      "contact": "Nous contacter",
+      "roadmap": "Feuille de route",
+      "changelog": "Notes de mise à jour"
+    }
+  }
+}

@@ -1,0 +1,240 @@
+{
+  "legal": {
+    "publisher-name": "K.Ring",
+    "publisher-siren": "105 793 194",
+    "publisher-address": "62450 Bapaume, France",
+    "publisher-email": "contact@nowly.me"
+  },
+  "privacy-page": {
+    "badge": "Privasi",
+    "title": "Dasar Privasi",
+    "description": "Cara Nowly mengendalikan data anda, apa yang kekal pada peranti anda, dan apa yang bergantung pada persetujuan anda.",
+    "last-updated": "2026-12-20",
+    "data-region": "Kesatuan Eropah (VPS disediakan oleh Contabo GmbH, Jerman)",
+    "intro": "Dasar ini menerangkan pemprosesan data peribadi oleh <strong>{publisherName}</strong> sebagai pengawal. Mesej Rich Presence sampai ke Discord secara setempat melalui aplikasi desktop. Namun tidak semua fungsi di luar talian: penyegerakan, permintaan imej, muat naik yang diminta dan statistik pilihan melibatkan API atau penyedia kami.",
+    "sections": [
+      {
+        "title": "Pengawal",
+        "body": "Pengawal ialah <strong>{publisherName}</strong>, peniaga tunggal (mikro-perusahaan), SIREN {publisherSiren}, {publisherAddress}. E-mel: <a href=\"mailto:{publisherEmail}\">{publisherEmail}</a>. Pengenalan penuh terdapat dalam <a href=\"/legal-notice\">notis undang-undang</a>. Tiada pegawai perlindungan data dilantik."
+      },
+      {
+        "title": "Apakah Nowly",
+        "body": "Nowly termasuk <strong>sambungan pelayar</strong> (Chrome dan Firefox), <strong>aplikasi desktop</strong> yang bercakap dengan Discord secara setempat, <strong>laman web</strong> (nowly.me), <strong>dokumentasi</strong> (<a href=\"https://docs.nowly.me\">docs.nowly.me</a>), <strong>API</strong> awam, dan pembinaan ujian <strong>Canary</strong> pilihan. Sambungan mengesan laman yang disokong dalam pelayar anda dan, bersama aplikasi desktop, mengemas kini Discord Rich Presence melalui saluran IPC setempat."
+      },
+      {
+        "title": "Data diproses pada peranti anda (sambungan)",
+        "body": "Storan setempat mengandungi presence dan pakej bertandatangan, tetapan, pintasan, persediaan awal, aktiviti semasa, log dengan URL laman yang disokong, salinan profil Discord (ID, nama, avatar), aktiviti tersuai dan imej. UUID peranti mengenal pasti pemasangan untuk perkhidmatan API yang diminta termasuk muat naik, tanpa bergantung pada persetujuan statistik. Fungsi rangkaian diterangkan di bawah. Tetapan semula atau nyahpasang memadam data setempat, bukan serta-merta imej jauh atau salinan pihak ketiga.<br/><br/>Imbasan akhir tahun: sambungan boleh mengira, bagi setiap perkhidmatan, minit yang dikongsi di Discord, bersama bulan, hari dan jamnya. Bersama kiraan ini ia hanya menyimpan nama, pengecam dan warna perkhidmatan, tidak sekali-kali tajuk, alamat atau aktiviti tersuai, dan hanya untuk tahun semasa. Data ini kekal dalam pelayar anda: ia tidak dihantar kepada kami dan tidak disegerakkan. Ia dihidupkan secara lalai jika anda menerima statistik penggunaan, dan anda boleh menghidupkan atau mematikannya pada bila-bila masa dalam tetapan sambungan. Mematikannya menghentikan kiraan; memadam data peranti atau menyahpasang akan membuangnya. Imej perkongsian dicipta pada peranti anda dan hanya keluar daripadanya jika anda berkongsinya."
+      },
+      {
+        "title": "Aktiviti tersuai, imej dan perkongsian",
+        "body": "Teks, butang dan tetapan aktiviti tersuai kekal setempat dan tidak disegerakkan dengan akaun dalam 2.4.0. Muat naik atau import imej terbenam menghantar fail ke API dan Cloudflare R2 apabila perkhidmatan dikonfigurasi. Kami menyimpan UUID peranti, SHA-256, MIME, saiz, kunci storan dan tarikh penciptaan/penggunaan terakhir. Data teknikal termasuk IP boleh diproses untuk keselamatan dan had permintaan. Berfungsi tanpa akaun dan dengan statistik dimatikan. Asas: perkhidmatan diminta (GDPR Perkara 6(1)(b)) dan kepentingan sah keselamatan/pencegahan penyalahgunaan (f).<br/><br/>URL imej boleh diakses sesiapa yang mendapatnya, bukan storan peribadi. Discord dan penyedia penghantaran boleh mengambil dan menyimpan cache imej; pautan HTTPS luar tertakluk pada dasar penyedia masing-masing. Cloudflare mengendalikan storan/penghantaran dan pemindahan antarabangsa diterangkan di bawah. Lokasi VPS di EU tidak menjamin semua pemprosesan imej hanya dalam EU. JSON mengandungi teks, pautan dan imej setempat tersedia, bukan token, ID aktiviti setempat atau status aktif. Penerima boleh mengedar semula fail; import memuat naik imej semula."
+      },
+      {
+        "title": "Pengekalan dan pemadaman imej",
+        "body": "Imej layak dibersihkan selepas 30 hari tanpa penggunaan; pengaktifan dan penyegaran berkala memperbaharui tempoh. Pemadaman sebenar bergantung pada pelaksanaan pembersihan dan akses storan yang berjaya. Sambungan meminta rujukan imej tidak digunakan dibuang. Eksport peranti yang disahkan termasuk URL dan metadata; pemadaman peranti meminta fail jauh dan rekod dipadam, mungkin perlu dicuba semula jika storan gagal. Tetapan semula, nyahpasang, hentikan penyegerakan atau padam akaun bukan penggantinya. Gunakan kawalan data peranti sebelum nyahpasang atau hubungi <a href=\"mailto:{publisherEmail}\">{publisherEmail}</a> dengan ID peranti; jangan siarkan token. Cache pelayar/CDN/Discord dan fail dikongsi boleh kekal. Menggunakan semula aktiviti boleh memuat naik imej setempat semula."
+      },
+      {
+        "title": "Kebenaran sambungan pelayar",
+        "body": "Sambungan memerlukan kebenaran tertentu untuk berfungsi:<ul><li><strong>Akses kepada laman web</strong> (termasuk kebenaran hos yang luas): skrip kandungan ringan boleh berjalan pada halaman yang anda lawati supaya Nowly dapat mengesan platform yang disokong. Ia tidak digunakan untuk menghantar sejarah pelayaran anda ke pelayan kami.</li><li><strong>User Scripts</strong> (Chromium): skrip kehadiran berjalan pada laman yang sepadan. Skrip katalog rasmi ditandatangani secara kriptografi (ECDSA P-256) dan disahkan secara setempat sebelum ia dijalankan. Pakej Canary dan yang dimuat secara sisi mungkin tidak mempunyai jaminan tandatangan yang sama seperti pengeluaran; anggap ia sebagai eksperimen.</li></ul>"
+      },
+      {
+        "title": "Data diproses pada peranti anda (aplikasi desktop)",
+        "body": "Aplikasi desktop mungkin menulis log setempat bernama <code>nowly-host.log</code> di bawah direktori cache NowlyClient, contohnya:<ul><li>Windows: <code>%LOCALAPPDATA%\\NowlyClient\\</code></li><li>macOS: <code>~/Library/Caches/NowlyClient/</code></li><li>Linux: <code>~/.cache/NowlyClient/</code></li></ul>Fail ini boleh mengandungi cap masa dan butiran aktiviti yang dihantar ke Discord. Ia kekal pada komputer anda dan tidak dimuat naik ke pelayan kami. Anda boleh memadamkannya pada bila-bila masa."
+      },
+      {
+        "title": "Statistik penggunaan",
+        "body": "Laman web: skrip Umami yang dihoskan sendiri (stats.nowly.me) mengukur paparan halaman, perujuk, negara, pelayar, peranti dan bahasa, serta beberapa peristiwa (klik muat turun sambungan, halaman nyahpasang). Ia tidak menetapkan kuki dan tidak menyimpan ID pelawat kekal atau alamat IP penuh; sesi diperoleh daripada cincangan sehala data teknikal. Sambungan: persetujuan berasingan (opt-in); API kami menyampaikan peristiwa daripada senarai tertutup kepada Umami: tindakan, sumber, kategori/asal presence dan hari kohort/pencapaian kembali. Tiada ID akaun/peranti, URL halaman sebenar, carian, teks aktiviti atau kandungan yang ditonton dihantar. Tetingkap kembali (D1/D7/D30) menggunakan tarikh setempat dan penanda penyahduplikasian, bukan pengecam yang dihantar. Penarikan balik menghentikan penghantaran akan datang dan memadam penanda setempat ini; tiada peristiwa penarikan balik dihantar. Permintaan yang sedang dihantar tidak boleh ditarik semula. Data IP teknikal mungkin sampai ke API kami untuk keselamatan tetapi tidak dipanjangkan. Perkhidmatan fungsian peranti kekal berasingan."
+      },
+      {
+        "title": "Akaun Nowly dan penyegerakan (pilihan)",
+        "body": "Log masuk adalah <strong>pilihan</strong>: tanpa akaun, sambungan berfungsi sama seperti sebelum ini. Jika anda log masuk dengan Discord, di nowly.me atau dari tetapan sambungan, kami menerima ID pengguna Discord, nama, avatar dan alamat e-mel anda, dan kami mencipta akaun Nowly. Untuk menyegerakkan sambungan antara pelayar anda, API kami menyimpan salinan:<ul><li>tetapan sambungan anda (tema, bahasa, jadual, susunan keutamaan), kecuali tetapan pembangun;</li><li>senarai presence yang dipasang, sama ada ia dihidupkan, dan jadualnya;</li><li>tetapan anda bagi setiap presence;</li><li>ciri baharu yang telah anda temui.</li></ul>Kami <strong>tidak pernah</strong> menyimpan aktiviti semasa, tab, halaman yang anda lawati atau sejarah anda. Peranti yang anda sambungkan dipautkan kepada akaun anda, bersama suka yang telah diberikan. Asas undang-undang: penyediaan perkhidmatan yang anda minta (Perkara 6(1)(b) GDPR). Data ini disimpan selagi akaun anda wujud. Dalam sambungan, “Berhenti menyegerak” memadam salinan yang disegerakkan. Di <a href=\"/account\">halaman akaun</a>, anda boleh memuat turun data anda, menyahpaut peranti atau memadam akaun anda, yang memadam semuanya.<br/><br/><strong>Penghantaran presence dan sejarah AI.</strong> Apabila anda menghantar presence untuk semakan daripada pencipta, anda boleh melampirkan sejarah panggilan alat yang dibuat oleh pembantu AI semasa membinanya: nama alat, nama presence, status, tempoh dan teks keputusan ringkas, tidak sekali-kali mesej anda kepada AI. Ia hanya dihantar ke API kami jika pilihan itu kekal dihidupkan, hanya penyemak Nowly boleh membacanya, ia tidak pernah diterbitkan atau dihantar ke CDN dan disimpan bersama penghantaran sehingga dipadam atau sehingga anda memadam akaun anda. Satu salinan kekal dalam pelayar anda selagi anda menyimpan draf. Asas undang-undang: kepentingan sah kami untuk menyemak penghantaran (Art. 6(1)(f))."
+      },
+      {
+        "title": "Kosmetik dan acara bermusim",
+        "body": "Sambungan memuat turun daripada API kami dan Cloudflare R2 (cdn.nowly.me/cosmetics) hadiah dan hiasan yang ditawarkan sekarang, keadaan tawaran yang dipaparkannya (contohnya pintu kalendar Advent) dan fail kosmetik yang anda terima. Permintaan ini tidak membawa sebarang pengecam; seperti mana-mana permintaan, ia mendedahkan alamat IP anda, yang kami proses untuk keselamatan dan had kadar. Sama ada pintu atau hadiah boleh dibuka ditentukan oleh jam pelayan kami dan ofset UTC peranti anda yang dihantar oleh sambungan bersama permintaan ini (dihadkan antara UTC−12 dan UTC+14); tarikh peranti anda tidak pernah digunakan.<br/><br/>Apabila anda membuka hadiah tanpa akaun, API kami merekodkan nombor tuntutan rawak, tawaran, kosmetik dan hari, tanpa pengecam peranti atau akaun, dan sambungan anda menyimpan resit yang ditandatangani. Jika anda log masuk, atau apabila anda log masuk kemudian dan sambungan anda menghantar resitnya, tuntutan itu dipautkan kepada akaun Nowly anda supaya koleksi anda mengikut anda di semua peranti. Kosmetik yang diterima, resit dan item yang dipakai juga kekal dalam storan pelayar anda.<br/><br/>Tuntutan yang dipautkan kepada akaun anda muncul dalam eksport data anda dan dipadam bersama akaun anda. Tuntutan yang tidak dipautkan tidak mengandungi data peribadi dan disimpan untuk menyemak resit. Kosmetik yang dimuat turun berjalan dalam halaman terasing sambungan, tanpa akses kepada rangkaian, storan atau aktiviti anda. Asas undang-undang: penyediaan perkhidmatan yang diminta (GDPR Perkara 6(1)(b)) dan kepentingan sah dalam keselamatan dan pencegahan penyalahgunaan (Perkara 6(1)(f))."
+      },
+      {
+        "title": "Discord",
+        "body": "Nowly bercakap dengan klien desktop/pelayar Discord melalui <strong>IPC setempat</strong>. Medan Rich Presence yang tipikal termasuk nama platform, tajuk, saluran atau pengarang, status main/jeda, dan cap masa. Sesiapa yang boleh melihat profil Discord anda mungkin melihat status itu. Sebaik sahaja Discord menerimanya, pemprosesan Discord sendiri terpakai. Lihat <a href=\"https://discord.com/privacy\">dasar privasi Discord</a>.<br/><br/>API juga boleh mengeluarkan token sesi (JWT, biasanya 30 hari) selepas OAuth Discord pilihan untuk ciri akaun (contohnya ulasan). Laman pemasaran awam tidak memerlukan akaun. Jika anda tidak pernah log masuk, kami tidak mencipta token itu untuk anda."
+      },
+      {
+        "title": "Asas undang-undang (GDPR Perkara 6)",
+        "body": "<ul><li><strong>Statistik penggunaan laman web</strong>: kepentingan sah untuk memahami dan menambah baik laman (Art. 6(1)(f)); tiada kuki ditetapkan. <strong>Statistik penggunaan sambungan (opt-in)</strong>: persetujuan (Art. 6(1)(a)), yang boleh anda tarik balik dalam sambungan pada bila-bila masa, tanpa menjejaskan kesahihan pemprosesan sebelum penarikan balik.</li><li><strong>Kuki bahasa dan kuki dokumentasi</strong>: perlu untuk perkhidmatan yang anda minta dan/atau kepentingan sah untuk mengingati bahasa anda (Perkara 6(1)(b) dan/atau (f)).</li><li><strong>Bendera tema</strong> (storan setempat): kepentingan sah dalam antara muka yang boleh digunakan (Perkara 6(1)(f)).</li><li><strong>Proksi imej</strong>: kepentingan sah dalam memaparkan artwork katalog dan aktiviti tanpa memuatkan setiap CDN pihak ketiga dalam pelayar anda (Perkara 6(1)(f)).</li><li><strong>Log masuk Discord pilihan</strong>: pelaksanaan ciri akaun yang anda minta (Perkara 6(1)(b)) dan, apabila diperlukan, kepentingan sah kami dalam mengamankan API (Perkara 6(1)(f)).</li><li><strong>GitHub, komuniti Discord, Ko-fi, GitHub Sponsors</strong>: data yang anda pilih untuk hantar ke perkhidmatan tersebut diproses di bawah dasar mereka sendiri; kami membaca isu awam atau mesej yang anda tujukan kepada kami untuk membalas (Perkara 6(1)(b) atau (f)).</li></ul>"
+      },
+      {
+        "title": "Pengekalan",
+        "body": "<ul><li><strong>Log sambungan dan desktop setempat</strong>: sehingga anda memadam, menetapkan semula, atau menyahpasang.</li><li><strong>Kuki bahasa</strong>: 1 tahun, disegarkan semula apabila anda menukar bahasa.</li><li>Penanda setempat kekal sehingga persetujuan ditarik atau dipadam. Tiada tempoh pemadaman automatik Umami dilaksanakan di sini; tetapan pelayan belum disahkan. Agregat baharu tidak boleh dicari dengan ID peranti.</li><li><strong>JWT (jika anda log masuk)</strong>: kira-kira 30 hari melainkan anda log keluar atau kami membatalkannya.</li><li><strong>Tuntutan kosmetik</strong>: tuntutan yang dipautkan kepada akaun Nowly sehingga akaun dipadam; tuntutan yang tidak dipautkan, yang tidak mengandungi data peribadi, selagi resit boleh disemak, tanpa tempoh pemadaman automatik.</li></ul>"
+      },
+      {
+        "title": "Pemproses dan pemindahan",
+        "body": "Kami menggunakan:<ul><li><strong>Contabo GmbH</strong> (Jerman) sebagai penyedia hosting VPS di mana kami menjalankan laman web, API, dan PostgreSQL. Penerbit mentadbir pelayan. Pemprosesan berlaku di <strong>{dataRegion}</strong>. Ini adalah susunan hosting dalam-EU, bukan pemindahan ke Amerika Syarikat. <a href=\"https://contabo.com/en/legal/privacy-policy/\">Dasar privasi Contabo</a>.</li><li><strong>Cloudflare</strong> untuk menyampaikan fail statik (lakaran kecil, pemasang desktop, zip Canary) dan melindungi laman. Pemindahan mungkin bergantung pada SCC dan, apabila terpakai, Rangka Kerja Privasi Data EU-AS.</li><li><strong>Microsoft</strong> (Azure AI Translator) untuk terjemahan mesin teks yang diterbitkan melalui Nowly: pengumuman, nota keluaran presence dan teks presence pencipta yang dihantar untuk terjemahan automatik. Pemindahan mungkin bergantung pada SCC dan, apabila terpakai, Rangka Kerja Privasi Data EU-AS.</li><li><strong>Cloudflare Workers AI</strong> untuk menulis nota keluaran presence. Hanya tajuk commit bagi kemas kini presence dihantar, bersama nama presence dan jenis fail yang diubah, tanpa data pengguna.</li><li><strong>Google</strong> (Chrome Web Store) dan <strong>Mozilla</strong> (Firefox Add-ons) untuk mengedarkan sambungan; kedai mereka memproses data pemasang dan akaun di bawah terma mereka sendiri.</li><li><strong>Google AdSense</strong> hanya <strong>jika pengiklanan diaktifkan</strong> pada laman web (ia dimatikan melainkan kami mengaktifkannya). Google kemudiannya bertindak sebagai pengawal bebas atau bersama untuk kuki pengiklanannya, mengikut terma Google.</li></ul>Jika anda menetapkan <strong>URL API tersuai</strong>, trafik pergi ke pelayan yang anda pilih. Dasar ini tidak terpakai kepada pelayan itu."
+      },
+      {
+        "title": "Proksi imej",
+        "body": "API kami boleh mengambil URL lakaran kecil awam (YouTube, Twitch dan CDN yang serupa) supaya UI dapat memaparkan artwork. Kami tidak menggunakan proksi untuk menjual profil pengiklanan. URL yang diminta masih boleh berkaitan dengan tajuk yang anda lihat. Log permintaan tersebut disimpan hanya selama yang diperlukan secara teknikal untuk mengendalikan dan mengamankan perkhidmatan."
+      },
+      {
+        "title": "Kuki",
+        "body": "Pelayar menyimpan tema secara setempat. Sambungan menyimpan persetujuan dan tarikh kembali/penyahduplikasian setempat. Statistik laman web (Umami dihoskan sendiri) tidak menetapkan kuki atau ID pelawat kekal. Menarik balik persetujuan sambungan menghentikan statistik sambungan."
+      },
+      {
+        "title": "Keselamatan",
+        "body": "Pakej kehadiran rasmi ditandatangani (ECDSA P-256). Sambungan pengeluaran mengesahkan tandatangan sebelum menjalankan kehadiran katalog. Pembinaan Canary yang diedarkan sebagai fail zip adalah perisian ujian dan mungkin tidak ditandatangani. Jangan pasang pakej daripada sumber yang tidak dipercayai."
+      },
+      {
+        "title": "Hak anda",
+        "body": "Tarik persetujuan di /consent dan tetapan sambungan. Untuk hak GDPR: <a href=\"mailto:{publisherEmail}\">{publisherEmail}</a>. Data perkhidmatan peranti boleh dieksport/dipadam dengan pengesahan; agregat baharu tidak dikaitkan dengan peranti anda. Anda boleh mengadu kepada CNIL atau pihak berkuasa penyeliaan."
+      },
+      {
+        "title": "Laporan masalah kehadiran",
+        "body": "Apabila anda menghantar laporan masalah kehadiran, kami memproses mesej anda, slug kehadiran, bahasa anda, serta nama dan versi pelayar anda. Maklumat ini dihantar kepada API kami dan saluran sokongan Discord yang digunakan oleh penyelenggara. API juga mungkin memproses data teknikal permintaan seperti alamat IP anda untuk keselamatan dan had kadar. Jangan sertakan maklumat sensitif dalam laporan."
+      },
+      {
+        "title": "Hubungi kami",
+        "body": "E-mel: <a href=\"mailto:{publisherEmail}\">{publisherEmail}</a>. Butiran penerbit: <a href=\"/legal-notice\">notis undang-undang</a>."
+      }
+    ]
+  },
+  "tos-page": {
+    "badge": "Undang-undang",
+    "title": "Terma Perkhidmatan",
+    "description": "Peraturan untuk menggunakan Nowly, sambungan pelayar, aplikasi desktop, dan laman web.",
+    "last-updated": "2026-12-20",
+    "sections": [
+      {
+        "title": "Penerimaan",
+        "body": "Dengan memuat turun, memasang, atau menggunakan Nowly (sambungan, aplikasi desktop, laman web, dokumentasi, API, dan perisian berkaitan), anda bersetuju dengan terma ini. Jika anda tidak bersetuju, jangan gunakan perisian ini. Hak pengguna wajib tidak terjejas."
+      },
+      {
+        "title": "Perkhidmatan",
+        "body": "Nowly ialah alat <strong>percuma</strong> yang mengemas kini Discord Rich Presence daripada laman web yang disokong melalui aplikasi desktop setempat. Kod sumbernya sumber terbuka di bawah lesen MIT di GitHub. Perkhidmatan ini termasuk:<ul><li>Sambungan pelayar untuk Chromium dan Firefox.</li><li>Aplikasi desktop yang bercakap dengan Discord pada komputer anda.</li><li>Laman web nowly.me dan docs.nowly.me.</li><li>API awam dan SDK pembangun untuk membina kehadiran.</li><li>Pembinaan Canary pilihan daripada CDN kami, yang merupakan pra-keluaran dan mungkin tidak ditandatangani.</li></ul>"
+      },
+      {
+        "title": "Umur minimum",
+        "body": "Anda mesti sekurang-kurangnya berumur <strong>15</strong> tahun dan cukup umur untuk menggunakan Discord di bawah terma Discord sendiri. Jika anda di bawah umur persetujuan digital di negara anda, anda memerlukan kebenaran daripada ibu bapa atau penjaga di mana undang-undang memerlukannya."
+      },
+      {
+        "title": "Lesen",
+        "body": "Kod sumber Nowly dilesenkan di bawah <strong>lesen MIT</strong>, yang membenarkan penggunaan, pengubahsuaian dan pengedaran termasuk secara komersial tertakluk pada syarat dan notis hak ciptanya. Teks penuh terdapat di <a href=\"https://github.com/nowly-presence/nowly\">GitHub</a>. Kandungan, nama dan tanda dagangan pihak ketiga tidak diliputi."
+      },
+      {
+        "title": "Penggunaan yang boleh diterima",
+        "body": "Anda mesti mematuhi undang-undang yang terpakai dan <a href=\"https://discord.com/terms\">Terma Perkhidmatan Discord</a>. Anda tidak boleh:<ul><li>Menggunakan Nowly untuk memaparkan kandungan yang menyalahi undang-undang, penuh kebencian, memfitnah, atau melanggar hak.</li><li>Memintas keselamatan sambungan rasmi, aplikasi desktop, atau API.</li><li>Mengedarkan kehadiran yang diubah suai, dipalsukan, atau tidak dibenarkan melalui infrastruktur rasmi Nowly.</li><li>Menyalahgunakan API (termasuk permintaan automatik yang berlebihan).</li></ul>Jika anda mengarahkan sambungan ke <strong>URL API tersuai</strong>, anda bertanggungjawab sepenuhnya untuk pelayan itu. Dasar privasi kami tidak melindunginya."
+      },
+      {
+        "title": "Kandungan pengguna dan pengehosan imej",
+        "body": "Anda mengekalkan hak atas teks, imej dan fail. Muat naik hanya kandungan milik anda atau yang dibenarkan, dengan izin perlu bagi orang yang boleh dikenal pasti. Kebenaran bukan eksklusif kepada Nowly dan penyedia teknikal hanya untuk storan, penyesuaian teknikal, penghantaran dan pemadaman yang diperlukan perkhidmatan, bukan pemindahan milik atau penggunaan pengiklanan.<br/><br/>Kandungan haram, penderaan seksual kanak-kanak, imej intim tanpa persetujuan, ancaman, gangguan, kebencian, pelanggaran hak, perisian hasad dan maklumat peribadi pihak lain tanpa asas sah dilarang. Bukan hos fail umum dan jangan pintas had (PNG/JPEG/WebP/GIF, 1 MiB selepas penyediaan, 20 muat naik/jam/peranti). URL tidak peribadi; elak rahsia dan semak fail import serta destinasi butang.<br/><br/>Kami boleh menolak muat naik, membuang kandungan haram atau mengehadkan hos untuk undang-undang, perlindungan hak dan pencegahan penyalahgunaan dengan perlindungan yang terpakai. Hantar URL dan sebab laporan ke <a href=\"mailto:{publisherEmail}\">{publisherEmail}</a>. Tiada janji penyederhanaan automatik atau menyeluruh. Simpan salinan sendiri; pemadaman tidak menarik balik fail dikongsi atau membuang cache pihak ketiga serta-merta.<br/><br/>Jika anda menghantar presence untuk semakan, anda boleh melampirkan sejarah panggilan alat pembantu AI anda. Anda membenarkan Nowly menyimpannya dan menunjukkannya kepada penyemak untuk menilai presence; ia tidak diterbitkan. Jangan minta AI membaca halaman yang mengandungi rahsia atau maklumat peribadi pihak ketiga: hasilnya, yang dipotong, mungkin muncul dalam sejarah."
+      },
+      {
+        "title": "Derma",
+        "body": "Nowly kekal boleh digunakan tanpa bayaran. Sokongan sukarela melalui <a href=\"https://ko-fi.com/nowly\">Ko-fi</a> atau <a href=\"https://github.com/sponsors/nowly-presence\">GitHub Sponsors</a> diproses oleh platform tersebut di bawah terma mereka sendiri. Derma tidak membeli ciri produk tambahan melainkan kami menyatakan sebaliknya dengan jelas pada masa itu. Bayaran balik mengikut peraturan platform dan, apabila terpakai, hak pengguna wajib."
+      },
+      {
+        "title": "Kosmetik dan acara bermusim",
+        "body": "Nowly boleh menawarkan kosmetik percuma (tema, teman, suasana, kesan, hiasan), contohnya melalui kalendar Advent atau hadiah yang dipaparkan apabila sambungan dibuka. Kosmetik ditawarkan tanpa bayaran, tiada nilai kewangan dan tidak boleh dibeli, dijual, ditukar atau ditukarkan kepada wang.<ul><li><strong>Lesen</strong>: karya seni, model, bunyi dan skrip kosmetik tidak dilindungi oleh Lesen MIT kod sumber. Kami memberi anda hak peribadi, bukan eksklusif, tidak boleh dipindah milik dan boleh dibatalkan untuk menggunakan kosmetik yang anda terima dalam Nowly, tanpa hak untuk menyalin, mengekstrak atau mengedarkannya semula.</li><li><strong>Tawaran</strong>: setiap tawaran tersedia pada tarikh yang kami tetapkan, yang mungkin berbeza mengikut zon waktu. Kami boleh mengubah, menangguhkan, menamatkan atau menarik balik tawaran atau kosmetik, terutamanya atas sebab teknikal, keselamatan atau undang-undang, tanpa pampasan.</li><li><strong>Koleksi</strong>: tanpa akaun, kosmetik anda disimpan dalam pelayar sahaja dan mungkin hilang jika anda memadam datanya atau menyahpasang sambungan. Dengan akaun Nowly, koleksi anda dipautkan kepadanya dan dipadam bersamanya.</li><li>Mendapatkan kosmetik dengan memintas syarat yang ditetapkan (resit palsu, permintaan automatik, jam peranti diubah) adalah dilarang dan boleh menyebabkan kosmetik itu dibuang.</li></ul>"
+      },
+      {
+        "title": "Harta intelek",
+        "body": "Kod Nowly dilesenkan seperti di atas. Discord, YouTube, Twitch, Disney+, Apple TV+, Prime Video, TikTok dan nama serta logo platform lain adalah milik pemilik masing-masing. Nowly <strong>tidak bergabung, disahkan, atau ditaja</strong> oleh Discord Inc. atau platform tersebut."
+      },
+      {
+        "title": "Had liabiliti",
+        "body": "Nowly disediakan <strong>\"sebagaimana adanya\"</strong>, tanpa jaminan, setakat yang dibenarkan oleh undang-undang. Kami tidak bertanggungjawab atas kerosakan tidak langsung yang timbul daripada penggunaan atau ketidakupayaan menggunakan perisian ini, termasuk gangguan Discord atau sekatan terhadap akaun Discord anda, atau kehilangan data sambungan setempat. Tiada apa-apa yang mengecualikan liabiliti untuk penipuan, kecuaian teruk, kematian atau kecederaan diri, atau sebarang liabiliti yang undang-undang Perancis atau EU tidak membenarkan kami hadkan. Klausa ini tidak mengurangkan hak pengguna wajib."
+      },
+      {
+        "title": "Privasi",
+        "body": "Penggunaan Nowly juga ditadbir oleh <a href=\"/privacy\">dasar privasi</a> dan <a href=\"/cookies\">dasar kuki</a>."
+      },
+      {
+        "title": "Perubahan",
+        "body": "Kami boleh mengemas kini terma ini dengan menerbitkan versi baharu pada halaman ini, dengan tarikh \"kemas kini terakhir\" yang baharu. Untuk perubahan material kami akan cuba memberikan notis yang munasabah di laman atau repositori. Penggunaan berterusan selepas versi baharu berkuat kuasa bermakna anda menerimanya, kecuali di mana undang-undang memerlukan persetujuan eksplisit anda."
+      },
+      {
+        "title": "Undang-undang yang mentadbir",
+        "body": "Terma ini ditadbir oleh <strong>undang-undang Perancis</strong>. Jika penyelesaian secara aman gagal, mahkamah Perancis mempunyai bidang kuasa, tanpa menjejaskan peraturan bidang kuasa pengguna wajib. <a href=\"https://ec.europa.eu/consumers/odr\">Platform penyelesaian pertikaian dalam talian EU</a> tersedia."
+      },
+      {
+        "title": "Hubungi kami",
+        "body": "E-mel <a href=\"mailto:{publisherEmail}\">{publisherEmail}</a> atau lihat <a href=\"/legal-notice\">notis undang-undang</a>. GitHub: <a href=\"https://github.com/nowly-presence/nowly\">github.com/nowly-presence/nowly</a>."
+      }
+    ]
+  },
+  "legal-notice-page": {
+    "badge": "Undang-undang",
+    "title": "Notis Undang-undang",
+    "description": "Maklumat penerbit, hosting, dan harta intelek yang diperlukan di bawah undang-undang Perancis.",
+    "last-updated": "Berkuat kuasa 17 September 2026. Diperlukan di bawah LCEN Perancis, artikel 6-III.",
+    "data-region": "Kesatuan Eropah (VPS disediakan oleh Contabo GmbH, Jerman)",
+    "sections": [
+      {
+        "title": "Penerbit",
+        "body": "Laman web <strong>nowly.me</strong> dan <strong>docs.nowly.me</strong>, sambungan pelayar Nowly dan aplikasi desktop diterbitkan oleh:<br/><br/>Penerbit: <strong>{publisherName}</strong><br/>Status: Peniaga tunggal (auto-entrepreneur / mikro-perusahaan)<br/>SIREN: <strong>{publisherSiren}</strong><br/>Alamat: <strong>{publisherAddress}</strong><br/>VAT: Tidak berkenaan (pengecualian CGI Perancis artikel 293 B)<br/>E-mel: <a href=\"mailto:{publisherEmail}\">{publisherEmail}</a>"
+      },
+      {
+        "title": "Pengarah penerbitan",
+        "body": "<strong>{publisherName}</strong>, sebagai wakil milikan tunggal K.Ring. Undang-undang Perancis menetapkan <strong>seorang</strong> pengarah penerbitan sahaja (loi du 29 juillet 1881, terpakai dalam talian). Penyumbang atau pembangun bukan pengarah penerbitan tambahan."
+      },
+      {
+        "title": "Hosting (laman web, API, pangkalan data)",
+        "body": "Laman web, API dan pangkalan data PostgreSQL berjalan pada pelayan peribadi maya (VPS) yang disewa daripada:<br/><br/><strong>Contabo GmbH</strong><br/>Welfenstrasse 22<br/>81541 München, Jerman<br/><a href=\"https://contabo.com\">contabo.com</a><br/><a href=\"https://contabo.com/en/legal/impressum/\">Notis undang-undang (Impressum)</a><br/><br/>Penerbit mentadbir pelayan. Lokasi: <strong>{dataRegion}</strong>"
+      },
+      {
+        "title": "CDN dan binari desktop",
+        "body": "Aset statik (lakaran kecil, pemasang, arkib Canary) diedarkan melalui:<br/><br/><strong>Cloudflare, Inc.</strong><br/>101 Townsend Street, San Francisco, CA 94107, Amerika Syarikat<br/><a href=\"https://www.cloudflare.com\">cloudflare.com</a>"
+      },
+      {
+        "title": "Pengedaran sambungan",
+        "body": "Sambungan pengeluaran diedarkan untuk <strong>Chrome</strong> (dan pelayar Chromium lain) melalui <strong>Chrome Web Store</strong>, dikendalikan oleh Google LLC, 1600 Amphitheatre Parkway, Mountain View, CA 94043, Amerika Syarikat, dan untuk <strong>Firefox</strong> melalui <strong>Firefox Add-ons</strong>, dikendalikan oleh Mozilla Corporation (Amerika Syarikat). Pembinaan Canary eksperimen juga mungkin ditawarkan sebagai fail zip daripada CDN kami."
+      },
+      {
+        "title": "Harta intelek",
+        "body": "Kod sumber Nowly diterbitkan di bawah <strong>lesen MIT</strong> di <a href=\"https://github.com/nowly-presence/nowly\">GitHub</a>. Tanda dagangan pihak ketiga kekal milik pemiliknya. <strong>Nowly tidak bergabung dengan Discord Inc. atau platform yang disokong.</strong>"
+      },
+      {
+        "title": "Kandungan menyalahi undang-undang",
+        "body": "Kandungan yang jelas menyalahi undang-undang boleh dilaporkan kepada <a href=\"mailto:{publisherEmail}\">{publisherEmail}</a> dengan tarikh, penerangan, URL, dan asas undang-undang, seperti yang diperlukan oleh artikel 6 LCEN."
+      },
+      {
+        "title": "Hubungi kami",
+        "body": "E-mel: <a href=\"mailto:{publisherEmail}\">{publisherEmail}</a><br/>GitHub: <a href=\"https://github.com/nowly-presence/nowly\">github.com/nowly-presence/nowly</a>"
+      }
+    ]
+  },
+  "cookies-page": {
+    "badge": "Kuki",
+    "title": "Dasar Kuki",
+    "description": "Kuki dan storan setempat yang digunakan pada nowly.me dan docs.nowly.me.",
+    "last-updated": "2026-11-10",
+    "intro": "Pelayar menyimpan tema secara setempat. Sambungan menyimpan persetujuan dan tarikh kembali/penyahduplikasian setempat. Statistik laman web (Umami dihoskan sendiri) tidak menetapkan kuki atau ID pelawat kekal. Menarik balik persetujuan sambungan menghentikan statistik sambungan.",
+    "sections": [
+      {
+        "title": "Benar-benar perlu",
+        "body": "Kuki bahasa diperlukan untuk mengingati lokal yang anda pilih (atau yang kami kesan) pada setiap laman. Ia tidak memerlukan persetujuan bergaya pengiklanan terlebih dahulu di bawah garis panduan Perancis \"kuki dan penjejak lain\", kerana ia benar-benar perlu untuk menyediakan perkhidmatan berbilang bahasa."
+      },
+      {
+        "title": "Kuki locale",
+        "body": "<strong><code>locale</code></strong> (nowly.me dan, secara berasingan, docs.nowly.me)<br/>Tujuan: mengingati bahasa antara muka (11 bahasa tersedia).<br/>Tempoh: 1 tahun (<code>max-age</code> 31,536,000 saat), disegarkan semula apabila anda menukar bahasa.<br/>Atribut: pihak pertama, bukan HttpOnly, SameSite=Lax. Nilai ialah kod lokal (contohnya <code>fr-FR</code>). Digabungkan dengan alamat IP anda dalam log pelayan, ia boleh menyumbang kepada mengenal pasti pelawat, walaupun kuki itu sendiri hanya kod bahasa."
+      },
+      {
+        "title": "Storan setempat",
+        "body": "Pelayar menyimpan tema secara setempat. Sambungan menyimpan persetujuan dan tarikh kembali/penyahduplikasian setempat. Statistik laman web (Umami dihoskan sendiri) tidak menetapkan kuki atau ID pelawat kekal. Menarik balik persetujuan sambungan menghentikan statistik sambungan."
+      },
+      {
+        "title": "Statistik penggunaan",
+        "body": "Laman web: skrip Umami yang dihoskan sendiri (stats.nowly.me) mengukur paparan halaman, perujuk, negara, pelayar, peranti dan bahasa, serta beberapa peristiwa (klik muat turun sambungan, halaman nyahpasang). Ia tidak menetapkan kuki dan tidak menyimpan ID pelawat kekal atau alamat IP penuh; sesi diperoleh daripada cincangan sehala data teknikal. Sambungan: persetujuan berasingan (opt-in); API kami menyampaikan peristiwa daripada senarai tertutup kepada Umami: tindakan, sumber, kategori/asal presence dan hari kohort/pencapaian kembali. Tiada ID akaun/peranti, URL halaman sebenar, carian, teks aktiviti atau kandungan yang ditonton dihantar. Tetingkap kembali (D1/D7/D30) menggunakan tarikh setempat dan penanda penyahduplikasian, bukan pengecam yang dihantar. Penarikan balik menghentikan penghantaran akan datang dan memadam penanda setempat ini; tiada peristiwa penarikan balik dihantar. Permintaan yang sedang dihantar tidak boleh ditarik semula. Data IP teknikal mungkin sampai ke API kami untuk keselamatan tetapi tidak dipanjangkan. Perkhidmatan fungsian peranti kekal berasingan."
+      },
+      {
+        "title": "Pengiklanan",
+        "body": "<strong>Google AdSense</strong> dimatikan sehingga kami mengaktifkannya, dan Nowly sendiri tidak menetapkan sebarang kuki pengiklanan. Apabila diaktifkan, iklan hanya muncul pada artikel panduan, tidak sekali-kali pada halaman muat turun atau dalam sambungan. Vendor pihak ketiga, termasuk Google, kemudian menggunakan kuki untuk menyiarkan iklan berdasarkan lawatan anda sebelum ini ke nowly.me atau laman web lain. Kuki pengiklanan Google membolehkan Google dan rakan kongsinya menyiarkan iklan berdasarkan lawatan anda ke laman ini dan laman lain di internet. Di EEA, UK dan Switzerland, mesej persetujuan Google akan meminta pilihan anda terlebih dahulu. Anda boleh mematikan iklan diperibadikan dalam <a href=\"https://adssettings.google.com\">Tetapan Iklan Google</a> atau di <a href=\"https://www.aboutads.info/choices\">aboutads.info</a>, dan membaca <a href=\"https://policies.google.com/technologies/partner-sites\">cara Google menggunakan maklumat daripada laman yang menggunakan perkhidmatannya</a>."
+      },
+      {
+        "title": "Cara memadamkannya",
+        "body": "Anda boleh menyekat atau memadam kuki dalam pelayar anda. Memadam <code>locale</code> menetapkan semula bahasa kepada nilai yang dikesan pada lawatan seterusnya."
+      },
+      {
+        "title": "Hubungi kami",
+        "body": "E-mel <a href=\"mailto:{publisherEmail}\">{publisherEmail}</a> atau lihat <a href=\"/legal-notice\">notis undang-undang</a>."
+      }
+    ]
+  }
+}

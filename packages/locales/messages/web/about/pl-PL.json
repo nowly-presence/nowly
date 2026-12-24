@@ -1,0 +1,58 @@
+{
+  "authorPage": {
+    "badge": "Autor",
+    "back": "Powrót do biblioteki",
+    "description": "{count, plural, one {# obecność} few {# obecności} many {# obecności} other {# obecności}}",
+    "meta-description": "Obecności Nowly autorstwa {name}.",
+    "view-in-library": "Zobacz w bibliotece"
+  },
+  "aboutPage": {
+    "eyebrow": "O nas",
+    "title": "O Nowly",
+    "description": "Nowly pokazuje na Discordzie, co oglądasz, czego słuchasz i co przeglądasz, nie wysyłając Twojej aktywności nikomu poza Discordem. Oto kto je tworzy, dlaczego i jak jest finansowane.",
+    "sections": [
+      {
+        "title": "Dlaczego powstało Nowly",
+        "body": "Discord pokazuje grę, w którą grasz, ale wiele z tego, co robimy na komputerze, dzieje się w przeglądarce: seriale, muzyka, transmisje, narzędzia. Narzędzia, które przenoszą to na Discorda, już istniały. Chcieliśmy takiego, które konfiguruje się w kilka minut, wyjaśnia, co robi, i traktuje Twoją aktywność jako Twoją. Pierwsza stabilna wersja Nowly ukazała się w czerwcu 2026 roku."
+      },
+      {
+        "title": "Kto je tworzy",
+        "body": "Nowly to niezależny projekt tworzony we Francji przez mały zespół, z integracjami pisanymi przez członków społeczności. Wydawcą jest K.Ring, francuska jednoosobowa działalność gospodarcza, a wszystkie szczegóły są w nocie prawnej. Nie stoją za nim inwestorzy ani żaden biznes oparty na Twoich danych."
+      },
+      {
+        "title": "Jak to działa",
+        "body": "Rozszerzenie przeglądarki odczytuje obsługiwane strony za pomocą małych skryptów zwanych integracjami (presences), po jednym na stronę. Aplikacja na komputerze przekazuje wynik do aplikacji Discord przez jej lokalne połączenie. Twoja aktywność nigdy nie przechodzi przez serwery Nowly: obsługują one tylko stronę, bibliotekę i opcjonalne funkcje, takie jak synchronizacja konta."
+      },
+      {
+        "title": "Nasze zasady",
+        "body": "Prywatność domyślnie: aktywność przeglądania jest wyłączona w większości integracji, a statystyki użycia są wyłączone, dopóki ich nie włączysz. Bezpieczeństwo: każda oficjalna integracja jest sprawdzana i podpisywana, zanim do Ciebie trafi. Uczciwość: kod jest publiczny, polityka prywatności jest napisana prostym językiem, a poradniki na tej stronie opisują, co produkt naprawdę robi."
+      },
+      {
+        "title": "Jak finansowane jest Nowly",
+        "body": "Rozszerzenie, aplikacja na komputer i wszystkie integracje są darmowe i bez reklam. Kto chce dobrowolnie wesprzeć projekt, może przekazać darowiznę przez Ko-fi lub GitHub Sponsors, pomagając pokryć koszty serwerów, CDN i rozwoju. Na stronie w artykułach poradnikowych może się też pojawić kilka wyraźnie oznaczonych reklam, nigdy na stronach pobierania ani w rozszerzeniu."
+      },
+      {
+        "title": "Open source i licencje",
+        "body": "Publiczne repozytoria Nowly (aplikacja, presences, SDK, CLI i bot) są otwarte na licencji MIT. Kod można przeglądać, zmieniać i udostępniać zgodnie z jej warunkami. Oddzielne prywatne narzędzie CLI do wydań i treści osób trzecich są wyłączone."
+      }
+    ],
+    "facts": {
+      "title": "Nowly w skrócie",
+      "presences": "{count} integracji w bibliotece",
+      "languages": "Strona i rozszerzenie w 11 językach",
+      "systems": "Aplikacja na Windows, macOS i Linux",
+      "browsers": "Rozszerzenie dla Chrome, Firefoksa, Edge, Brave i Opery",
+      "launch": "Pierwsza stabilna wersja w czerwcu 2026",
+      "origin": "Stworzone we Francji"
+    },
+    "team": {
+      "title": "Zespół",
+      "community": "A także każdy autor integracji, wymieniony na jej stronie w <link>bibliotece</link>."
+    },
+    "links": {
+      "contact": "Kontakt",
+      "roadmap": "Plan rozwoju",
+      "changelog": "Informacje o wersjach"
+    }
+  }
+}

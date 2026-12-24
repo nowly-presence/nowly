@@ -1,0 +1,83 @@
+{
+  "canaryPage": {
+    "eyebrow": "Canary",
+    "title": "다음 Nowly를 먼저 체험해 보세요",
+    "description": "Canary는 테스터에게 제공하는 패키징되지 않은 빌드입니다. 스토어보다 빠르게 움직이며 문제가 발생할 수 있습니다.",
+    "detected": "감지됨",
+    "browsers": {
+      "chrome": "Chrome",
+      "firefox": "Firefox"
+    },
+    "card-title": "{browser}용 다운로드",
+    "card-description": {
+      "chrome": "Chrome은 스토어에서 이것을 설치할 수 없습니다. 압축 해제된 폴더를 직접 로드해야 합니다.",
+      "firefox": "Firefox는 addons.mozilla.org에서 이것을 설치할 수 없습니다. 임시 부가 기능으로 로드하세요."
+    },
+    "download": "Nowly Canary 다운로드",
+    "stable": {
+      "chrome": "Chrome 스토어 버전 받기",
+      "firefox": "Firefox 부가 기능 받기"
+    },
+    "store-note": {
+      "chrome": "일상적인 사용을 위해 스토어 빌드를 유지하세요. Canary는 나란히 존재할 수 있습니다: 서로 다른 확장 프로그램 ID를 사용합니다.",
+      "firefox": "일상적인 사용을 위해 부가 기능을 유지하세요. 임시 Canary는 Firefox가 재시작되면 제거됩니다."
+    },
+    "notes-title": "설치하기 전에",
+    "notes": [
+      {
+        "title": "의도적으로 불안정함",
+        "text": "이 zip 파일들은 최신 확장 프로그램 작업을 추적합니다. 기능은 스토어 심사 없이 추가, 변경, 삭제될 수 있습니다."
+      },
+      {
+        "title": "스토어 업데이트 없음",
+        "text": "브라우저가 Canary를 자동으로 업데이트하지 않습니다. 새 zip이 게시되면 다시 다운로드하고 빌드를 다시 로드하세요."
+      },
+      {
+        "title": "폴더를 보관하세요",
+        "text": "압축 해제된 또는 임시 로드는 디스크의 디렉토리를 가리킵니다. 삭제하거나 이동하면 확장 프로그램이 사라집니다."
+      }
+    ],
+    "guide-title": {
+      "chrome": "Chrome에 로드하기",
+      "firefox": "Firefox에 로드하기"
+    },
+    "guide": {
+      "chrome": [
+        {
+          "title": "다운로드하고 압축 해제",
+          "text": "zip 파일을 저장한 다음 정리할 때 삭제하지 않을 폴더에 압축을 푸세요."
+        },
+        {
+          "title": "chrome://extensions 열기",
+          "text": "탭 표시줄에 이 주소를 붙여넣으세요. 오른쪽 상단에서 개발자 모드를 켜세요."
+        },
+        {
+          "title": "압축 해제된 항목 로드",
+          "text": "zip이 아니라 압축 해제된 폴더를 선택하세요. 목록에 Nowly Canary가 표시되어야 합니다."
+        },
+        {
+          "title": "새 zip 이후 다시 로드",
+          "text": "폴더 내용을 새 빌드로 교체한 다음 확장 프로그램 카드에서 새로고침을 클릭하세요."
+        }
+      ],
+      "firefox": [
+        {
+          "title": "다운로드하고 압축 해제",
+          "text": "Firefox용 zip을 저장한 다음 보관할 폴더에 압축을 푸세요."
+        },
+        {
+          "title": "about:debugging 열기",
+          "text": "주소 표시줄에 about:debugging#/runtime/this-firefox를 붙여넣으세요."
+        },
+        {
+          "title": "임시 부가 기능 로드",
+          "text": "zip이 아니라 압축 해제된 폴더 안의 manifest.json을 선택하세요."
+        },
+        {
+          "title": "재시작 후 다시 로드",
+          "text": "Firefox는 종료 시 임시 부가 기능을 제거합니다. 새 zip이 나오면 폴더를 교체하고 다시 로드하세요."
+        }
+      ]
+    }
+  }
+}

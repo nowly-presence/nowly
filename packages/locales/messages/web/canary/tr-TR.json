@@ -1,0 +1,83 @@
+{
+  "canaryPage": {
+    "eyebrow": "Canary",
+    "title": "Bir sonraki Nowly'yi dene",
+    "description": "Canary, test kullanıcılarına gönderdiğimiz paketlenmemiş derlemedir. Mağazalardan daha hızlı ilerler ve bozulabilir.",
+    "detected": "Algılandı",
+    "browsers": {
+      "chrome": "Chrome",
+      "firefox": "Firefox"
+    },
+    "card-title": "{browser} için indir",
+    "card-description": {
+      "chrome": "Chrome bunu mağazadan yükleyemez. Sıkıştırılmamış klasörü kendin yüklersin.",
+      "firefox": "Firefox bunu addons.mozilla.org'dan yükleyemez. Geçici bir eklenti olarak yüklersin."
+    },
+    "download": "Nowly Canary'yi indir",
+    "stable": {
+      "chrome": "Chrome mağaza sürümünü al",
+      "firefox": "Firefox eklentisini al"
+    },
+    "store-note": {
+      "chrome": "Günlük kullanım için mağaza derlemesini koru. Canary onun yanında durabilir: farklı uzantı kimlikleri kullanırlar.",
+      "firefox": "Günlük kullanım için eklentiyi koru. Firefox yeniden başladığında geçici bir Canary kaldırılır."
+    },
+    "notes-title": "Yüklemeden önce",
+    "notes": [
+      {
+        "title": "Bilerek kararsız",
+        "text": "Bu zip'ler en son uzantı çalışmasını izler. Özellikler mağaza incelemesi olmadan eklenebilir, değişebilir veya kaybolabilir."
+      },
+      {
+        "title": "Mağaza güncellemesi yok",
+        "text": "Tarayıcı Canary'yi otomatik olarak güncellemez. Yeni bir zip yayınlandığında tekrar indir ve derlemeyi yeniden yükle."
+      },
+      {
+        "title": "Klasörü sakla",
+        "text": "Sıkıştırılmamış veya geçici yükleme, diskteki bir dizini işaret eder. Silersen veya taşırsan uzantı kaybolur."
+      }
+    ],
+    "guide-title": {
+      "chrome": "Chrome'a yükle",
+      "firefox": "Firefox'a yükle"
+    },
+    "guide": {
+      "chrome": [
+        {
+          "title": "İndir ve çıkar",
+          "text": "Zip'i kaydet, ardından bir temizlik sırasında atmayacağın bir klasöre çıkar."
+        },
+        {
+          "title": "chrome://extensions'ı aç",
+          "text": "Bu adresi sekme çubuğuna yapıştır. Sağ üstte Geliştirici modunu aç."
+        },
+        {
+          "title": "Paketlenmemiş yükle",
+          "text": "Zip değil, çıkarılan klasörü seç. Listede Nowly Canary'yi görmelisin."
+        },
+        {
+          "title": "Yeni bir zip'ten sonra yeniden yükle",
+          "text": "Klasör içeriğini yeni derlemeyle değiştir, ardından uzantı kartında Yeniden Yükle'ye tıkla."
+        }
+      ],
+      "firefox": [
+        {
+          "title": "İndir ve çıkar",
+          "text": "Firefox zip'ini kaydet, ardından saklayacağın bir klasöre çıkar."
+        },
+        {
+          "title": "about:debugging'i aç",
+          "text": "about:debugging#/runtime/this-firefox'u adres çubuğuna yapıştır."
+        },
+        {
+          "title": "Geçici Eklenti Yükle",
+          "text": "Zip değil, çıkarılan klasörün içindeki manifest.json'ı seç."
+        },
+        {
+          "title": "Yeniden başlatmadan sonra tekrar yükle",
+          "text": "Firefox kapandığında geçici eklentileri kaldırır. Yeni bir zip'ten sonra klasörü değiştir ve tekrar yükle."
+        }
+      ]
+    }
+  }
+}

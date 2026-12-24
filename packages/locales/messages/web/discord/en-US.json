@@ -1,0 +1,10 @@
+{
+  "discordPage": {
+    "eyebrow": "Community",
+    "title": "Join the Nowly Discord",
+    "description": "Ask questions, suggest new platforms and share tips with the people building and using Nowly.",
+    "cta": "Join the server",
+    "members": "{count, plural, one {# member} other {# members}}",
+    "online": "{count, number} online"
+  }
+}

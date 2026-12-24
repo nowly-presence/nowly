@@ -1,0 +1,22 @@
+{
+  "changelogPage": {
+    "eyebrow": "Nota keluaran",
+    "title": "Apa yang berubah",
+    "description": "Setiap keluaran Nowly, daripada pembinaan kedai terkini hingga versi awam pertama.",
+    "read": "Baca nota",
+    "banner-alt": "Laman web Nowly {version}",
+    "docs": "Nota penuh",
+    "back": "Semua keluaran",
+    "library": "Perpustakaan",
+    "update-eyebrow": "Kemas kini sambungan",
+    "update-title": "Nowly {version} telah dipasang",
+    "update-description": "Ini yang berubah dalam keluaran ini.",
+    "meta-title": "Nowly {version}",
+    "missing": "Nota untuk versi ini belum lagi ada di laman web. Anda masih boleh melayari log perubahan penuh dalam dokumentasi.",
+    "current-on-chrome": "Kini tersedia di Chrome Web Store",
+    "current-on-firefox": "Kini tersedia di Firefox Add-ons",
+    "discord-title": "Ada maklum balas tentang kemas kini ini?",
+    "discord-description": "Pepijat, idea atau sekadar pendapat: beritahu kami terus di Discord.",
+    "discord-cta": "Sertai Discord"
+  }
+}

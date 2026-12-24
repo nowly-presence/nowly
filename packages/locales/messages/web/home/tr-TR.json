@@ -1,0 +1,194 @@
+{
+  "creator-section": {
+    "announcement": "Yeni: Kod yazmadan varlık oluştur",
+    "eyebrow": "Varlık oluşturucu",
+    "title": "Kütüphanede yok mu? Kendin oluştur.",
+    "description": "Kod yazmadan bir sitenin sayfalarını ve Discord’un ne göstereceğini seç."
+  },
+  "account-section": {
+    "eyebrow": "Nowly hesabı",
+    "title": "İstersen bir hesap.",
+    "description": "Ayarların her tarayıcında, istersen açabileceğin herkese açık bir profil de.",
+    "cta": "Hesabımı aç",
+    "toggle": "Sayfamı herkese açık yap",
+    "bio": "Akşamları dizi, gün boyu müzik."
+  },
+  "custom-activity-section": {
+    "eyebrow": "Özel etkinlikler",
+    "title": "Durumun, kendi sözlerinle.",
+    "description": "Kişisel bir proje, arkadaşlarla oyun veya çalma listen. Yaptıklarını Discord profilinde göster."
+  },
+  "hero": {
+    "title-before": "Yaptığın şeyi",
+    "title-accent": "anlık olarak paylaş",
+    "description": "Nowly, etkinliğini zengin ve dinamik bir Discord varlığına dönüştürür.",
+    "install": "Nowly'yi Yükle",
+    "library": "Kitaplığa göz at",
+    "discord": "Discord topluluğuna katıl",
+    "discord-members": "{count, plural, one {# üye} other {# üye}}",
+    "cards": {
+      "netflix": {
+        "app-label": "Netflix izliyor",
+        "title": "Kağıt Ev",
+        "subtitle": "S1 B1. Bölüm 1",
+        "elapsed": "00:44",
+        "duration": "48:40",
+        "cta": "Bölümü izle"
+      },
+      "prime": {
+        "app-label": "Prime Video izliyor",
+        "title": "Reacher",
+        "subtitle": "S1 B1. Margrave'e Hoş Geldiniz",
+        "elapsed": "15:13",
+        "duration": "40:32",
+        "cta": "Bölümü izle"
+      },
+      "figma": {
+        "app-label": "Figma kullanıyor",
+        "title": "Figma'da tasarım yapıyor",
+        "subtitle": "Acme Corp",
+        "timer": "00:44"
+      },
+      "youtube": {
+        "app-label": "YouTube izliyor",
+        "title": "Grand Theft Auto VI: Genişletilmiş Bakış",
+        "subtitle": "Rockstar Games",
+        "elapsed": "14:10",
+        "duration": "26:48",
+        "cta": "Videoyu izle"
+      },
+      "twitch": {
+        "app-label": "Twitch izliyor",
+        "title": "Speedrun Elden Ring - Any%",
+        "subtitle": "NoctaPlays • Elden Ring",
+        "timer": "01:42:18",
+        "cta": "Canlı izle"
+      },
+      "chatgpt": {
+        "app-label": "ChatGPT kullanıyor",
+        "title": "Sohbet: Japonya gezi planı",
+        "timer": "12:34",
+        "cta": "Sohbeti aç"
+      },
+      "notion": {
+        "app-label": "Notion kullanıyor",
+        "title": "Bir sayfa düzenliyor",
+        "subtitle": "3. Çeyrek Yol Haritası",
+        "timer": "24:18"
+      },
+      "steam": {
+        "app-label": "Steam kullanıyor",
+        "title": "Bir oyuna bakıyor",
+        "subtitle": "Minecraft Legends",
+        "timer": "08:02",
+        "cta": "Mağaza sayfasını gör"
+      },
+      "github": {
+        "app-label": "GitHub kullanıyor",
+        "title": "Pull Request #39'u görüntülüyor",
+        "subtitle": "nowly-presence/presences",
+        "timer": "03:41",
+        "cta": "Pull Request'i gör"
+      }
+    }
+  },
+  "platforms": {
+    "eyebrow": "Platformlar",
+    "title": "Kullandığın platformlarla çalışır",
+    "description": "Nowly, zaten kullandığın hizmetlerde izlediğin, dinlediğin veya oynadığın şeyi gösterir."
+  },
+  "steps": {
+    "eyebrow": "Kurulum",
+    "title": "Üç adım, Discord takip eder",
+    "description": "Uzantı sekmeyi okur. Masaüstü uygulaması durumu Discord'a gönderir.",
+    "items": [
+      {
+        "title": "Uzantı",
+        "text": "Nowly'yi Chrome veya Firefox'a ücretsiz olarak ekle.",
+        "action": "İndir"
+      },
+      {
+        "title": "Masaüstü uygulaması",
+        "text": "Discord ile konuşan yerel köprüyü yükle.",
+        "action": "Uygulamayı al"
+      },
+      {
+        "title": "Tek bir varlık",
+        "text": "Kitaplıktan YouTube, Netflix veya Twitch'i etkinleştir.",
+        "action": "Kitaplığı aç"
+      }
+    ]
+  },
+  "cta": {
+    "title": "Nowly ile başla",
+    "description": "Ücretsiz uzantıyı yükle. Saniyeler içinde hazırsın.",
+    "other-versions": "Diğer sürümlere bak"
+  },
+  "features": {
+    "eyebrow": "Ürün",
+    "title": "Canlı hissettiren bir durum",
+    "description": "Bir tarayıcı uzantısı, bir masaüstü uygulaması ve imzalı betiklerden oluşan bir kitaplık.",
+    "items": [
+      {
+        "title": "Otomatik güncellemeler",
+        "description": "Başlık, kapak görseli, zaman damgaları ve oynatma durumu sayfa değiştikçe yenilenir."
+      },
+      {
+        "title": "İhtiyacın olanı yükle",
+        "description": "YouTube, Netflix, Twitch ve daha fazlası. Kitaplıktan tek tıkla bir varlığı etkinleştir."
+      },
+      {
+        "title": "Sayfada fazladan hiçbir şey yok",
+        "description": "Betikler yalnızca yüklediğin sitelerde çalışır, başka hiçbir yerde bir şey çalışmaz."
+      },
+      {
+        "title": "İmzalı betikler",
+        "description": "Resmi varlıklar çalıştırılmadan önce doğrulanır, böylece çalışma zamanı kontrol altında kalır."
+      },
+      {
+        "title": "Chrome ve Firefox",
+        "description": "Chromium tabanlı tarayıcılarda ve Firefox'ta çalışır. İndirme düğmesi tarayıcına göre değişir."
+      },
+      {
+        "title": "Masaüstü uygulaması",
+        "description": "Masaüstü uygulaması, Discord'un gerçekten kabul ettiği yerel köprüdür. Windows, macOS ve Linux'ta çalışır."
+      }
+    ]
+  },
+  "privacy-section": {
+    "eyebrow": "Gizlilik",
+    "title": "Etkinliğin bizim ürünümüz değil",
+    "description": "İzlediğin şey nowly.me'de değil, PC'nde kalır.",
+    "items": [
+      {
+        "title": "Hiçbir şey sunucularımızdan geçmez",
+        "description": "Uzantı, masaüstü uygulaması, ardından Discord. Başlık, platform ve oynatma bilgisi PC'nden asla çıkmaz."
+      },
+      {
+        "title": "İstemedikçe analiz yok",
+        "description": "Etkinleştirirsen, yalnızca Nowly'yi geliştirmeye yardımcı olur. İstediğin zaman kapatabilirsin."
+      },
+      {
+        "title": "Yalnızca yüklediğin siteler",
+        "description": "Bir varlık ancak yüklendikten sonra çalışır. Kaldırırsan, Nowly o siteye dokunmaz."
+      }
+    ],
+    "cta": "Gizlilik politikasını oku"
+  },
+  "open-source": {
+    "eyebrow": "Açık kaynak",
+    "title": "Bir varlık ekle",
+    "description": "Varlık betikleri herkese açıktır. Fork'la, yaz, bir PR aç. Başlamak için CLI ve dokümantasyon yeterlidir.",
+    "docs": "Dokümanları oku",
+    "file": "presence.ts"
+  },
+  "community": {
+    "eyebrow": "Topluluk",
+    "title": "Topluluğa katıl",
+    "description": "Soru sor, yeni platformlar öner ve Nowly'yi geliştiren ve kullanan kişilerle ipuçları paylaş.",
+    "cta": "Discord'a katıl",
+    "members": "{count, plural, one {# üye} other {# üye}}",
+    "online": "{count, number} çevrimiçi",
+    "support": "Nowly ücretsizdir. <link>Projeyi destekle</link>"
+  }
+}

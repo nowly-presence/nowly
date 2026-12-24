@@ -45,7 +45,8 @@
     "./proxy": "./src/proxy.ts"
   },
   "scripts": {
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "gen": "node --experimental-strip-types scripts/gen-locale-catalogs.ts"
   },
   "peerDependencies": {
     "next": "*"

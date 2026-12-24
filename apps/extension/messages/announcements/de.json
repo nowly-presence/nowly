@@ -1,0 +1,15 @@
+{
+  "announcements.subtitle": "Ankündigungen, Diensthinweise und Versionshinweise.",
+  "announcements.pinned": "Angeheftete Ankündigung",
+  "announcements.started": "Beginn: {date}",
+  "announcements.estimatedEnd": "Voraussichtliches Ende: {date}",
+  "announcements.expires": "Läuft ab: {date}",
+  "announcements.offline": "Gespeicherte Kopie. Verbindung nicht verfügbar oder Aktualisierung fehlgeschlagen. Hinweise können sich geändert haben.",
+  "announcements.updated": "Zuletzt geprüft: {date}",
+  "announcements.loading": "Neuigkeiten werden gesucht…",
+  "announcements.refresh": "Neuigkeiten aktualisieren",
+  "announcements.empty": "Keine Neuigkeiten vorhanden",
+  "announcements.emptyHint": "Veröffentlichte Ankündigungen und Versionshinweise erscheinen hier. Zum erneuten Versuch aktualisieren.",
+  "announcements.unavailable": "Dieser Hinweis ist nicht mehr verfügbar",
+  "announcements.unavailableHint": "Er ist möglicherweise beendet oder abgelaufen. Aktuelle Hinweise stehen in den Neuigkeiten."
+}

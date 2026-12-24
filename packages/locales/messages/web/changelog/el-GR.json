@@ -1,0 +1,22 @@
+{
+  "changelogPage": {
+    "eyebrow": "Σημειώσεις έκδοσης",
+    "title": "Τι άλλαξε",
+    "description": "Κάθε έκδοση του Nowly, από το πιο πρόσφατο build του καταστήματος μέχρι την πρώτη δημόσια έκδοση.",
+    "read": "Διάβασε τις σημειώσεις",
+    "banner-alt": "Ιστότοπος Nowly {version}",
+    "docs": "Πλήρεις σημειώσεις",
+    "back": "Όλες οι εκδόσεις",
+    "library": "Βιβλιοθήκη",
+    "update-eyebrow": "Ενημέρωση επέκτασης",
+    "update-title": "Το Nowly {version} εγκαταστάθηκε",
+    "update-description": "Αυτά άλλαξαν σε αυτή την έκδοση.",
+    "meta-title": "Nowly {version}",
+    "missing": "Οι σημειώσεις για αυτή την έκδοση δεν είναι ακόμη στον ιστότοπο. Μπορείς πάντα να δεις το πλήρες ιστορικό αλλαγών στην τεκμηρίωση.",
+    "current-on-chrome": "Διαθέσιμο τώρα στο Chrome Web Store",
+    "current-on-firefox": "Διαθέσιμο τώρα στο Firefox Add-ons",
+    "discord-title": "Έχεις σχόλια για αυτή την ενημέρωση;",
+    "discord-description": "Ένα σφάλμα, μια ιδέα ή απλώς μια σκέψη: πες μας το απευθείας στο Discord.",
+    "discord-cta": "Συμμετοχή στο Discord"
+  }
+}

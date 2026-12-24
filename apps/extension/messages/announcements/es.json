@@ -1,0 +1,15 @@
+{
+  "announcements.subtitle": "Anuncios, avisos de servicio y notas de versión.",
+  "announcements.pinned": "Anuncio fijado",
+  "announcements.started": "Inicio: {date}",
+  "announcements.estimatedEnd": "Fin estimado: {date}",
+  "announcements.expires": "Caduca: {date}",
+  "announcements.offline": "Copia guardada. Sin conexión o error al actualizar. Los avisos pueden haber cambiado.",
+  "announcements.updated": "Última comprobación: {date}",
+  "announcements.loading": "Buscando noticias…",
+  "announcements.refresh": "Actualizar noticias",
+  "announcements.empty": "No hay noticias que mostrar",
+  "announcements.emptyHint": "Los anuncios y notas de versión publicados aparecen aquí. Actualiza para reintentar.",
+  "announcements.unavailable": "Este aviso ya no está disponible",
+  "announcements.unavailableHint": "Puede haber terminado o caducado. Vuelve a Noticias para ver los avisos actuales."
+}

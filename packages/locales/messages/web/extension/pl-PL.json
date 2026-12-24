@@ -1,0 +1,74 @@
+{
+  "extensionPage": {
+    "eyebrow": "Rozszerzenie przeglądarki",
+    "title": "Rozszerzenie, które odczytuje Twoje karty",
+    "description": "Nowly wykrywa, co oglądasz, słuchasz lub w co grasz, a następnie wysyła to do aplikacji desktopowej dla Discorda.",
+    "detected": "Wykryto",
+    "card-title": "Dodaj do {browser}",
+    "browsers": {
+      "chrome": "Chrome",
+      "firefox": "Firefox"
+    },
+    "card-description": {
+      "chrome": "Dostępne w Chrome Web Store. Działa też z Edge, Brave i Opera.",
+      "firefox": "Dostępne na addons.mozilla.org."
+    },
+    "dev-version": "Zobacz wersję deweloperską",
+    "trust-title": "Co robi",
+    "trust-items": [
+      {
+        "title": "Tylko zainstalowane strony",
+        "text": "Obecność działa dopiero po zainstalowaniu z biblioteki."
+      },
+      {
+        "title": "Nic nie opuszcza Twojego komputera",
+        "text": "Tytuł i aktywność trafiają do aplikacji desktopowej, nie do nowly.me."
+      },
+      {
+        "title": "Podpisane skrypty",
+        "text": "Oficjalne obecności są weryfikowane przed uruchomieniem."
+      }
+    ],
+    "guide-title": "Zainstaluj",
+    "guide-items": [
+      {
+        "title": "Dodaj rozszerzenie",
+        "text": "Ze sklepu Twojej przeglądarki, jednym kliknięciem."
+      },
+      {
+        "title": "Zainstaluj aplikację desktopową",
+        "text": "To ona rozmawia z Discordem."
+      },
+      {
+        "title": "Włącz obecność",
+        "text": "Z biblioteki dodaj YouTube, Netflix lub Twitch."
+      }
+    ],
+    "guide-desktop": "Zobacz aplikację desktopową",
+    "guide-library": "Otwórz bibliotekę"
+  },
+  "extensionConnectPage": {
+    "eyebrow": "Rozszerzenie",
+    "title": "Połącz rozszerzenie",
+    "description": "Zaloguj się przez Discord, aby synchronizować obecności i ustawienia między przeglądarkami. To opcjonalne: bez konta Nowly działa tak jak wcześniej.",
+    "checking": "Sprawdzanie konta...",
+    "sign-in-title": "Zaloguj się przez Discord",
+    "sign-in-description": "Nowly odczytuje tylko twoją nazwę, awatar i adres e-mail z Discorda. Twoja aktywność nigdy nie przechodzi przez nasze serwery.",
+    "sign-in": "Kontynuuj z Discordem",
+    "connect-title": "Połącz tę przeglądarkę",
+    "connect-description": "Twoje rozszerzenie Nowly zostanie połączone z kontem {name}.",
+    "connect": "Połącz rozszerzenie",
+    "connecting": "Łączenie rozszerzenia...",
+    "done-title": "Gotowe",
+    "done-description": "Rozszerzenie jest połączone. Możesz zamknąć tę kartę i wrócić do Nowly.",
+    "not-detected-title": "Nie wykryto rozszerzenia",
+    "not-detected-description": "Otwórz tę stronę w przeglądarce, w której zainstalowano Nowly, albo najpierw zainstaluj rozszerzenie.",
+    "error-title": "Nie udało się ukończyć tego kroku",
+    "error-description": "Wybierz Spróbuj ponownie, aby powtórzyć ten krok. Jeśli problem nadal występuje, skontaktuj się z pomocą techniczną.",
+    "retry": "Spróbuj ponownie",
+    "signed-in-as": "Zalogowano jako {name}.",
+    "switch-account": "To nie ty? Zmień konto",
+    "mismatch-description": "Rozszerzenie jest zalogowane na inne konto Nowly niż ta sesja ({name}). Zmień konto, aby autoryzować właściwe.",
+    "switch-account-action": "Zmień konto"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "brandingPage": {
+    "eyebrow": "Penjenamaan",
+    "title": "Bahan jenama",
+    "description": "Susunan logo dan warna jenama untuk Nowly. Sila jangan mengherotkan, menukar warna, atau mengubah logo.",
+    "logo": "Logo",
+    "icon": "Ikon",
+    "colors": "Warna",
+    "download-svg": "SVG",
+    "download-png": "PNG",
+    "variants": {
+      "blue": "Biru",
+      "dark": "Gelap (latar belakang cerah)",
+      "white": "Putih (latar belakang gelap)",
+      "canary": "Canary"
+    },
+    "swatches": {
+      "primary-light": "Utama (cerah)",
+      "primary-dark": "Utama (gelap)",
+      "background-light": "Latar belakang (cerah)",
+      "background-dark": "Latar belakang (gelap)",
+      "canary-accent": "Aksen Canary",
+      "canary-ink": "Dakwat Canary"
+    }
+  }
+}

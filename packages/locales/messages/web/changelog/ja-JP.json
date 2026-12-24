@@ -1,0 +1,22 @@
+{
+  "changelogPage": {
+    "eyebrow": "リリースノート",
+    "title": "変更内容",
+    "description": "最新のストアビルドから最初の公開バージョンまで、Nowlyの各リリース。",
+    "read": "ノートを読む",
+    "banner-alt": "Nowly {version} ウェブサイト",
+    "docs": "完全なノート",
+    "back": "すべてのリリース",
+    "library": "ライブラリ",
+    "update-eyebrow": "拡張機能のアップデート",
+    "update-title": "Nowly {version} をインストールしました",
+    "update-description": "このリリースでの変更点はこちらです。",
+    "meta-title": "Nowly {version}",
+    "missing": "このバージョンのノートはまだサイトに掲載されていません。ドキュメントで完全なチェンジログを確認できます。",
+    "current-on-chrome": "現在Chromeウェブストアで公開中",
+    "current-on-firefox": "現在Firefox Add-onsで公開中",
+    "discord-title": "このアップデートへのご意見は？",
+    "discord-description": "バグ、アイデア、ちょっとした感想など、Discordで直接お聞かせください。",
+    "discord-cta": "Discordに参加"
+  }
+}

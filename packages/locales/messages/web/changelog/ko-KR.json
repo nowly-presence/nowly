@@ -1,0 +1,22 @@
+{
+  "changelogPage": {
+    "eyebrow": "릴리스 노트",
+    "title": "변경 사항",
+    "description": "최신 스토어 빌드부터 최초 공개 버전까지, Nowly의 모든 릴리스.",
+    "read": "노트 읽기",
+    "banner-alt": "Nowly {version} 웹사이트",
+    "docs": "전체 노트",
+    "back": "모든 릴리스",
+    "library": "라이브러리",
+    "update-eyebrow": "확장 프로그램 업데이트",
+    "update-title": "Nowly {version}이(가) 설치되었습니다",
+    "update-description": "이번 릴리스에서 변경된 내용입니다.",
+    "meta-title": "Nowly {version}",
+    "missing": "이 버전에 대한 노트는 아직 사이트에 없습니다. 문서에서 전체 변경 로그를 확인할 수 있습니다.",
+    "current-on-chrome": "현재 Chrome 웹 스토어에 게시됨",
+    "current-on-firefox": "현재 Firefox Add-ons에 게시됨",
+    "discord-title": "이번 업데이트에 대한 의견이 있나요?",
+    "discord-description": "버그, 아이디어, 사소한 생각까지 Discord에서 바로 알려 주세요.",
+    "discord-cta": "Discord 참여하기"
+  }
+}

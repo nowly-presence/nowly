@@ -1,0 +1,22 @@
+{
+  "changelogPage": {
+    "eyebrow": "Informacje o wydaniu",
+    "title": "Co się zmieniło",
+    "description": "Każde wydanie Nowly, od najnowszego builda w sklepie po pierwszą publiczną wersję.",
+    "read": "Przeczytaj informacje",
+    "banner-alt": "Strona Nowly {version}",
+    "docs": "Pełne informacje",
+    "back": "Wszystkie wydania",
+    "library": "Biblioteka",
+    "update-eyebrow": "Aktualizacja rozszerzenia",
+    "update-title": "Nowly {version} jest zainstalowane",
+    "update-description": "Oto, co zmieniło się w tym wydaniu.",
+    "meta-title": "Nowly {version}",
+    "missing": "Informacje o tej wersji nie są jeszcze na stronie. Możesz jednak przejrzeć pełny changelog w dokumentacji.",
+    "current-on-chrome": "Aktualnie dostępne w Chrome Web Store",
+    "current-on-firefox": "Aktualnie dostępne w Firefox Add-ons",
+    "discord-title": "Masz uwagi do tej aktualizacji?",
+    "discord-description": "Błąd, pomysł albo po prostu opinia: napisz do nas bezpośrednio na Discordzie.",
+    "discord-cta": "Dołącz do Discorda"
+  }
+}

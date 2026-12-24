@@ -1,0 +1,90 @@
+{
+  "metadata": {
+    "title": "Nowly | あらゆるサイトをDiscord Rich Presenceに",
+    "description": "Nowlyは、あなたが見ている、聴いている、プレイしているものを、リッチでライブなDiscordプレゼンスに変えます。",
+    "keywords": [
+      "Discord Rich Presence",
+      "Discordアクティビティ",
+      "Nowly",
+      "ブラウザ拡張機能",
+      "YouTube Discord",
+      "Spotify Discord",
+      "Netflix Discord"
+    ]
+  },
+  "pages": {
+    "library": {
+      "title": "ライブラリ",
+      "description": "NowlyがDiscordで共有できるプラットフォームを見てみましょう。"
+    },
+    "desktop": {
+      "title": "デスクトップアプリ",
+      "description": "アクティビティをDiscordに送信するためのデスクトップアプリをダウンロードしてください。"
+    },
+    "extension": {
+      "title": "ブラウザ拡張機能",
+      "description": "Nowly拡張機能をChromeまたはFirefoxに追加して、見ている、聴いている、プレイしているものを検出しましょう。"
+    },
+    "changelog": {
+      "title": "リリースノート",
+      "description": "Nowlyの変更内容を確認しましょう。"
+    },
+    "canary": {
+      "title": "Nowly Canary",
+      "description": "テスト用のパッケージ化されていないChromeまたはFirefoxビルドをダウンロード。"
+    },
+    "branding": {
+      "title": "ブランディング",
+      "description": "Nowlyのロゴとブランドカラー。"
+    },
+    "status": {
+      "title": "ステータス",
+      "description": "Nowlyのウェブサイト、API、プレゼンスライブラリ、ホストダウンロードのライブステータス。"
+    },
+    "uninstall": {
+      "title": "拡張機能を削除しました",
+      "description": "またお会いできることを願っています。何が問題だったか教えてください。Nowlyの改善に役立ちます。"
+    },
+    "consent": {
+      "title": "あなたのデータ",
+      "description": "任意のアナリティクス同意を管理し、お使いのデバイスに対してNowlyが保存しているデータを表示、エクスポート、削除できます。"
+    },
+    "roadmap": {
+      "title": "ロードマップ",
+      "description": "Nowlyのこれからと、現在取り組んでいる優先事項をご紹介します。"
+    },
+    "extensionConnect": {
+      "title": "拡張機能を接続",
+      "description": "Discordでログインして、ブラウザ間でNowlyを同期します。"
+    },
+    "guides": {
+      "title": "ガイド",
+      "description": "Nowly の設定、Discord Rich Presence のトラブル解決、プライバシーの管理、プレゼンスの作り方を解説するガイドです。"
+    },
+    "about": {
+      "title": "Nowly について",
+      "description": "Nowly を作っている人、存在する理由、仕組み、資金について。"
+    },
+    "create-with-ai": {
+      "title": "AIでプレゼンスを作成",
+      "description": "AIクライアントをNowlyに接続して、任意のウェブサイト向けのDiscordプレゼンスを作らせましょう。"
+    },
+    "contact": {
+      "title": "お問い合わせ",
+      "description": "Nowly のヘルプ、バグや未対応のプレゼンスの報告、チームへの非公開メッセージはこちらから。"
+    },
+    "discord": {
+      "title": "Nowly の Discord に参加",
+      "description": "チームや他のユーザーからヘルプを受け、最新情報を追い、プレゼンスや機能のアイデアを共有できます。"
+    },
+    "donate": {
+      "title": "Nowly を支援",
+      "description": "Nowly は広告もサブスクもない無料のツールです。寄付の使途を見て、Ko-fi や GitHub Sponsors でプロジェクトを支援できます。"
+    }
+  },
+  "not-found": {
+    "title": "ページが見つかりません",
+    "description": "このページは存在しないか、移動しました。",
+    "home": "ホームに戻る"
+  }
+}

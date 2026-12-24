@@ -1,0 +1,240 @@
+{
+  "legal": {
+    "publisher-name": "K.Ring",
+    "publisher-siren": "105 793 194",
+    "publisher-address": "62450 Bapaume, France",
+    "publisher-email": "contact@nowly.me"
+  },
+  "privacy-page": {
+    "badge": "Gizlilik",
+    "title": "Gizlilik Politikası",
+    "description": "Nowly'nin verilerini nasıl işlediği, cihazında ne kaldığı ve neyin iznine bağlı olduğu.",
+    "last-updated": "2026-12-20",
+    "data-region": "Avrupa Birliği (Contabo GmbH tarafından sağlanan VPS, Almanya)",
+    "intro": "Bu politika, veri sorumlusu <strong>{publisherName}</strong> tarafından kişisel verilerin işlenmesini açıklar. Rich Presence mesajları masaüstü uygulamasıyla cihazdaki Discord'a ulaşır. Ancak tüm özellikler çevrimdışı değildir: eşitleme, görsel istekleri, talep edilen yüklemeler ve isteğe bağlı istatistikler API veya sağlayıcılarımızı kullanır.",
+    "sections": [
+      {
+        "title": "Veri Sorumlusu",
+        "body": "Veri sorumlusu, şahıs işletmesi (mikro işletme), SIREN {publisherSiren}, {publisherAddress} olan <strong>{publisherName}</strong>'dir. E-posta: <a href=\"mailto:{publisherEmail}\">{publisherEmail}</a>. Tam kimlik bilgileri <a href=\"/legal-notice\">yasal bildirimde</a> yer alır. Bir veri koruma görevlisi atanmamıştır."
+      },
+      {
+        "title": "Nowly nedir",
+        "body": "Nowly, bir <strong>tarayıcı uzantısı</strong> (Chrome ve Firefox), Discord ile yerel olarak konuşan bir <strong>masaüstü uygulaması</strong>, bir <strong>web sitesi</strong> (nowly.me), <strong>dokümantasyon</strong> (<a href=\"https://docs.nowly.me\">docs.nowly.me</a>), herkese açık bir <strong>API</strong> ve isteğe bağlı <strong>Canary</strong> test derlemelerini içerir. Uzantı, tarayıcında desteklenen siteleri algılar ve masaüstü uygulamasıyla birlikte yerel bir IPC kanalı üzerinden Discord Rich Presence'ı günceller."
+      },
+      {
+        "title": "Cihazında işlenen veriler (uzantı)",
+        "body": "Yerel depolamada presence'lar, imzalı paketler, ayarlar, kısayollar, kurulum durumu, mevcut etkinlik, desteklenen site URL'lerini içeren günlükler, Discord profil kopyası (ID, ad, avatar), özel etkinlikler ve görseller saklanır. Üretilen cihaz UUID'si, istatistik izninden bağımsız olarak yükleme gibi talep edilen API hizmetlerinde kurulumu tanımlar. Ağ özellikleri aşağıda açıklanır. Sıfırlama veya kaldırma yerel verileri siler, uzak görselleri veya üçüncü taraf kopyalarını hemen silmez.<br/><br/>Yıl sonu özeti: uzantı, Discord'da paylaşılan dakikaları hizmet başına, ayı, günü ve saatiyle birlikte sayabilir. Bu sayaçlarla birlikte yalnızca hizmetin adını, tanımlayıcısını ve rengini saklar; başlıkları, adresleri veya özel etkinlikleri asla saklamaz ve yalnızca içinde bulunulan yılı tutar. Bu veriler tarayıcınızda kalır: bize gönderilmez ve eşitlenmez. Kullanım istatistiklerini kabul ettiyseniz varsayılan olarak açıktır ve uzantı ayarlarından istediğiniz zaman açıp kapatabilirsiniz. Kapatmak saymayı durdurur; cihaz verilerini silmek veya uzantıyı kaldırmak bu verileri siler. Paylaşım görseli cihazınızda oluşturulur ve yalnızca siz paylaşırsanız cihazdan çıkar."
+      },
+      {
+        "title": "Özel etkinlikler, görseller ve paylaşım",
+        "body": "Özel etkinlik metinleri, düğmeleri ve ayarları 2.4.0'da yereldir ve hesapla eşitlenmez. Yükleme veya gömülü görsel içe aktarma, hizmet yapılandırıldığında dosyaları API ve Cloudflare R2'ye gönderir. Cihaz UUID'si, SHA-256, MIME, boyut, depolama anahtarı ve oluşturulma/son kullanım tarihlerini saklarız. IP dahil teknik istek verileri güvenlik ve hız sınırlaması için işlenebilir. Hesapsız ve istatistikler kapalıyken çalışır. Dayanak: talep edilen hizmet (GVKT md. 6(1)(b)) ve güvenlik/kötüye kullanım önlemede meşru menfaat (f).<br/><br/>Görsel URL'leri bunları elde eden herkese açıktır, özel depolama değildir. Discord ve dağıtım sağlayıcıları görselleri alıp önbelleğe koyabilir; harici HTTPS görselleri sağlayıcı politikalarına tabidir. Cloudflare depolama/dağıtımı ve uluslararası aktarımlar aşağıda açıklanır. VPS'nin AB'de olması tüm görsel işlemenin yalnızca AB'de olacağını garanti etmez. JSON, metinleri, bağlantıları ve mevcut yerel görselleri içerir; cihaz belirteci, yerel etkinlik ID'si ve etkinlik durumu içermez. Alıcılar dosyaları yeniden dağıtabilir; içe aktarma görselleri yeniden yükler."
+      },
+      {
+        "title": "Görsellerin saklanması ve silinmesi",
+        "body": "30 gün kullanılmayan görseller temizliğe uygun olur; etkinleştirme ve düzenli yenileme süreyi uzatır. Gerçek silme, temizliğin çalışmasına ve depolamaya başarılı erişime bağlıdır. Uzantı kullanılmayan görsel başvurularının kaldırılmasını ister. Kimliği doğrulanmış cihaz dışa aktarımı URL ve meta verileri içerir; cihaz silme uzak dosya ve kayıtların silinmesini ister, depolama hataları yeniden deneme gerektirebilir. Sıfırlama, kaldırma, eşitlemeyi durdurma veya hesap silme bunun yerine geçmez. Kaldırmadan önce cihaz verisi kontrollerini kullan veya cihaz ID'siyle <a href=\"mailto:{publisherEmail}\">{publisherEmail}</a> adresine yaz; belirteci yayımlama. Tarayıcı/CDN/Discord önbellekleri ve paylaşılan dosyalar kalabilir. Etkinliği yeniden kullanmak yerel görselleri yeniden yükleyebilir."
+      },
+      {
+        "title": "Tarayıcı uzantısı izinleri",
+        "body": "Uzantının çalışması için belirli izinlere ihtiyacı vardır:<ul><li><strong>Web sitelerine erişim</strong> (geniş bir host izni dahil): Nowly'nin desteklenen platformları algılayabilmesi için ziyaret ettiğin sayfalarda hafif bir içerik betiği çalışabilir. Tarama geçmişini sunucularımıza göndermek için kullanılmaz.</li><li><strong>User Scripts</strong> (Chromium): Varlık betikleri eşleşen sitelerde çalışır. Resmi katalog betikleri kriptografik olarak imzalanır (ECDSA P-256) ve çalıştırılmadan önce yerel olarak doğrulanır. Canary ve yan yüklenmiş paketler, üretim sürümüyle aynı imza garantilerine sahip olmayabilir; bunları deneysel olarak kabul et.</li></ul>"
+      },
+      {
+        "title": "Cihazında işlenen veriler (masaüstü uygulaması)",
+        "body": "Masaüstü uygulaması, NowlyClient önbellek dizininde <code>nowly-host.log</code> adlı yerel bir günlük yazabilir, örneğin:<ul><li>Windows: <code>%LOCALAPPDATA%\\NowlyClient\\</code></li><li>macOS: <code>~/Library/Caches/NowlyClient/</code></li><li>Linux: <code>~/.cache/NowlyClient/</code></li></ul>Dosya, Discord'a gönderilen zaman damgalarını ve etkinlik ayrıntılarını içerebilir. Bilgisayarında kalır ve sunucularımıza yüklenmez. İstediğin zaman silebilirsin."
+      },
+      {
+        "title": "Kullanım istatistikleri",
+        "body": "Web sitesi: kendi sunucumuzda barındırılan Umami betiği (stats.nowly.me) sayfa görüntülemelerini, yönlendireni, ülkeyi, tarayıcıyı, cihazı ve dili ölçer; ayrıca birkaç olayı (uzantı indirme tıklaması, kaldırma sayfası) kaydeder. Çerez ayarlamaz; kalıcı ziyaretçi kimliği veya tam IP adresi saklamaz; oturumlar teknik verilerin tek yönlü bir özetinden türetilir. Uzantı: ayrı onay (opt-in); API’miz Umami’ye kapalı bir listedeki olayları aktarır: eylem, kaynak, presence kategorisi/kaynağı ve kohort günü/geri dönüş aşaması. Hesap/cihaz kimliği, gerçek sayfa URL’si, arama, etkinlik metni veya izlenen içerik gönderilmez. Geri dönüş pencereleri (D1/D7/D30) iletilen bir kimlik değil, yerel tarihler ve tekilleştirme işaretleri kullanır. Onayın geri çekilmesi sonraki gönderimleri durdurur ve bu yerel işaretleri siler; geri çekme olayı gönderilmez. Yola çıkmış bir istek geri alınamaz. Teknik IP verileri güvenlik için API’mize ulaşabilir ancak iletilmez. Cihazın işlevsel hizmetleri ayrı kalır."
+      },
+      {
+        "title": "Nowly hesabı ve eşitleme (isteğe bağlı)",
+        "body": "Giriş yapmak <strong>isteğe bağlıdır</strong>: hesap olmadan uzantı tam olarak eskisi gibi çalışır. nowly.me üzerinde ya da uzantı ayarlarından Discord ile giriş yaparsan Discord kullanıcı kimliğini, adını, avatarını ve e-posta adresini alır ve bir Nowly hesabı oluştururuz. Uzantıyı tarayıcıların arasında eşitlemek için API'miz şunların bir kopyasını saklar:<ul><li>uzantı ayarların (tema, diller, zamanlamalar, öncelik sırası), geliştirici ayarları hariç;</li><li>kurulu presence'ların listesi, açık olup olmadıkları ve zamanlamaları;</li><li>her presence için ayarların;</li><li>keşfettiğin yenilikler.</li></ul>Mevcut etkinliğini, sekmelerini, ziyaret ettiğin sayfaları ya da geçmişini <strong>asla</strong> saklamayız. Bağladığın cihazlar, verdikleri beğenilerle birlikte hesabına bağlanır. Hukuki dayanak: talep ettiğin hizmetin sunulması (GVKT md. 6(1)(b)). Bu veriler hesabın var olduğu sürece saklanır. Uzantıda “Eşitlemeyi durdur” eşitlenmiş kopyayı siler. <a href=\"/account\">Hesap sayfasında</a> verilerini indirebilir, bir cihazın bağlantısını kaldırabilir ya da her şeyi silen hesap silme işlemini yapabilirsin.<br/><br/><strong>Presence gönderimleri ve yapay zeka geçmişi.</strong> Bir presence'ı oluşturucudan incelemeye gönderirken, yapay zeka asistanının onu oluştururken yaptığı araç çağrılarının geçmişini ekleyebilirsiniz: araç adı, presence adı, durum, süre ve kısa bir sonuç metni; yapay zekaya yazdığınız mesajlar asla. Seçenek açık kalırsa API'mize gönderilir, yalnızca Nowly inceleyicileri okuyabilir, asla yayımlanmaz veya CDN'ye gönderilmez ve gönderim silinene ya da hesabınız silinene kadar gönderimle birlikte saklanır. Taslağı tuttuğunuz sürece bir kopya tarayıcınızda kalır. Hukuki dayanak: gönderimleri incelemeye yönelik meşru menfaatimiz (m. 6/1-f)."
+      },
+      {
+        "title": "Kozmetikler ve sezonluk etkinlikler",
+        "body": "Uzantı, API'mizden ve Cloudflare R2'den (cdn.nowly.me/cosmetics) o anda sunulan hediyeleri ve süslemeleri, gösterdiği tekliflerin durumunu (örneğin Advent takviminin kapıları) ve aldığınız kozmetiklerin dosyalarını indirir. Bu istekler hiçbir tanımlayıcı içermez; her istek gibi IP adresinizi iletir ve bunu güvenlik ve istek sınırlama için işleriz. Bir kapının ya da hediyenin açılıp açılamayacağına sunucumuzun saati ve uzantının bu isteklerle gönderdiği cihazınızın UTC farkı (UTC−12 ile UTC+14 arasıyla sınırlı) karar verir; cihazınızın tarihi asla kullanılmaz.<br/><br/>Hesapsız bir hediye açtığınızda API'miz rastgele bir alım numarası, teklifi, kozmetiği ve günü cihaz ya da hesap tanımlayıcısı olmadan kaydeder; uzantınız imzalı bir makbuz saklar. Oturum açtıysanız ya da daha sonra oturum açıp uzantınız makbuzlarını gönderdiğinde, alım Nowly hesabınıza bağlanır ve koleksiyonunuz cihazlarınızda sizinle gelir. Alınan kozmetikler, makbuzlar ve kuşanılan öğeler tarayıcı depolamanızda da kalır.<br/><br/>Hesabınıza bağlı alımlar veri dışa aktarımınızda yer alır ve hesabınızla birlikte silinir. Bağlı olmayan alımlar kişisel veri içermez ve makbuzları doğrulamak için saklanır. İndirilen kozmetikler uzantının yalıtılmış bir sayfasında çalışır; ağa, depolamanıza ya da etkinliğinize erişemez. Hukuki dayanaklar: talep edilen hizmetin sunulması (GDPR md. 6(1)(b)) ve güvenlik ile kötüye kullanımın önlenmesine ilişkin meşru menfaatler (md. 6(1)(f))."
+      },
+      {
+        "title": "Discord",
+        "body": "Nowly, Discord masaüstü/tarayıcı istemcisiyle <strong>yerel IPC</strong> üzerinden konuşur. Tipik Rich Presence alanları platform adı, başlık, kanal veya yazar, oynatma/duraklatma durumu ve zaman damgalarını içerir. Discord profilini görebilen herkes bu durumu görebilir. Discord bunu aldığında, Discord'un kendi işleme süreci geçerli olur. <a href=\"https://discord.com/privacy\">Discord'un gizlilik politikasına</a> bakabilirsin.<br/><br/>API ayrıca, hesap özellikleri (örneğin değerlendirmeler) için isteğe bağlı Discord OAuth sonrasında bir oturum belirteci (JWT, genellikle 30 gün) verebilir. Herkese açık pazarlama sitesi bir hesap gerektirmez. Hiç giriş yapmazsan, senin için bu belirteci oluşturmayız."
+      },
+      {
+        "title": "Yasal Dayanaklar (GDPR Madde 6)",
+        "body": "<ul><li><strong>Web sitesi kullanım istatistikleri</strong>: siteyi anlamak ve geliştirmek konusunda meşru menfaat (md. 6/1-f); çerez ayarlanmaz. <strong>Uzantı kullanım istatistikleri (opt-in)</strong>: açık rıza (md. 6/1-a); uzantıda istediğiniz zaman geri çekebilirsiniz, geri çekmeden önceki işlemenin hukuka uygunluğu etkilenmez.</li><li><strong>Dil çerezi ve dokümantasyon çerezi</strong>: talep ettiğin hizmet için gerekli ve/veya dilini hatırlamada meşru menfaat (Madde 6(1)(b) ve/veya (f)).</li><li><strong>Tema bayrağı</strong> (yerel depolama): kullanılabilir bir arayüzde meşru menfaat (Madde 6(1)(f)).</li><li><strong>Görsel proxy</strong>: tarayıcında her üçüncü taraf CDN'sini yüklemeden katalog ve etkinlik görsellerini görüntülemede meşru menfaat (Madde 6(1)(f)).</li><li><strong>İsteğe bağlı Discord girişi</strong>: talep ettiğin hesap özelliğinin yerine getirilmesi (Madde 6(1)(b)) ve gerektiğinde API'yi güvence altına almadaki meşru menfaatimiz (Madde 6(1)(f)).</li><li><strong>GitHub, Discord topluluğu, Ko-fi, GitHub Sponsors</strong>: bu hizmetlere göndermeyi seçtiğin veriler kendi politikalarına göre işlenir; yanıt vermek için bize yönelttiğin herkese açık issue'ları veya mesajları okuruz (Madde 6(1)(b) veya (f))."
+      },
+      {
+        "title": "Saklama",
+        "body": "<ul><li><strong>Yerel uzantı ve masaüstü günlükleri</strong>: sen silene, sıfırlayana veya kaldırana kadar.</li><li><strong>Dil çerezi</strong>: 1 yıl, dil değiştirdiğinde yenilenir.</li><li>Yerel işaretler onay geri çekilene veya silinene kadar kalır. Burada Umami toplu verileri için otomatik silme süresi uygulanmamıştır; sunucu ayarı doğrulanmamıştır. Yeni toplu veriler cihaz kimliğiyle bulunamaz.</li><li><strong>JWT (giriş yaparsan)</strong>: çıkış yapmadığın veya biz iptal etmediğimiz sürece yaklaşık 30 gün.</li><li><strong>Kozmetik talepleri</strong>: bir Nowly hesabına bağlı talepler hesap silinene kadar; kişisel veri içermeyen bağlı olmayan talepler, makbuzlar doğrulanabildiği sürece, otomatik silme süresi olmadan.</li></ul>"
+      },
+      {
+        "title": "İşleyiciler ve aktarımlar",
+        "body": "Şunları kullanıyoruz:<ul><li>Web sitesini, API'yi ve PostgreSQL'i çalıştırdığımız VPS'in barındırma sağlayıcısı olarak <strong>Contabo GmbH</strong> (Almanya). Sunucuyu yayıncı yönetir. İşleme <strong>{dataRegion}</strong>'de gerçekleşir. Bu, AB içi bir barındırma düzenlemesidir, ABD'ye bir aktarım değildir. <a href=\"https://contabo.com/en/legal/privacy-policy/\">Contabo gizlilik politikası</a>.</li><li>Statik dosyaları (küçük resimler, masaüstü yükleyicileri, Canary zip'leri) sunmak ve siteleri korumak için <strong>Cloudflare</strong>. Aktarımlar SCC'lere ve uygulanabildiği durumlarda AB-ABD Veri Gizliliği Çerçevesi'ne dayanabilir.</li><li>Nowly üzerinden yayımlanan metinlerin (duyurular, presence sürüm notları ve otomatik çeviri için gönderilen içerik üreticisi presence metinleri) makine çevirisi için <strong>Microsoft</strong> (Azure AI Translator). Aktarımlar SCC'lere ve uygulanabildiği durumlarda AB-ABD Veri Gizliliği Çerçevesi'ne dayanabilir.</li><li>Presence sürüm notlarını yazmak için <strong>Cloudflare Workers AI</strong>. Yalnızca bir presence güncellemesinin commit başlıkları, presence adı ve değişen dosya türüyle birlikte gönderilir; kullanıcı verisi gönderilmez.</li><li>Uzantıyı dağıtmak için <strong>Google</strong> (Chrome Web Store) ve <strong>Mozilla</strong> (Firefox Add-ons); mağazaları yükleyici ve hesap verilerini kendi şartlarına göre işler.</li><li>Web sitesinde reklam <strong>etkinleştirildiğinde</strong> yalnızca <strong>Google AdSense</strong> (etkinleştirmediğimiz sürece kapalıdır). Bu durumda Google, Google'ın şartlarına göre reklam çerezleri için bağımsız veya ortak veri sorumlusu olarak hareket eder.</li></ul><strong>Özel bir API URL'si</strong> ayarlarsan, trafik seçtiğin sunucuya gider. Bu politika o sunucu için geçerli değildir."
+      },
+      {
+        "title": "Görsel proxy",
+        "body": "API'miz, arayüzün görselleri gösterebilmesi için genel küçük resim URL'lerini (YouTube, Twitch ve benzer CDN'ler) alabilir. Proxy'yi reklam profilleri satmak için kullanmıyoruz. Talep edilen URL, izlemekte olduğun bir başlıkla hâlâ ilgili olabilir. Bu isteklerin günlükleri, hizmeti işletmek ve güvence altına almak için teknik olarak gerekli olduğu kadar saklanır."
+      },
+      {
+        "title": "Çerezler",
+        "body": "Tarayıcı temayı yerel olarak saklar. Uzantı onayı ve yerel geri dönüş/tekilleştirme tarihlerini saklar. Web sitesi istatistikleri (kendi sunucumuzda barındırılan Umami) çerez veya kalıcı ziyaretçi kimliği ayarlamaz. Uzantı onayının geri çekilmesi uzantı istatistiklerini durdurur."
+      },
+      {
+        "title": "Güvenlik",
+        "body": "Resmi varlık paketleri imzalanmıştır (ECDSA P-256). Üretim uzantısı, katalog varlıklarını çalıştırmadan önce imzaları doğrular. Zip dosyaları olarak dağıtılan Canary derlemeleri test yazılımıdır ve imzasız olabilir. Güvenilmeyen kaynaklardan paket yükleme."
+      },
+      {
+        "title": "Haklarınız",
+        "body": "Onayı /consent ve uzantı ayarlarından geri çekebilirsiniz. GDPR hakları: <a href=\"mailto:{publisherEmail}\">{publisherEmail}</a>. Cihaz hizmet verileri doğrulamayla dışa aktarılır/silinir; yeni toplu veriler cihaza bağlanamaz. CNIL veya denetim makamına şikâyet edebilirsiniz."
+      },
+      {
+        "title": "Varlık sorun bildirimleri",
+        "body": "Bir varlık sorunu bildirdiğinizde mesajınızı, varlık slug'ını, dilinizi ve tarayıcı adınızı ve sürümünüzü işleriz. Bu bilgiler API'mize ve bakımcıların kullandığı Discord destek kanalına gönderilir. API, güvenlik ve hız sınırlaması için IP adresiniz gibi teknik istek verilerini de işleyebilir. Bildirime hassas bilgiler eklemeyin."
+      },
+      {
+        "title": "İletişim",
+        "body": "E-posta: <a href=\"mailto:{publisherEmail}\">{publisherEmail}</a>. Yayıncı bilgileri: <a href=\"/legal-notice\">yasal bildirim</a>."
+      }
+    ]
+  },
+  "tos-page": {
+    "badge": "Yasal",
+    "title": "Hizmet Şartları",
+    "description": "Nowly'yi, tarayıcı uzantısını, masaüstü uygulamasını ve web sitesini kullanma kuralları.",
+    "last-updated": "2026-12-20",
+    "sections": [
+      {
+        "title": "Kabul",
+        "body": "Nowly'yi (uzantı, masaüstü uygulaması, web sitesi, dokümantasyon, API ve ilgili yazılım) indirerek, yükleyerek veya kullanarak bu şartları kabul edersin. Kabul etmiyorsan yazılımı kullanma. Zorunlu tüketici hakları etkilenmez."
+      },
+      {
+        "title": "Hizmet",
+        "body": "Nowly, desteklenen sitelerden Discord Rich Presence durumunu yerel masaüstü uygulamasıyla güncelleyen <strong>ücretsiz</strong> bir araçtır. Kaynak kodu GitHub’da MIT lisansıyla açık kaynaktır. Hizmet şunları içerir:<ul><li>Chromium ve Firefox için bir tarayıcı uzantısı.</li><li>Bilgisayarında Discord ile konuşan bir masaüstü uygulaması.</li><li>nowly.me web sitesi ve docs.nowly.me.</li><li>Varlık oluşturmak için herkese açık bir API ve geliştirici SDK'sı.</li><li>Ön sürüm niteliğinde olan ve imzasız olabilen, CDN'imizden isteğe bağlı Canary derlemeleri.</li></ul>"
+      },
+      {
+        "title": "Asgari yaş",
+        "body": "En az <strong>15</strong> yaşında ve Discord'un kendi şartlarına göre Discord kullanabilecek yaşta olmalısın. Ülkendeki dijital rıza yaşının altındaysan, kanunun gerektirdiği durumlarda bir ebeveyn veya vasinin iznine ihtiyacın vardır."
+      },
+      {
+        "title": "Lisans",
+        "body": "Nowly kaynak kodu, ticari kullanım dahil kullanım, değiştirme ve dağıtıma koşulları ve telif hakkı bildirimi korunduğu sürece izin veren <strong>MIT lisansı</strong> altındadır. Tam metin <a href=\"https://github.com/nowly-presence/nowly\">GitHub</a> deposundadır. Üçüncü taraf içerikleri, adları ve markaları bu lisansa dahil değildir."
+      },
+      {
+        "title": "Kabul edilebilir kullanım",
+        "body": "Geçerli yasalara ve <a href=\"https://discord.com/terms\">Discord'un Hizmet Şartlarına</a> uymalısın. Şunları yapmamalısın:<ul><li>Nowly'yi yasa dışı, nefret dolu, iftira niteliğinde veya ihlal edici içerik göstermek için kullanmak.</li><li>Resmi uzantının, masaüstü uygulamasının veya API'nin güvenliğini atlatmak.</li><li>Nowly'nin resmi altyapısı aracılığıyla değiştirilmiş, taklit edilmiş veya yetkisiz varlıklar dağıtmak.</li><li>API'yi kötüye kullanmak (aşırı otomatik istekler dahil).</li></ul>Uzantıyı <strong>özel bir API URL'sine</strong> yönlendirirsen, o sunucudan yalnızca sen sorumlusun. Gizlilik politikamız onu kapsamaz."
+      },
+      {
+        "title": "Kullanıcı içeriği ve görsel barındırma",
+        "body": "Metin, görsel ve dosya hakların sende kalır. Yalnızca sahibi olduğun veya kullanmaya yetkili olduğun içerikleri, tanınabilir kişilere ilişkin gerekli izinlerle yükle. Nowly ve teknik sağlayıcılara yalnızca hizmet için gerekli depolama, teknik uyarlama, dağıtım ve silme için münhasır olmayan izin verirsin; mülkiyet devri veya reklamda yeniden kullanım içermez.<br/><br/>Yasadışı içerik, çocuk cinsel istismarı materyali, rıza dışı mahrem görseller, tehdit, taciz, nefret, hak ihlali, zararlı yazılım ve yasal dayanağı olmayan başkalarına ait özel bilgiler yasaktır. Genel dosya barındırma olarak kullanma veya sınırları aşma (PNG/JPEG/WebP/GIF, hazırlama sonrası 1 MiB, cihaz başına saatte 20 yükleme). URL'ler özel değildir; sırları paylaşma, içe aktarılan dosyaları ve düğme hedeflerini kontrol et.<br/><br/>Yasalara uyum, hakları koruma veya kötüye kullanımı önlemek için geçerli güvencelerle yüklemeleri reddedebilir, yasadışı içeriği kaldırabilir veya barındırmayı sınırlayabiliriz. URL ve bildirim nedenlerini <a href=\"mailto:{publisherEmail}\">{publisherEmail}</a> adresine gönder. Otomatik veya kapsamlı denetim sözü verilmez. Kendi kopyalarını sakla; silme paylaşılan dosyaları geri almaz veya üçüncü taraf önbelleklerini hemen kaldırmaz.<br/><br/>Bir presence'ı incelemeye gönderirseniz yapay zeka asistanınızın araç çağrıları geçmişini ekleyebilirsiniz. Nowly'nin bunu saklamasına ve presence'ı değerlendirmek için inceleyicilere göstermesine izin vermiş olursunuz; yayımlanmaz. Yapay zekadan gizli bilgiler veya üçüncü kişilerin özel bilgileri içeren sayfaları okumasını istemeyin: kısaltılmış sonuçları geçmişte yer alabilir."
+      },
+      {
+        "title": "Bağışlar",
+        "body": "Nowly ödeme yapmadan kullanılabilir olmaya devam eder. <a href=\"https://ko-fi.com/nowly\">Ko-fi</a> veya <a href=\"https://github.com/sponsors/nowly-presence\">GitHub Sponsors</a> aracılığıyla yapılan gönüllü destek, bu platformlar tarafından kendi şartlarına göre işlenir. O anda açıkça aksini belirtmediğimiz sürece bir bağış ek ürün özellikleri satın almaz. İadeler platformun kurallarına ve uygulanabildiği durumlarda zorunlu tüketici haklarına tabidir."
+      },
+      {
+        "title": "Kozmetikler ve sezonluk etkinlikler",
+        "body": "Nowly, örneğin Advent takvimi veya uzantı açıldığında gösterilen hediyeler aracılığıyla ücretsiz kozmetikler (temalar, yol arkadaşları, ortamlar, efektler, süslemeler) sunabilir. Bunlar karşılıksız sunulur, parasal değeri yoktur ve satın alınamaz, satılamaz, takas edilemez veya paraya çevrilemez.<ul><li><strong>Lisans</strong>: kozmetiklerin çizimleri, modelleri, sesleri ve betikleri kaynak kodun MIT Lisansı kapsamında değildir. Aldığın kozmetikleri Nowly içinde kullanman için sana kişisel, münhasır olmayan, devredilemez ve geri alınabilir bir hak tanırız; bunları kopyalama, çıkarma veya yeniden dağıtma hakkı tanımayız.</li><li><strong>Teklifler</strong>: her teklif, belirlediğimiz tarihlerde kullanılabilir ve bu tarihler saat dilimine göre değişebilir. Bir teklifi veya kozmetiği, özellikle teknik, güvenlik veya hukuki nedenlerle, tazminat ödemeden değiştirebilir, erteleyebilir, sonlandırabilir veya geri çekebiliriz.</li><li><strong>Koleksiyon</strong>: hesap olmadan kozmetiklerin yalnızca tarayıcında saklanır ve verilerini silersen veya uzantıyı kaldırırsan kaybolabilir. Nowly hesabıyla koleksiyonun hesabına bağlanır ve hesapla birlikte silinir.</li><li>Kozmetikleri öngörülen koşulları atlatarak elde etmek (sahte makbuzlar, otomatik istekler, değiştirilmiş cihaz saati) yasaktır ve kaldırılmalarına yol açabilir.</li></ul>"
+      },
+      {
+        "title": "Fikri mülkiyet",
+        "body": "Nowly kodu yukarıdaki gibi lisanslanmıştır. Discord, YouTube, Twitch, Disney+, Apple TV+, Prime Video, TikTok ve diğer platform adları ve logoları kendi sahiplerine aittir. Nowly, Discord Inc. veya bu platformlarla <strong>bağlantılı, onaylı veya sponsorlu değildir</strong>."
+      },
+      {
+        "title": "Sorumluluğun sınırlandırılması",
+        "body": "Nowly, yasaların izin verdiği ölçüde herhangi bir garanti olmaksızın <strong>\"olduğu gibi\"</strong> sağlanır. Discord kesintileri veya Discord hesabına karşı yaptırımlar ya da yerel uzantı verilerinin kaybı dahil olmak üzere, yazılımın kullanımından veya kullanılamamasından kaynaklanan dolaylı zararlardan sorumlu değiliz. Hiçbir şey, dolandırıcılık, ağır ihmal, ölüm veya kişisel yaralanma sorumluluğunu ya da Fransız veya AB hukukunun sınırlamamıza izin vermediği herhangi bir sorumluluğu hariç tutmaz. Bu maddeler zorunlu tüketici haklarını azaltmaz."
+      },
+      {
+        "title": "Gizlilik",
+        "body": "Nowly'nin kullanımı ayrıca <a href=\"/privacy\">gizlilik politikasına</a> ve <a href=\"/cookies\">çerez politikasına</a> tabidir."
+      },
+      {
+        "title": "Değişiklikler",
+        "body": "Bu sayfada yeni bir \"son güncelleme\" tarihiyle yeni bir sürüm yayınlayarak bu şartları güncelleyebiliriz. Önemli değişiklikler için sitede veya depoda makul bir bildirim vermeye çalışacağız. Kanunun açık rızanı gerektirdiği durumlar dışında, yeni sürüm yürürlüğe girdikten sonra kullanmaya devam etmek onu kabul ettiğin anlamına gelir."
+      },
+      {
+        "title": "Uygulanacak hukuk",
+        "body": "Bu şartlar <strong>Fransız hukukuna</strong> tabidir. Dostane bir çözüm başarısız olursa, zorunlu tüketici yetki kurallarına halel getirmeksizin Fransız mahkemeleri yetkilidir. <a href=\"https://ec.europa.eu/consumers/odr\">AB çevrimiçi anlaşmazlık çözüm platformu</a> mevcuttur."
+      },
+      {
+        "title": "İletişim",
+        "body": "<a href=\"mailto:{publisherEmail}\">{publisherEmail}</a> adresine e-posta gönder veya <a href=\"/legal-notice\">yasal bildirime</a> bak. GitHub: <a href=\"https://github.com/nowly-presence/nowly\">github.com/nowly-presence/nowly</a>."
+      }
+    ]
+  },
+  "legal-notice-page": {
+    "badge": "Yasal",
+    "title": "Yasal Bildirim",
+    "description": "Fransız hukuku uyarınca gerekli olan yayıncı, barındırma ve fikri mülkiyet bilgileri.",
+    "last-updated": "17 Eylül 2026 tarihinden itibaren geçerlidir. Fransız LCEN, madde 6-III uyarınca gereklidir.",
+    "data-region": "Avrupa Birliği (Contabo GmbH tarafından sağlanan VPS, Almanya)",
+    "sections": [
+      {
+        "title": "Yayıncı",
+        "body": "<strong>nowly.me</strong> ve <strong>docs.nowly.me</strong> web siteleri, Nowly tarayıcı uzantısı ve masaüstü uygulaması şunlar tarafından yayınlanmaktadır:<br/><br/>Yayıncı: <strong>{publisherName}</strong><br/>Durum: Şahıs işletmesi (auto-entrepreneur / mikro işletme)<br/>SIREN: <strong>{publisherSiren}</strong><br/>Adres: <strong>{publisherAddress}</strong><br/>KDV: Geçerli değil (Fransız CGI madde 293 B muafiyeti)<br/>E-posta: <a href=\"mailto:{publisherEmail}\">{publisherEmail}</a>"
+      },
+      {
+        "title": "Yayın yönetmeni",
+        "body": "<strong>{publisherName}</strong>, K.Ring şahıs işletmesinin temsilcisidir. Fransız hukuku <strong>tek</strong> bir yayın sorumlusu öngörür (çevrimiçi uygulanan 29 Temmuz 1881 tarihli yasa). Katkıda bulunanlar veya geliştiriciler ek yayın sorumluları değildir."
+      },
+      {
+        "title": "Barındırma (web sitesi, API, veritabanı)",
+        "body": "Web sitesi, API ve PostgreSQL veritabanı, şuradan kiralanan sanal özel bir sunucuda (VPS) çalışır:<br/><br/><strong>Contabo GmbH</strong><br/>Welfenstrasse 22<br/>81541 München, Almanya<br/><a href=\"https://contabo.com\">contabo.com</a><br/><a href=\"https://contabo.com/en/legal/impressum/\">Yasal bildirim (Impressum)</a><br/><br/>Sunucuyu yayıncı yönetir. Konum: <strong>{dataRegion}</strong>"
+      },
+      {
+        "title": "CDN ve masaüstü ikili dosyaları",
+        "body": "Statik varlıklar (küçük resimler, yükleyiciler, Canary arşivleri) şunun aracılığıyla dağıtılır:<br/><br/><strong>Cloudflare, Inc.</strong><br/>101 Townsend Street, San Francisco, CA 94107, Amerika Birleşik Devletleri<br/><a href=\"https://www.cloudflare.com\">cloudflare.com</a>"
+      },
+      {
+        "title": "Uzantı dağıtımı",
+        "body": "Üretim uzantısı, Google LLC (1600 Amphitheatre Parkway, Mountain View, CA 94043, Amerika Birleşik Devletleri) tarafından işletilen <strong>Chrome Web Store</strong> aracılığıyla <strong>Chrome</strong> (ve diğer Chromium tarayıcıları) için, Mozilla Corporation (Amerika Birleşik Devletleri) tarafından işletilen <strong>Firefox Add-ons</strong> aracılığıyla <strong>Firefox</strong> için dağıtılır. Deneysel Canary derlemeleri de CDN'imizden zip dosyaları olarak sunulabilir."
+      },
+      {
+        "title": "Fikri mülkiyet",
+        "body": "Nowly kaynak kodu <a href=\"https://github.com/nowly-presence/nowly\">GitHub</a> üzerinde <strong>MIT lisansı</strong> ile yayımlanır. Üçüncü taraf markaları sahiplerine aittir. <strong>Nowly, Discord Inc. veya desteklenen platformlarla bağlantılı değildir.</strong>"
+      },
+      {
+        "title": "Yasa dışı içerik",
+        "body": "Açıkça yasa dışı içerik, LCEN madde 6'nın gerektirdiği şekilde tarih, açıklama, URL ve yasal gerekçeyle birlikte <a href=\"mailto:{publisherEmail}\">{publisherEmail}</a> adresine bildirilebilir."
+      },
+      {
+        "title": "İletişim",
+        "body": "E-posta: <a href=\"mailto:{publisherEmail}\">{publisherEmail}</a><br/>GitHub: <a href=\"https://github.com/nowly-presence/nowly\">github.com/nowly-presence/nowly</a>"
+      }
+    ]
+  },
+  "cookies-page": {
+    "badge": "Çerezler",
+    "title": "Çerez Politikası",
+    "description": "nowly.me ve docs.nowly.me üzerinde kullanılan çerezler ve yerel depolama.",
+    "last-updated": "2026-11-10",
+    "intro": "Tarayıcı temayı yerel olarak saklar. Uzantı onayı ve yerel geri dönüş/tekilleştirme tarihlerini saklar. Web sitesi istatistikleri (kendi sunucumuzda barındırılan Umami) çerez veya kalıcı ziyaretçi kimliği ayarlamaz. Uzantı onayının geri çekilmesi uzantı istatistiklerini durdurur.",
+    "sections": [
+      {
+        "title": "Kesinlikle gerekli",
+        "body": "Dil çerezi, her sitede seçtiğin (veya algıladığımız) dili hatırlamak için gereklidir. Çok dilli hizmeti sağlamak için kesinlikle gerekli olduğundan, Fransız \"çerezler ve diğer izleyiciler\" yönergeleri kapsamında önceden reklam tarzı bir rıza gerektirmez."
+      },
+      {
+        "title": "locale çerezi",
+        "body": "<strong><code>locale</code></strong> (nowly.me ve ayrı olarak docs.nowly.me)<br/>Amaç: arayüz dilini hatırlamak (11 dil mevcut).<br/>Süre: 1 yıl (<code>max-age</code> 31.536.000 saniye), dil değiştirdiğinde yenilenir.<br/>Özellikler: birinci taraf, HttpOnly değil, SameSite=Lax. Değer bir dil koduyudur (örneğin <code>fr-FR</code>). Sunucu günlüklerindeki IP adresinle birleştiğinde, çerezin kendisi yalnızca bir dil kodu olsa bile bir ziyaretçiyi tanımlamaya katkıda bulunabilir."
+      },
+      {
+        "title": "Yerel depolama",
+        "body": "Tarayıcı temayı yerel olarak saklar. Uzantı onayı ve yerel geri dönüş/tekilleştirme tarihlerini saklar. Web sitesi istatistikleri (kendi sunucumuzda barındırılan Umami) çerez veya kalıcı ziyaretçi kimliği ayarlamaz. Uzantı onayının geri çekilmesi uzantı istatistiklerini durdurur."
+      },
+      {
+        "title": "Kullanım istatistikleri",
+        "body": "Web sitesi: kendi sunucumuzda barındırılan Umami betiği (stats.nowly.me) sayfa görüntülemelerini, yönlendireni, ülkeyi, tarayıcıyı, cihazı ve dili ölçer; ayrıca birkaç olayı (uzantı indirme tıklaması, kaldırma sayfası) kaydeder. Çerez ayarlamaz; kalıcı ziyaretçi kimliği veya tam IP adresi saklamaz; oturumlar teknik verilerin tek yönlü bir özetinden türetilir. Uzantı: ayrı onay (opt-in); API’miz Umami’ye kapalı bir listedeki olayları aktarır: eylem, kaynak, presence kategorisi/kaynağı ve kohort günü/geri dönüş aşaması. Hesap/cihaz kimliği, gerçek sayfa URL’si, arama, etkinlik metni veya izlenen içerik gönderilmez. Geri dönüş pencereleri (D1/D7/D30) iletilen bir kimlik değil, yerel tarihler ve tekilleştirme işaretleri kullanır. Onayın geri çekilmesi sonraki gönderimleri durdurur ve bu yerel işaretleri siler; geri çekme olayı gönderilmez. Yola çıkmış bir istek geri alınamaz. Teknik IP verileri güvenlik için API’mize ulaşabilir ancak iletilmez. Cihazın işlevsel hizmetleri ayrı kalır."
+      },
+      {
+        "title": "Reklamcılık",
+        "body": "<strong>Google AdSense</strong>, biz etkinleştirene kadar kapalıdır ve Nowly kendisi hiçbir reklam çerezi yerleştirmez. Etkinleştirildiğinde reklamlar yalnızca rehber yazılarında görünür; indirme sayfalarında ve uzantıda asla görünmez. Bu durumda Google dahil üçüncü taraf sağlayıcılar, nowly.me'ye veya diğer web sitelerine önceki ziyaretlerine dayalı reklamlar sunmak için çerezler kullanır. Google'ın reklam çerezleri, Google'ın ve iş ortaklarının bu siteye ve internetteki diğer sitelere yaptığın ziyaretlere dayalı reklamlar sunmasını sağlar. AEA, Birleşik Krallık ve İsviçre'de Google'ın izin mesajı önce tercihini sorar. Kişiselleştirilmiş reklamları <a href=\"https://adssettings.google.com\">Google Reklam Ayarları</a> sayfasından veya <a href=\"https://www.aboutads.info/choices\">aboutads.info</a> üzerinden kapatabilir, <a href=\"https://policies.google.com/technologies/partner-sites\">Google'ın, hizmetlerini kullanan sitelerden gelen bilgileri nasıl kullandığını</a> okuyabilirsin."
+      },
+      {
+        "title": "Nasıl silinir",
+        "body": "Tarayıcında çerezleri engelleyebilir veya silebilirsin. <code>locale</code>'i silmek, bir sonraki ziyaretinde dili algılanan değere sıfırlar."
+      },
+      {
+        "title": "İletişim",
+        "body": "<a href=\"mailto:{publisherEmail}\">{publisherEmail}</a> adresine e-posta gönder veya <a href=\"/legal-notice\">yasal bildirime</a> bak."
+      }
+    ]
+  }
+}

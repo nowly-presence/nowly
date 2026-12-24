@@ -1,0 +1,90 @@
+{
+  "metadata": {
+    "title": "Nowly | 모든 웹사이트를 위한 Discord Rich Presence",
+    "description": "Nowly는 당신이 보고, 듣고, 플레이하는 것을 풍부하고 실시간인 Discord 프레즌스로 바꿔줍니다.",
+    "keywords": [
+      "Discord Rich Presence",
+      "Discord 활동",
+      "Nowly",
+      "브라우저 확장 프로그램",
+      "YouTube Discord",
+      "Spotify Discord",
+      "Netflix Discord"
+    ]
+  },
+  "pages": {
+    "library": {
+      "title": "라이브러리",
+      "description": "Nowly가 Discord에서 공유할 수 있는 플랫폼을 살펴보세요."
+    },
+    "desktop": {
+      "title": "데스크톱 앱",
+      "description": "활동을 Discord로 전송하려면 데스크톱 앱을 다운로드하세요."
+    },
+    "extension": {
+      "title": "브라우저 확장 프로그램",
+      "description": "Nowly 확장 프로그램을 Chrome이나 Firefox에 추가해 보고, 듣고, 플레이하는 것을 감지하세요."
+    },
+    "changelog": {
+      "title": "릴리스 노트",
+      "description": "Nowly에서 변경된 내용을 확인하세요."
+    },
+    "canary": {
+      "title": "Nowly Canary",
+      "description": "테스트용 패키징되지 않은 Chrome 또는 Firefox 빌드를 다운로드하세요."
+    },
+    "branding": {
+      "title": "브랜딩",
+      "description": "Nowly의 로고 조합과 브랜드 색상."
+    },
+    "status": {
+      "title": "상태",
+      "description": "Nowly 웹사이트, API, 프레즌스 라이브러리, 호스트 다운로드의 실시간 상태."
+    },
+    "uninstall": {
+      "title": "확장 프로그램이 제거되었습니다",
+      "description": "다시 만나 뵙기를 바랍니다. 무엇이 잘못되었는지 알려주시면 Nowly를 개선하는 데 도움이 됩니다."
+    },
+    "consent": {
+      "title": "내 데이터",
+      "description": "선택적 분석 동의를 관리하고, Nowly가 당신의 기기를 위해 저장한 데이터를 보거나, 내보내거나, 삭제하세요."
+    },
+    "roadmap": {
+      "title": "로드맵",
+      "description": "Nowly의 다음 단계와 현재 우선순위를 확인하세요."
+    },
+    "extensionConnect": {
+      "title": "확장 프로그램 연결",
+      "description": "Discord로 로그인해 브라우저 사이에서 Nowly를 동기화하세요."
+    },
+    "guides": {
+      "title": "가이드",
+      "description": "Nowly 설정, Discord Rich Presence 문제 해결, 개인정보 관리, 나만의 프레즌스 만들기 가이드예요."
+    },
+    "about": {
+      "title": "소개",
+      "description": "Nowly를 만드는 사람, 만든 이유, 작동 방식과 운영 자금에 대해 알아보세요."
+    },
+    "create-with-ai": {
+      "title": "AI로 프레즌스 만들기",
+      "description": "AI 클라이언트를 Nowly에 연결해 어떤 웹사이트든 Discord 프레즌스를 만들게 하세요."
+    },
+    "contact": {
+      "title": "문의하기",
+      "description": "Nowly 도움을 받거나 버그, 누락된 프레즌스를 신고하거나 팀에 비공개 메시지를 보내세요."
+    },
+    "discord": {
+      "title": "Nowly Discord 참여하기",
+      "description": "팀과 다른 사용자에게 도움을 받고, 새로운 소식을 확인하고, 프레즌스와 기능 아이디어를 공유하세요."
+    },
+    "donate": {
+      "title": "Nowly 후원하기",
+      "description": "Nowly는 광고도 구독도 없는 무료 도구입니다. 후원금이 어디에 쓰이는지 확인하고 Ko-fi 또는 GitHub Sponsors로 프로젝트를 후원하세요."
+    }
+  },
+  "not-found": {
+    "title": "페이지를 찾을 수 없습니다",
+    "description": "이 페이지는 존재하지 않거나 이동되었습니다.",
+    "home": "홈으로 돌아가기"
+  }
+}

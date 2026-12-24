@@ -1,0 +1,31 @@
+{
+  "guidesPage": {
+    "eyebrow": "Guides",
+    "title": "Guides Nowly et Discord Rich Presence",
+    "description": "De l'aide pas à pas pour installer Nowly, réparer un statut qui ne s'affiche pas, choisir ce que vos amis voient et créer votre propre présence.",
+    "categories": {
+      "start": "Bien démarrer",
+      "creator": "Créateur de présence",
+      "troubleshooting": "Dépannage",
+      "privacy": "Vie privée et contrôle",
+      "discord": "Discord Rich Presence",
+      "developers": "Pour les développeurs"
+    },
+    "minutes": "{count, plural, one {# min de lecture} other {# min de lecture}}",
+    "updated": "Mis à jour le {date}",
+    "toc": "Sur cette page",
+    "related": "À lire aussi",
+    "back": "Tous les guides",
+    "fallback": "Ce guide n'est pas encore traduit : vous lisez la version anglaise.",
+    "cta": {
+      "title": "Prêt à essayer ?",
+      "description": "Installez l'extension gratuite, ajoutez l'application de bureau et choisissez une présence dans la bibliothèque.",
+      "library": "Parcourir la bibliothèque"
+    },
+    "help": {
+      "title": "Toujours bloqué ?",
+      "description": "Ouvrez un ticket sur le serveur Discord de Nowly, l'équipe vous aidera.",
+      "cta": "Rejoindre le Discord"
+    }
+  }
+}

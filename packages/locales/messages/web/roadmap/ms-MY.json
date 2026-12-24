@@ -1,0 +1,122 @@
+{
+  "roadmapPage": {
+    "eyebrow": "Pelan hala tuju",
+    "title": "Apa yang seterusnya untuk Nowly",
+    "description": "Pandangan semasa tentang keutamaan kami. Tarikh boleh berubah berdasarkan maklum balas komuniti.",
+    "columns": [
+      {
+        "status": "Akan datang",
+        "title": "Apa seterusnya",
+        "completed": false,
+        "description": "Tiada matlamat besar dalam perancangan buat masa ini. Nowly terus bertambah baik melalui kemas kini berkala, dan langkah besar seterusnya akan muncul di sini apabila diputuskan.",
+        "items": []
+      },
+      {
+        "status": "Sedang berjalan",
+        "title": "Disember 2026",
+        "completed": false,
+        "description": "Musim sejuk tiba di Nowly bersama kalendar Advent dan kosmetik.",
+        "items": [
+          {
+            "title": "Kalendar Advent",
+            "description": "Satu pintu dibuka setiap hari pada bulan Disember, dan setiap satu memberi kosmetik yang anda simpan selama-lamanya."
+          },
+          {
+            "title": "Loker saya",
+            "description": "Pakai tema, teman, suasana dan kesan. Koleksi anda mengikuti anda melalui akaun Nowly."
+          },
+          {
+            "title": "Musim sejuk pada panel",
+            "description": "Salji, tali hiasan dan topi kecil sepanjang Disember, serta tema Krismas mulai 26 Disember."
+          }
+        ]
+      },
+      {
+        "status": "Telah siap",
+        "title": "November 2026",
+        "completed": true,
+        "description": "Langkah seterusnya menjadikan penciptaan presence boleh diakses oleh lebih ramai orang.",
+        "items": [
+          {
+            "title": "Pencipta presence tanpa kod",
+            "description": "Bina presence tanpa menulis kod melalui aliran berpandu dengan pilihan konfigurasi yang mudah."
+          }
+        ]
+      },
+      {
+        "status": "Terbitkan",
+        "title": "Oktober 2026",
+        "completed": true,
+        "description": "Langkah seterusnya untuk memperibadikan aktiviti Discord.",
+        "items": [
+          {
+            "title": "Status tersuai",
+            "description": "Cipta dan gunakan status tersuai untuk mengawal dengan lebih tepat perkara yang dipaparkan di Discord."
+          },
+          {
+            "title": "Tema bermusim",
+            "description": "Tema bermusim pertama: tema Oktober untuk Halloween."
+          },
+          {
+            "title": "Penyegerakan akaun pilihan",
+            "description": "Log masuk dengan Discord untuk menyegerakkan presence dan tetapan antara pelayar."
+          }
+        ]
+      },
+      {
+        "status": "Telah siap",
+        "title": "September 2026",
+        "completed": true,
+        "description": "Asas baharu untuk laman web, perpustakaan dan pengalaman produk.",
+        "items": [
+          {
+            "title": "nowly.me dibina semula",
+            "description": "Laman web baharu, perpustakaan awam, halaman presence, aplikasi desktop, halaman undang-undang serta sokongan Chrome dan Firefox."
+          },
+          {
+            "title": "Antara muka sambungan baharu",
+            "description": "Panel sisi, perpustakaan, aktiviti, tetapan, onboarding dan diagnostik dibina semula untuk aliran yang lebih lancar dan selaras dengan laman web."
+          },
+          {
+            "title": "Aktiviti presence yang lebih kaya",
+            "description": "Statistik, suka, penjadualan, jeda sementara, pengisihan, tindakan pukal dan diagnostik kini menjadi sebahagian daripada pengalaman."
+          }
+        ]
+      },
+      {
+        "status": "Telah siap",
+        "title": "Julai 2026",
+        "completed": true,
+        "description": "Alat pembangunan dan teks aktiviti setempat mencapai tahap baharu.",
+        "items": [
+          {
+            "title": "SDK dan CLI 1.0",
+            "description": "Alat bertaip dan disahkan untuk mencipta, menguji, membungkus dan menerbitkan presence."
+          },
+          {
+            "title": "Presence setempat",
+            "description": "Teks aktiviti boleh mengikut bahasa yang dipilih melalui kamus bertaip dan ditandatangani."
+          }
+        ]
+      },
+      {
+        "status": "Telah siap",
+        "title": "Sejak Nowly bermula",
+        "completed": true,
+        "description": "Asas yang membina ekosistem Nowly.",
+        "items": [
+          {
+            "title": "Ekosistem Nowly",
+            "description": "Sambungan pelayar, aplikasi desktop tempatan, SDK, CLI dan perpustakaan presence."
+          },
+          {
+            "title": "Platform lengkap",
+            "description": "Laman web awam, perpustakaan presence, dokumentasi, muat turun, sokongan dan status perkhidmatan langsung."
+          }
+        ]
+      }
+    ],
+    "note": "Pelan hala tuju ini menunjukkan arah, bukan janji tarikh. Keutamaan boleh berubah.",
+    "feedback": "Kongsi maklum balas"
+  }
+}

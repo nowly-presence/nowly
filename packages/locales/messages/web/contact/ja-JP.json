@@ -1,0 +1,40 @@
+{
+  "contactPage": {
+    "eyebrow": "お問い合わせ",
+    "title": "お問い合わせ",
+    "description": "質問、問題、アイデアがありますか？目的に合う連絡先を選ぶか、チームへ非公開メッセージを送ってください。",
+    "channels": {
+      "title": "連絡先を選ぶ",
+      "discord": {
+        "title": "Discord",
+        "description": "チームとコミュニティによる迅速な質問対応とライブサポート。"
+      },
+      "email": {
+        "title": "メール",
+        "description": "{email} までお書きください。メールで返信します。"
+      },
+      "github": {
+        "title": "GitHub",
+        "description": "バグ報告、機能リクエスト、動作しないプレゼンスの報告を公開で行えます。"
+      }
+    },
+    "contact": {
+      "title": "チームに連絡する",
+      "description": "非公開のメッセージを送信してください。メールで返信します。",
+      "required-note": "* の付いた項目は必須です。",
+      "name": "名前（任意）",
+      "name-placeholder": "お名前",
+      "email": "メールアドレス",
+      "email-placeholder": "you@example.com",
+      "subject": "件名",
+      "subject-placeholder": "どのようなご用件ですか？",
+      "message": "メッセージ",
+      "message-placeholder": "ご相談内容を入力してください...",
+      "submit": "メッセージを送信",
+      "sending": "送信中...",
+      "success": "メッセージを送信しました。",
+      "error": "メッセージを送信できませんでした。もう一度お試しください。"
+    },
+    "privacy": "Nowly がこのデバイスについて保存しているデータをエクスポートまたは削除するには、<link>あなたのデータ</link>をご利用ください。"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "discordPage": {
+    "eyebrow": "커뮤니티",
+    "title": "Nowly Discord 참여하기",
+    "description": "질문하고, 새 플랫폼을 제안하고, Nowly를 만들고 사용하는 사람들과 팁을 나눠 보세요.",
+    "cta": "서버 참여",
+    "members": "{count, plural, other {#명의 멤버}}",
+    "online": "{count, number}명 온라인"
+  }
+}

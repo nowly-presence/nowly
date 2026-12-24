@@ -1,0 +1,38 @@
+{
+  "statusPage": {
+    "eyebrow": "Durum",
+    "title": "Nowly hizmet durumu",
+    "description": "Web sitesi, API, varlık kitaplığı ve host indirmeleri için canlı durum.",
+    "checked-history": "{time} itibarıyla canlı kontrol edildi",
+    "no-data": "Veri yok",
+    "history-label": "Son hizmet yanıt geçmişi",
+    "overall": {
+      "operational": "Tüm sistemler çalışıyor",
+      "slow": "Bazı hizmetler normalden daha yavaş",
+      "degraded": "Bazı hizmetler düşük performansta",
+      "down": "Bazı hizmetler kullanılamıyor",
+      "unknown": "Henüz durum verisi yok"
+    },
+    "status-labels": {
+      "operational": "Çalışıyor",
+      "slow": "Yavaş",
+      "degraded": "Düşük performans",
+      "down": "Çalışmıyor",
+      "unknown": "Veri yok"
+    },
+    "services": {
+      "website": {
+        "title": "Web sitesi"
+      },
+      "api": {
+        "title": "Nowly API"
+      },
+      "library": {
+        "title": "Varlık kitaplığı"
+      },
+      "cdn": {
+        "title": "Nowly Host indirmeleri"
+      }
+    }
+  }
+}

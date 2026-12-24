@@ -1,0 +1,10 @@
+{
+  "navbar": {
+    "skip-content": "本文へ移動",
+    "docs": "ドキュメント",
+    "library": "ライブラリ",
+    "open-menu": "メニューを開く",
+    "guides": "ガイド",
+    "changelog": "リリースノート"
+  }
+}

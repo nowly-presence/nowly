@@ -1,0 +1,12 @@
+{
+  "logs.title": "Log masa jalan",
+  "logs.copy": "Salin log",
+  "logs.clear": "Kosongkan log",
+  "logs.empty": "Belum ada log",
+  "logs.emptyHint": "Peristiwa daripada kehadiran, apl desktop dan API dipaparkan di sini.",
+  "logs.filter.all": "Semua",
+  "logs.filter.presence": "Kehadiran",
+  "logs.filter.native": "Desktop",
+  "logs.filter.api": "API",
+  "logs.filter.settings": "Tetapan"
+}

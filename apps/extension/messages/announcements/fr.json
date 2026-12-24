@@ -1,0 +1,15 @@
+{
+  "announcements.subtitle": "Annonces, état des services et notes de version.",
+  "announcements.pinned": "Annonce épinglée",
+  "announcements.started": "Début : {date}",
+  "announcements.estimatedEnd": "Fin estimée : {date}",
+  "announcements.expires": "Expiration : {date}",
+  "announcements.offline": "Copie enregistrée. Connexion indisponible ou actualisation échouée. Les annonces peuvent avoir changé.",
+  "announcements.updated": "Dernière vérification : {date}",
+  "announcements.loading": "Recherche d’actualités…",
+  "announcements.refresh": "Actualiser les actualités",
+  "announcements.empty": "Aucune actualité à afficher",
+  "announcements.emptyHint": "Les annonces et notes de version publiées apparaissent ici. Actualisez pour réessayer.",
+  "announcements.unavailable": "Cette annonce n’est plus disponible",
+  "announcements.unavailableHint": "Elle est peut-être terminée ou expirée. Revenez aux actualités pour les annonces en cours."
+}

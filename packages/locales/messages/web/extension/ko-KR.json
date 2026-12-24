@@ -1,0 +1,74 @@
+{
+  "extensionPage": {
+    "eyebrow": "브라우저 확장 프로그램",
+    "title": "당신의 탭을 읽는 확장 프로그램",
+    "description": "Nowly는 당신이 보고, 듣고, 플레이하는 것을 감지한 다음 Discord로 전송하기 위해 데스크톱 앱으로 보냅니다.",
+    "detected": "감지됨",
+    "card-title": "{browser}에 추가",
+    "browsers": {
+      "chrome": "Chrome",
+      "firefox": "Firefox"
+    },
+    "card-description": {
+      "chrome": "Chrome 웹 스토어에서 이용 가능합니다. Edge, Brave, Opera에서도 작동합니다.",
+      "firefox": "addons.mozilla.org에서 이용 가능합니다."
+    },
+    "dev-version": "개발 버전 보기",
+    "trust-title": "하는 일",
+    "trust-items": [
+      {
+        "title": "설치한 사이트에서만",
+        "text": "프레즌스는 라이브러리에서 설치된 후에만 실행됩니다."
+      },
+      {
+        "title": "당신의 PC를 벗어나지 않습니다",
+        "text": "제목과 활동은 nowly.me가 아니라 데스크톱 앱으로 전달됩니다."
+      },
+      {
+        "title": "서명된 스크립트",
+        "text": "공식 프레즌스는 실행 전에 검증됩니다."
+      }
+    ],
+    "guide-title": "설치하기",
+    "guide-items": [
+      {
+        "title": "확장 프로그램 추가",
+        "text": "브라우저 스토어에서 클릭 한 번으로."
+      },
+      {
+        "title": "데스크톱 앱 설치",
+        "text": "Discord와 통신하는 것은 바로 이 앱입니다."
+      },
+      {
+        "title": "프레즌스 켜기",
+        "text": "라이브러리에서 YouTube, Netflix, Twitch를 추가하세요."
+      }
+    ],
+    "guide-desktop": "데스크톱 앱 보기",
+    "guide-library": "라이브러리 열기"
+  },
+  "extensionConnectPage": {
+    "eyebrow": "확장 프로그램",
+    "title": "확장 프로그램 연결",
+    "description": "Discord로 로그인하면 프레즌스와 설정을 브라우저 사이에서 동기화할 수 있습니다. 선택 사항이며, 계정이 없어도 Nowly는 지금처럼 동작합니다.",
+    "checking": "계정을 확인하는 중...",
+    "sign-in-title": "Discord로 로그인",
+    "sign-in-description": "Nowly는 Discord 이름, 아바타, 이메일 주소만 읽습니다. 활동은 절대 Nowly 서버를 거치지 않습니다.",
+    "sign-in": "Discord로 계속하기",
+    "connect-title": "이 브라우저 연결",
+    "connect-description": "Nowly 확장 프로그램이 {name} 계정에 연결됩니다.",
+    "connect": "확장 프로그램 연결",
+    "connecting": "확장 프로그램을 연결하는 중...",
+    "done-title": "완료되었습니다",
+    "done-description": "확장 프로그램이 연결되었습니다. 이 탭을 닫고 Nowly로 돌아가세요.",
+    "not-detected-title": "확장 프로그램을 찾을 수 없음",
+    "not-detected-description": "Nowly가 설치된 브라우저에서 이 페이지를 열거나 먼저 확장 프로그램을 설치하세요.",
+    "error-title": "이 단계를 완료하지 못했습니다",
+    "error-description": "다시 시도를 선택해 이 단계를 다시 진행하세요. 문제가 계속되면 지원팀에 문의하세요.",
+    "retry": "다시 시도",
+    "signed-in-as": "{name}(으)로 로그인했습니다.",
+    "switch-account": "본인이 아닌가요? 계정 전환",
+    "mismatch-description": "확장 프로그램이 이 세션({name})과 다른 Nowly 계정으로 로그인되어 있습니다. 올바른 계정을 승인하려면 계정을 전환하세요.",
+    "switch-account-action": "계정 전환"
+  }
+}

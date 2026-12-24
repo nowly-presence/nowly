@@ -1,0 +1,38 @@
+{
+  "statusPage": {
+    "eyebrow": "Status",
+    "title": "Status dos serviços do Nowly",
+    "description": "Status ao vivo do site, API, biblioteca de presenças e downloads do host.",
+    "checked-history": "Verificado ao vivo às {time}",
+    "no-data": "Sem dados",
+    "history-label": "Histórico recente de resposta dos serviços",
+    "overall": {
+      "operational": "Todos os sistemas operacionais",
+      "slow": "Alguns serviços estão mais lentos que o normal",
+      "degraded": "Alguns serviços estão degradados",
+      "down": "Alguns serviços estão indisponíveis",
+      "unknown": "Ainda sem dados de status"
+    },
+    "status-labels": {
+      "operational": "Operacional",
+      "slow": "Lento",
+      "degraded": "Degradado",
+      "down": "Fora do ar",
+      "unknown": "Sem dados"
+    },
+    "services": {
+      "website": {
+        "title": "Site"
+      },
+      "api": {
+        "title": "API do Nowly"
+      },
+      "library": {
+        "title": "Biblioteca de presenças"
+      },
+      "cdn": {
+        "title": "Downloads do Nowly Host"
+      }
+    }
+  }
+}

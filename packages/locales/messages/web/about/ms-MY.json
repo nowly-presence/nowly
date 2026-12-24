@@ -1,0 +1,58 @@
+{
+  "authorPage": {
+    "badge": "Penulis",
+    "back": "Kembali ke perpustakaan",
+    "description": "{count, plural, other {# kehadiran}}",
+    "meta-description": "Kehadiran Nowly oleh {name}.",
+    "view-in-library": "Lihat dalam perpustakaan"
+  },
+  "aboutPage": {
+    "eyebrow": "Perihal",
+    "title": "Perihal Nowly",
+    "description": "Nowly menunjukkan apa yang anda tonton, dengar dan layari di Discord, tanpa menghantar aktiviti anda ke mana-mana selain Discord. Inilah siapa yang membinanya, mengapa, dan cara ia dibiayai.",
+    "sections": [
+      {
+        "title": "Mengapa Nowly wujud",
+        "body": "Discord menunjukkan permainan yang anda mainkan, tetapi banyak perkara yang kita lakukan di komputer berlaku dalam pelayar: siri, muzik, siaran langsung, alatan. Alat yang membawa semua ini ke Discord sudah wujud. Kami mahukan satu yang boleh disediakan dalam beberapa minit, menerangkan apa yang dilakukannya, dan menganggap aktiviti anda sebagai milik anda. Versi stabil pertama Nowly dikeluarkan pada Jun 2026."
+      },
+      {
+        "title": "Siapa yang membinanya",
+        "body": "Nowly ialah projek bebas yang dibina di Perancis oleh pasukan kecil, dengan presence yang ditulis oleh ahli komunitinya. Ia diterbitkan oleh K.Ring, sebuah perniagaan milikan tunggal di Perancis, dan butiran penuhnya ada dalam notis undang-undang. Tiada pelabur di belakangnya, dan tiada perniagaan yang bergantung pada data anda."
+      },
+      {
+        "title": "Cara ia berfungsi",
+        "body": "Sambungan pelayar membaca halaman yang disokong melalui skrip kecil yang dipanggil presence, satu bagi setiap laman. Aplikasi desktop di komputer anda menghantar hasilnya kepada aplikasi Discord melalui sambungan setempatnya. Aktiviti anda tidak pernah melalui pelayan Nowly: pelayan hanya menyediakan laman web, pustaka dan ciri pilihan seperti penyegerakan akaun."
+      },
+      {
+        "title": "Prinsip kami",
+        "body": "Privasi secara lalai: aktiviti melayari dimatikan pada kebanyakan presence, dan statistik penggunaan dimatikan sehingga anda menghidupkannya. Keselamatan: setiap presence rasmi disemak dan ditandatangani sebelum sampai kepada anda. Kejujuran: kod adalah awam, dasar privasi ditulis dengan bahasa mudah, dan panduan di laman ini menerangkan apa yang benar-benar dilakukan oleh produk."
+      },
+      {
+        "title": "Cara Nowly dibiayai",
+        "body": "Sambungan, aplikasi desktop dan setiap presence adalah percuma dan tanpa iklan. Sesiapa yang ingin menyokong projek ini secara sukarela boleh menderma melalui Ko-fi atau GitHub Sponsors untuk membantu menampung kos pelayan, CDN dan pembangunan. Di laman web, beberapa iklan yang dilabel dengan jelas juga mungkin muncul pada artikel panduan, tetapi tidak sekali-kali pada halaman muat turun atau dalam sambungan."
+      },
+      {
+        "title": "Sumber terbuka dan lesen",
+        "body": "Repositori awam Nowly (aplikasi, presence, SDK, CLI dan bot) ialah sumber terbuka di bawah lesen MIT. Kod boleh dibaca, diubah dan dikongsi mengikut syaratnya. CLI keluaran dalaman yang berasingan dan kandungan pihak ketiga tidak termasuk."
+      }
+    ],
+    "facts": {
+      "title": "Nowly secara ringkas",
+      "presences": "{count} presence dalam pustaka",
+      "languages": "Laman web dan sambungan dalam 11 bahasa",
+      "systems": "Aplikasi desktop untuk Windows, macOS dan Linux",
+      "browsers": "Sambungan untuk Chrome, Firefox, Edge, Brave dan Opera",
+      "launch": "Versi stabil pertama pada Jun 2026",
+      "origin": "Dibina di Perancis"
+    },
+    "team": {
+      "title": "Pasukan",
+      "community": "Serta setiap pengarang presence, yang dikreditkan pada halamannya dalam <link>pustaka</link>."
+    },
+    "links": {
+      "contact": "Hubungi kami",
+      "roadmap": "Pelan hala tuju",
+      "changelog": "Nota keluaran"
+    }
+  }
+}

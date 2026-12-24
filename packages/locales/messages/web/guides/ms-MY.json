@@ -1,0 +1,31 @@
+{
+  "guidesPage": {
+    "eyebrow": "Panduan",
+    "title": "Panduan Nowly dan Discord Rich Presence",
+    "description": "Bantuan langkah demi langkah untuk menyediakan Nowly, membaiki status yang tidak muncul, memilih apa yang dilihat rakan anda dan membina presence anda sendiri.",
+    "categories": {
+      "start": "Bermula",
+      "creator": "Pencipta kehadiran",
+      "troubleshooting": "Penyelesaian masalah",
+      "privacy": "Privasi dan kawalan",
+      "discord": "Discord Rich Presence",
+      "developers": "Untuk pembangun"
+    },
+    "minutes": "{count, plural, other {# min bacaan}}",
+    "updated": "Dikemas kini pada {date}",
+    "toc": "Dalam halaman ini",
+    "related": "Teruskan membaca",
+    "back": "Semua panduan",
+    "fallback": "Panduan ini belum diterjemahkan, jadi anda membaca versi bahasa Inggeris.",
+    "cta": {
+      "title": "Sedia untuk mencuba?",
+      "description": "Pasang sambungan percuma, tambah aplikasi desktop dan pilih presence daripada pustaka.",
+      "library": "Lihat pustaka"
+    },
+    "help": {
+      "title": "Masih buntu?",
+      "description": "Buka tiket di pelayan Discord Nowly dan pasukan kami akan membantu.",
+      "cta": "Sertai Discord"
+    }
+  }
+}

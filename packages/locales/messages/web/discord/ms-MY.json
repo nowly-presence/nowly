@@ -1,0 +1,10 @@
+{
+  "discordPage": {
+    "eyebrow": "Komuniti",
+    "title": "Sertai Discord Nowly",
+    "description": "Tanya soalan, cadangkan platform baharu dan kongsi petua dengan mereka yang membina dan menggunakan Nowly.",
+    "cta": "Sertai pelayan",
+    "members": "{count, plural, other {# ahli}}",
+    "online": "{count, number} dalam talian"
+  }
+}

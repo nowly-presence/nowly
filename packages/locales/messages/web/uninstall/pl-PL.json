@@ -1,0 +1,17 @@
+{
+  "uninstallPage": {
+    "eyebrow": "Żegnaj",
+    "title": "Dziękujemy za korzystanie z Nowly",
+    "description": "Możesz zachować lub usunąć dane, które Nowly wiąże z tym urządzeniem.",
+    "feedback-title": "Chcesz nam coś powiedzieć?",
+    "feedback-description": "Błąd, brakująca obecność albo po prostu opinia: Discord to najszybszy sposób, by się z nami skontaktować.",
+    "discord": "Dołącz do Discorda",
+    "data-description": "Dane te obejmują informacje o urządzeniu, obecności, polubienia i niestandardowe obrazy przechowywane w Nowly. Statystyki zbiorcze pozostają bez zmian.",
+    "keep": "Zachowaj dane tego urządzenia",
+    "delete": "Usuń dane tego urządzenia",
+    "delete-confirm": "Trwale usunąć z Nowly dane powiązane z tym urządzeniem? Tej operacji nie można cofnąć. Statystyki zbiorcze pozostają bez zmian.",
+    "keep-success": "Dane powiązane z tym urządzeniem pozostają w Nowly.",
+    "delete-success": "Dane powiązane z tym urządzeniem zostały usunięte z Nowly.",
+    "action-error": "Nie udało się ukończyć tej operacji. Spróbuj ponownie lub skontaktuj się z pomocą techniczną, jeśli problem będzie się powtarzać."
+  }
+}

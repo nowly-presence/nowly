@@ -1,0 +1,31 @@
+{
+  "guidesPage": {
+    "eyebrow": "ガイド",
+    "title": "Nowly と Discord Rich Presence のガイド",
+    "description": "Nowly の設定、表示されないステータスの直し方、友だちに見せる内容の選び方、プレゼンスの作り方を順を追って説明します。",
+    "categories": {
+      "start": "はじめに",
+      "creator": "プレゼンス作成（ベータ版）",
+      "troubleshooting": "トラブルシューティング",
+      "privacy": "プライバシーと管理",
+      "discord": "Discord Rich Presence",
+      "developers": "開発者向け"
+    },
+    "minutes": "{count, plural, other {# 分で読めます}}",
+    "updated": "{date} 更新",
+    "toc": "このページの内容",
+    "related": "関連ガイド",
+    "back": "ガイド一覧",
+    "fallback": "このガイドはまだ翻訳されていないため、英語版を表示しています。",
+    "cta": {
+      "title": "試してみませんか？",
+      "description": "無料の拡張機能とデスクトップアプリを入れて、ライブラリからプレゼンスを選びましょう。",
+      "library": "ライブラリを見る"
+    },
+    "help": {
+      "title": "まだ解決しませんか？",
+      "description": "Nowly の Discord サーバーでチケットを作成すれば、チームがお手伝いします。",
+      "cta": "Discord に参加"
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "createChoice.title": "Was möchtest du für {host} erstellen?",
+  "createChoice.custom": "Eigene Präsenz",
+  "createChoice.customHint": "Deine eigenen Texte und Bilder, nur auf deinem Profil.",
+  "createChoice.presence": "Präsenz für alle",
+  "createChoice.presenceHint": "Liest die Seite selbst. Nach Prüfung veröffentlichbar."
+}

@@ -15,7 +15,7 @@ Add a field:
 
 1. Add it to `CreatorDraft` and its default in `createDraft`.
 2. Upgrade older drafts in `normalizeDraft` and older definitions in `parseCreatorDefinition`.
-3. Add validation codes in `creator-validation.ts`, their keys in `issue-list.tsx` and in every `messages/*.json`.
+3. Add validation codes in `creator-validation.ts`, their keys in `issue-list.tsx` and in every locale file of `messages/creator/submit/`.
 
 Add a step: add it to `CREATOR_STEPS`, give it an entry in `STEP_META` and a component in `steps/`.
 

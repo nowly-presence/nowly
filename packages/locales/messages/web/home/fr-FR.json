@@ -1,0 +1,194 @@
+{
+  "creator-section": {
+    "announcement": "Nouveau : créez vos présences sans coder",
+    "eyebrow": "Créateur de présence",
+    "title": "Pas dans la bibliothèque ? À vous de créer.",
+    "description": "Choisissez les pages d’un site et ce que Discord affiche, sans écrire de code."
+  },
+  "account-section": {
+    "eyebrow": "Compte Nowly",
+    "title": "Un compte, si vous le voulez.",
+    "description": "Vos réglages sur tous vos navigateurs, et un profil public si vous l’activez.",
+    "cta": "Ouvrir mon compte",
+    "toggle": "Rendre ma page publique",
+    "bio": "Séries le soir, musique toute la journée."
+  },
+  "custom-activity-section": {
+    "eyebrow": "Activités personnalisées",
+    "title": "Votre statut, avec vos mots.",
+    "description": "Un projet perso, une partie entre amis, votre playlist du moment. Faites une place à ce qui vous occupe sur votre profil Discord."
+  },
+  "hero": {
+    "title-before": "Partagez ce que vous faites, en",
+    "title-accent": "temps réel",
+    "description": "Nowly transforme votre activité en présence Discord riche et dynamique.",
+    "install": "Installer Nowly",
+    "library": "Voir la bibliothèque",
+    "discord": "Rejoindre la communauté Discord",
+    "discord-members": "{count, plural, one {# membre} other {# membres}}",
+    "cards": {
+      "netflix": {
+        "app-label": "Regarde Netflix",
+        "title": "La casa de papel",
+        "subtitle": "S1 E1. Episode 1",
+        "elapsed": "00:44",
+        "duration": "48:40",
+        "cta": "Regarder l’épisode"
+      },
+      "prime": {
+        "app-label": "Regarde Prime Video",
+        "title": "Reacher",
+        "subtitle": "S1 E1. Bienvenue à Margrave",
+        "elapsed": "15:13",
+        "duration": "40:32",
+        "cta": "Regarder l’épisode"
+      },
+      "figma": {
+        "app-label": "Joue à Figma",
+        "title": "Conception sur Figma",
+        "subtitle": "Acme Corp",
+        "timer": "00:44"
+      },
+      "youtube": {
+        "app-label": "Regarde YouTube",
+        "title": "Grand Theft Auto VI: An Extended Look",
+        "subtitle": "Rockstar Games",
+        "elapsed": "14:10",
+        "duration": "26:48",
+        "cta": "Regarder la vidéo"
+      },
+      "twitch": {
+        "app-label": "Regarde Twitch",
+        "title": "Speedrun Elden Ring - Any%",
+        "subtitle": "NoctaPlays • Elden Ring",
+        "timer": "01:42:18",
+        "cta": "Regarder le live"
+      },
+      "chatgpt": {
+        "app-label": "Joue à ChatGPT",
+        "title": "Discute : Plan de voyage au Japon",
+        "timer": "12:34",
+        "cta": "Ouvrir la discussion"
+      },
+      "notion": {
+        "app-label": "Regarde Notion",
+        "title": "Modifie une page",
+        "subtitle": "Roadmap Q3",
+        "timer": "24:18"
+      },
+      "steam": {
+        "app-label": "Joue à Steam",
+        "title": "Consulte un jeu",
+        "subtitle": "Minecraft Legends",
+        "timer": "08:02",
+        "cta": "Voir la boutique"
+      },
+      "github": {
+        "app-label": "Regarde GitHub",
+        "title": "Consulte la Pull Request #39",
+        "subtitle": "nowly-presence/presences",
+        "timer": "03:41",
+        "cta": "Voir la Pull Request"
+      }
+    }
+  },
+  "platforms": {
+    "eyebrow": "Plateformes",
+    "title": "Compatible avec vos plateformes",
+    "description": "Nowly affiche ce que vous regardez, écoutez ou jouez, sur vos services habituels."
+  },
+  "steps": {
+    "eyebrow": "Installation",
+    "title": "Configurez Nowly en trois étapes.",
+    "description": "L’extension lit l’onglet. L’application de bureau envoie le statut à Discord.",
+    "items": [
+      {
+        "title": "L’extension",
+        "text": "Ajoutez Nowly à Chrome ou Firefox, c’est gratuit.",
+        "action": "Télécharger"
+      },
+      {
+        "title": "Application de bureau",
+        "text": "Installez le pont local qui parle à Discord.",
+        "action": "Voir les téléchargements"
+      },
+      {
+        "title": "Une présence",
+        "text": "Activez YouTube, Netflix ou Twitch dans la bibliothèque.",
+        "action": "Bibliothèque"
+      }
+    ]
+  },
+  "cta": {
+    "title": "Commencez avec Nowly",
+    "description": "Installez l’extension gratuitement, c’est prêt en quelques secondes.",
+    "other-versions": "Voir d’autres versions"
+  },
+  "features": {
+    "eyebrow": "Produit",
+    "title": "Un statut vraiment vivant",
+    "description": "Une extension de navigateur, une application de bureau et une bibliothèque de scripts signés.",
+    "items": [
+      {
+        "title": "Mises à jour automatiques",
+        "description": "Le titre, le visuel, les horodatages et l’état de lecture se mettent à jour quand la page change."
+      },
+      {
+        "title": "Installez ce dont vous avez besoin",
+        "description": "YouTube, Netflix, Twitch et d’autres. Une présence s’active depuis la bibliothèque en un clic."
+      },
+      {
+        "title": "Rien de superflu sur la page",
+        "description": "Les scripts ne s’exécutent que sur les sites où vous installez une présence."
+      },
+      {
+        "title": "Scripts signés",
+        "description": "Les présences officielles sont vérifiées avant leur exécution, pour garder leur fonctionnement sous contrôle."
+      },
+      {
+        "title": "Chrome et Firefox",
+        "description": "Fonctionne sur les navigateurs Chromium et Firefox. Le bouton de téléchargement suit votre navigateur."
+      },
+      {
+        "title": "Application de bureau",
+        "description": "L’application de bureau est le pont local que Discord accepte vraiment. Windows, macOS et Linux."
+      }
+    ]
+  },
+  "privacy-section": {
+    "eyebrow": "Confidentialité",
+    "title": "Votre activité n’est pas notre produit",
+    "description": "Ce que vous regardez reste sur votre PC, pas sur nowly.me.",
+    "items": [
+      {
+        "title": "Rien ne transite par nos serveurs",
+        "description": "Extension, application de bureau, puis Discord. Le titre, la plateforme et l’état de lecture restent sur votre ordinateur."
+      },
+      {
+        "title": "Pas d’analytics par défaut",
+        "description": "Si vous les activez, elles servent uniquement à améliorer Nowly. Vous pouvez les couper à tout moment."
+      },
+      {
+        "title": "Uniquement les sites que vous installez",
+        "description": "Une présence ne s’exécute qu’après installation. Retirez-la, et Nowly n’y touche plus."
+      }
+    ],
+    "cta": "Lire la politique de confidentialité"
+  },
+  "open-source": {
+    "eyebrow": "Open source",
+    "title": "Ajoutez une présence",
+    "description": "Les scripts sont publics. Forkez, écrivez, proposez. La CLI et la doc suffisent pour partir.",
+    "docs": "Voir la documentation",
+    "file": "presence.ts"
+  },
+  "community": {
+    "eyebrow": "Communauté",
+    "title": "Rejoindre la communauté",
+    "description": "Posez vos questions, proposez de nouvelles plateformes et partagez vos astuces avec les personnes qui construisent et utilisent Nowly.",
+    "cta": "Rejoindre le Discord",
+    "members": "{count, plural, one {# membre} other {# membres}}",
+    "online": "{count, number} en ligne",
+    "support": "Nowly est gratuit. <link>Soutenir le projet</link>"
+  }
+}

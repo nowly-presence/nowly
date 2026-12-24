@@ -1,0 +1,13 @@
+{
+  "advent.title": "Advent calendar",
+  "advent.subtitle": "{count} of {total} gifts opened. Whatever you open is yours forever.",
+  "advent.open": "Open day {day}",
+  "advent.locked": "Day {day}, not available yet",
+  "advent.reward": "New gift",
+  "advent.sign-in": "This gift needs a Nowly account. Sign in, then open it again.",
+  "advent.condition": "This gift is not for you yet.",
+  "advent.offline": "Nowly cannot reach its server. Doors open again once you are back online.",
+  "gift.title": "A gift for you",
+  "gift.open": "Open",
+  "gift.hint": "Open it to find out what is inside. It stays yours forever."
+}

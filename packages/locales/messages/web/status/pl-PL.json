@@ -1,0 +1,38 @@
+{
+  "statusPage": {
+    "eyebrow": "Status",
+    "title": "Status usług Nowly",
+    "description": "Status na żywo dla strony, API, biblioteki obecności i pobierania hosta.",
+    "checked-history": "Sprawdzono na żywo o {time}",
+    "no-data": "Brak danych",
+    "history-label": "Ostatnia historia odpowiedzi usług",
+    "overall": {
+      "operational": "Wszystkie systemy działają",
+      "slow": "Niektóre usługi działają wolniej niż zwykle",
+      "degraded": "Niektóre usługi są ograniczone",
+      "down": "Niektóre usługi są niedostępne",
+      "unknown": "Brak jeszcze danych o statusie"
+    },
+    "status-labels": {
+      "operational": "Działa",
+      "slow": "Wolno",
+      "degraded": "Ograniczone",
+      "down": "Niedostępne",
+      "unknown": "Brak danych"
+    },
+    "services": {
+      "website": {
+        "title": "Strona internetowa"
+      },
+      "api": {
+        "title": "API Nowly"
+      },
+      "library": {
+        "title": "Biblioteka obecności"
+      },
+      "cdn": {
+        "title": "Pobieranie Nowly Host"
+      }
+    }
+  }
+}

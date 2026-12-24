@@ -1,0 +1,40 @@
+{
+  "contactPage": {
+    "eyebrow": "Contato",
+    "title": "Contato",
+    "description": "Uma dúvida, um problema ou uma ideia? Escolha o canal que preferir ou envie uma mensagem privada para a equipe.",
+    "channels": {
+      "title": "Escolha um canal",
+      "discord": {
+        "title": "Discord",
+        "description": "Dúvidas rápidas e ajuda ao vivo da equipe e da comunidade."
+      },
+      "email": {
+        "title": "E-mail",
+        "description": "Escreva para {email} e responderemos por e-mail."
+      },
+      "github": {
+        "title": "GitHub",
+        "description": "Relate um bug, peça um recurso ou avise sobre uma presença quebrada publicamente."
+      }
+    },
+    "contact": {
+      "title": "Fale com a equipe",
+      "description": "Envie uma mensagem privada e responderemos por e-mail.",
+      "required-note": "Os campos marcados com * são obrigatórios.",
+      "name": "Nome (opcional)",
+      "name-placeholder": "Seu nome",
+      "email": "E-mail",
+      "email-placeholder": "voce@exemplo.com",
+      "subject": "Assunto",
+      "subject-placeholder": "Como podemos ajudar?",
+      "message": "Mensagem",
+      "message-placeholder": "Conte com o que você precisa de ajuda...",
+      "submit": "Enviar mensagem",
+      "sending": "Enviando...",
+      "success": "Sua mensagem foi enviada.",
+      "error": "Não foi possível enviar sua mensagem. Tente novamente."
+    },
+    "privacy": "Para exportar ou apagar os dados que o Nowly guarda para o seu dispositivo, acesse <link>Seus dados</link>."
+  }
+}

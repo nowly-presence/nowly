@@ -1,0 +1,74 @@
+{
+  "extensionPage": {
+    "eyebrow": "Browser extension",
+    "title": "The extension that reads your tabs",
+    "description": "Nowly detects what you're watching, listening to, or playing, then sends it to the desktop app for Discord.",
+    "detected": "Detected",
+    "card-title": "Add to {browser}",
+    "browsers": {
+      "chrome": "Chrome",
+      "firefox": "Firefox"
+    },
+    "card-description": {
+      "chrome": "Available on the Chrome Web Store. Also works on Edge, Brave, and Opera.",
+      "firefox": "Available on addons.mozilla.org."
+    },
+    "dev-version": "See the development version",
+    "trust-title": "What it does",
+    "trust-items": [
+      {
+        "title": "Only the sites you install",
+        "text": "A presence only runs once installed from the library."
+      },
+      {
+        "title": "Nothing leaves your PC",
+        "text": "Title and activity go to the desktop app, not to nowly.me."
+      },
+      {
+        "title": "Signed scripts",
+        "text": "Official presences are verified before they run."
+      }
+    ],
+    "guide-title": "Install it",
+    "guide-items": [
+      {
+        "title": "Add the extension",
+        "text": "From your browser's store, in one click."
+      },
+      {
+        "title": "Install the desktop app",
+        "text": "It's the one that talks to Discord."
+      },
+      {
+        "title": "Turn on a presence",
+        "text": "From the library, add YouTube, Netflix, or Twitch."
+      }
+    ],
+    "guide-desktop": "See the desktop app",
+    "guide-library": "Open the library"
+  },
+  "extensionConnectPage": {
+    "eyebrow": "Extension",
+    "title": "Connect the extension",
+    "description": "Sign in with Discord to sync your presences and settings between your browsers. It is optional: without an account, Nowly works just like before.",
+    "checking": "Checking your account...",
+    "sign-in-title": "Sign in with Discord",
+    "sign-in-description": "Nowly only reads your Discord name, avatar and email address. Your activity never goes through our servers.",
+    "sign-in": "Continue with Discord",
+    "connect-title": "Connect this browser",
+    "connect-description": "Your Nowly extension will be linked to the account {name}.",
+    "connect": "Connect the extension",
+    "connecting": "Connecting the extension...",
+    "done-title": "All set",
+    "done-description": "Your extension is connected. You can close this tab and go back to Nowly.",
+    "not-detected-title": "Extension not detected",
+    "not-detected-description": "Open this page in the browser where Nowly is installed, or install the extension first.",
+    "error-title": "Unable to complete this step",
+    "error-description": "Select Try again to restart this step. If the problem continues, contact support.",
+    "retry": "Try again",
+    "signed-in-as": "Signed in as {name}.",
+    "switch-account": "Not you? Switch account",
+    "mismatch-description": "The extension is signed in with a different Nowly account than this session ({name}). Switch account to authorize the right one.",
+    "switch-account-action": "Switch account"
+  }
+}

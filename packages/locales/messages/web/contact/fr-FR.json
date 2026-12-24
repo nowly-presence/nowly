@@ -1,0 +1,40 @@
+{
+  "contactPage": {
+    "eyebrow": "Contact",
+    "title": "Nous contacter",
+    "description": "Une question, un problème ou une idée ? Choisissez le bon canal, ou envoyez un message privé à l'équipe.",
+    "channels": {
+      "title": "Choisir un canal",
+      "discord": {
+        "title": "Discord",
+        "description": "Questions rapides et aide en direct avec l'équipe et la communauté."
+      },
+      "email": {
+        "title": "Email",
+        "description": "Écrivez à {email} et nous vous répondrons par email."
+      },
+      "github": {
+        "title": "GitHub",
+        "description": "Signalez un bug, proposez une fonctionnalité ou signalez une présence cassée publiquement."
+      }
+    },
+    "contact": {
+      "title": "Contacter l’équipe",
+      "description": "Envoyez-nous un message privé et nous vous répondrons par email.",
+      "required-note": "Les champs marqués d’un * sont obligatoires.",
+      "name": "Nom (facultatif)",
+      "name-placeholder": "Votre nom",
+      "email": "Email",
+      "email-placeholder": "vous@exemple.com",
+      "subject": "Sujet",
+      "subject-placeholder": "Comment pouvons-nous vous aider ?",
+      "message": "Message",
+      "message-placeholder": "Décrivez-nous votre problème...",
+      "submit": "Envoyer le message",
+      "sending": "Envoi...",
+      "success": "Votre message a été envoyé.",
+      "error": "Message non envoyé. Réessayez dans un instant ou contactez-nous sur Discord."
+    },
+    "privacy": "Pour exporter ou supprimer les données que Nowly conserve pour votre appareil, passez par <link>Vos données</link>."
+  }
+}

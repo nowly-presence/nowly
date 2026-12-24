@@ -1,0 +1,20 @@
+{
+  "consentPage": {
+    "eyebrow": "Privasi",
+    "title": "Data anda",
+    "description": "Kiraan halaman dan klik muat turun pilihan tanpa ID pelawat kekal. Pilihan ini berasingan daripada sambungan. Kiraan fungsi dan kategori kehadiran pilihan. Penanda kembali disimpan pada peranti dan dipadam apabila dimatikan. Kandungan dilayari tidak dihantar.",
+    "checking": "Mencari sambungan Nowly...",
+    "not-detected-title": "Sambungan tidak dikesan",
+    "not-detected-description": "Buka halaman ini pada pelayar di mana Nowly dipasang untuk menguruskan persetujuan dan data anda.",
+    "toggle-title": "Statistik sambungan",
+    "toggle-description": "Kiraan fungsi dan kategori kehadiran pilihan. Penanda kembali disimpan pada peranti dan dipadam apabila dimatikan. Kandungan dilayari tidak dihantar.",
+    "data-title": "Data anda",
+    "data-description": "Eksport atau padam data perkhidmatan peranti. Agregat Umami baharu tiada ID peranti dan tidak termasuk dalam eksport peranti.",
+    "export": "Eksport data saya",
+    "delete": "Padam data saya",
+    "delete-confirm": "Ini akan memadam secara kekal segala yang disimpan Nowly untuk peranti ini. Ini tidak boleh dibuat asal.",
+    "export-success": "Data anda telah dimuat turun.",
+    "delete-success": "Data anda telah dipadamkan.",
+    "action-error": "Permintaan ini tidak dapat diselesaikan. Cuba lagi atau hubungi sokongan jika masalah berterusan."
+  }
+}

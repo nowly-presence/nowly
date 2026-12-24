@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
-import en from "@messages/en.json";
+import en from "@messages/en";
 import { isLocale, LOCALE_PREFERENCE_KEY, resolveLocale, type Locale, type LocalePreference } from "@/shared/locales";
 
 export type MessageKey = keyof typeof en;
@@ -12,16 +12,16 @@ const loaders: Record<
     default: Dictionary;
   }>
 > = {
-  fr: () => import("@messages/fr.json"),
-  es: () => import("@messages/es.json"),
-  de: () => import("@messages/de.json"),
-  "pt-BR": () => import("@messages/pt-BR.json"),
-  pl: () => import("@messages/pl.json"),
-  ja: () => import("@messages/ja.json"),
-  ko: () => import("@messages/ko.json"),
-  tr: () => import("@messages/tr.json"),
-  ms: () => import("@messages/ms.json"),
-  el: () => import("@messages/el.json")
+  fr: () => import("@messages/fr"),
+  es: () => import("@messages/es"),
+  de: () => import("@messages/de"),
+  "pt-BR": () => import("@messages/pt-BR"),
+  pl: () => import("@messages/pl"),
+  ja: () => import("@messages/ja"),
+  ko: () => import("@messages/ko"),
+  tr: () => import("@messages/tr"),
+  ms: () => import("@messages/ms"),
+  el: () => import("@messages/el")
 };
 
 export type Translate = (key: MessageKey, params?: Record<string, string | number>) => string;

@@ -1,0 +1,240 @@
+{
+  "legal": {
+    "publisher-name": "K.Ring",
+    "publisher-siren": "105 793 194",
+    "publisher-address": "62450 Bapaume, France",
+    "publisher-email": "contact@nowly.me"
+  },
+  "privacy-page": {
+    "badge": "Privacidade",
+    "title": "Política de Privacidade",
+    "description": "Como o Nowly trata seus dados, o que fica no seu dispositivo e o que depende do seu consentimento.",
+    "last-updated": "2026-12-20",
+    "data-region": "União Europeia (VPS fornecido pela Contabo GmbH, Alemanha)",
+    "intro": "Esta política descreve o tratamento de dados pessoais por <strong>{publisherName}</strong>, controlador. As mensagens Rich Presence chegam ao Discord localmente pelo aplicativo desktop. Isso não significa que todos os recursos funcionem offline: sincronização, solicitações de imagens, envios solicitados e estatísticas opcionais usam nossa API ou fornecedores.",
+    "sections": [
+      {
+        "title": "Controlador",
+        "body": "O controlador é <strong>{publisherName}</strong>, empresário individual (microempresa), SIREN {publisherSiren}, {publisherAddress}. E-mail: <a href=\"mailto:{publisherEmail}\">{publisherEmail}</a>. A identificação completa está no <a href=\"/legal-notice\">aviso legal</a>. Nenhum encarregado de proteção de dados foi nomeado."
+      },
+      {
+        "title": "O que é o Nowly",
+        "body": "O Nowly inclui uma <strong>extensão de navegador</strong> (Chrome e Firefox), um <strong>app de desktop</strong> que conversa com o Discord localmente, um <strong>site</strong> (nowly.me), <strong>documentação</strong> (<a href=\"https://docs.nowly.me\">docs.nowly.me</a>), uma <strong>API</strong> pública e builds de teste opcionais <strong>Canary</strong>. A extensão detecta sites suportados no seu navegador e, junto com o app de desktop, atualiza o Discord Rich Presence por um canal IPC local."
+      },
+      {
+        "title": "Dados processados no seu dispositivo (extensão)",
+        "body": "O armazenamento local contém presenças, pacotes assinados, configurações, atalhos, integração inicial, atividade atual, logs com URLs de sites compatíveis, cópia local do perfil Discord (ID, nome, avatar), atividades personalizadas e imagens locais. Um UUID identifica a instalação nos serviços API solicitados, inclusive uploads, independentemente do consentimento para estatísticas. Os recursos de rede são descritos abaixo. Redefinir ou desinstalar apaga dados locais, não imediatamente imagens remotas ou cópias de terceiros.<br/><br/>Retrospectiva de fim de ano: a extensão pode contar, por serviço, os minutos compartilhados no Discord, com o mês, o dia e a hora. Junto a esses contadores ela guarda apenas o nome, o identificador e a cor do serviço, nunca títulos, endereços ou atividades personalizadas, e somente do ano atual. Esses dados ficam no seu navegador: não são enviados a nós nem sincronizados. Ela vem ativada por padrão se você aceitou as estatísticas de uso, e você pode ativá-la ou desativá-la a qualquer momento nas configurações da extensão. Desativar interrompe a contagem; apagar os dados do dispositivo ou desinstalar os remove. A imagem para compartilhar é criada no seu dispositivo e só sai dele se você a compartilhar."
+      },
+      {
+        "title": "Atividades personalizadas, imagens e compartilhamento",
+        "body": "Textos, botões e configurações de atividades personalizadas ficam locais e não são sincronizados com a conta na 2.4.0. Enviar ou importar imagens incorporadas transmite arquivos à API e ao Cloudflare R2 quando o serviço está configurado. Guardamos UUID do dispositivo, SHA-256, MIME, tamanho, chave de armazenamento e datas de criação/último uso. Dados técnicos, inclusive IP, podem servir à segurança e limitação de requisições. Funciona sem conta e com estatísticas desativadas. Bases legais: serviço solicitado (RGPD art. 6(1)(b)) e interesse legítimo na segurança e prevenção de abusos (art. 6(1)(f)).<br/><br/>URLs hospedadas são acessíveis a quem as obtiver, não são armazenamento privado. Discord e fornecedores podem buscar e armazenar imagens em cache; links HTTPS externos seguem as políticas dos respectivos fornecedores. Cloudflare armazena e distribui imagens; transferências são descritas abaixo. A localização do VPS na UE não garante que todo processamento de imagens ocorra apenas na UE. JSON inclui textos, links e cópias locais disponíveis, não tokens, IDs locais de atividade ou ativação. Destinatários podem redistribuir arquivos; importar envia as imagens novamente."
+      },
+      {
+        "title": "Retenção e exclusão de imagens",
+        "body": "Após 30 dias sem uso, imagens ficam elegíveis à limpeza; ativação e atualizações periódicas renovam o prazo. A exclusão efetiva depende da execução da limpeza e do acesso ao armazenamento. A extensão solicita remover referências sem uso. A exportação autenticada do dispositivo inclui URLs e metadados; a exclusão do dispositivo solicita apagar arquivos remotos e registros, podendo exigir nova tentativa em caso de falha. Redefinir, desinstalar, parar a sincronização ou excluir a conta não substitui essa exclusão. Use os controles de dados do dispositivo antes de desinstalar ou contate <a href=\"mailto:{publisherEmail}\">{publisherEmail}</a> com seu ID de dispositivo; não publique o token. Caches de navegador/CDN/Discord e arquivos compartilhados podem permanecer. Reutilizar uma atividade pode reenviar suas imagens locais."
+      },
+      {
+        "title": "Permissões da extensão de navegador",
+        "body": "A extensão precisa de certas permissões para funcionar:<ul><li><strong>Acesso a sites</strong> (incluindo uma permissão ampla de host): um content script leve pode rodar nas páginas que você visita para que o Nowly detecte plataformas suportadas. Não é usado para enviar seu histórico de navegação aos nossos servidores.</li><li><strong>User Scripts</strong> (Chromium): scripts de presença rodam em sites correspondentes. Scripts oficiais do catálogo são assinados criptograficamente (ECDSA P-256) e verificados localmente antes de rodar. Pacotes Canary e carregados manualmente podem não ter as mesmas garantias de assinatura de produção; trate-os como experimentais.</li></ul>"
+      },
+      {
+        "title": "Dados processados no seu dispositivo (app de desktop)",
+        "body": "O app de desktop pode gravar um log local chamado <code>nowly-host.log</code> no diretório de cache do NowlyClient, por exemplo:<ul><li>Windows: <code>%LOCALAPPDATA%\\NowlyClient\\</code></li><li>macOS: <code>~/Library/Caches/NowlyClient/</code></li><li>Linux: <code>~/.cache/NowlyClient/</code></li></ul>O arquivo pode incluir marcações de tempo e detalhes de atividade enviados ao Discord. Ele fica no seu computador e não é enviado aos nossos servidores. Você pode apagá-lo a qualquer momento."
+      },
+      {
+        "title": "Estatísticas de uso",
+        "body": "Site: o script do Umami auto-hospedado (stats.nowly.me) mede visualizações de página, referência, país, navegador, dispositivo e idioma, além de alguns eventos (clique no download da extensão, página de desinstalação). Ele não define cookies e não guarda identificador persistente de visitante nem o endereço IP completo; as sessões são derivadas de um hash unidirecional de dados técnicos. Extensão: consentimento separado (opt-in); nossa API repassa ao Umami eventos de uma lista fechada: ação, origem, categoria/origem de presença e dia de coorte/marco de retorno. Nenhum ID de conta ou dispositivo, URL real, busca, texto de atividade ou conteúdo assistido é enviado. As janelas de retorno (D1/D7/D30) usam datas e marcadores de deduplicação locais, não um identificador transmitido. A retirada interrompe envios futuros e apaga esses marcadores locais; nenhum evento de retirada é enviado. Uma requisição já em andamento não pode ser recolhida. Dados técnicos de IP podem chegar à nossa API por segurança, mas não são repassados. Os serviços funcionais do dispositivo permanecem separados."
+      },
+      {
+        "title": "Conta Nowly e sincronização (opcionais)",
+        "body": "Entrar é <strong>opcional</strong>: sem conta, a extensão funciona exatamente como antes. Se você entrar com o Discord, no nowly.me ou nas configurações da extensão, recebemos seu ID de usuário do Discord, seu nome, seu avatar e seu e-mail, e criamos uma conta Nowly. Para sincronizar a extensão entre seus navegadores, nossa API guarda uma cópia de:<ul><li>suas configurações da extensão (tema, idiomas, horários, ordem de prioridade), exceto as configurações de desenvolvedor;</li><li>a lista de presenças instaladas, se estão ativadas e seus horários;</li><li>suas configurações de cada presença;</li><li>as novidades que você já descobriu.</li></ul><strong>Nunca</strong> guardamos sua atividade atual, suas abas, as páginas que você visita nem seu histórico. Os dispositivos que você conecta ficam vinculados à sua conta, junto com as curtidas que deram. Base legal: a prestação do serviço que você solicita (art. 6(1)(b) do RGPD). Esses dados são mantidos enquanto sua conta existir. Na extensão, “Parar de sincronizar” apaga a cópia sincronizada. Na <a href=\"/account\">página da sua conta</a>, você pode baixar seus dados, desvincular um dispositivo ou excluir sua conta, o que apaga tudo.<br/><br/><strong>Envios de presenças e histórico da IA.</strong> Ao enviar uma presença para revisão pelo criador, você pode anexar o histórico das chamadas de ferramentas feitas pelo assistente de IA ao construí-la: nome da ferramenta, nome da presença, status, duração e um breve texto de resultado, nunca suas mensagens para a IA. Ele só é enviado à nossa API se a opção continuar ativada, só os revisores do Nowly podem lê-lo, nunca é publicado nem enviado ao CDN e é mantido com o envio até ser excluído ou até você excluir sua conta. Uma cópia permanece no seu navegador enquanto você mantiver o rascunho. Base legal: nosso interesse legítimo em revisar os envios (art. 6(1)(f))."
+      },
+      {
+        "title": "Cosméticos e eventos sazonais",
+        "body": "A extensão baixa, da nossa API e do Cloudflare R2 (cdn.nowly.me/cosmetics), os presentes e decorações oferecidos no momento, o estado das ofertas que exibe (por exemplo, as portas do calendário do Advento) e os arquivos dos cosméticos que você recebe. Essas solicitações não levam nenhum identificador; como qualquer solicitação, revelam seu endereço IP, que tratamos para segurança e limitação de taxa. Se uma porta ou um presente pode ser aberto é decidido pelo relógio do nosso servidor e pelo fuso (UTC) do seu dispositivo, que a extensão envia com essas solicitações (limitado entre UTC−12 e UTC+14); a data do seu dispositivo nunca é usada.<br/><br/>Quando você abre um presente sem conta, nossa API registra um número de resgate aleatório, a oferta, o cosmético e o dia, sem identificador de dispositivo ou de conta, e sua extensão guarda um recibo assinado. Se você estiver conectado, ou quando se conectar depois e sua extensão enviar os recibos, o resgate é vinculado à sua conta Nowly para que sua coleção acompanhe você nos seus dispositivos. Os cosméticos recebidos, os recibos e os itens equipados também ficam no armazenamento do seu navegador.<br/><br/>Os resgates vinculados à sua conta aparecem na exportação dos seus dados e são excluídos com a sua conta. Os resgates não vinculados não contêm dados pessoais e são mantidos para verificar os recibos. Os cosméticos baixados rodam em uma página isolada da extensão, sem acesso à rede, ao seu armazenamento ou à sua atividade. Bases legais: prestação do serviço solicitado (GDPR art. 6(1)(b)) e interesses legítimos de segurança e prevenção de abusos (art. 6(1)(f))."
+      },
+      {
+        "title": "Discord",
+        "body": "O Nowly conversa com o cliente Discord de desktop/navegador via <strong>IPC local</strong>. Campos típicos de Rich Presence incluem nome da plataforma, título, canal ou autor, estado de reprodução/pausa e marcações de tempo. Qualquer pessoa que consiga ver seu perfil do Discord pode ver esse status. Assim que o Discord o recebe, o processamento próprio do Discord se aplica. Veja a <a href=\"https://discord.com/privacy\">política de privacidade do Discord</a>.<br/><br/>A API também pode emitir um token de sessão (JWT, tipicamente 30 dias) após um OAuth opcional do Discord para recursos de conta (por exemplo, avaliações). O site público de marketing não exige uma conta. Se você nunca fizer login, não criamos esse token para você."
+      },
+      {
+        "title": "Bases legais (GDPR Art. 6)",
+        "body": "<ul><li><strong>Estatísticas de uso do site</strong>: legítimo interesse em entender e melhorar o site (art. 7º, IX, LGPD / art. 6(1)(f) RGPD); nenhum cookie é definido. <strong>Estatísticas de uso da extensão (opt-in)</strong>: consentimento (art. 6(1)(a) RGPD), que você pode retirar na extensão a qualquer momento, sem afetar a licitude do tratamento anterior.</li><li><strong>Cookie de idioma e cookie de documentação</strong>: necessário para o serviço que você solicita e/ou interesse legítimo em lembrar seu idioma (Art. 6(1)(b) e/ou (f)).</li><li><strong>Sinalizador de tema</strong> (armazenamento local): interesse legítimo em uma interface utilizável (Art. 6(1)(f)).</li><li><strong>Proxy de imagens</strong>: interesse legítimo em exibir imagens de catálogo e atividade sem carregar todos os CDNs de terceiros no seu navegador (Art. 6(1)(f)).</li><li><strong>Login opcional do Discord</strong>: execução do recurso de conta que você solicita (Art. 6(1)(b)) e, quando necessário, nosso interesse legítimo em proteger a API (Art. 6(1)(f)).</li><li><strong>GitHub, comunidade do Discord, Ko-fi, GitHub Sponsors</strong>: dados que você opta por enviar a esses serviços são processados conforme suas próprias políticas; lemos issues públicas ou mensagens direcionadas a nós para responder (Art. 6(1)(b) ou (f)).</li></ul>"
+      },
+      {
+        "title": "Retenção",
+        "body": "<ul><li><strong>Logs locais da extensão e do desktop</strong>: até você apagar, redefinir ou desinstalar.</li><li><strong>Cookie de idioma</strong>: 1 ano, renovado quando você muda de idioma.</li><li>As marcas locais ficam até a revogação ou exclusão local. Não há prazo automático de exclusão de agregados Umami implementado aqui; a configuração do servidor não foi verificada. Novos agregados não podem ser localizados pelo ID do dispositivo.</li><li><strong>JWT (se você fizer login)</strong>: cerca de 30 dias, a menos que você saia ou nós o revoguemos.</li><li><strong>Resgates de cosméticos</strong>: os vinculados a uma conta Nowly até a exclusão da conta; os não vinculados, que não contêm dados pessoais, enquanto os recibos puderem ser verificados, sem prazo de exclusão automática.</li></ul>"
+      },
+      {
+        "title": "Processadores e transferências",
+        "body": "Usamos:<ul><li><strong>Contabo GmbH</strong> (Alemanha) como provedor de hospedagem do VPS onde rodamos o site, a API e o PostgreSQL. O publisher administra o servidor. O processamento ocorre na <strong>{dataRegion}</strong>. Isso é uma hospedagem intra-UE, não uma transferência para os Estados Unidos. <a href=\"https://contabo.com/en/legal/privacy-policy/\">Política de privacidade da Contabo</a>.</li><li><strong>Cloudflare</strong> para entregar arquivos estáticos (miniaturas, instaladores de desktop, zips Canary) e proteger os sites. Transferências podem depender de SCCs e, quando aplicável, do EU-US Data Privacy Framework.</li><li><strong>Microsoft</strong> (Azure AI Translator) para a tradução automática de textos publicados pelo Nowly: anúncios, notas de versão das presenças e textos das presenças de criadores enviadas para tradução automática. Transferências podem depender de SCCs e, quando aplicável, do EU-US Data Privacy Framework.</li><li><strong>Cloudflare Workers AI</strong> para redigir as notas de versão das presenças. São enviados apenas os títulos dos commits de uma atualização, com o nome da presença e o tipo de arquivos alterados, sem dados de usuários.</li><li><strong>Google</strong> (Chrome Web Store) e <strong>Mozilla</strong> (Firefox Add-ons) para distribuir a extensão; suas lojas processam dados de instalador e conta conforme seus próprios termos.</li><li><strong>Google AdSense</strong> apenas <strong>se a publicidade for ativada</strong> no site (está desativada, a menos que a ativemos). Nesse caso, o Google atua como controlador independente ou conjunto para seus cookies de publicidade, conforme os termos do Google.</li></ul>Se você definir uma <strong>URL de API personalizada</strong>, o tráfego vai para o servidor que você escolheu. Esta política não se aplica a esse servidor."
+      },
+      {
+        "title": "Proxy de imagens",
+        "body": "Nossa API pode buscar URLs de miniaturas públicas (YouTube, Twitch e CDNs semelhantes) para que a interface possa exibir imagens. Não usamos o proxy para vender perfis de publicidade. A URL solicitada ainda pode se relacionar a um título que você estava vendo. Os logs dessas solicitações são mantidos apenas pelo tempo tecnicamente necessário para operar e proteger o serviço."
+      },
+      {
+        "title": "Cookies",
+        "body": "O navegador guarda o tema localmente. A extensão guarda o consentimento e datas locais de retorno/deduplicação. As estatísticas do site (Umami auto-hospedado) não definem cookies nem identificador persistente de visitante. Retirar o consentimento da extensão interrompe as estatísticas dela."
+      },
+      {
+        "title": "Segurança",
+        "body": "Pacotes de presença oficiais são assinados (ECDSA P-256). A extensão de produção verifica assinaturas antes de rodar presenças do catálogo. Builds Canary distribuídos como arquivos zip são software de teste e podem não ser assinados. Não instale pacotes de fontes não confiáveis."
+      },
+      {
+        "title": "Seus direitos",
+        "body": "Revogue o consentimento em /consent e nas configurações da extensão. Para direitos do GDPR: <a href=\"mailto:{publisherEmail}\">{publisherEmail}</a>. Dados de serviço do dispositivo podem ser exportados/apagados com autenticação; novos agregados não são atribuídos ao dispositivo. Você pode reclamar à CNIL ou à autoridade supervisora."
+      },
+      {
+        "title": "Relatos de problemas de presença",
+        "body": "Ao enviar um relato de problema de presença, processamos sua mensagem, o slug da presença, seu idioma e o nome e a versão do seu navegador. Essas informações são enviadas à nossa API e ao canal de suporte do Discord usado pelos mantenedores. A API também pode processar dados técnicos da solicitação, como seu endereço IP, para segurança e limitação de taxa. Não inclua informações sensíveis no relato."
+      },
+      {
+        "title": "Contato",
+        "body": "E-mail: <a href=\"mailto:{publisherEmail}\">{publisherEmail}</a>. Detalhes do publisher: <a href=\"/legal-notice\">aviso legal</a>."
+      }
+    ]
+  },
+  "tos-page": {
+    "badge": "Jurídico",
+    "title": "Termos de Serviço",
+    "description": "As regras para usar o Nowly, a extensão de navegador, o app de desktop e o site.",
+    "last-updated": "2026-12-20",
+    "sections": [
+      {
+        "title": "Aceitação",
+        "body": "Ao baixar, instalar ou usar o Nowly (extensão, app de desktop, site, documentação, API e software relacionado), você concorda com estes termos. Se não concordar, não use o software. Direitos obrigatórios do consumidor permanecem inalterados."
+      },
+      {
+        "title": "Serviço",
+        "body": "O Nowly é uma ferramenta <strong>gratuita</strong> que atualiza a Rich Presence do Discord a partir de sites compatíveis usando um aplicativo local. Seu código-fonte é aberto sob a licença MIT no GitHub. O serviço inclui:<ul><li>Uma extensão de navegador para Chromium e Firefox.</li><li>Um app de desktop que conversa com o Discord no seu computador.</li><li>O site nowly.me e docs.nowly.me.</li><li>Uma API pública e um SDK para desenvolvedores criarem presenças.</li><li>Builds Canary opcionais do nosso CDN, que são pré-lançamentos e podem não ser assinados.</li></ul>"
+      },
+      {
+        "title": "Idade mínima",
+        "body": "Você deve ter pelo menos <strong>15</strong> anos e idade suficiente para usar o Discord segundo os próprios termos do Discord. Se você estiver abaixo da idade digital de consentimento no seu país, precisa de permissão de um responsável legal onde a lei exigir."
+      },
+      {
+        "title": "Licença",
+        "body": "O código-fonte do Nowly é distribuído sob a <strong>licença MIT</strong>, que permite uso, modificação e redistribuição, inclusive comercial, conforme suas condições e aviso de direitos autorais. O texto completo está no <a href=\"https://github.com/nowly-presence/nowly\">GitHub</a>. Conteúdo, nomes e marcas de terceiros não estão cobertos."
+      },
+      {
+        "title": "Uso aceitável",
+        "body": "Você deve cumprir a lei aplicável e os <a href=\"https://discord.com/terms\">Termos de Serviço do Discord</a>. Você não deve:<ul><li>Usar o Nowly para exibir conteúdo ilegal, odioso, difamatório ou infrator.</li><li>Contornar a segurança da extensão, app de desktop ou API oficiais.</li><li>Distribuir presenças modificadas, forjadas ou não autorizadas através da infraestrutura oficial do Nowly.</li><li>Abusar da API (incluindo solicitações automatizadas excessivas).</li></ul>Se você apontar a extensão para uma <strong>URL de API personalizada</strong>, você é o único responsável por esse servidor. Nossa <a href=\"/privacy\">política de privacidade</a> não o cobre."
+      },
+      {
+        "title": "Conteúdo do usuário e hospedagem de imagens",
+        "body": "Você mantém seus direitos sobre textos, imagens e arquivos. Envie apenas conteúdo próprio ou autorizado, com permissões necessárias de pessoas identificáveis. Você concede a Nowly e fornecedores técnicos autorização não exclusiva limitada a armazenar, adaptar tecnicamente, distribuir e apagar conteúdo para prestar o serviço, sem transferir propriedade ou permitir reutilização publicitária.<br/><br/>São proibidos conteúdo ilegal, abuso sexual infantil, imagens íntimas não consentidas, ameaças, assédio, ódio, violações de direitos, malware e dados privados alheios sem base legal. Não use como hospedagem geral nem contorne limites (PNG/JPEG/WebP/GIF, 1 MiB após preparação, 20 envios/hora/dispositivo). URLs não são privadas: evite segredos e confira arquivos importados e destinos dos botões.<br/><br/>Podemos recusar envios, remover conteúdo ilegal ou restringir hospedagem por exigência legal, proteção de direitos ou prevenção de abusos, respeitando garantias aplicáveis. Envie URL e motivos para <a href=\"mailto:{publisherEmail}\">{publisherEmail}</a>. Isso não promete moderação automática ou completa. Guarde cópias; apagar não recolhe arquivos compartilhados nem remove imediatamente caches de terceiros.<br/><br/>Se você enviar uma presença para revisão, pode anexar o histórico de chamadas de ferramentas do seu assistente de IA. Você autoriza o Nowly a armazená-lo e mostrá-lo aos revisores para avaliar a presença; ele não é publicado. Não peça à IA que leia páginas com segredos ou informações privadas de terceiros: seus resultados, truncados, podem aparecer no histórico."
+      },
+      {
+        "title": "Doações",
+        "body": "O Nowly continua utilizável sem pagamento. O apoio voluntário via <a href=\"https://ko-fi.com/nowly\">Ko-fi</a> ou <a href=\"https://github.com/sponsors/nowly-presence\">GitHub Sponsors</a> é processado por essas plataformas sob seus próprios termos. Uma doação não compra recursos extras do produto, a menos que digamos claramente o contrário no momento. Reembolsos seguem as regras da plataforma e, quando aplicável, direitos obrigatórios do consumidor."
+      },
+      {
+        "title": "Cosméticos e eventos sazonais",
+        "body": "O Nowly pode oferecer cosméticos gratuitos (temas, companheiros, ambientes, efeitos, decorações), por exemplo pelo calendário do Advento ou por presentes exibidos ao abrir a extensão. Eles são oferecidos sem contrapartida, não têm valor monetário e não podem ser comprados, vendidos, trocados nem convertidos em dinheiro.<ul><li><strong>Licença</strong>: suas artes, modelos, sons e scripts não são cobertos pela licença MIT do código-fonte. Concedemos a você um direito pessoal, não exclusivo, intransferível e revogável de usar no Nowly os cosméticos que receber, sem direito de copiá-los, extraí-los ou redistribuí-los.</li><li><strong>Ofertas</strong>: cada oferta fica disponível nas datas que definirmos, que podem variar conforme o fuso horário. Podemos alterar, adiar, encerrar ou retirar uma oferta ou um cosmético, especialmente por motivos técnicos, de segurança ou legais, sem compensação.</li><li><strong>Coleção</strong>: sem conta, seus cosméticos ficam apenas no seu navegador e podem ser perdidos se você apagar os dados dele ou desinstalar a extensão. Com uma conta Nowly, sua coleção fica vinculada a ela e é excluída junto com ela.</li><li>É proibido obter cosméticos contornando as condições previstas (recibos falsificados, solicitações automatizadas, relógio do dispositivo alterado), o que pode levar à sua remoção.</li></ul>"
+      },
+      {
+        "title": "Propriedade intelectual",
+        "body": "O código do Nowly é licenciado como acima. Discord, YouTube, Twitch, Disney+, Apple TV+, Prime Video, TikTok e outros nomes e logos de plataformas pertencem aos seus donos. O Nowly <strong>não é afiliado, endossado ou patrocinado</strong> pela Discord Inc. ou por essas plataformas."
+      },
+      {
+        "title": "Limitação de responsabilidade",
+        "body": "O Nowly é fornecido <strong>\"como está\"</strong>, sem garantia, na medida permitida por lei. Não somos responsáveis por danos indiretos decorrentes do uso ou da incapacidade de usar o software, incluindo interrupções do Discord ou sanções contra sua conta do Discord, ou perda de dados locais da extensão. Nada exclui a responsabilidade por fraude, negligência grave, morte ou lesão corporal, ou qualquer responsabilidade que a lei francesa ou da UE não nos permita limitar. Essas cláusulas não reduzem direitos obrigatórios do consumidor."
+      },
+      {
+        "title": "Privacidade",
+        "body": "O uso do Nowly também é regido pela <a href=\"/privacy\">política de privacidade</a> e pela <a href=\"/cookies\">política de cookies</a>."
+      },
+      {
+        "title": "Alterações",
+        "body": "Podemos atualizar estes termos publicando uma nova versão nesta página, com uma nova data de \"última atualização\". Para mudanças materiais, tentaremos dar um aviso razoável no site ou repositório. O uso contínuo após a nova versão entrar em vigor significa que você a aceita, exceto onde a lei exigir seu consentimento explícito."
+      },
+      {
+        "title": "Lei aplicável",
+        "body": "Estes termos são regidos pela <strong>lei francesa</strong>. Se uma solução amigável falhar, os tribunais franceses têm jurisdição, sem prejuízo das regras obrigatórias de foro do consumidor. A <a href=\"https://ec.europa.eu/consumers/odr\">plataforma de resolução de disputas online da UE</a> está disponível."
+      },
+      {
+        "title": "Contato",
+        "body": "E-mail para <a href=\"mailto:{publisherEmail}\">{publisherEmail}</a> ou veja o <a href=\"/legal-notice\">aviso legal</a>. GitHub: <a href=\"https://github.com/nowly-presence/nowly\">github.com/nowly-presence/nowly</a>."
+      }
+    ]
+  },
+  "legal-notice-page": {
+    "badge": "Jurídico",
+    "title": "Aviso Legal",
+    "description": "Informações do publisher, hospedagem e propriedade intelectual exigidas pela lei francesa.",
+    "last-updated": "Válido a partir de 17 de setembro de 2026. Exigido pela LCEN francesa, artigo 6-III.",
+    "data-region": "União Europeia (VPS fornecido pela Contabo GmbH, Alemanha)",
+    "sections": [
+      {
+        "title": "Publisher",
+        "body": "Os sites <strong>nowly.me</strong> e <strong>docs.nowly.me</strong>, a extensão de navegador Nowly e o app de desktop são publicados por:<br/><br/>Publisher: <strong>{publisherName}</strong><br/>Status: Empresário individual (auto-entrepreneur / microempresa)<br/>SIREN: <strong>{publisherSiren}</strong><br/>Endereço: <strong>{publisherAddress}</strong><br/>IVA: Não aplicável (isenção do art. 293 B do CGI francês)<br/>E-mail: <a href=\"mailto:{publisherEmail}\">{publisherEmail}</a>"
+      },
+      {
+        "title": "Diretor de publicação",
+        "body": "<strong>{publisherName}</strong>, como representante da empresa individual K.Ring. A lei francesa prevê um <strong>único</strong> diretor de publicação (loi du 29 juillet 1881, aplicada online). Colaboradores ou desenvolvedores não são diretores de publicação adicionais."
+      },
+      {
+        "title": "Hospedagem (site, API, banco de dados)",
+        "body": "O site, a API e o banco de dados PostgreSQL rodam em um servidor privado virtual (VPS) alugado de:<br/><br/><strong>Contabo GmbH</strong><br/>Welfenstrasse 22<br/>81541 Munique, Alemanha<br/><a href=\"https://contabo.com\">contabo.com</a><br/><a href=\"https://contabo.com/en/legal/impressum/\">Aviso legal (Impressum)</a><br/><br/>O publisher administra o servidor. Localização: <strong>{dataRegion}</strong>"
+      },
+      {
+        "title": "CDN e binários de desktop",
+        "body": "Recursos estáticos (miniaturas, instaladores, arquivos Canary) são distribuídos via:<br/><br/><strong>Cloudflare, Inc.</strong><br/>101 Townsend Street, San Francisco, CA 94107, Estados Unidos<br/><a href=\"https://www.cloudflare.com\">cloudflare.com</a>"
+      },
+      {
+        "title": "Distribuição da extensão",
+        "body": "A extensão de produção é distribuída para <strong>Chrome</strong> (e outros navegadores Chromium) pela <strong>Chrome Web Store</strong>, operada pela Google LLC, 1600 Amphitheatre Parkway, Mountain View, CA 94043, Estados Unidos, e para <strong>Firefox</strong> pelo <strong>Firefox Add-ons</strong>, operado pela Mozilla Corporation (Estados Unidos). Builds Canary experimentais também podem ser oferecidos como arquivos zip pelo nosso CDN."
+      },
+      {
+        "title": "Propriedade intelectual",
+        "body": "O código-fonte do Nowly é publicado sob a <strong>licença MIT</strong> no <a href=\"https://github.com/nowly-presence/nowly\">GitHub</a>. Marcas de terceiros pertencem aos seus titulares. <strong>O Nowly não é afiliado à Discord Inc. nem às plataformas compatíveis.</strong>"
+      },
+      {
+        "title": "Conteúdo ilegal",
+        "body": "Conteúdo manifestamente ilegal pode ser denunciado para <a href=\"mailto:{publisherEmail}\">{publisherEmail}</a> com a data, uma descrição, a URL e os fundamentos legais, conforme exigido pelo artigo 6 da LCEN."
+      },
+      {
+        "title": "Contato",
+        "body": "E-mail: <a href=\"mailto:{publisherEmail}\">{publisherEmail}</a><br/>GitHub: <a href=\"https://github.com/nowly-presence/nowly\">github.com/nowly-presence/nowly</a>"
+      }
+    ]
+  },
+  "cookies-page": {
+    "badge": "Cookies",
+    "title": "Política de Cookies",
+    "description": "Cookies e armazenamento local usados em nowly.me e docs.nowly.me.",
+    "last-updated": "2026-11-10",
+    "intro": "O navegador guarda o tema localmente. A extensão guarda o consentimento e datas locais de retorno/deduplicação. As estatísticas do site (Umami auto-hospedado) não definem cookies nem identificador persistente de visitante. Retirar o consentimento da extensão interrompe as estatísticas dela.",
+    "sections": [
+      {
+        "title": "Estritamente necessário",
+        "body": "O cookie de idioma é necessário para lembrar o idioma que você escolheu (ou que detectamos) em cada site. Ele não exige consentimento prévio no estilo publicitário sob as diretrizes francesas de \"cookies e outros rastreadores\", pois é estritamente necessário para fornecer o serviço multilíngue."
+      },
+      {
+        "title": "Cookie locale",
+        "body": "<strong><code>locale</code></strong> (nowly.me e, separadamente, docs.nowly.me)<br/>Propósito: lembrar o idioma da interface (11 idiomas disponíveis).<br/>Duração: 1 ano (<code>max-age</code> 31.536.000 segundos), renovado quando você muda de idioma.<br/>Atributos: primeira parte, não HttpOnly, SameSite=Lax. O valor é um código de idioma (por exemplo, <code>fr-FR</code>). Combinado com seu endereço IP nos logs do servidor, pode contribuir para identificar um visitante, mesmo que o cookie em si seja apenas um código de idioma."
+      },
+      {
+        "title": "Armazenamento local",
+        "body": "O navegador guarda o tema localmente. A extensão guarda o consentimento e datas locais de retorno/deduplicação. As estatísticas do site (Umami auto-hospedado) não definem cookies nem identificador persistente de visitante. Retirar o consentimento da extensão interrompe as estatísticas dela."
+      },
+      {
+        "title": "Estatísticas de uso",
+        "body": "Site: o script do Umami auto-hospedado (stats.nowly.me) mede visualizações de página, referência, país, navegador, dispositivo e idioma, além de alguns eventos (clique no download da extensão, página de desinstalação). Ele não define cookies e não guarda identificador persistente de visitante nem o endereço IP completo; as sessões são derivadas de um hash unidirecional de dados técnicos. Extensão: consentimento separado (opt-in); nossa API repassa ao Umami eventos de uma lista fechada: ação, origem, categoria/origem de presença e dia de coorte/marco de retorno. Nenhum ID de conta ou dispositivo, URL real, busca, texto de atividade ou conteúdo assistido é enviado. As janelas de retorno (D1/D7/D30) usam datas e marcadores de deduplicação locais, não um identificador transmitido. A retirada interrompe envios futuros e apaga esses marcadores locais; nenhum evento de retirada é enviado. Uma requisição já em andamento não pode ser recolhida. Dados técnicos de IP podem chegar à nossa API por segurança, mas não são repassados. Os serviços funcionais do dispositivo permanecem separados."
+      },
+      {
+        "title": "Publicidade",
+        "body": "O <strong>Google AdSense</strong> fica desativado até que o ativemos, e o próprio Nowly não define nenhum cookie de publicidade. Quando ativo, os anúncios aparecem apenas nos artigos dos guias, nunca nas páginas de download nem na extensão. Fornecedores terceiros, incluindo o Google, usam então cookies para exibir anúncios com base nas suas visitas anteriores ao nowly.me ou a outros sites. Os cookies de publicidade do Google permitem que ele e seus parceiros exibam anúncios com base nas suas visitas a este site e a outros sites na internet. No EEE, no Reino Unido e na Suíça, a mensagem de consentimento do Google pede primeiro a sua escolha. Você pode desativar os anúncios personalizados nas <a href=\"https://adssettings.google.com\">configurações de anúncios do Google</a> ou em <a href=\"https://www.aboutads.info/choices\">aboutads.info</a>, e ler <a href=\"https://policies.google.com/technologies/partner-sites\">como o Google usa as informações de sites que usam seus serviços</a>."
+      },
+      {
+        "title": "Como excluí-los",
+        "body": "Você pode bloquear ou excluir cookies no seu navegador. Excluir o <code>locale</code> redefine o idioma para o valor detectado na próxima visita."
+      },
+      {
+        "title": "Contato",
+        "body": "E-mail para <a href=\"mailto:{publisherEmail}\">{publisherEmail}</a> ou veja o <a href=\"/legal-notice\">aviso legal</a>."
+      }
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "legal.tos": "Termos de uso",
+  "legal.privacy": "Política de privacidade",
+  "legal.updated": "Atualizado em {date}",
+  "legal.acceptTos": "Aceito os Termos de uso.",
+  "legal.acknowledgePrivacy": "Declaro estar ciente da Política de privacidade.",
+  "legal.firstTitle": "Um começo claro com o Nowly",
+  "legal.updateTitle": "Algumas mudanças importantes",
+  "legal.firstDescription": "Confira nossos termos e como o Nowly trata seus dados antes de começar.",
+  "legal.updateDescription": "Os documentos abaixo tiveram alterações importantes. Confira-os para continuar usando o Nowly.",
+  "legal.analytics": "As estatísticas opcionais continuam sendo uma escolha separada.",
+  "legal.acceptContinue": "Aceitar e continuar",
+  "legal.continue": "Confirmar e continuar",
+  "legal.review": "Consultar documentos",
+  "legal.offline": "Não foi possível verificar atualizações. Estes são os documentos mais recentes disponíveis neste dispositivo.",
+  "legal.error": "Não foi possível salvar a confirmação ou os documentos mudaram. Confira-os e tente novamente."
+}

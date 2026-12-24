@@ -1,0 +1,93 @@
+{
+  "desktopPage": {
+    "eyebrow": "Εφαρμογή desktop",
+    "title": "Η τοπική γέφυρα προς το Discord",
+    "description": "Η επέκταση διαβάζει την καρτέλα. Η εφαρμογή desktop στέλνει την κατάστασή σου στο Discord. Ο τίτλος, η πλατφόρμα και η αναπαραγωγή δεν φεύγουν ποτέ από τον υπολογιστή σου.",
+    "detected": "Εντοπίστηκε",
+    "version": "Έκδοση {version}",
+    "card-title": "Λήψη για {platform}",
+    "platforms": {
+      "windows": "Windows",
+      "macos": "macOS",
+      "linux": "Linux"
+    },
+    "windows-installer": "Πρόγραμμα εγκατάστασης Windows (.exe)",
+    "windows-portable": "Φορητό αρχείο (.zip)",
+    "macos-dmg": "Εικόνα δίσκου (.dmg)",
+    "macos-archive": "Αρχείο (.tar.gz)",
+    "linux-deb": "Πακέτο Debian (.deb)",
+    "linux-archive": "Αρχείο (.tar.gz)",
+    "open-source": "Ανοιχτός κώδικας",
+    "lightweight": "Μικρό μέγεθος",
+    "unsigned-title": "Μη υπογεγραμμένο build",
+    "unsigned-desc": "Τα Windows ενδέχεται να εμφανίσουν προειδοποίηση SmartScreen. Άνοιξε \"Περισσότερες πληροφορίες\", μετά \"Εκτέλεση ούτως ή άλλως\", μόνο αν κατέβασες το αρχείο από αυτή τη σελίδα.",
+    "virustotal-link": "Δείτε την ανάλυση VirusTotal",
+    "signing-title": "Code signing policy",
+    "signing-status": "Οι εκδόσεις για Windows δεν είναι ακόμη υπογεγραμμένες. Το έργο θα χρησιμοποιήσει το SignPath Foundation για την υπογραφή κώδικα:",
+    "signing-committers": "Συντάκτες και αξιολογητές",
+    "signing-approvers": "Εγκρίνοντες",
+    "signing-privacy": "Απόρρητο: δείτε την <privacy>πολιτική απορρήτου</privacy> μας.",
+    "signed-title": "Πιστοποιημένο από την Apple",
+    "signed-desc": "Τα builds macOS είναι πιστοποιημένα (notarized). Το Gatekeeper θα πρέπει να αποδεχτεί την εικόνα δίσκου.",
+    "linux-title": "Debian/Ubuntu: εγκατέστησε το .deb",
+    "linux-desc": "Σε Debian, Ubuntu ή Mint, χρησιμοποίησε το παραπάνω πακέτο .deb - εγκαθίσταται μόνο του χωρίς να χρειάζεται τερματικό. Σε άλλες διανομές, αποσυμπίεσε το αρχείο και εκτέλεσε το σενάριο εγκατάστασης:",
+    "trust-title": "Τι κάνει",
+    "trust-items": [
+      {
+        "title": "Παραμένει στον υπολογιστή σου",
+        "text": "Η επέκταση βλέπει την καρτέλα. Η εφαρμογή desktop μιλά τοπικά με το Discord. Τίποτα δεν αποστέλλεται στο nowly.me."
+      },
+      {
+        "title": "Μιλά τη γλώσσα του Discord",
+        "text": "Το Discord δέχεται μόνο αυτή την τοπική γέφυρα. Γι' αυτό η επέκταση περιηγητή από μόνη της δεν επαρκεί."
+      },
+      {
+        "title": "Σιωπηλή λειτουργία στο παρασκήνιο",
+        "text": "Είναι μικρή, δεν έχει παράθυρο για παρακολούθηση και εκτελείται μόνο για να ενημερώνεται η κατάστασή σου."
+      }
+    ],
+    "guide-title": "Εγκατάστησέ το",
+    "guide-items": [
+      {
+        "title": "Κατέβασε το σωστό αρχείο",
+        "text": "Χρησιμοποίησε το πρόγραμμα εγκατάστασης για το σύστημά σου. Το φορητό αρχείο είναι διαθέσιμο αν προτιμάς να μην εκτελέσεις οδηγό εγκατάστασης."
+      },
+      {
+        "title": "Άνοιξε το κατεβασμένο αρχείο",
+        "text": "Εκτέλεσε την εφαρμογή και ακολούθησε τη ρύθμιση. Στα Windows, διάβασε τη σημείωση για το SmartScreen αν εμφανιστεί προτροπή προστασίας."
+      },
+      {
+        "title": "Εγκατέστησε μια παρουσία",
+        "text": "Από τη βιβλιοθήκη, πρόσθεσε κάτι όπως το YouTube για να ελέγξεις ότι η επέκταση και η εφαρμογή desktop επικοινωνούν."
+      },
+      {
+        "title": "Έλεγξε το Discord",
+        "text": "Κράτα ανοιχτή την εφαρμογή desktop του Discord, ξεκίνα μια υποστηριζόμενη σελίδα, μετά έλεγξε ότι η κατάστασή σου ενημερώνεται."
+      }
+    ],
+    "guide-library": "Άνοιγμα βιβλιοθήκης",
+    "req-title": "Απαιτήσεις",
+    "req": {
+      "os": "Λειτουργικό σύστημα",
+      "arch": "Αρχιτεκτονική",
+      "discord": "Discord",
+      "browser": "Περιηγητής",
+      "storage": "Αποθηκευτικός χώρος",
+      "os-windows": "Windows 10 ή Windows 11",
+      "os-macos": "macOS 11 Big Sur ή νεότερο",
+      "os-linux": "Linux 2.6.32+ / glibc 2.17+",
+      "arch-windows": "64-bit (x64)",
+      "arch-macos": "Intel x64 / Apple Silicon (ARM64)",
+      "arch-linux": "64-bit (x64)",
+      "discord-windows": "Η εφαρμογή desktop του Discord εγκατεστημένη και σε λειτουργία",
+      "discord-macos": "Η εφαρμογή desktop του Discord εγκατεστημένη και σε λειτουργία",
+      "discord-linux": "Η εφαρμογή desktop του Discord εγκατεστημένη και σε λειτουργία",
+      "browser-windows": "Περιηγητής Chromium (Chrome, Edge, Brave, Opera) ή Firefox",
+      "browser-macos": "Περιηγητής Chromium (Chrome, Edge, Brave, Opera) ή Firefox",
+      "browser-linux": "Περιηγητής Chromium (Chrome, Edge, Brave, Opera) ή Firefox",
+      "storage-windows": "Περίπου 4 MB",
+      "storage-macos": "Περίπου 4 MB",
+      "storage-linux": "Περίπου 2 MB"
+    }
+  }
+}

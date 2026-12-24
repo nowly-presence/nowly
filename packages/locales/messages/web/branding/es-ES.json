@@ -1,0 +1,26 @@
+{
+  "brandingPage": {
+    "eyebrow": "Identidad de marca",
+    "title": "Recursos de marca",
+    "description": "Logos y colores de la marca Nowly. No distorsiones, recolorees ni modifiques el logo.",
+    "logo": "Logo",
+    "icon": "Icono",
+    "colors": "Colores",
+    "download-svg": "SVG",
+    "download-png": "PNG",
+    "variants": {
+      "blue": "Azul",
+      "dark": "Oscuro (fondos claros)",
+      "white": "Blanco (fondos oscuros)",
+      "canary": "Canary"
+    },
+    "swatches": {
+      "primary-light": "Primario (claro)",
+      "primary-dark": "Primario (oscuro)",
+      "background-light": "Fondo (claro)",
+      "background-dark": "Fondo (oscuro)",
+      "canary-accent": "Acento Canary",
+      "canary-ink": "Tinta Canary"
+    }
+  }
+}

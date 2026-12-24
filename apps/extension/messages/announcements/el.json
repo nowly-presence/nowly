@@ -1,0 +1,15 @@
+{
+  "announcements.subtitle": "Ανακοινώσεις, ειδοποιήσεις υπηρεσιών και σημειώσεις έκδοσης.",
+  "announcements.pinned": "Καρφιτσωμένη ανακοίνωση",
+  "announcements.started": "Έναρξη: {date}",
+  "announcements.estimatedEnd": "Εκτιμώμενη λήξη: {date}",
+  "announcements.expires": "Λήγει: {date}",
+  "announcements.offline": "Αποθηκευμένο αντίγραφο. Δεν υπάρχει σύνδεση ή η ανανέωση απέτυχε. Οι ειδοποιήσεις μπορεί να έχουν αλλάξει.",
+  "announcements.updated": "Τελευταίος έλεγχος: {date}",
+  "announcements.loading": "Έλεγχος για νέα…",
+  "announcements.refresh": "Ανανέωση νέων",
+  "announcements.empty": "Δεν υπάρχουν νέα για εμφάνιση",
+  "announcements.emptyHint": "Οι δημοσιευμένες ανακοινώσεις και σημειώσεις έκδοσης εμφανίζονται εδώ. Ανανεώστε για νέα προσπάθεια.",
+  "announcements.unavailable": "Αυτή η ειδοποίηση δεν είναι πλέον διαθέσιμη",
+  "announcements.unavailableHint": "Μπορεί να έχει ολοκληρωθεί ή λήξει. Επιστρέψτε στα Νέα για τις τρέχουσες ειδοποιήσεις."
+}

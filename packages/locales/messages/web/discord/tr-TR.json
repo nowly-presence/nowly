@@ -1,0 +1,10 @@
+{
+  "discordPage": {
+    "eyebrow": "Topluluk",
+    "title": "Nowly Discord'a katıl",
+    "description": "Soru sor, yeni platformlar öner ve Nowly'yi geliştiren ve kullanan kişilerle ipuçları paylaş.",
+    "cta": "Sunucuya katıl",
+    "members": "{count, plural, one {# üye} other {# üye}}",
+    "online": "{count, number} çevrimiçi"
+  }
+}

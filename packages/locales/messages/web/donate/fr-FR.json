@@ -1,0 +1,28 @@
+{
+  "donatePage": {
+    "title": "Soutenir Nowly",
+    "description": "L'extension et l'application bureau sont gratuites, sans pub ni abonnement. Les dons financent les serveurs et le développement.",
+    "where": {
+      "title": "À quoi servent les dons",
+      "description": "Chaque contribution aide Nowly à tourner et à rester indépendant.",
+      "items": [
+        {
+          "title": "Serveurs et API",
+          "description": "Hébergement du site, de la bibliothèque de présences et du formulaire de contact."
+        },
+        {
+          "title": "CDN et téléchargements",
+          "description": "Distribution rapide et fiable des mises à jour de l'extension, des installateurs et des fichiers de présences."
+        },
+        {
+          "title": "Temps de développement",
+          "description": "Plus de temps pour les nouvelles présences, les correctifs et les améliorations de l'extension et de l'application bureau."
+        },
+        {
+          "title": "Gratuit pour tout le monde",
+          "description": "Sans pub ni abonnement, pour que Nowly reste accessible à chaque utilisateur."
+        }
+      ]
+    }
+  }
+}

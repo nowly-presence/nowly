@@ -1,0 +1,12 @@
+{
+  "logs.title": "実行ログ",
+  "logs.copy": "ログをコピー",
+  "logs.clear": "ログを消去",
+  "logs.empty": "ログはまだありません",
+  "logs.emptyHint": "プレゼンス、デスクトップアプリ、API のイベントがここに表示されます。",
+  "logs.filter.all": "すべて",
+  "logs.filter.presence": "プレゼンス",
+  "logs.filter.native": "デスクトップ",
+  "logs.filter.api": "API",
+  "logs.filter.settings": "設定"
+}
