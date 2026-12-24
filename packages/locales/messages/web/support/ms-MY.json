@@ -1,0 +1,64 @@
+{
+  "supportPage": {
+    "eyebrow": "Sokongan",
+    "contact": {
+      "title": "Hubungi pasukan",
+      "description": "Hantar mesej peribadi kepada kami dan kami akan membalas melalui e-mel.",
+      "required-note": "Medan bertanda * adalah wajib.",
+      "name": "Nama (pilihan)",
+      "name-placeholder": "Nama anda",
+      "email": "E-mel",
+      "email-placeholder": "anda@contoh.com",
+      "subject": "Subjek",
+      "subject-placeholder": "Bagaimana kami boleh membantu?",
+      "message": "Mesej",
+      "message-placeholder": "Beritahu kami perkara yang anda perlukan bantuan...",
+      "submit": "Hantar mesej",
+      "sending": "Menghantar...",
+      "success": "Mesej anda telah dihantar.",
+      "error": "Mesej anda tidak dapat dihantar. Sila cuba lagi."
+    },
+    "title": "Bantuan dan hubungan",
+    "description": "Discord ialah cara paling pantas untuk mendapatkan bantuan, GitHub menyimpan rekod awam, dan borang ini sampai kepada pasukan secara peribadi.",
+    "donate": {
+      "title": "Sokong Nowly",
+      "description": "Sambungan dan aplikasi desktop adalah percuma, tanpa iklan atau langganan. Derma membiayai pelayan, CDN dan masa pembangunan supaya ia kekal begitu."
+    },
+    "sections": {
+      "community": "Komuniti",
+      "presences": "Kehadiran",
+      "technical": "Teknikal"
+    },
+    "discord": {
+      "title": "Tiket Discord",
+      "description": "Sertai pelayan Nowly dan buka tiket untuk bercakap dengan pasukan."
+    },
+    "docs": {
+      "title": "Penyelesaian masalah",
+      "description": "Pembetulan untuk aplikasi desktop, Discord Desktop, aktiviti yang hilang, dan kebenaran."
+    },
+    "broken": {
+      "title": "Kehadiran rosak",
+      "description": "Laporkan platform yang tidak lagi mengesan aktiviti, menunjukkan maklumat yang salah, atau mengosongkan diri sendiri."
+    },
+    "request": {
+      "title": "Minta kehadiran",
+      "description": "Cadangkan platform baharu untuk ditambah ke perpustakaan Nowly."
+    },
+    "bug": {
+      "title": "Laporkan pepijat",
+      "description": "Laporkan isu dengan laman web, sambungan, API, atau aplikasi desktop."
+    },
+    "feature": {
+      "title": "Cadangkan penambahbaikan",
+      "description": "Kongsikan idea untuk pengalaman, tetapan, atau alat sekitar Nowly."
+    },
+    "other": {
+      "title": "Permintaan lain",
+      "description": "Buka isu kosong jika topik anda tidak sepadan dengan mana-mana borang berpandu."
+    },
+    "email": "Lebih suka e-mel? Tulis kepada <link>{email}</link>.",
+    "privacy": "Untuk mengeksport atau memadam data yang disimpan oleh Nowly untuk peranti anda, pergi ke <link>Data anda</link>.",
+    "publisher": "Nowly diterbitkan oleh K.Ring, sebuah perniagaan milikan tunggal yang berdaftar di Perancis. Alamat, nombor pendaftaran dan butiran pengehosan ada dalam <link>notis undang-undang</link>."
+  }
+}

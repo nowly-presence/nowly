@@ -1,0 +1,26 @@
+{
+  "brandingPage": {
+    "eyebrow": "Marka kimliği",
+    "title": "Marka materyalleri",
+    "description": "Nowly için logo düzenlemeleri ve marka renkleri. Lütfen logoyu bozmayın, rengini değiştirmeyin veya değiştirmeyin.",
+    "logo": "Logo",
+    "icon": "Simge",
+    "colors": "Renkler",
+    "download-svg": "SVG",
+    "download-png": "PNG",
+    "variants": {
+      "blue": "Mavi",
+      "dark": "Koyu (açık arka planlar)",
+      "white": "Beyaz (koyu arka planlar)",
+      "canary": "Canary"
+    },
+    "swatches": {
+      "primary-light": "Birincil (açık)",
+      "primary-dark": "Birincil (koyu)",
+      "background-light": "Arka plan (açık)",
+      "background-dark": "Arka plan (koyu)",
+      "canary-accent": "Canary vurgusu",
+      "canary-ink": "Canary yazı rengi"
+    }
+  }
+}

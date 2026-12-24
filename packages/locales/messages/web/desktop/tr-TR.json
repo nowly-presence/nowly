@@ -1,0 +1,93 @@
+{
+  "desktopPage": {
+    "eyebrow": "Masaüstü uygulaması",
+    "title": "Discord'a yerel köprü",
+    "description": "Uzantı sekmeyi okur. Masaüstü uygulaması durumunu Discord'a gönderir. Başlık, platform ve oynatma bilgisi PC'nden asla çıkmaz.",
+    "detected": "Algılandı",
+    "version": "Sürüm {version}",
+    "card-title": "{platform} için indir",
+    "platforms": {
+      "windows": "Windows",
+      "macos": "macOS",
+      "linux": "Linux"
+    },
+    "windows-installer": "Windows yükleyici (.exe)",
+    "windows-portable": "Taşınabilir arşiv (.zip)",
+    "macos-dmg": "Disk imajı (.dmg)",
+    "macos-archive": "Arşiv (.tar.gz)",
+    "linux-deb": "Debian paketi (.deb)",
+    "linux-archive": "Arşiv (.tar.gz)",
+    "open-source": "Açık kaynak",
+    "lightweight": "Küçük boyut",
+    "unsigned-title": "İmzasız derleme",
+    "unsigned-desc": "Windows bir SmartScreen uyarısı gösterebilir. Yalnızca dosyayı bu sayfadan indirdiysen \"Diğer bilgiler\"i, ardından \"Yine de çalıştır\"ı aç.",
+    "virustotal-link": "VirusTotal analizini görüntüle",
+    "signing-title": "Code signing policy",
+    "signing-status": "Windows sürümleri henüz imzalanmadı. Proje, kod imzalama için SignPath Foundation kullanacak:",
+    "signing-committers": "Katkıda bulunanlar ve inceleyiciler",
+    "signing-approvers": "Onaylayanlar",
+    "signing-privacy": "Gizlilik: <privacy>gizlilik politikamıza</privacy> bakın.",
+    "signed-title": "Apple tarafından noter onaylı",
+    "signed-desc": "macOS derlemeleri noter onaylıdır. Gatekeeper disk imajını kabul etmelidir.",
+    "linux-title": "Debian/Ubuntu: .deb'i yükle",
+    "linux-desc": "Debian, Ubuntu veya Mint'te yukarıdaki .deb paketini kullan - terminal gerekmeden kendini yükler. Diğer dağıtımlarda, arşivi çıkar ve kurulum betiğini çalıştır:",
+    "trust-title": "Ne yapar",
+    "trust-items": [
+      {
+        "title": "Cihazında kalır",
+        "text": "Uzantı sekmeyi görür. Masaüstü uygulaması Discord ile yerel olarak konuşur. nowly.me'ye hiçbir şey gönderilmez."
+      },
+      {
+        "title": "Discord'un dilini konuşur",
+        "text": "Discord yalnızca bu yerel köprüyü kabul eder. Bu yüzden tarayıcı uzantısı tek başına yeterli değildir."
+      },
+      {
+        "title": "Arka planda sessizce çalışır",
+        "text": "Küçüktür, izlenecek bir penceresi yoktur ve yalnızca durumunu güncellemek için çalışır."
+      }
+    ],
+    "guide-title": "Kur",
+    "guide-items": [
+      {
+        "title": "Doğru dosyayı indir",
+        "text": "Sisteminiz için yükleyiciyi kullanın. Kurulum sihirbazı çalıştırmak istemiyorsanız taşınabilir arşiv de mevcuttur."
+      },
+      {
+        "title": "İndirilen dosyayı aç",
+        "text": "Uygulamayı çalıştır ve kurulumu takip et. Windows'ta bir koruma uyarısı görünürse SmartScreen notunu oku."
+      },
+      {
+        "title": "Bir varlık yükle",
+        "text": "Kitaplıktan YouTube gibi bir şey ekleyerek uzantının ve masaüstü uygulamasının birbiriyle konuştuğunu kontrol et."
+      },
+      {
+        "title": "Discord'u kontrol et",
+        "text": "Discord masaüstü uygulamasını açık tut, desteklenen bir siteyi başlat, ardından durumunun güncellendiğini kontrol et."
+      }
+    ],
+    "guide-library": "Kitaplığı aç",
+    "req-title": "Gereksinimler",
+    "req": {
+      "os": "İşletim sistemi",
+      "arch": "Mimari",
+      "discord": "Discord",
+      "browser": "Tarayıcı",
+      "storage": "Depolama",
+      "os-windows": "Windows 10 veya Windows 11",
+      "os-macos": "macOS 11 Big Sur veya üzeri",
+      "os-linux": "Linux 2.6.32+ / glibc 2.17+",
+      "arch-windows": "64 bit (x64)",
+      "arch-macos": "Intel x64 / Apple Silicon (ARM64)",
+      "arch-linux": "64 bit (x64)",
+      "discord-windows": "Discord masaüstü uygulaması yüklü ve çalışır durumda olmalı",
+      "discord-macos": "Discord masaüstü uygulaması yüklü ve çalışır durumda olmalı",
+      "discord-linux": "Discord masaüstü uygulaması yüklü ve çalışır durumda olmalı",
+      "browser-windows": "Chromium tarayıcı (Chrome, Edge, Brave, Opera) veya Firefox",
+      "browser-macos": "Chromium tarayıcı (Chrome, Edge, Brave, Opera) veya Firefox",
+      "browser-linux": "Chromium tarayıcı (Chrome, Edge, Brave, Opera) veya Firefox",
+      "storage-windows": "Yaklaşık 4 MB",
+      "storage-macos": "Yaklaşık 4 MB",
+      "storage-linux": "Yaklaşık 2 MB"
+    }
+  }
+}

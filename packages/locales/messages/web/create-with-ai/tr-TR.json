@@ -1,0 +1,73 @@
+{
+  "aiCreatorPage": {
+    "title-before": "Bir presence iste.",
+    "title-accent": "Yapay zekan kursun.",
+    "description": "Claude'u veya herhangi bir yapay zeka istemcisini Nowly'ye bağla. Sen izlerken herhangi bir site için <b>Discord presence'ı kurar</b>.",
+    "how": {
+      "eyebrow": "Nasıl çalışır",
+      "title": "Üç adımda hazır",
+      "description": "Boş bir sayfadan çalışan bir presence'a dakikalar içinde.",
+      "items": [
+        {
+          "title": "Yapay zeka bağlantısını aç",
+          "text": "Uzantının <b>Oluştur</b> sekmesinde."
+        },
+        {
+          "title": "Yapılandırmayı kopyala",
+          "text": "Yapay zeka istemcine yapıştır. <b>Bir dakika</b> sürer."
+        },
+        {
+          "title": "İste ve izle",
+          "text": "<b>\"Bana lego.com için bir presence yap\"</b> de ve süreci izle."
+        }
+      ]
+    },
+    "see": {
+      "eyebrow": "Gerçek sitede",
+      "title": "Gerçek sitede test eder",
+      "description": "Yapay zeka <b>sayfayı görür</b>, açılır pencereleri ve çerez bannerlarını kapatır, doğru öğeleri bulur. Gerektiği kadar test eder."
+    },
+    "control": {
+      "eyebrow": "Takip modu",
+      "title": "Her değişikliği görürsün",
+      "description": "Uzantı düzenlenen adıma geçer ve <b>alanı vurgular</b>. Sensiz hiçbir şey yayına çıkmaz: <b>yalnızca sen yayınlarsın</b>.",
+      "field": "Ad",
+      "only": "Yalnızca sen",
+      "publish": "Yayınla"
+    },
+    "connect": {
+      "eyebrow": "Bağlantı",
+      "title": "Bulut veya yerel",
+      "description": "Yapay zeka istemcinin Nowly'ye nasıl ulaşacağını seç.",
+      "items": [
+        {
+          "title": "Cloud",
+          "text": "Nowly hesabınla giriş yap. Adres aynı kalır ve yeniden başlatmalardan etkilenmez. Sayfa içeriği <b>yalnızca geçer</b>, saklanmaz.",
+          "badge": "Önerilen"
+        },
+        {
+          "title": "Yerel",
+          "text": "Bilgisayarında bir sunucu çalıştırır. Denemek için pratik.",
+          "badge": "Deneysel"
+        }
+      ],
+      "privacy": "Hiçbir etkinlik verisi cihazından çıkmaz. <b>İstediğin an durdur</b>."
+    },
+    "cta": {
+      "title": "Yapay zekayla oluşturmayı dene"
+    },
+    "mock": {
+      "line1": "Millennium Falcon'a bakıyor",
+      "line2": "lego.com'da",
+      "tested": "Test edildi",
+      "prompt": "Bana lego.com için bir presence yap",
+      "steps": [
+        "lego.com'u açtı ve sayfayı okudu",
+        "“LEGO” presence'ını oluşturdu",
+        "Gerçek sitede test etti"
+      ],
+      "done": "Tamam. Bu bir taslak: gözden geçir ve hazır olduğunda yayınla.",
+      "compatible": "Her MCP istemcisiyle uyumlu"
+    }
+  }
+}

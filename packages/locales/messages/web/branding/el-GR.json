@@ -1,0 +1,26 @@
+{
+  "brandingPage": {
+    "eyebrow": "Ταυτότητα",
+    "title": "Υλικό ταυτότητας",
+    "description": "Παραλλαγές λογότυπου και χρώματα της ταυτότητας του Nowly. Παρακαλούμε μην παραμορφώνεις, αλλάζεις χρώμα ή τροποποιείς το λογότυπο.",
+    "logo": "Λογότυπο",
+    "icon": "Εικονίδιο",
+    "colors": "Χρώματα",
+    "download-svg": "SVG",
+    "download-png": "PNG",
+    "variants": {
+      "blue": "Μπλε",
+      "dark": "Σκούρο (ανοιχτά φόντα)",
+      "white": "Λευκό (σκούρα φόντα)",
+      "canary": "Canary"
+    },
+    "swatches": {
+      "primary-light": "Κύριο (ανοιχτό)",
+      "primary-dark": "Κύριο (σκούρο)",
+      "background-light": "Φόντο (ανοιχτό)",
+      "background-dark": "Φόντο (σκούρο)",
+      "canary-accent": "Χρώμα έμφασης Canary",
+      "canary-ink": "Χρώμα κειμένου Canary"
+    }
+  }
+}

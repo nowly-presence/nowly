@@ -1,0 +1,64 @@
+{
+  "supportPage": {
+    "eyebrow": "Support",
+    "contact": {
+      "title": "Das Team kontaktieren",
+      "description": "Senden Sie uns eine private Nachricht. Wir antworten per E-Mail.",
+      "required-note": "Mit * markierte Felder sind Pflichtfelder.",
+      "name": "Name (optional)",
+      "name-placeholder": "Ihr Name",
+      "email": "E-Mail",
+      "email-placeholder": "sie@beispiel.de",
+      "subject": "Betreff",
+      "subject-placeholder": "Wie können wir helfen?",
+      "message": "Nachricht",
+      "message-placeholder": "Beschreiben Sie Ihr Anliegen...",
+      "submit": "Nachricht senden",
+      "sending": "Wird gesendet...",
+      "success": "Ihre Nachricht wurde gesendet.",
+      "error": "Ihre Nachricht konnte nicht gesendet werden. Bitte versuchen Sie es erneut."
+    },
+    "title": "Hilfe und Kontakt",
+    "description": "Auf Discord bekommst du am schnellsten Hilfe, GitHub behält eine öffentliche Spur, und über das Formular schreibst du dem Team privat.",
+    "donate": {
+      "title": "Nowly unterstützen",
+      "description": "Erweiterung und Desktop-App sind kostenlos, ohne Werbung und ohne Abo. Spenden bezahlen Server, CDN und Entwicklungszeit, damit das so bleibt."
+    },
+    "sections": {
+      "community": "Community",
+      "presences": "Präsenzen",
+      "technical": "Technisch"
+    },
+    "discord": {
+      "title": "Discord-Ticket",
+      "description": "Tritt dem Nowly-Server bei und öffne ein Ticket, um mit dem Team zu sprechen."
+    },
+    "docs": {
+      "title": "Fehlerbehebung",
+      "description": "Lösungen für die Desktop-App, Discord Desktop, fehlende Aktivität und Berechtigungen."
+    },
+    "broken": {
+      "title": "Defekte Präsenz",
+      "description": "Melde eine Plattform, die keine Aktivität mehr erkennt, falsche Infos zeigt oder sich selbst löscht."
+    },
+    "request": {
+      "title": "Präsenz anfragen",
+      "description": "Schlage eine neue Plattform für die Nowly-Bibliothek vor."
+    },
+    "bug": {
+      "title": "Fehler melden",
+      "description": "Melde ein Problem mit der Website, Erweiterung, API oder Desktop-App."
+    },
+    "feature": {
+      "title": "Verbesserung vorschlagen",
+      "description": "Teile eine Idee für die Erfahrung, Einstellungen oder Werkzeuge rund um Nowly."
+    },
+    "other": {
+      "title": "Andere Anfrage",
+      "description": "Öffne ein leeres Issue, wenn dein Thema zu keinem der geführten Formulare passt."
+    },
+    "email": "Lieber per E-Mail? Schreib an <link>{email}</link>.",
+    "privacy": "Um die Daten zu exportieren oder zu löschen, die Nowly für dein Gerät speichert, geh zu <link>Deine Daten</link>.",
+    "publisher": "Nowly wird von K.Ring herausgegeben, einem in Frankreich eingetragenen Einzelunternehmen. Adresse, Registernummer und Hosting-Angaben stehen im <link>Impressum</link>."
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "statusPage": {
+    "eyebrow": "Status",
+    "title": "Nowly-Dienststatus",
+    "description": "Live-Status für Website, API, Präsenz-Bibliothek und Host-Downloads.",
+    "checked-history": "Live geprüft um {time}",
+    "no-data": "Keine Daten",
+    "history-label": "Verlauf der letzten Dienstantworten",
+    "overall": {
+      "operational": "Alle Systeme funktionsfähig",
+      "slow": "Einige Dienste sind langsamer als üblich",
+      "degraded": "Einige Dienste sind beeinträchtigt",
+      "down": "Einige Dienste sind nicht verfügbar",
+      "unknown": "Noch keine Statusdaten"
+    },
+    "status-labels": {
+      "operational": "Funktionsfähig",
+      "slow": "Langsam",
+      "degraded": "Beeinträchtigt",
+      "down": "Ausgefallen",
+      "unknown": "Keine Daten"
+    },
+    "services": {
+      "website": {
+        "title": "Website"
+      },
+      "api": {
+        "title": "Nowly API"
+      },
+      "library": {
+        "title": "Präsenz-Bibliothek"
+      },
+      "cdn": {
+        "title": "Nowly Host Downloads"
+      }
+    }
+  }
+}

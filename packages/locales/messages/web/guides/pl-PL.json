@@ -1,0 +1,31 @@
+{
+  "guidesPage": {
+    "eyebrow": "Poradniki",
+    "title": "Poradniki o Nowly i Discord Rich Presence",
+    "description": "Pomoc krok po kroku: konfiguracja Nowly, naprawa statusu, który się nie pokazuje, wybór tego, co widzą znajomi, i tworzenie własnej integracji.",
+    "categories": {
+      "start": "Pierwsze kroki",
+      "creator": "Kreator obecności",
+      "troubleshooting": "Rozwiązywanie problemów",
+      "privacy": "Prywatność i kontrola",
+      "discord": "Discord Rich Presence",
+      "developers": "Dla programistów"
+    },
+    "minutes": "{count, plural, one {# min czytania} few {# min czytania} many {# min czytania} other {# min czytania}}",
+    "updated": "Zaktualizowano {date}",
+    "toc": "Na tej stronie",
+    "related": "Czytaj dalej",
+    "back": "Wszystkie poradniki",
+    "fallback": "Ten poradnik nie został jeszcze przetłumaczony, dlatego czytasz wersję angielską.",
+    "cta": {
+      "title": "Chcesz spróbować?",
+      "description": "Zainstaluj darmowe rozszerzenie, dodaj aplikację na komputer i wybierz integrację z biblioteki.",
+      "library": "Przeglądaj bibliotekę"
+    },
+    "help": {
+      "title": "Nadal masz problem?",
+      "description": "Otwórz zgłoszenie na serwerze Discord Nowly, a zespół Ci pomoże.",
+      "cta": "Dołącz do Discorda"
+    }
+  }
+}

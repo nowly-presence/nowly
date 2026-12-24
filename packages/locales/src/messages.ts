@@ -8,6 +8,22 @@ export type MessageLoader = () => Promise<{
   default: MessageTree;
 }>;
 
+export const combineCatalogs = async (parts: ReturnType<MessageLoader>[]): ReturnType<MessageLoader> => {
+  const combined: MessageTree = {};
+
+  for (const part of await Promise.all(parts)) {
+    for (const [namespace, value] of Object.entries(part.default)) {
+      if (namespace in combined) throw new Error(`Duplicate message namespace: ${namespace}`);
+
+      combined[namespace] = value;
+    }
+  }
+
+  return {
+    default: combined
+  };
+};
+
 export const loadCatalog = async (catalogs: Record<LocaleString, MessageLoader>, locale: LocaleString): Promise<MessageTree> => {
   const [english, translated] = await Promise.all([
     catalogs[FALLBACK_LOCALE](),

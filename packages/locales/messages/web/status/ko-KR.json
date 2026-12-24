@@ -1,0 +1,38 @@
+{
+  "statusPage": {
+    "eyebrow": "상태",
+    "title": "Nowly 서비스 상태",
+    "description": "웹사이트, API, 프레즌스 라이브러리, 호스트 다운로드의 실시간 상태.",
+    "checked-history": "{time}에 실시간으로 확인됨",
+    "no-data": "데이터 없음",
+    "history-label": "최근 서비스 응답 기록",
+    "overall": {
+      "operational": "모든 시스템 정상 작동 중",
+      "slow": "일부 서비스가 평소보다 느립니다",
+      "degraded": "일부 서비스가 저하되었습니다",
+      "down": "일부 서비스를 이용할 수 없습니다",
+      "unknown": "아직 상태 데이터가 없습니다"
+    },
+    "status-labels": {
+      "operational": "정상",
+      "slow": "느림",
+      "degraded": "저하됨",
+      "down": "중단됨",
+      "unknown": "데이터 없음"
+    },
+    "services": {
+      "website": {
+        "title": "웹사이트"
+      },
+      "api": {
+        "title": "Nowly API"
+      },
+      "library": {
+        "title": "프레즌스 라이브러리"
+      },
+      "cdn": {
+        "title": "Nowly Host 다운로드"
+      }
+    }
+  }
+}

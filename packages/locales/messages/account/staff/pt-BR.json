@@ -1,0 +1,22 @@
+{
+  "staff": {
+    "ai-history-title": "Histórico da IA",
+    "ai-history-description": "Chamadas de ferramentas feitas pela IA ao construir esta presença, de todos os autores, da mais antiga à mais recente. Somente a equipe vê. Nunca é publicado.",
+    "ai-history-none": "Nenhum histórico da IA foi anexado a esta presença.",
+    "ai-history-block": "Revisão {revision} de {author}",
+    "ai-history-range": "{count} chamadas, de {from} a {to}",
+    "ai-history-error": "Não foi possível carregar o histórico da IA.",
+    "cosmetics-rarity": "Raridade",
+    "cosmetics-rarity-common": "Comum",
+    "cosmetics-rarity-uncommon": "Incomum",
+    "cosmetics-rarity-rare": "Raro",
+    "cosmetics-rarity-epic": "Épico",
+    "cosmetics-rarity-legendary": "Lendário",
+    "cosmetics-rarity-mythic": "Mítico",
+    "cosmetics-rarity-exalted": "Exaltado",
+    "cosmetics-rarity-exotic": "Exótico",
+    "cosmetics-rarity-transcendent": "Transcendente",
+    "cosmetics-rarity-unique": "Único",
+    "cosmetics-rarity-exclusive": "Exclusivo"
+  }
+}

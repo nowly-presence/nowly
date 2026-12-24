@@ -1,0 +1,64 @@
+{
+  "supportPage": {
+    "eyebrow": "지원",
+    "contact": {
+      "title": "팀에 문의하기",
+      "description": "비공개 메시지를 보내주시면 이메일로 답변해 드립니다.",
+      "required-note": "* 표시가 있는 항목은 필수입니다.",
+      "name": "이름 (선택 사항)",
+      "name-placeholder": "이름",
+      "email": "이메일",
+      "email-placeholder": "you@example.com",
+      "subject": "제목",
+      "subject-placeholder": "무엇을 도와드릴까요?",
+      "message": "메시지",
+      "message-placeholder": "도움이 필요한 내용을 알려주세요...",
+      "submit": "메시지 보내기",
+      "sending": "전송 중...",
+      "success": "메시지를 보냈습니다.",
+      "error": "메시지를 보내지 못했습니다. 다시 시도해 주세요."
+    },
+    "title": "도움말 및 문의",
+    "description": "도움을 받으려면 Discord가 가장 빠릅니다. GitHub는 공개 기록을 남기고, 양식은 팀에 비공개로 전달됩니다.",
+    "donate": {
+      "title": "Nowly 후원하기",
+      "description": "확장 프로그램과 데스크톱 앱은 광고도 구독도 없는 무료예요. 후원금은 서버, CDN, 개발 시간에 쓰여 지금처럼 유지하는 데 도움이 돼요."
+    },
+    "sections": {
+      "community": "커뮤니티",
+      "presences": "프레즌스",
+      "technical": "기술"
+    },
+    "discord": {
+      "title": "Discord 티켓",
+      "description": "Nowly 서버에 참여해 티켓을 열고 팀과 대화하세요."
+    },
+    "docs": {
+      "title": "문제 해결",
+      "description": "데스크톱 앱, Discord Desktop, 누락된 활동, 권한에 대한 해결책."
+    },
+    "broken": {
+      "title": "작동하지 않는 프레즌스",
+      "description": "더 이상 활동을 감지하지 못하거나, 잘못된 정보를 표시하거나, 스스로 초기화되는 플랫폼을 신고하세요."
+    },
+    "request": {
+      "title": "프레즌스 요청",
+      "description": "Nowly 라이브러리에 추가할 새로운 플랫폼을 제안하세요."
+    },
+    "bug": {
+      "title": "버그 신고",
+      "description": "웹사이트, 확장 프로그램, API, 데스크톱 앱의 문제를 신고하세요."
+    },
+    "feature": {
+      "title": "개선 제안",
+      "description": "Nowly의 경험, 설정, 도구에 대한 아이디어를 공유하세요."
+    },
+    "other": {
+      "title": "기타 요청",
+      "description": "가이드된 양식 중 어느 것에도 맞지 않는다면 빈 이슈를 열어주세요."
+    },
+    "email": "이메일이 편하신가요? <link>{email}</link>로 보내 주세요.",
+    "privacy": "Nowly가 이 기기에 대해 저장한 데이터를 내보내거나 삭제하려면 <link>내 데이터</link>로 이동하세요.",
+    "publisher": "Nowly는 프랑스에 등록된 개인 사업체 K.Ring이 발행해요. 주소, 등록 번호, 호스팅 정보는 <link>법적 고지</link>에 있어요."
+  }
+}

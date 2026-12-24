@@ -1,0 +1,74 @@
+{
+  "extensionPage": {
+    "eyebrow": "Extension de navigateur",
+    "title": "L’extension qui lit vos onglets",
+    "description": "Nowly détecte ce que vous regardez, écoutez ou jouez, puis transmet l’activité à l’application de bureau pour l’afficher sur Discord.",
+    "detected": "Détecté",
+    "card-title": "Ajouter à {browser}",
+    "browsers": {
+      "chrome": "Chrome",
+      "firefox": "Firefox"
+    },
+    "card-description": {
+      "chrome": "Disponible sur le Chrome Web Store. Fonctionne aussi sur Edge, Brave et Opera.",
+      "firefox": "Disponible sur addons.mozilla.org."
+    },
+    "dev-version": "Voir la version de développement",
+    "trust-title": "Ce qu’elle fait",
+    "trust-items": [
+      {
+        "title": "Uniquement les sites que vous installez",
+        "text": "Une présence ne s’exécute qu’après installation depuis la bibliothèque."
+      },
+      {
+        "title": "Rien ne quitte votre PC",
+        "text": "Le titre et l’activité sont transmis à l’application de bureau, pas à nowly.me."
+      },
+      {
+        "title": "Scripts signés",
+        "text": "Les présences officielles sont vérifiées avant d’être exécutées."
+      }
+    ],
+    "guide-title": "L’installer",
+    "guide-items": [
+      {
+        "title": "Ajoutez l’extension",
+        "text": "Depuis le store de votre navigateur, en un clic."
+      },
+      {
+        "title": "Installez l’application de bureau",
+        "text": "C’est elle qui parle à Discord."
+      },
+      {
+        "title": "Activez une présence",
+        "text": "Depuis la bibliothèque, ajoutez YouTube, Netflix ou Twitch."
+      }
+    ],
+    "guide-desktop": "Voir l’application de bureau",
+    "guide-library": "Ouvrir la bibliothèque"
+  },
+  "extensionConnectPage": {
+    "eyebrow": "Extension",
+    "title": "Connecter l’extension",
+    "description": "Connectez-vous avec Discord pour synchroniser vos présences et vos réglages entre vos navigateurs. C’est facultatif : sans compte, Nowly fonctionne comme avant.",
+    "checking": "Vérification de votre compte...",
+    "sign-in-title": "Se connecter avec Discord",
+    "sign-in-description": "Nowly ne lit que votre nom, votre avatar et votre adresse e-mail Discord. Votre activité ne passe jamais par nos serveurs.",
+    "sign-in": "Continuer avec Discord",
+    "connect-title": "Connecter ce navigateur",
+    "connect-description": "Votre extension Nowly sera reliée au compte {name}.",
+    "connect": "Connecter l’extension",
+    "connecting": "Connexion de l’extension...",
+    "done-title": "C’est fait",
+    "done-description": "Votre extension est connectée. Vous pouvez fermer cet onglet et revenir à Nowly.",
+    "not-detected-title": "Extension non détectée",
+    "not-detected-description": "Ouvrez cette page dans le navigateur où Nowly est installée, ou installez d’abord l’extension.",
+    "error-title": "Impossible de terminer cette étape",
+    "error-description": "Sélectionnez Réessayer pour reprendre cette étape. Si le problème persiste, contactez l’assistance.",
+    "retry": "Réessayer",
+    "signed-in-as": "Connecté en tant que {name}.",
+    "switch-account": "Ce n’est pas vous ? Changer de compte",
+    "mismatch-description": "L’extension est connectée à un autre compte Nowly que celui de cette session ({name}). Changez de compte pour autoriser le bon.",
+    "switch-account-action": "Changer de compte"
+  }
+}

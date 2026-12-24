@@ -1,0 +1,20 @@
+{
+  "consentPage": {
+    "eyebrow": "Privacidade",
+    "title": "Seus dados",
+    "description": "Contagens opcionais de páginas e cliques de download, sem identificador persistente. Escolha independente da extensão. Contagens opcionais de recursos e categorias de presença. As marcas de retorno ficam no dispositivo e são apagadas ao desativar. Nenhum conteúdo navegado é enviado.",
+    "checking": "Procurando a extensão do Nowly...",
+    "not-detected-title": "Extensão não detectada",
+    "not-detected-description": "Abra esta página no navegador onde o Nowly está instalado para gerenciar seu consentimento e dados.",
+    "toggle-title": "Estatísticas da extensão",
+    "toggle-description": "Contagens opcionais de recursos e categorias de presença. As marcas de retorno ficam no dispositivo e são apagadas ao desativar. Nenhum conteúdo navegado é enviado.",
+    "data-title": "Seus dados",
+    "data-description": "Exporte ou apague dados de serviço do dispositivo. Novos agregados Umami não têm ID de dispositivo e não entram na exportação.",
+    "export": "Exportar meus dados",
+    "delete": "Apagar meus dados",
+    "delete-confirm": "Isso apaga permanentemente tudo o que o Nowly armazenou para este dispositivo. Isso não pode ser desfeito.",
+    "export-success": "Seus dados foram baixados.",
+    "delete-success": "Seus dados foram apagados.",
+    "action-error": "Não foi possível concluir esta solicitação. Tente novamente ou entre em contato com o suporte se o problema persistir."
+  }
+}

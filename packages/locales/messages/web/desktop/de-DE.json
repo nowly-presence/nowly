@@ -1,0 +1,93 @@
+{
+  "desktopPage": {
+    "eyebrow": "Desktop-App",
+    "title": "Die lokale Brücke zu Discord",
+    "description": "Die Erweiterung liest den Tab. Die Desktop-App sendet deinen Status an Discord. Titel, Plattform und Wiedergabe verlassen deinen PC nie.",
+    "detected": "Erkannt",
+    "version": "Version {version}",
+    "card-title": "Für {platform} herunterladen",
+    "platforms": {
+      "windows": "Windows",
+      "macos": "macOS",
+      "linux": "Linux"
+    },
+    "windows-installer": "Windows-Installer (.exe)",
+    "windows-portable": "Portables Archiv (.zip)",
+    "macos-dmg": "Disk-Image (.dmg)",
+    "macos-archive": "Archiv (.tar.gz)",
+    "linux-deb": "Debian-Paket (.deb)",
+    "linux-archive": "Archiv (.tar.gz)",
+    "open-source": "Open Source",
+    "lightweight": "Geringer Speicherbedarf",
+    "unsigned-title": "Unsignierter Build",
+    "unsigned-desc": "Windows kann eine SmartScreen-Warnung anzeigen. Öffne „Weitere Informationen“, dann „Trotzdem ausführen“ - nur wenn du die Datei von dieser Seite heruntergeladen hast.",
+    "virustotal-link": "VirusTotal-Analyse ansehen",
+    "signing-title": "Code signing policy",
+    "signing-status": "Die Windows-Builds sind noch nicht signiert. Das Projekt wird SignPath Foundation für die Codesignatur nutzen:",
+    "signing-committers": "Committer und Reviewer",
+    "signing-approvers": "Freigebende",
+    "signing-privacy": "Datenschutz: siehe unsere <privacy>Datenschutzerklärung</privacy>.",
+    "signed-title": "Von Apple notariell beglaubigt",
+    "signed-desc": "macOS-Builds sind notariell beglaubigt. Gatekeeper sollte das Disk-Image akzeptieren.",
+    "linux-title": "Debian/Ubuntu: die .deb installieren",
+    "linux-desc": "Unter Debian, Ubuntu oder Mint nutze das obige .deb-Paket - es installiert sich selbst, ohne Terminal. Auf anderen Distributionen entpacke das Archiv und führe das Installationsskript aus:",
+    "trust-title": "Was sie macht",
+    "trust-items": [
+      {
+        "title": "Bleibt auf deinem Rechner",
+        "text": "Die Erweiterung sieht den Tab. Die Desktop-App spricht lokal mit Discord. Nichts wird an nowly.me gesendet."
+      },
+      {
+        "title": "Spricht Discords Sprache",
+        "text": "Discord akzeptiert nur diese lokale Brücke. Deshalb reicht die Browser-Erweiterung allein nicht aus."
+      },
+      {
+        "title": "Unauffällig im Hintergrund",
+        "text": "Sie ist klein, hat kein Fenster zum Überwachen und läuft nur, damit dein Status aktualisiert werden kann."
+      }
+    ],
+    "guide-title": "Installation",
+    "guide-items": [
+      {
+        "title": "Lade die passende Datei herunter",
+        "text": "Nutze den Installer für dein System. Das portable Archiv ist da, falls du keinen Setup-Assistenten ausführen möchtest."
+      },
+      {
+        "title": "Öffne die heruntergeladene Datei",
+        "text": "Starte die App und folge der Einrichtung. Unter Windows lies den SmartScreen-Hinweis, falls eine Schutzmeldung erscheint."
+      },
+      {
+        "title": "Installiere eine Präsenz",
+        "text": "Füge aus der Bibliothek etwas wie YouTube hinzu, um zu prüfen, ob Erweiterung und Desktop-App miteinander sprechen."
+      },
+      {
+        "title": "Prüfe Discord",
+        "text": "Halte die Discord-Desktop-App offen, starte eine unterstützte Seite und prüfe, ob dein Status sich aktualisiert."
+      }
+    ],
+    "guide-library": "Bibliothek öffnen",
+    "req-title": "Voraussetzungen",
+    "req": {
+      "os": "Betriebssystem",
+      "arch": "Architektur",
+      "discord": "Discord",
+      "browser": "Browser",
+      "storage": "Speicher",
+      "os-windows": "Windows 10 oder Windows 11",
+      "os-macos": "macOS 11 Big Sur oder neuer",
+      "os-linux": "Linux 2.6.32+ / glibc 2.17+",
+      "arch-windows": "64-Bit (x64)",
+      "arch-macos": "Intel x64 / Apple Silicon (ARM64)",
+      "arch-linux": "64-Bit (x64)",
+      "discord-windows": "Discord-Desktop-App installiert und geöffnet",
+      "discord-macos": "Discord-Desktop-App installiert und geöffnet",
+      "discord-linux": "Discord-Desktop-App installiert und geöffnet",
+      "browser-windows": "Chromium-Browser (Chrome, Edge, Brave, Opera) oder Firefox",
+      "browser-macos": "Chromium-Browser (Chrome, Edge, Brave, Opera) oder Firefox",
+      "browser-linux": "Chromium-Browser (Chrome, Edge, Brave, Opera) oder Firefox",
+      "storage-windows": "Etwa 4 MB",
+      "storage-macos": "Etwa 4 MB",
+      "storage-linux": "Etwa 2 MB"
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "staff": {
+    "ai-history-title": "Yapay zeka geçmişi",
+    "ai-history-description": "Bu presence oluşturulurken yapay zekanın yaptığı araç çağrıları, tüm yazarlar dahil, en eskiden başlayarak. Yalnızca ekip görür. Asla yayımlanmaz.",
+    "ai-history-none": "Bu presence için yapay zeka geçmişi eklenmemiş.",
+    "ai-history-block": "{author} tarafından {revision}. revizyon",
+    "ai-history-range": "{count} çağrı, {from} - {to}",
+    "ai-history-error": "Yapay zeka geçmişi yüklenemedi.",
+    "cosmetics-rarity": "Nadirlik",
+    "cosmetics-rarity-common": "Yaygın",
+    "cosmetics-rarity-uncommon": "Sıradışı",
+    "cosmetics-rarity-rare": "Nadir",
+    "cosmetics-rarity-epic": "Epik",
+    "cosmetics-rarity-legendary": "Efsanevi",
+    "cosmetics-rarity-mythic": "Mitik",
+    "cosmetics-rarity-exalted": "Yüce",
+    "cosmetics-rarity-exotic": "Egzotik",
+    "cosmetics-rarity-transcendent": "Aşkın",
+    "cosmetics-rarity-unique": "Benzersiz",
+    "cosmetics-rarity-exclusive": "Özel"
+  }
+}

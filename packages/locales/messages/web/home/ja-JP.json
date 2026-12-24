@@ -1,0 +1,208 @@
+{
+  "creator-section": {
+    "announcement": "新機能：コードなしでプレゼンスを作成",
+    "eyebrow": "プレゼンスクリエイター（ベータ版）",
+    "title": "ライブラリにないなら、自分で作ろう。",
+    "description": "サイトのページとDiscordに表示する内容を、コードなしで選べます。"
+  },
+  "account-section": {
+    "eyebrow": "Nowlyアカウント",
+    "title": "アカウントは、使いたい人だけ。",
+    "description": "どのブラウザーでも同じ設定を。公開プロフィールはオンにした場合だけ。",
+    "cta": "アカウントを開く",
+    "toggle": "ページを公開する",
+    "bio": "夜はドラマ、一日中音楽。"
+  },
+  "custom-activity-section": {
+    "eyebrow": "カスタムアクティビティ",
+    "title": "あなたの言葉で、あなたのステータスを。",
+    "description": "個人のプロジェクト、友達とのゲーム、お気に入りの音楽。今していることをDiscordのプロフィールに。"
+  },
+  "hero": {
+    "title-before": "あなたの「今」を",
+    "title-accent": "リアルタイム",
+    "description": "NowlyはあなたのアクティビティをリッチでダイナミックなDiscordプレゼンスに変えます。",
+    "install": "Nowlyをインストール",
+    "library": "ライブラリを見る",
+    "discord": "Discordコミュニティに参加",
+    "discord-members": "{count, plural, other {#人のメンバー}}",
+    "cards": {
+      "netflix": {
+        "app-label": "Netflixを視聴中",
+        "title": "ペーパー・ハウス",
+        "subtitle": "S1 E1. エピソード1",
+        "elapsed": "00:44",
+        "duration": "48:40",
+        "cta": "エピソードを見る"
+      },
+      "prime": {
+        "app-label": "Prime Videoを視聴中",
+        "title": "リーチャー",
+        "subtitle": "S1 E1. マーグレイブへようこそ",
+        "elapsed": "15:13",
+        "duration": "40:32",
+        "cta": "エピソードを見る"
+      },
+      "figma": {
+        "app-label": "Figmaを使用中",
+        "title": "Figmaでデザイン中",
+        "subtitle": "Acme Corp",
+        "timer": "00:44"
+      },
+      "youtube": {
+        "app-label": "YouTubeを視聴中",
+        "title": "Grand Theft Auto VI: 拡張映像",
+        "subtitle": "Rockstar Games",
+        "elapsed": "14:10",
+        "duration": "26:48",
+        "cta": "動画を見る"
+      },
+      "twitch": {
+        "app-label": "Twitchを視聴中",
+        "title": "Speedrun Elden Ring - Any%",
+        "subtitle": "NoctaPlays • Elden Ring",
+        "timer": "01:42:18",
+        "cta": "ライブを見る"
+      },
+      "chatgpt": {
+        "app-label": "ChatGPTを使用中",
+        "title": "チャット中：日本旅行プラン",
+        "timer": "12:34",
+        "cta": "チャットを開く"
+      },
+      "notion": {
+        "app-label": "Notionを使用中",
+        "title": "ページを編集中",
+        "subtitle": "Q3ロードマップ",
+        "timer": "24:18"
+      },
+      "steam": {
+        "app-label": "Steamを使用中",
+        "title": "ゲームを閲覧中",
+        "subtitle": "Minecraft Legends",
+        "timer": "08:02",
+        "cta": "ストアページを見る"
+      },
+      "github": {
+        "app-label": "GitHubを使用中",
+        "title": "Pull Request #39を閲覧中",
+        "subtitle": "nowly-presence/presences",
+        "timer": "03:41",
+        "cta": "Pull Requestを見る"
+      }
+    }
+  },
+  "platforms": {
+    "eyebrow": "プラットフォーム",
+    "title": "お使いのプラットフォームに対応",
+    "description": "Nowlyは、すでに使っているサービスであなたが見ている、聴いている、プレイしているものを表示します。"
+  },
+  "steps": {
+    "eyebrow": "セットアップ",
+    "title": "3ステップで、Discordが追従します",
+    "description": "拡張機能がタブを読み取ります。デスクトップアプリがDiscordにステータスを送信します。",
+    "items": [
+      {
+        "title": "拡張機能",
+        "text": "NowlyをChromeまたはFirefoxに無料で追加。",
+        "action": "ダウンロード"
+      },
+      {
+        "title": "デスクトップアプリ",
+        "text": "Discordと通信するローカルブリッジをインストール。",
+        "action": "アプリを入手"
+      },
+      {
+        "title": "1つのプレゼンス",
+        "text": "ライブラリからYouTube、Netflix、Twitchなどを有効化。",
+        "action": "ライブラリを開く"
+      }
+    ]
+  },
+  "cta": {
+    "title": "Nowlyを始めよう",
+    "description": "無料の拡張機能をインストール。数秒でセットアップ完了。",
+    "other-versions": "他のバージョンを見る"
+  },
+  "features": {
+    "eyebrow": "プロダクト",
+    "title": "生きているように感じるステータス",
+    "description": "ブラウザ拡張機能、デスクトップアプリ、署名済みスクリプトのライブラリ。",
+    "items": [
+      {
+        "title": "自動更新",
+        "description": "タイトル、アートワーク、タイムスタンプ、再生状態がページの変化に合わせて更新されます。"
+      },
+      {
+        "title": "必要なものだけインストール",
+        "description": "YouTube、Netflix、Twitchなど。ライブラリからワンクリックでプレゼンスを有効化。"
+      },
+      {
+        "title": "ページに余計なものは一切なし",
+        "description": "スクリプトはインストールしたサイトでのみ動作し、他では何も実行されません。"
+      },
+      {
+        "title": "署名済みスクリプト",
+        "description": "公式プレゼンスは実行前に検証され、ランタイムが管理下に置かれます。"
+      },
+      {
+        "title": "ChromeとFirefox",
+        "description": "ChromiumベースのブラウザとFirefoxで動作。ダウンロードボタンはお使いのブラウザに合わせて表示されます。"
+      },
+      {
+        "title": "デスクトップアプリ",
+        "description": "デスクトップアプリは、Discordが実際に受け入れるローカルブリッジです。Windows、macOS、Linuxに対応。"
+      }
+    ]
+  },
+  "privacy-section": {
+    "eyebrow": "プライバシー",
+    "title": "あなたのアクティビティは商品ではありません",
+    "description": "見ているものはあなたのPCに留まり、nowly.meには送られません。",
+    "items": [
+      {
+        "title": "私たちのサーバーを経由しません",
+        "description": "拡張機能、デスクトップアプリ、そしてDiscord。タイトル、プラットフォーム、再生状況はあなたのPCから外に出ません。"
+      },
+      {
+        "title": "有効にしない限りアナリティクスなし",
+        "description": "有効にした場合も、Nowlyの改善のみに使われます。いつでもオフにできます。"
+      },
+      {
+        "title": "インストールしたサイトのみ",
+        "description": "プレゼンスはインストールして初めて動作します。削除すれば、Nowlyはそのサイトに一切関与しなくなります。"
+      }
+    ],
+    "cta": "プライバシーポリシーを読む"
+  },
+  "open-source": {
+    "eyebrow": "オープンソース",
+    "title": "プレゼンスを追加",
+    "description": "プレゼンススクリプトは公開されています。フォークして、書いて、PRを開いてください。CLIとドキュメントで十分始められます。",
+    "docs": "ドキュメントを読む",
+    "file": "presence.ts"
+  },
+  "community": {
+    "eyebrow": "コミュニティ",
+    "title": "Nowlyコミュニティに参加しよう",
+    "description": "質問したり、新しいプラットフォームを提案したり、Nowlyユーザー同士でヒントを共有できます。",
+    "cta": "Discordに参加",
+    "members": "{count, plural, other {#人のメンバー}}",
+    "online": "{count, number}人がオンライン",
+    "support": "Nowly は無料です。<link>プロジェクトを支援する</link>",
+    "items": [
+      {
+        "title": "人から直接サポート",
+        "description": "インストールのトラブルや、プレゼンスが表示されない場合は、チケットを作成してチームに直接相談できます。"
+      },
+      {
+        "title": "次の機能づくりに参加",
+        "description": "足りないプラットフォーム、動かなくなったプレゼンス、アイデアがあればDiscordで直接教えてください。"
+      },
+      {
+        "title": "他のユーザーと交流",
+        "description": "セットアップを共有したり、ヒントを交換したり、Nowlyの最新情報をチェックできます。"
+      }
+    ]
+  }
+}

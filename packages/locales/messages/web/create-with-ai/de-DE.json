@@ -1,0 +1,73 @@
+{
+  "aiCreatorPage": {
+    "title-before": "Frag nach einer Presence.",
+    "title-accent": "Deine KI baut sie.",
+    "description": "Verbinde Claude oder einen anderen KI-Client mit Nowly. Er <b>baut eine Discord-Presence</b> für jede Website, während du zusiehst.",
+    "how": {
+      "eyebrow": "So funktioniert es",
+      "title": "In drei Schritten startklar",
+      "description": "Von der leeren Seite zur funktionierenden Presence in Minuten.",
+      "items": [
+        {
+          "title": "KI-Verbindung aktivieren",
+          "text": "Du findest es im Tab <b>Erstellen</b> der Erweiterung."
+        },
+        {
+          "title": "Kopiere die Konfiguration",
+          "text": "Füge sie in deinen KI-Client ein. Das dauert <b>eine Minute</b>."
+        },
+        {
+          "title": "Frag und sieh zu",
+          "text": "Sag <b>„Mach mir eine Presence für lego.com“</b> und schau zu."
+        }
+      ]
+    },
+    "see": {
+      "eyebrow": "Auf der echten Seite",
+      "title": "Getestet wird auf der echten Website",
+      "description": "Die KI <b>sieht die Seite</b>, schließt Pop-ups und Cookie-Banner und findet die richtigen Elemente. Sie testet so oft wie nötig."
+    },
+    "control": {
+      "eyebrow": "Folgen-Modus",
+      "title": "Du siehst jede Änderung",
+      "description": "Die Erweiterung springt zum bearbeiteten Schritt und <b>hebt das Feld hervor</b>. Nichts geht ohne dich live: <b>nur du veröffentlichst</b>.",
+      "field": "Name",
+      "only": "Nur du",
+      "publish": "Veröffentlichen"
+    },
+    "connect": {
+      "eyebrow": "Verbindung",
+      "title": "Cloud oder lokal",
+      "description": "Wähle, wie dein KI-Client Nowly erreicht.",
+      "items": [
+        {
+          "title": "Cloud",
+          "text": "Melde dich mit deinem Nowly-Konto an. Die Adresse bleibt gleich und übersteht Neustarts. Seiteninhalte <b>laufen nur durch</b> und werden nie gespeichert.",
+          "badge": "Empfohlen"
+        },
+        {
+          "title": "Lokal",
+          "text": "Startet einen Server auf deinem Computer. Praktisch zum Ausprobieren.",
+          "badge": "Experimentell"
+        }
+      ],
+      "privacy": "Keine Aktivitätsdaten verlassen dein Gerät. <b>Jederzeit stoppen</b>."
+    },
+    "cta": {
+      "title": "Erstellen mit KI ausprobieren"
+    },
+    "mock": {
+      "line1": "Sieht Millennium Falcon an",
+      "line2": "Auf lego.com",
+      "tested": "Getestet",
+      "prompt": "Mach mir eine Presence für lego.com",
+      "steps": [
+        "Hat lego.com geöffnet und die Seite gelesen",
+        "Hat die Presence „LEGO“ erstellt",
+        "Hat sie auf der echten Website getestet"
+      ],
+      "done": "Fertig. Es ist ein Entwurf: Prüfe ihn und veröffentliche, wenn du bereit bist.",
+      "compatible": "Funktioniert mit jedem MCP-Client"
+    }
+  }
+}

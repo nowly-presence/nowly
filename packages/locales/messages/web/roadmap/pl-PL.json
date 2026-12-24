@@ -1,0 +1,122 @@
+{
+  "roadmapPage": {
+    "eyebrow": "Mapa drogowa",
+    "title": "Co dalej z Nowly",
+    "description": "Przegląd naszych priorytetów. Terminy mogą się zmieniać na podstawie opinii społeczności.",
+    "columns": [
+      {
+        "status": "Nadchodzące",
+        "title": "Co dalej",
+        "completed": false,
+        "description": "Na razie nie widać żadnego dużego celu. Nowly stale się poprawia dzięki regularnym aktualizacjom, a kolejny duży krok pojawi się tutaj, gdy zostanie zdecydowany.",
+        "items": []
+      },
+      {
+        "status": "W toku",
+        "title": "Grudzień 2026",
+        "completed": false,
+        "description": "Zima przychodzi do Nowly z kalendarzem adwentowym i kosmetykami.",
+        "items": [
+          {
+            "title": "Kalendarz adwentowy",
+            "description": "W grudniu każdego dnia otwierają się kolejne drzwiczki, a każde dają kosmetyk, który zostaje z tobą na zawsze."
+          },
+          {
+            "title": "Moja szafka",
+            "description": "Zakładaj motywy, towarzyszy, nastroje i efekty. Twoja kolekcja podąża za tobą wraz z kontem Nowly."
+          },
+          {
+            "title": "Zima w panelu",
+            "description": "Śnieg, girlanda i małe czapeczki przez cały grudzień oraz świąteczny motyw od 26 grudnia."
+          }
+        ]
+      },
+      {
+        "status": "Wydane",
+        "title": "Listopad 2026",
+        "completed": true,
+        "description": "Kolejny krok ułatwi tworzenie presence większej liczbie osób.",
+        "items": [
+          {
+            "title": "Kreator presence bez kodu",
+            "description": "Twórz presence bez pisania kodu dzięki prowadzonemu procesowi i prostym opcjom konfiguracji."
+          }
+        ]
+      },
+      {
+        "status": "Opublikuj",
+        "title": "Październik 2026",
+        "completed": true,
+        "description": "Kolejny krok w personalizacji aktywności Discorda.",
+        "items": [
+          {
+            "title": "Niestandardowe statusy",
+            "description": "Twórz i używaj niestandardowych statusów, aby dokładniej kontrolować to, co pojawia się na Discordzie."
+          },
+          {
+            "title": "Motywy sezonowe",
+            "description": "Pierwszy motyw sezonowy: październikowy motyw na Halloween."
+          },
+          {
+            "title": "Opcjonalna synchronizacja konta",
+            "description": "Zaloguj się przez Discord, aby synchronizować obecności i ustawienia między przeglądarkami."
+          }
+        ]
+      },
+      {
+        "status": "Wydane",
+        "title": "Wrzesień 2026",
+        "completed": true,
+        "description": "Nowa podstawa strony, biblioteki i doświadczenia produktu.",
+        "items": [
+          {
+            "title": "Przebudowane nowly.me",
+            "description": "Nowa strona, publiczna biblioteka, strony presence, aplikacja desktopowa, strony prawne oraz obsługa Chrome i Firefoksa."
+          },
+          {
+            "title": "Nowy interfejs rozszerzenia",
+            "description": "Panel boczny, biblioteka, aktywność, ustawienia, onboarding i diagnostyka zostały przebudowane dla płynniejszego przepływu."
+          },
+          {
+            "title": "Bogatsza aktywność presence",
+            "description": "Statystyki, polubienia, harmonogram, tymczasowe pauzy, sortowanie, działania zbiorcze i diagnostyka są teraz częścią doświadczenia."
+          }
+        ]
+      },
+      {
+        "status": "Wydane",
+        "title": "Lipiec 2026",
+        "completed": true,
+        "description": "Narzędzia deweloperskie i zlokalizowane teksty aktywności osiągnęły nowy etap.",
+        "items": [
+          {
+            "title": "SDK i CLI 1.0",
+            "description": "Typowane i zweryfikowane narzędzia do tworzenia, testowania, pakowania i publikowania presence."
+          },
+          {
+            "title": "Zlokalizowane presence",
+            "description": "Teksty aktywności mogą używać wybranego języka dzięki typowanym i podpisanym słownikom."
+          }
+        ]
+      },
+      {
+        "status": "Wydane",
+        "title": "Od początku Nowly",
+        "completed": true,
+        "description": "Fundamenty, na których zbudowano ekosystem Nowly.",
+        "items": [
+          {
+            "title": "Ekosystem Nowly",
+            "description": "Rozszerzenie przeglądarki, lokalna aplikacja desktopowa, SDK, CLI i biblioteka presence."
+          },
+          {
+            "title": "Kompletna platforma",
+            "description": "Publiczna strona, biblioteka presence, dokumentacja, pliki do pobrania, wsparcie i bieżący status usług."
+          }
+        ]
+      }
+    ],
+    "note": "Mapa drogowa pokazuje kierunek, a nie gwarantowane terminy. Priorytety mogą się zmienić.",
+    "feedback": "Przekaż opinię"
+  }
+}

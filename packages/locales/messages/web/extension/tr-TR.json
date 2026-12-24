@@ -1,0 +1,74 @@
+{
+  "extensionPage": {
+    "eyebrow": "Tarayıcı uzantısı",
+    "title": "Sekmelerini okuyan uzantı",
+    "description": "Nowly, izlediğin, dinlediğin veya oynadığın şeyi algılar, ardından Discord için masaüstü uygulamasına gönderir.",
+    "detected": "Algılandı",
+    "card-title": "{browser}'a ekle",
+    "browsers": {
+      "chrome": "Chrome",
+      "firefox": "Firefox"
+    },
+    "card-description": {
+      "chrome": "Chrome Web Store'da mevcuttur. Edge, Brave ve Opera'da da çalışır.",
+      "firefox": "addons.mozilla.org'da mevcuttur."
+    },
+    "dev-version": "Geliştirme sürümüne bak",
+    "trust-title": "Ne yapar",
+    "trust-items": [
+      {
+        "title": "Yalnızca yüklediğin siteler",
+        "text": "Bir varlık, kitaplıktan yüklendikten sonra çalışır."
+      },
+      {
+        "title": "Hiçbir şey PC'nden çıkmaz",
+        "text": "Başlık ve etkinlik, nowly.me'ye değil masaüstü uygulamasına gider."
+      },
+      {
+        "title": "İmzalı betikler",
+        "text": "Resmi varlıklar çalıştırılmadan önce doğrulanır."
+      }
+    ],
+    "guide-title": "Kur",
+    "guide-items": [
+      {
+        "title": "Uzantıyı ekle",
+        "text": "Tarayıcının mağazasından, tek tıkla."
+      },
+      {
+        "title": "Masaüstü uygulamasını yükle",
+        "text": "Discord ile konuşan uygulama bu."
+      },
+      {
+        "title": "Bir varlığı etkinleştir",
+        "text": "Kitaplıktan YouTube, Netflix veya Twitch ekle."
+      }
+    ],
+    "guide-desktop": "Masaüstü uygulamasına bak",
+    "guide-library": "Kitaplığı aç"
+  },
+  "extensionConnectPage": {
+    "eyebrow": "Uzantı",
+    "title": "Uzantıyı bağla",
+    "description": "Presence'larını ve ayarlarını tarayıcıların arasında eşitlemek için Discord ile giriş yap. Bu isteğe bağlıdır: hesap olmadan Nowly eskisi gibi çalışır.",
+    "checking": "Hesabın kontrol ediliyor...",
+    "sign-in-title": "Discord ile giriş yap",
+    "sign-in-description": "Nowly yalnızca Discord adını, avatarını ve e-posta adresini okur. Etkinliğin asla sunucularımızdan geçmez.",
+    "sign-in": "Discord ile devam et",
+    "connect-title": "Bu tarayıcıyı bağla",
+    "connect-description": "Nowly uzantın {name} hesabına bağlanacak.",
+    "connect": "Uzantıyı bağla",
+    "connecting": "Uzantı bağlanıyor...",
+    "done-title": "Hazır",
+    "done-description": "Uzantın bağlandı. Bu sekmeyi kapatıp Nowly'ye dönebilirsin.",
+    "not-detected-title": "Uzantı algılanmadı",
+    "not-detected-description": "Bu sayfayı Nowly'nin kurulu olduğu tarayıcıda aç ya da önce uzantıyı kur.",
+    "error-title": "Bu adım tamamlanamadı",
+    "error-description": "Bu adımı yeniden başlatmak için Tekrar dene seçeneğini seç. Sorun devam ederse destek ekibiyle iletişime geç.",
+    "retry": "Tekrar dene",
+    "signed-in-as": "{name} olarak giriş yapıldı.",
+    "switch-account": "Sen değil misin? Hesap değiştir",
+    "mismatch-description": "Uzantı, bu oturumdan ({name}) farklı bir Nowly hesabıyla oturum açmış. Doğru hesabı yetkilendirmek için hesabı değiştirin.",
+    "switch-account-action": "Hesap değiştir"
+  }
+}

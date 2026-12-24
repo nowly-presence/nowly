@@ -1,0 +1,31 @@
+{
+  "guidesPage": {
+    "eyebrow": "Rehberler",
+    "title": "Nowly ve Discord Rich Presence rehberleri",
+    "description": "Nowly'yi kurmak, görünmeyen bir durumu düzeltmek, arkadaşlarının ne göreceğini seçmek ve kendi presence'ını yapmak için adım adım yardım.",
+    "categories": {
+      "start": "Başlarken",
+      "creator": "Varlık oluşturucu",
+      "troubleshooting": "Sorun giderme",
+      "privacy": "Gizlilik ve kontrol",
+      "discord": "Discord Rich Presence",
+      "developers": "Geliştiriciler için"
+    },
+    "minutes": "{count, plural, other {# dk okuma}}",
+    "updated": "{date} tarihinde güncellendi",
+    "toc": "Bu sayfada",
+    "related": "Okumaya devam et",
+    "back": "Tüm rehberler",
+    "fallback": "Bu rehber henüz çevrilmedi, bu yüzden İngilizce sürümünü okuyorsun.",
+    "cta": {
+      "title": "Denemeye hazır mısın?",
+      "description": "Ücretsiz uzantıyı kur, masaüstü uygulamasını ekle ve kütüphaneden bir presence seç.",
+      "library": "Kütüphaneye göz at"
+    },
+    "help": {
+      "title": "Hâlâ takıldın mı?",
+      "description": "Nowly Discord sunucusunda bir destek talebi aç, ekip sana yardım eder.",
+      "cta": "Discord'a katıl"
+    }
+  }
+}

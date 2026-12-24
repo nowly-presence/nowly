@@ -1,0 +1,10 @@
+{
+  "navbar": {
+    "skip-content": "본문으로 건너뛰기",
+    "docs": "문서",
+    "library": "라이브러리",
+    "roadmap": "로드맵",
+    "open-menu": "메뉴 열기",
+    "guides": "가이드"
+  }
+}

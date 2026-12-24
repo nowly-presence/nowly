@@ -1,0 +1,64 @@
+{
+  "supportPage": {
+    "eyebrow": "Support",
+    "title": "Aide et contact",
+    "description": "Discord est le plus rapide pour obtenir de l'aide, GitHub garde une trace publique, et le formulaire écrit à l'équipe en privé.",
+    "contact": {
+      "title": "Contacter l’équipe",
+      "description": "Envoyez-nous un message privé et nous vous répondrons par email.",
+      "required-note": "Les champs marqués d’un * sont obligatoires.",
+      "name": "Nom (facultatif)",
+      "name-placeholder": "Votre nom",
+      "email": "Email",
+      "email-placeholder": "vous@exemple.com",
+      "subject": "Sujet",
+      "subject-placeholder": "Comment pouvons-nous vous aider ?",
+      "message": "Message",
+      "message-placeholder": "Décrivez-nous votre problème...",
+      "submit": "Envoyer le message",
+      "sending": "Envoi...",
+      "success": "Votre message a été envoyé.",
+      "error": "Message non envoyé. Réessayez dans un instant ou contactez-nous sur Discord."
+    },
+    "donate": {
+      "title": "Soutenir Nowly",
+      "description": "L'extension et l'application de bureau sont gratuites, sans pub ni abonnement. Les dons financent les serveurs, le CDN et le temps de développement, pour que ça reste ainsi."
+    },
+    "sections": {
+      "community": "Communauté",
+      "presences": "Présences",
+      "technical": "Technique"
+    },
+    "discord": {
+      "title": "Ticket Discord",
+      "description": "Rejoignez le serveur Nowly et créez un ticket pour parler avec l’équipe."
+    },
+    "docs": {
+      "title": "Dépannage",
+      "description": "Correctifs pour l’application de bureau, Discord Desktop, une activité manquante et les autorisations."
+    },
+    "broken": {
+      "title": "Présence cassée",
+      "description": "Signalez une plateforme qui ne détecte plus l’activité, affiche de mauvaises infos, ou se coupe toute seule."
+    },
+    "request": {
+      "title": "Demander une présence",
+      "description": "Proposez une nouvelle plateforme à ajouter à la bibliothèque Nowly."
+    },
+    "bug": {
+      "title": "Signaler un bug",
+      "description": "Signalez un problème sur le site, l’extension, l’API ou l’application de bureau."
+    },
+    "feature": {
+      "title": "Suggérer une amélioration",
+      "description": "Partagez une idée pour l’expérience, les réglages ou les outils autour de Nowly."
+    },
+    "other": {
+      "title": "Autre demande",
+      "description": "Ouvrez une issue libre si votre sujet ne rentre pas dans les formulaires proposés."
+    },
+    "email": "Vous préférez l'e-mail ? Écrivez à <link>{email}</link>.",
+    "privacy": "Pour exporter ou supprimer les données que Nowly conserve pour votre appareil, passez par <link>Vos données</link>.",
+    "publisher": "Nowly est édité par K.Ring, une entreprise individuelle immatriculée en France. L'adresse, le numéro d'immatriculation et l'hébergeur figurent dans les <link>mentions légales</link>."
+  }
+}

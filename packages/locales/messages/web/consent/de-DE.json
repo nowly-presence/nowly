@@ -1,0 +1,20 @@
+{
+  "consentPage": {
+    "eyebrow": "Datenschutz",
+    "title": "Deine Daten",
+    "description": "Optionale Seiten- und Downloadklick-Zählungen ohne dauerhafte Besucherkennung. Unabhängig von der Erweiterung. Optionale Funktions- und Präsenzkategorie-Zählungen. Rückkehrmarkierungen bleiben lokal und werden beim Widerruf gelöscht. Keine besuchten Inhalte werden gesendet.",
+    "checking": "Suche nach der Nowly-Erweiterung...",
+    "not-detected-title": "Erweiterung nicht erkannt",
+    "not-detected-description": "Öffne diese Seite im Browser, in dem Nowly installiert ist, um deine Zustimmung und Daten zu verwalten.",
+    "toggle-title": "Erweiterungsstatistiken",
+    "toggle-description": "Optionale Funktions- und Präsenzkategorie-Zählungen. Rückkehrmarkierungen bleiben lokal und werden beim Widerruf gelöscht. Keine besuchten Inhalte werden gesendet.",
+    "data-title": "Deine Daten",
+    "data-description": "Gerätebezogene Dienstdaten exportieren oder löschen. Neue Umami-Aggregate ohne Gerätekennung sind nicht im Geräteexport enthalten.",
+    "export": "Meine Daten exportieren",
+    "delete": "Meine Daten löschen",
+    "delete-confirm": "Dies löscht dauerhaft alles, was Nowly für dieses Gerät gespeichert hat. Dies kann nicht rückgängig gemacht werden.",
+    "export-success": "Deine Daten wurden heruntergeladen.",
+    "delete-success": "Deine Daten wurden gelöscht.",
+    "action-error": "Die Anfrage konnte nicht abgeschlossen werden. Versuche es erneut oder wende dich an den Support, wenn das Problem bestehen bleibt."
+  }
+}

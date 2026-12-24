@@ -1,0 +1,74 @@
+{
+  "extensionPage": {
+    "eyebrow": "ブラウザ拡張機能",
+    "title": "あなたのタブを読み取る拡張機能",
+    "description": "Nowlyはあなたが見ている、聴いている、プレイしているものを検出し、デスクトップアプリに送ってDiscordへ反映します。",
+    "detected": "検出済み",
+    "card-title": "{browser}に追加",
+    "browsers": {
+      "chrome": "Chrome",
+      "firefox": "Firefox"
+    },
+    "card-description": {
+      "chrome": "Chrome Web Storeで入手可能。Edge、Brave、Operaでも動作します。",
+      "firefox": "addons.mozilla.orgで入手可能。"
+    },
+    "dev-version": "開発版を見る",
+    "trust-title": "できること",
+    "trust-items": [
+      {
+        "title": "インストールしたサイトのみ",
+        "text": "プレゼンスはライブラリからインストールされて初めて動作します。"
+      },
+      {
+        "title": "あなたのPCから外に出ません",
+        "text": "タイトルとアクティビティはデスクトップアプリに送られ、nowly.meには送られません。"
+      },
+      {
+        "title": "署名済みスクリプト",
+        "text": "公式プレゼンスは実行前に検証されます。"
+      }
+    ],
+    "guide-title": "インストール方法",
+    "guide-items": [
+      {
+        "title": "拡張機能を追加",
+        "text": "お使いのブラウザのストアからワンクリックで。"
+      },
+      {
+        "title": "デスクトップアプリをインストール",
+        "text": "Discordと通信するのはこちらです。"
+      },
+      {
+        "title": "プレゼンスを有効化",
+        "text": "ライブラリからYouTube、Netflix、Twitchなどを追加してください。"
+      }
+    ],
+    "guide-desktop": "デスクトップアプリを見る",
+    "guide-library": "ライブラリを開く"
+  },
+  "extensionConnectPage": {
+    "eyebrow": "拡張機能",
+    "title": "拡張機能を接続",
+    "description": "Discordでログインすると、プレゼンスと設定をブラウザ間で同期できます。任意の機能です。アカウントがなくても、Nowlyはこれまでどおり使えます。",
+    "checking": "アカウントを確認しています...",
+    "sign-in-title": "Discordでログイン",
+    "sign-in-description": "Nowlyが読み取るのはDiscordの名前、アバター、メールアドレスだけです。アクティビティがNowlyのサーバーを通ることはありません。",
+    "sign-in": "Discordで続ける",
+    "connect-title": "このブラウザを接続",
+    "connect-description": "Nowly拡張機能をアカウント「{name}」に連携します。",
+    "connect": "拡張機能を接続",
+    "connecting": "拡張機能を接続しています...",
+    "done-title": "完了しました",
+    "done-description": "拡張機能が接続されました。このタブを閉じてNowlyに戻ってください。",
+    "not-detected-title": "拡張機能が見つかりません",
+    "not-detected-description": "Nowlyがインストールされているブラウザでこのページを開くか、先に拡張機能をインストールしてください。",
+    "error-title": "この手順を完了できませんでした",
+    "error-description": "「もう一度試す」を選んでこの手順をやり直してください。問題が続く場合はサポートにお問い合わせください。",
+    "retry": "もう一度試す",
+    "signed-in-as": "{name}としてログイン中です。",
+    "switch-account": "別のアカウントを使う",
+    "mismatch-description": "拡張機能はこのセッション({name})とは別の Nowly アカウントでログインしています。正しいアカウントを承認するにはアカウントを切り替えてください。",
+    "switch-account-action": "アカウントを切り替える"
+  }
+}

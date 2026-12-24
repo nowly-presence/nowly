@@ -2,11 +2,15 @@
 
 `SUPPORTED_LOCALES` (`src/index.ts`) is the source of truth. Check: `pnpm --filter @nowly/locales typecheck`.
 
+## Add or change a string
+
+Open only `messages/<app>/<feature>/` (web folders are named after `apps/web/features`; `presencePage` is in `library/`, `pages` and `metadata` in `seo/`) and edit its 11 files. A new folder or locale file needs `pnpm --filter @nowly/locales gen`; a namespace lives in exactly one folder. Never edit `src/catalogs-*.ts` by hand.
+
 ## Add a locale
 
 1. `src/codes.ts`: add the long and short codes to `localeCodes`.
-2. Add `<locale>.json` to `messages/{shared,web,docs}` and register its literal `() => import("...")` loader in each `src/catalogs-*.ts`.
-3. Extension: add `apps/extension/messages/<short>.json` and its display name to `LOCALE_NAMES` in `apps/extension/src/shared/locales.ts`.
+2. Add `<locale>.json` to every `messages/<app>/<feature>/`, then run `pnpm --filter @nowly/locales gen`.
+3. Extension: add `<short>.json` to every `apps/extension/messages/**` feature folder, run `pnpm --filter @nowly/extension gen`, register `messages/<short>` in `src/hooks/i18n-provider.tsx` and add its display name to `LOCALE_NAMES` in `apps/extension/src/shared/locales.ts`.
 4. `packages/ui`: `localeLabelKey` (`locale-selector.tsx`), the language name in the shared `footer` namespace, and a case in `otherFlags` (`locale-flag.tsx`) if it needs a custom flag.
 5. Optional content (falls back to `en-US`): `packages/changelog/content/*/<locale>.mdx`, docs `content/**/<locale>.mdx`.
 

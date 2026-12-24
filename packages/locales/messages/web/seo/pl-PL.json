@@ -1,0 +1,82 @@
+{
+  "metadata": {
+    "title": "Nowly | Discord Rich Presence dla każdej strony",
+    "description": "Nowly zamienia to, co oglądasz, słuchasz lub w co grasz, w bogatą, żywą obecność na Discordzie.",
+    "keywords": [
+      "Discord Rich Presence",
+      "aktywność Discord",
+      "Nowly",
+      "rozszerzenie przeglądarki",
+      "YouTube Discord",
+      "Spotify Discord",
+      "Netflix Discord"
+    ]
+  },
+  "pages": {
+    "library": {
+      "title": "Biblioteka",
+      "description": "Przeglądaj platformy, którymi Nowly może dzielić się na Discordzie."
+    },
+    "desktop": {
+      "title": "Aplikacja desktopowa",
+      "description": "Pobierz aplikację desktopową, aby wysyłać swoją aktywność do Discorda."
+    },
+    "extension": {
+      "title": "Rozszerzenie przeglądarki",
+      "description": "Dodaj rozszerzenie Nowly do Chrome lub Firefox, aby wykrywać, co oglądasz, słuchasz lub w co grasz."
+    },
+    "changelog": {
+      "title": "Informacje o wydaniu",
+      "description": "Zobacz, co zmieniło się w Nowly."
+    },
+    "canary": {
+      "title": "Nowly Canary",
+      "description": "Pobierz niepakowany build Chrome lub Firefox używany do testów."
+    },
+    "support": {
+      "title": "Pomoc i kontakt",
+      "description": "Uzyskaj pomoc z Nowly na Discordzie, zgłoś błąd lub niedziałającą obecność na GitHubie albo napisz prywatnie do zespołu."
+    },
+    "branding": {
+      "title": "Branding",
+      "description": "Warianty logo i kolory marki Nowly."
+    },
+    "status": {
+      "title": "Status",
+      "description": "Status na żywo dla strony Nowly, API, biblioteki obecności i pobierania hosta."
+    },
+    "uninstall": {
+      "title": "Rozszerzenie zostało usunięte",
+      "description": "Mamy nadzieję zobaczyć Cię ponownie. Powiedz nam, co poszło nie tak, to pomaga nam ulepszać Nowly."
+    },
+    "consent": {
+      "title": "Twoje dane",
+      "description": "Zarządzaj opcjonalną zgodą na analitykę oraz przeglądaj, eksportuj lub usuwaj dane, które Nowly przechowuje dla Twojego urządzenia."
+    },
+    "roadmap": {
+      "title": "Mapa drogowa",
+      "description": "Zobacz, co nadchodzi w Nowly i jakie są nasze priorytety."
+    },
+    "extensionConnect": {
+      "title": "Połącz rozszerzenie",
+      "description": "Zaloguj się przez Discord, aby synchronizować Nowly między przeglądarkami."
+    },
+    "guides": {
+      "title": "Poradniki",
+      "description": "Poradniki o konfiguracji Nowly, naprawie Discord Rich Presence, kontroli prywatności i tworzeniu własnej integracji."
+    },
+    "about": {
+      "title": "O nas",
+      "description": "Kto tworzy Nowly, dlaczego istnieje, jak działa i jak jest finansowane."
+    },
+    "create-with-ai": {
+      "title": "Twórz presence z AI",
+      "description": "Połącz klienta AI z Nowly i pozwól mu zbudować presence Discord dla dowolnej strony."
+    }
+  },
+  "not-found": {
+    "title": "Strona nie znaleziona",
+    "description": "Ta strona nie istnieje lub została przeniesiona.",
+    "home": "Powrót do strony głównej"
+  }
+}

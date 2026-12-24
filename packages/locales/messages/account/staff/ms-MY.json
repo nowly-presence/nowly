@@ -1,0 +1,22 @@
+{
+  "staff": {
+    "ai-history-title": "Sejarah AI",
+    "ai-history-description": "Panggilan alat oleh AI semasa membina presence ini, merentasi semua pengarang, yang terlama dahulu. Hanya kakitangan boleh melihatnya. Ia tidak pernah diterbitkan.",
+    "ai-history-none": "Tiada sejarah AI dilampirkan pada presence ini.",
+    "ai-history-block": "Semakan {revision} oleh {author}",
+    "ai-history-range": "{count} panggilan, {from} hingga {to}",
+    "ai-history-error": "Sejarah AI tidak dapat dimuatkan.",
+    "cosmetics-rarity": "Kelangkaan",
+    "cosmetics-rarity-common": "Biasa",
+    "cosmetics-rarity-uncommon": "Luar biasa",
+    "cosmetics-rarity-rare": "Jarang",
+    "cosmetics-rarity-epic": "Epik",
+    "cosmetics-rarity-legendary": "Legenda",
+    "cosmetics-rarity-mythic": "Mistik",
+    "cosmetics-rarity-exalted": "Agung",
+    "cosmetics-rarity-exotic": "Eksotik",
+    "cosmetics-rarity-transcendent": "Transenden",
+    "cosmetics-rarity-unique": "Unik",
+    "cosmetics-rarity-exclusive": "Eksklusif"
+  }
+}

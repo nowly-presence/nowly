@@ -1,0 +1,208 @@
+{
+  "creator-section": {
+    "announcement": "Baharu: cipta kehadiran tanpa kod",
+    "eyebrow": "Pencipta kehadiran",
+    "title": "Tiada dalam pustaka? Cipta sendiri.",
+    "description": "Pilih halaman laman web dan paparan di Discord, tanpa menulis kod."
+  },
+  "account-section": {
+    "eyebrow": "Akaun Nowly",
+    "title": "Akaun, jika anda mahu.",
+    "description": "Tetapan anda pada setiap pelayar, serta profil awam jika anda menghidupkannya.",
+    "cta": "Buka akaun saya",
+    "toggle": "Jadikan halaman saya awam",
+    "bio": "Siri pada waktu malam, muzik sepanjang hari."
+  },
+  "custom-activity-section": {
+    "eyebrow": "Aktiviti tersuai",
+    "title": "Status anda, dengan kata-kata anda.",
+    "description": "Projek peribadi, permainan bersama rakan atau senarai lagu anda. Paparkannya pada profil Discord anda."
+  },
+  "hero": {
+    "title-before": "Kongsi apa yang anda lakukan, secara",
+    "title-accent": "masa nyata",
+    "description": "Nowly mengubah aktiviti anda menjadi kehadiran Discord yang kaya dan dinamik.",
+    "install": "Pasang Nowly",
+    "library": "Semak imbas perpustakaan",
+    "discord": "Sertai komuniti Discord",
+    "discord-members": "{count, plural, other {# ahli}}",
+    "cards": {
+      "netflix": {
+        "app-label": "Menonton Netflix",
+        "title": "La casa de papel",
+        "subtitle": "M1 E1. Episod 1",
+        "elapsed": "00:44",
+        "duration": "48:40",
+        "cta": "Tonton Episod"
+      },
+      "prime": {
+        "app-label": "Menonton Prime Video",
+        "title": "Reacher",
+        "subtitle": "M1 E1. Selamat Datang ke Margrave",
+        "elapsed": "15:13",
+        "duration": "40:32",
+        "cta": "Tonton Episod"
+      },
+      "figma": {
+        "app-label": "Menggunakan Figma",
+        "title": "Mereka bentuk di Figma",
+        "subtitle": "Acme Corp",
+        "timer": "00:44"
+      },
+      "youtube": {
+        "app-label": "Menonton YouTube",
+        "title": "Grand Theft Auto VI: Tinjauan Lanjutan",
+        "subtitle": "Rockstar Games",
+        "elapsed": "14:10",
+        "duration": "26:48",
+        "cta": "Tonton video"
+      },
+      "twitch": {
+        "app-label": "Menonton Twitch",
+        "title": "Speedrun Elden Ring - Any%",
+        "subtitle": "NoctaPlays • Elden Ring",
+        "timer": "01:42:18",
+        "cta": "Tonton secara langsung"
+      },
+      "chatgpt": {
+        "app-label": "Menggunakan ChatGPT",
+        "title": "Berbual: Rancangan perjalanan ke Jepun",
+        "timer": "12:34",
+        "cta": "Buka sembang"
+      },
+      "notion": {
+        "app-label": "Menggunakan Notion",
+        "title": "Mengedit halaman",
+        "subtitle": "Pelan Hala Tuju S3",
+        "timer": "24:18"
+      },
+      "steam": {
+        "app-label": "Menggunakan Steam",
+        "title": "Melihat permainan",
+        "subtitle": "Minecraft Legends",
+        "timer": "08:02",
+        "cta": "Lihat halaman kedai"
+      },
+      "github": {
+        "app-label": "Menggunakan GitHub",
+        "title": "Melihat Pull Request #39",
+        "subtitle": "nowly-presence/presences",
+        "timer": "03:41",
+        "cta": "Lihat Pull Request"
+      }
+    }
+  },
+  "platforms": {
+    "eyebrow": "Platform",
+    "title": "Berfungsi dengan platform anda",
+    "description": "Nowly menunjukkan apa yang anda tonton, dengar atau main pada perkhidmatan yang anda sudah gunakan."
+  },
+  "steps": {
+    "eyebrow": "Persediaan",
+    "title": "Tiga langkah, Discord mengikut",
+    "description": "Sambungan membaca tab. Aplikasi desktop menghantar status ke Discord.",
+    "items": [
+      {
+        "title": "Sambungan",
+        "text": "Tambah Nowly ke Chrome atau Firefox, secara percuma.",
+        "action": "Muat Turun"
+      },
+      {
+        "title": "Aplikasi desktop",
+        "text": "Pasang jambatan tempatan yang berkomunikasi dengan Discord.",
+        "action": "Dapatkan aplikasi"
+      },
+      {
+        "title": "Satu kehadiran",
+        "text": "Aktifkan YouTube, Netflix atau Twitch daripada perpustakaan.",
+        "action": "Buka perpustakaan"
+      }
+    ]
+  },
+  "cta": {
+    "title": "Mula dengan Nowly",
+    "description": "Pasang sambungan percuma. Anda sedia dalam beberapa saat.",
+    "other-versions": "Lihat versi lain"
+  },
+  "features": {
+    "eyebrow": "Produk",
+    "title": "Status yang terasa hidup",
+    "description": "Sambungan pelayar, aplikasi desktop, dan perpustakaan skrip yang ditandatangani.",
+    "items": [
+      {
+        "title": "Kemas kini automatik",
+        "description": "Tajuk, artwork, cap masa dan status main balik dikemas kini apabila halaman berubah."
+      },
+      {
+        "title": "Pasang apa yang anda perlukan",
+        "description": "YouTube, Netflix, Twitch dan banyak lagi. Aktifkan kehadiran daripada perpustakaan dengan satu klik."
+      },
+      {
+        "title": "Tiada apa-apa tambahan pada halaman",
+        "description": "Skrip hanya berjalan pada laman yang anda pasang, tiada apa-apa berjalan di tempat lain."
+      },
+      {
+        "title": "Skrip yang ditandatangani",
+        "description": "Kehadiran rasmi disahkan sebelum ia dijalankan, supaya masa jalan kekal terkawal."
+      },
+      {
+        "title": "Chrome dan Firefox",
+        "description": "Berfungsi pada pelayar Chromium dan Firefox. Butang muat turun mengikut pelayar anda."
+      },
+      {
+        "title": "Aplikasi desktop",
+        "description": "Aplikasi desktop ialah jambatan tempatan yang benar-benar diterima oleh Discord. Windows, macOS dan Linux."
+      }
+    ]
+  },
+  "privacy-section": {
+    "eyebrow": "Privasi",
+    "title": "Aktiviti anda bukan produk kami",
+    "description": "Apa yang anda tonton kekal di PC anda, bukan di nowly.me.",
+    "items": [
+      {
+        "title": "Tiada apa-apa melalui pelayan kami",
+        "description": "Sambungan, aplikasi desktop, kemudian Discord. Tajuk, platform dan main balik tidak pernah meninggalkan PC anda."
+      },
+      {
+        "title": "Tiada analitik melainkan anda mahukannya",
+        "description": "Jika anda menghidupkannya, ia hanya membantu menambah baik Nowly. Anda boleh mematikannya bila-bila masa."
+      },
+      {
+        "title": "Hanya laman yang anda pasang",
+        "description": "Kehadiran hanya berjalan selepas anda memasangnya. Buang ia, dan Nowly tidak lagi mengambil tahu laman tersebut."
+      }
+    ],
+    "cta": "Baca dasar privasi"
+  },
+  "open-source": {
+    "eyebrow": "Sumber terbuka",
+    "title": "Tambah kehadiran",
+    "description": "Skrip kehadiran adalah awam. Fork, tulis, buka PR. CLI dan dokumentasi sudah memadai untuk bermula.",
+    "docs": "Baca dokumentasi",
+    "file": "presence.ts"
+  },
+  "community": {
+    "eyebrow": "Komuniti",
+    "title": "Sertai komuniti Nowly",
+    "description": "Tanya soalan, cadangkan platform baharu dan kongsi petua dengan pengguna Nowly yang lain.",
+    "cta": "Sertai Discord",
+    "members": "{count, plural, other {# ahli}}",
+    "online": "{count, number} dalam talian",
+    "support": "Nowly percuma. <link>Sokong projek ini</link>",
+    "items": [
+      {
+        "title": "Bantuan daripada insan sebenar",
+        "description": "Masalah pemasangan atau kehadiran yang tidak muncul? Buka tiket dan bercakap terus dengan pasukan."
+      },
+      {
+        "title": "Bentuk apa yang seterusnya",
+        "description": "Platform tiada, kehadiran rosak atau ada idea bagus? Beritahu kami terus di Discord."
+      },
+      {
+        "title": "Kenali pengguna lain",
+        "description": "Kongsi persediaan anda, tukar petua dan ikuti perkembangan terkini Nowly."
+      }
+    ]
+  }
+}

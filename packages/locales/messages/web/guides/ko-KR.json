@@ -1,0 +1,31 @@
+{
+  "guidesPage": {
+    "eyebrow": "가이드",
+    "title": "Nowly와 Discord Rich Presence 가이드",
+    "description": "Nowly 설정, 표시되지 않는 상태 해결, 친구에게 보여 줄 내용 선택, 나만의 프레즌스 만들기를 단계별로 안내해요.",
+    "categories": {
+      "start": "시작하기",
+      "creator": "프레즌스 제작(베타)",
+      "troubleshooting": "문제 해결",
+      "privacy": "개인정보와 제어",
+      "discord": "Discord Rich Presence",
+      "developers": "개발자용"
+    },
+    "minutes": "{count, plural, other {#분 분량}}",
+    "updated": "{date} 업데이트",
+    "toc": "이 페이지의 내용",
+    "related": "더 읽어 보기",
+    "back": "모든 가이드",
+    "fallback": "이 가이드는 아직 번역되지 않아 영어 버전으로 표시돼요.",
+    "cta": {
+      "title": "사용해 볼까요?",
+      "description": "무료 확장 프로그램과 데스크톱 앱을 설치하고 라이브러리에서 프레즌스를 골라 보세요.",
+      "library": "라이브러리 보기"
+    },
+    "help": {
+      "title": "아직 해결되지 않았나요?",
+      "description": "Nowly Discord 서버에서 티켓을 열면 팀이 도와드려요.",
+      "cta": "Discord 참여하기"
+    }
+  }
+}

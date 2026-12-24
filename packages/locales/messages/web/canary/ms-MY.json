@@ -1,0 +1,83 @@
+{
+  "canaryPage": {
+    "eyebrow": "Canary",
+    "title": "Cuba Nowly yang seterusnya",
+    "description": "Canary ialah pembinaan yang tidak dibungkus yang kami hantar kepada penguji. Ia bergerak lebih pantas daripada kedai, dan ia boleh rosak.",
+    "detected": "Dikesan",
+    "browsers": {
+      "chrome": "Chrome",
+      "firefox": "Firefox"
+    },
+    "card-title": "Muat turun untuk {browser}",
+    "card-description": {
+      "chrome": "Chrome tidak dapat memasang ini daripada kedai. Anda memuatkan folder yang tidak dizip sendiri.",
+      "firefox": "Firefox tidak dapat memasang ini daripada addons.mozilla.org. Anda memuatkannya sebagai tambahan sementara."
+    },
+    "download": "Muat turun Nowly Canary",
+    "stable": {
+      "chrome": "Dapatkan versi kedai Chrome",
+      "firefox": "Dapatkan tambahan Firefox"
+    },
+    "store-note": {
+      "chrome": "Kekalkan pembinaan kedai untuk kegunaan harian. Canary boleh berada di sebelahnya: mereka menggunakan ID sambungan yang berbeza.",
+      "firefox": "Kekalkan tambahan untuk kegunaan harian. Canary sementara dibuang apabila Firefox dimulakan semula."
+    },
+    "notes-title": "Sebelum anda pasang",
+    "notes": [
+      {
+        "title": "Tidak stabil secara sengaja",
+        "text": "Zip ini mengikuti kerja sambungan terkini. Ciri boleh muncul, berubah, atau hilang tanpa semakan kedai."
+      },
+      {
+        "title": "Tiada kemas kini kedai",
+        "text": "Pelayar tidak akan mengemas kini Canary secara automatik. Apabila zip baharu diterbitkan, muat turun sekali lagi dan muat semula pembinaan."
+      },
+      {
+        "title": "Simpan folder",
+        "text": "Pemuatan yang tidak dibungkus atau sementara menunjuk kepada direktori pada cakera. Jika anda memadam atau memindahkannya, sambungan hilang."
+      }
+    ],
+    "guide-title": {
+      "chrome": "Muatkan di Chrome",
+      "firefox": "Muatkan di Firefox"
+    },
+    "guide": {
+      "chrome": [
+        {
+          "title": "Muat turun dan unzip",
+          "text": "Simpan zip, kemudian ekstrak ke folder yang tidak akan anda buang semasa pembersihan."
+        },
+        {
+          "title": "Buka chrome://extensions",
+          "text": "Tampalkan alamat ini pada bar tab. Hidupkan Mod Pembangun di sebelah kanan atas."
+        },
+        {
+          "title": "Muatkan yang tidak dibungkus",
+          "text": "Pilih folder yang diekstrak, bukan zip. Anda sepatutnya melihat Nowly Canary dalam senarai."
+        },
+        {
+          "title": "Muat semula selepas zip baharu",
+          "text": "Gantikan kandungan folder dengan pembinaan baharu, kemudian klik Muat Semula pada kad sambungan."
+        }
+      ],
+      "firefox": [
+        {
+          "title": "Muat turun dan unzip",
+          "text": "Simpan zip Firefox, kemudian ekstrak ke folder yang akan anda kekalkan."
+        },
+        {
+          "title": "Buka about:debugging",
+          "text": "Tampalkan about:debugging#/runtime/this-firefox pada bar alamat."
+        },
+        {
+          "title": "Muatkan Tambahan Sementara",
+          "text": "Pilih manifest.json di dalam folder yang diekstrak, bukan zip."
+        },
+        {
+          "title": "Muatkan semula selepas mula semula",
+          "text": "Firefox membuang tambahan sementara apabila ia ditutup. Selepas zip baharu, gantikan folder kemudian muatkan sekali lagi."
+        }
+      ]
+    }
+  }
+}

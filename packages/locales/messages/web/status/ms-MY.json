@@ -1,0 +1,38 @@
+{
+  "statusPage": {
+    "eyebrow": "Status",
+    "title": "Status perkhidmatan Nowly",
+    "description": "Status langsung untuk laman web, API, perpustakaan kehadiran, dan muat turun hos.",
+    "checked-history": "Disemak secara langsung pada {time}",
+    "no-data": "Tiada data",
+    "history-label": "Sejarah respons perkhidmatan terkini",
+    "overall": {
+      "operational": "Semua sistem beroperasi",
+      "slow": "Sesetengah perkhidmatan lebih perlahan daripada biasa",
+      "degraded": "Sesetengah perkhidmatan merosot",
+      "down": "Sesetengah perkhidmatan tidak tersedia",
+      "unknown": "Masih tiada data status"
+    },
+    "status-labels": {
+      "operational": "Beroperasi",
+      "slow": "Perlahan",
+      "degraded": "Merosot",
+      "down": "Terputus",
+      "unknown": "Tiada data"
+    },
+    "services": {
+      "website": {
+        "title": "Laman web"
+      },
+      "api": {
+        "title": "API Nowly"
+      },
+      "library": {
+        "title": "Perpustakaan kehadiran"
+      },
+      "cdn": {
+        "title": "Muat turun Nowly Host"
+      }
+    }
+  }
+}

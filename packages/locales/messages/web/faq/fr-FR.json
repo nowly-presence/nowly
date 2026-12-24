@@ -1,0 +1,208 @@
+{
+  "faq": {
+    "eyebrow": "FAQ",
+    "title": "Les questions, sans détour",
+    "description": "L’essentiel sur l’installation, les données et Discord. La doc et le Discord vont plus loin.",
+    "faq": "Ouvrir la FAQ",
+    "items": [
+      {
+        "question": "C’est quoi Nowly ?",
+        "answer": "Nowly affiche sur Discord ce que vous regardez, écoutez ou jouez sous forme de statut détaillé. Le service comprend une extension de navigateur, une application de bureau et une bibliothèque de présences par plateforme."
+      },
+      {
+        "question": "Mon activité passe par vos serveurs ?",
+        "answer": "Non. L’activité reste locale et part vers Discord depuis votre machine. Les analytics sont optionnelles et désactivées par défaut."
+      },
+      {
+        "question": "Quelles plateformes sont supportées ?",
+        "answer": "La liste à jour, c’est la bibliothèque. De nouvelles présences peuvent arriver sans mettre à jour l’extension : installez celles que vous utilisez vraiment."
+      }
+    ],
+    "more": "Besoin d'un pas-à-pas ? Lisez les <guides>guides</guides> ou demandez sur <discord>Discord</discord>."
+  },
+  "faqPage": {
+    "eyebrow": "FAQ",
+    "title": "On vous dit tout sur Nowly",
+    "description": "Découvrez comment Nowly affiche sur Discord l’activité des sites compatibles, comment l’installer et comment vous en gardez le contrôle.",
+    "categories": {
+      "discover": "Découvrir Nowly",
+      "setup": "Installation et utilisation",
+      "privacy": "Confidentialité et sécurité",
+      "compare": "Comparaison et limites",
+      "creator": "Créateur de présence",
+      "develop": "Développement"
+    },
+    "items": [
+      {
+        "category": "discover",
+        "question": "Qu’est-ce que Nowly ?",
+        "answer": "Nowly affiche sur Discord l’activité des sites compatibles sous forme de statut détaillé (Rich Presence). Il peut indiquer ce que vous regardez, écoutez ou consultez, ainsi que la plateforme, le titre, le visuel et la progression lorsque ces informations sont disponibles. Nowly combine une extension de navigateur, une application de bureau et des présences à installer depuis sa bibliothèque."
+      },
+      {
+        "category": "discover",
+        "question": "Comment fonctionne Nowly ?",
+        "answer": "L’extension de navigateur détecte l’activité sur un site compatible. La présence installée prépare les informations à afficher, puis l’application de bureau les transmet directement à Discord. Nowly ne remplace pas Discord : il prépare et transmet votre activité à l’application Discord installée sur votre ordinateur."
+      },
+      {
+        "category": "discover",
+        "question": "Pourquoi faut-il installer une extension et une application de bureau ?",
+        "answer": "L’extension lit l’activité de votre onglet. Pour recevoir les mises à jour du statut Discord, l’application Discord doit pouvoir communiquer localement avec l’application de bureau Nowly, qui sert de relais."
+      },
+      {
+        "category": "discover",
+        "question": "Discord doit-il être installé sur l’ordinateur ?",
+        "answer": "Oui. Discord Desktop doit être ouvert pour que l’application de bureau Nowly puisse lui transmettre votre statut. Discord dans un navigateur ou sur mobile ne suffit pas pour utiliser ce relais local."
+      },
+      {
+        "category": "discover",
+        "question": "Quels sites fonctionnent avec Nowly ?",
+        "answer": "Les sites compatibles sont listés dans la bibliothèque Nowly. Chaque présence est conçue pour une plateforme précise. La bibliothèque peut évoluer indépendamment de l’extension : de nouvelles présences peuvent être publiées sans réinstaller Nowly."
+      },
+      {
+        "category": "discover",
+        "question": "Nowly fonctionne-t-il avec Netflix, YouTube, Spotify ou Apple TV+ ?",
+        "answer": "Oui, lorsqu’une présence dédiée est disponible dans la bibliothèque. La compatibilité dépend de la présence et des informations que la plateforme rend accessibles dans le navigateur."
+      },
+      {
+        "category": "setup",
+        "question": "Comment afficher mon activité sur Discord avec Nowly ?",
+        "answer": "Installez l’extension Nowly et l’application de bureau, puis ouvrez Discord Desktop. Ajoutez une présence depuis la bibliothèque et ouvrez le site compatible dans votre navigateur. Votre activité peut s’afficher lorsque ces éléments sont prêts."
+      },
+      {
+        "category": "setup",
+        "question": "Pourquoi mon statut Discord ne s’affiche-t-il pas ?",
+        "answer": "Vérifiez que Discord Desktop et l’application de bureau Nowly sont ouverts, que l’extension est installée dans le navigateur utilisé, que la présence est installée et activée et que la page correspond à une URL compatible. Si le navigateur demande l’autorisation des scripts utilisateur, accordez-la puis rechargez la page après l’installation."
+      },
+      {
+        "category": "setup",
+        "question": "Quels navigateurs et systèmes sont compatibles ?",
+        "answer": "L’extension fonctionne avec Chrome, Firefox et les navigateurs basés sur Chromium, comme Edge, Brave et Opera. L’application de bureau est disponible pour Windows, macOS et Linux."
+      },
+      {
+        "category": "setup",
+        "question": "Nowly est-il gratuit ?",
+        "answer": "Oui. Les principales fonctionnalités de Nowly, son extension de navigateur, son application de bureau et sa bibliothèque de présences sont gratuites. Vous pouvez soutenir le projet via les liens de financement du site."
+      },
+      {
+        "category": "setup",
+        "question": "Puis-je installer une seule présence ?",
+        "answer": "Une présence ne fonctionne pas seule : l’extension et l’application de bureau Nowly sont nécessaires. Une fois Nowly configuré, installez uniquement les présences correspondant aux plateformes que vous utilisez."
+      },
+      {
+        "category": "privacy",
+        "question": "Mon activité est-elle envoyée aux serveurs Nowly ?",
+        "answer": "L’activité est transmise directement de l’extension à l’application de bureau, puis à Discord ; elle ne transite pas par les serveurs Nowly. Les statistiques d’utilisation sont facultatives, désactivées par défaut et contrôlables dans les réglages disponibles."
+      },
+      {
+        "category": "privacy",
+        "question": "Que lit Nowly dans mon navigateur ?",
+        "answer": "Une présence lit uniquement les informations nécessaires sur le site compatible, comme le titre d’une vidéo, le nom d’une chaîne, une page ou l’état de lecture. Les présences ne s’exécutent que sur les sites pour lesquels elles ont été installées. Les présences officielles sont vérifiées et signées avant leur distribution."
+      },
+      {
+        "category": "privacy",
+        "question": "Qui peut voir mon activité Discord ?",
+        "answer": "Votre statut Discord peut être visible par les personnes autorisées à voir votre activité. Le contenu affiché dépend de vos réglages Discord et des informations fournies par la présence. Évitez d’afficher des informations sensibles dans une activité publique."
+      },
+      {
+        "category": "privacy",
+        "question": "Nowly est-il sûr ?",
+        "answer": "Nowly est conçu autour d’un fonctionnement local : l’activité n’est pas envoyée aux serveurs Nowly, les statistiques sont désactivées par défaut, les présences officielles sont vérifiées et signées et le code du projet est public. Comme pour toute extension navigateur, installez Nowly depuis ses sources officielles et vérifiez les permissions demandées."
+      },
+      {
+        "category": "compare",
+        "question": "Quelle est la différence entre Nowly et PreMiD ?",
+        "answer": "Nowly et PreMiD ont un objectif similaire : afficher l’activité des sites web sur Discord. Nowly utilise une application de bureau comme relais local et propose une bibliothèque de présences installables et signées. Les statistiques d’utilisation sont facultatives et désactivées par défaut. Le choix dépend des plateformes dont vous avez besoin et du fonctionnement que vous préférez."
+      },
+      {
+        "category": "compare",
+        "question": "Puis-je utiliser Nowly et un autre outil de statut Discord en même temps ?",
+        "answer": "Ce n’est pas recommandé. Plusieurs applications peuvent essayer de modifier votre activité Discord en même temps et provoquer des changements inattendus ou faire disparaître le statut. Désactivez les autres outils de statut Discord pendant vos tests avec Nowly."
+      },
+      {
+        "category": "creator",
+        "question": "Qu’est-ce que le créateur de présence ?",
+        "answer": "C’est un outil intégré à l’extension Nowly, pour créer une présence sans code. Vous ajoutez les images, le nom et le site, choisissez ce que Discord affiche sur chaque page, testez le résultat et l’envoyez en validation."
+      },
+      {
+        "category": "creator",
+        "question": "Faut-il savoir coder pour l’utiliser ?",
+        "answer": "Non. Vous suivez des étapes guidées et cliquez sur les éléments de la page à afficher, comme un titre ou un nom de chaîne. Nowly construit ensuite la présence pour vous."
+      },
+      {
+        "category": "creator",
+        "question": "Où trouver le créateur ?",
+        "answer": "Ouvrez l’onglet Créer de l’extension Nowly dans Chrome, un navigateur basé sur Chromium ou Firefox sur ordinateur. Vous pouvez aussi partir d’une recherche sans résultat dans la bibliothèque, avec le bouton Créer la présence. Si l’onglet n’apparaît pas, vérifiez la section Navigation des réglages."
+      },
+      {
+        "category": "creator",
+        "question": "Puis-je créer une présence pour n’importe quel site ?",
+        "answer": "Pas toujours. Le créateur ne peut pas sélectionner un contenu situé dans un cadre intégré, et la progression du média ne lit que le premier lecteur vidéo ou audio de la page principale. Vous ne pouvez pas non plus reprendre le nom d’une présence déjà dans la bibliothèque, et chaque envoi est relu avant publication."
+      },
+      {
+        "category": "creator",
+        "question": "Que puis-je afficher sur Discord ?",
+        "answer": "Pour chaque type de page, vous pouvez définir une ou deux lignes de texte, le type d’activité, une grande image, jusqu’à deux boutons, ainsi que le temps passé ou la progression du média. Les textes peuvent reprendre des éléments lus sur la page, et des conditions peuvent adapter le statut à ce que la page affiche."
+      },
+      {
+        "category": "creator",
+        "question": "Quelles images faut-il préparer ?",
+        "answer": "Il faut une bannière (JPG 1920 × 1080), un logo avec son fond (PNG 300 × 300) et une icône à fond transparent (PNG 128 × 128). Nowly redimensionne à ces formats vos fichiers PNG, JPEG, WebP ou SVG, de 12 Mo maximum chacun. La bannière doit être libre de droits ou fournie par le service, et vous devez avoir le droit de l’utiliser."
+      },
+      {
+        "category": "creator",
+        "question": "Puis-je tester ma présence avant de l’envoyer ?",
+        "answer": "Oui. Le test en direct de l’éditeur de page lit l’onglet actif et affiche un aperçu du statut ; il signale une adresse qui ne correspond pas ou un élément introuvable. Pendant le test, vous pouvez aussi utiliser Afficher sur mon Discord si Nowly Desktop est connecté et que le partage n’est pas en pause."
+      },
+      {
+        "category": "creator",
+        "question": "Que lit le créateur sur la page ?",
+        "answer": "Lorsque vous sélectionnez, mettez en évidence ou testez, il lit les éléments que vous avez choisis, y compris le titre de l’onglet ou les informations d’aperçu de lien si vous les ajoutez, ainsi que l’état du lecteur. Une valeur d’exemple de chaque élément est enregistrée dans le brouillon, synchronisée avec votre compte si la synchronisation des brouillons est active, et envoyée avec la présence. Ne sélectionnez pas de contenu personnel, comme un nom, une adresse e-mail ou des messages privés."
+      },
+      {
+        "category": "creator",
+        "question": "Faut-il un compte Nowly ?",
+        "answer": "Pas pour créer et modifier des brouillons. Pour envoyer une présence en validation, vous devez vous connecter à un compte Nowly avec Discord et autoriser la publication sur account.nowly.me."
+      },
+      {
+        "category": "creator",
+        "question": "Mes brouillons sont-ils sauvegardés et synchronisés ?",
+        "answer": "Les brouillons sont enregistrés automatiquement dans votre navigateur. Lorsque la publication est autorisée sur votre compte, jusqu’à 20 brouillons peuvent être synchronisés entre vos appareils, et la dernière modification l’emporte. Vous pouvez aussi exporter un brouillon dans un fichier et l’importer ailleurs."
+      },
+      {
+        "category": "creator",
+        "question": "Dans quelles langues ma présence est-elle publiée ?",
+        "answer": "Avec la traduction automatique, vous écrivez dans une seule langue et Nowly traduit les textes dans les 11 langues du site avant la publication. Si vous traduisez vous-même, la présence est publiée dans les langues que vous avez rédigées, et l’anglais est obligatoire."
+      },
+      {
+        "category": "creator",
+        "question": "Comment se déroule la relecture ?",
+        "answer": "L’équipe Nowly relit votre envoi, et vous suivez son statut dans l’extension. Elle peut l’approuver, demander des modifications ou le refuser. Une présence approuvée est ensuite ajoutée au dépôt public des présences, puis apparaît dans la bibliothèque une fois la publication terminée."
+      },
+      {
+        "category": "creator",
+        "question": "Que faire si ma présence est refusée ou si des modifications sont demandées ?",
+        "answer": "Lisez les commentaires de relecture dans l’étape de vérification de l’extension ou sur la page de vos créations sur account.nowly.me. Corrigez votre brouillon, puis choisissez Renvoyer. Le bouton reste désactivé tant que rien n’a changé."
+      },
+      {
+        "category": "creator",
+        "question": "Puis-je modifier une présence déjà publiée ?",
+        "answer": "Pas depuis le créateur pour le moment : vous ne pouvez pas envoyer de mise à jour d’une présence publiée. Si quelque chose doit être corrigé, contactez-nous sur le serveur Discord de Nowly."
+      },
+      {
+        "category": "creator",
+        "question": "Qui est crédité comme auteur ?",
+        "answer": "Le compte Nowly qui envoie la présence est affiché comme son auteur, avec son nom et son compte Discord. Il n’y a aucun champ auteur à remplir."
+      },
+      {
+        "category": "develop",
+        "question": "Puis-je créer une nouvelle présence pour Nowly ?",
+        "answer": "Oui, de deux façons. Sans code, utilisez le créateur de présence dans l’onglet Créer de l’extension : vous choisissez sur la page ce que Discord doit afficher, puis vous envoyez la présence en validation. Avec du code, le SDK, la CLI et la documentation expliquent comment créer, tester, valider et proposer une présence sur GitHub."
+      },
+      {
+        "category": "develop",
+        "question": "Nowly est-il open source ?",
+        "answer": "Les dépôts publics de Nowly (application, présences, SDK, CLI et bot) sont open source sous licence MIT. Chacun peut consulter, modifier et partager leur code selon ses conditions. Le CLI interne privé de publication et les contenus tiers n’en font pas partie."
+      }
+    ]
+  }
+}

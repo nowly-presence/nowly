@@ -1,0 +1,83 @@
+{
+  "canaryPage": {
+    "eyebrow": "Canary",
+    "title": "Experimente o próximo Nowly",
+    "description": "O Canary é o build não empacotado que enviamos para testadores. É mais rápido que as lojas e pode quebrar.",
+    "detected": "Detectado",
+    "browsers": {
+      "chrome": "Chrome",
+      "firefox": "Firefox"
+    },
+    "card-title": "Baixar para {browser}",
+    "card-description": {
+      "chrome": "O Chrome não consegue instalar isso pela loja. Você carrega a pasta descompactada manualmente.",
+      "firefox": "O Firefox não consegue instalar isso por addons.mozilla.org. Você o carrega como um add-on temporário."
+    },
+    "download": "Baixar Nowly Canary",
+    "stable": {
+      "chrome": "Obter a versão da loja do Chrome",
+      "firefox": "Obter o add-on do Firefox"
+    },
+    "store-note": {
+      "chrome": "Mantenha o build da loja para uso diário. O Canary pode ficar ao lado: eles usam IDs de extensão diferentes.",
+      "firefox": "Mantenha o add-on para uso diário. Um Canary temporário é removido quando o Firefox reinicia."
+    },
+    "notes-title": "Antes de instalar",
+    "notes": [
+      {
+        "title": "Instável de propósito",
+        "text": "Esses zips acompanham o trabalho mais recente na extensão. Recursos podem chegar, mudar ou sumir sem revisão da loja."
+      },
+      {
+        "title": "Sem atualizações da loja",
+        "text": "O navegador não atualiza o Canary automaticamente. Quando um novo zip for publicado, baixe-o de novo e recarregue o build."
+      },
+      {
+        "title": "Mantenha a pasta",
+        "text": "O carregamento não empacotado ou temporário aponta para um diretório no disco. Se você apagar ou mover a pasta, a extensão desaparece."
+      }
+    ],
+    "guide-title": {
+      "chrome": "Carregar no Chrome",
+      "firefox": "Carregar no Firefox"
+    },
+    "guide": {
+      "chrome": [
+        {
+          "title": "Baixe e descompacte",
+          "text": "Salve o zip e extraia-o em uma pasta que você não vai apagar em uma limpeza."
+        },
+        {
+          "title": "Abra chrome://extensions",
+          "text": "Cole esse endereço na barra de abas. Ative o Modo de desenvolvedor no canto superior direito."
+        },
+        {
+          "title": "Carregar sem compactação",
+          "text": "Escolha a pasta extraída, não o zip. Você deve ver o Nowly Canary na lista."
+        },
+        {
+          "title": "Recarregue após um novo zip",
+          "text": "Substitua o conteúdo da pasta pelo novo build e clique em Recarregar no card da extensão."
+        }
+      ],
+      "firefox": [
+        {
+          "title": "Baixe e descompacte",
+          "text": "Salve o zip do Firefox e extraia-o em uma pasta que você vai manter."
+        },
+        {
+          "title": "Abra about:debugging",
+          "text": "Cole about:debugging#/runtime/this-firefox na barra de endereço."
+        },
+        {
+          "title": "Carregar Add-on Temporário",
+          "text": "Escolha manifest.json dentro da pasta extraída, não o zip."
+        },
+        {
+          "title": "Carregue novamente após um reinício",
+          "text": "O Firefox remove add-ons temporários ao fechar. Depois de um novo zip, substitua a pasta e carregue novamente."
+        }
+      ]
+    }
+  }
+}

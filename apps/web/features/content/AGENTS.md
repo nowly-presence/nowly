@@ -1,6 +1,6 @@
 # Content
 
-Long-form text lives in files, not in `messages/*.json` (messages ship to the browser on every page).
+Long-form text lives in files, not in the `messages` JSON catalogs (messages ship to the browser on every page).
 
 ## How to
 
@@ -13,6 +13,6 @@ Long-form text lives in files, not in `messages/*.json` (messages ship to the br
 
 - Markdown subset only (`lib/markdown.ts`): `##`, `###`, paragraphs, one-level lists, `>` notes, fenced code, tables, bold, inline code, links. MDX, raw HTML and `####` are skipped.
 - French: write normal spaces; no-break spaces are added automatically.
-- Describe only what the product does. Check labels against `apps/extension/messages/*.json` and settings against the presences repository. Use each language's exact UI labels, in bold.
+- Describe only what the product does. Check labels against `apps/extension/messages/**/<lang>.json` and settings against the presences repository. Use each language's exact UI labels, in bold.
 - No em or en dashes.
 - Custom activity screenshots come from the English development preview with simulated data: say so.

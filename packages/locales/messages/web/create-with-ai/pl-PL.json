@@ -1,0 +1,73 @@
+{
+  "aiCreatorPage": {
+    "title-before": "Poproś o presence.",
+    "title-accent": "Twoje AI je zbuduje.",
+    "description": "Połącz Claude lub innego klienta AI z Nowly. <b>Zbuduje presence Discord</b> dla dowolnej strony, a Ty będziesz patrzeć.",
+    "how": {
+      "eyebrow": "Jak to działa",
+      "title": "Gotowe w trzech krokach",
+      "description": "Od pustej strony do działającego presence w kilka minut.",
+      "items": [
+        {
+          "title": "Włącz połączenie z AI",
+          "text": "Znajdziesz to w zakładce <b>Twórz</b> rozszerzenia."
+        },
+        {
+          "title": "Skopiuj konfigurację",
+          "text": "Wklej ją w kliencie AI. Zajmie to <b>minutę</b>."
+        },
+        {
+          "title": "Poproś i patrz",
+          "text": "Powiedz <b>„zrób mi presence dla lego.com”</b> i śledź postępy."
+        }
+      ]
+    },
+    "see": {
+      "eyebrow": "Na prawdziwej stronie",
+      "title": "Testuje na prawdziwej stronie",
+      "description": "AI <b>widzi stronę</b>, zamyka okna pop-up i paski cookies, a potem znajduje właściwe elementy. Testuje tyle razy, ile trzeba."
+    },
+    "control": {
+      "eyebrow": "Tryb Śledzenia",
+      "title": "Widzisz każdą zmianę",
+      "description": "Rozszerzenie przechodzi do edytowanego kroku i <b>podświetla pole</b>. Nic nie trafia na żywo bez Ciebie: <b>publikujesz tylko Ty</b>.",
+      "field": "Nazwa",
+      "only": "Tylko Ty",
+      "publish": "Opublikuj"
+    },
+    "connect": {
+      "eyebrow": "Połączenie",
+      "title": "Chmura lub lokalnie",
+      "description": "Wybierz, jak Twój klient AI łączy się z Nowly.",
+      "items": [
+        {
+          "title": "Cloud",
+          "text": "Zaloguj się kontem Nowly. Adres się nie zmienia i przetrwa restarty. Treść stron <b>tylko przechodzi</b>, nie jest zapisywana.",
+          "badge": "Zalecane"
+        },
+        {
+          "title": "Lokalnie",
+          "text": "Uruchamia serwer na Twoim komputerze. Wygodne do prób.",
+          "badge": "Eksperymentalne"
+        }
+      ],
+      "privacy": "Żadne dane o aktywności nie opuszczają urządzenia. <b>Zatrzymasz w dowolnej chwili</b>."
+    },
+    "cta": {
+      "title": "Wypróbuj tworzenie z AI"
+    },
+    "mock": {
+      "line1": "Ogląda Millennium Falcon",
+      "line2": "Na lego.com",
+      "tested": "Przetestowano",
+      "prompt": "Zrób mi presence dla lego.com",
+      "steps": [
+        "Otworzyła lego.com i przeczytała stronę",
+        "Utworzyła presence „LEGO”",
+        "Przetestowała ją na prawdziwej stronie"
+      ],
+      "done": "Gotowe. To wersja robocza: sprawdź ją i opublikuj, gdy będziesz gotowy.",
+      "compatible": "Działa z dowolnym klientem MCP"
+    }
+  }
+}

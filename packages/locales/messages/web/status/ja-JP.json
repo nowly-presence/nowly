@@ -1,0 +1,38 @@
+{
+  "statusPage": {
+    "eyebrow": "ステータス",
+    "title": "Nowlyサービスステータス",
+    "description": "ウェブサイト、API、プレゼンスライブラリ、ホストダウンロードのライブステータス。",
+    "checked-history": "{time}にライブで確認",
+    "no-data": "データなし",
+    "history-label": "直近のサービス応答履歴",
+    "overall": {
+      "operational": "すべてのシステムが正常に稼働中",
+      "slow": "一部のサービスが通常より低速です",
+      "degraded": "一部のサービスが低下しています",
+      "down": "一部のサービスが利用できません",
+      "unknown": "まだステータスデータがありません"
+    },
+    "status-labels": {
+      "operational": "稼働中",
+      "slow": "低速",
+      "degraded": "低下",
+      "down": "停止",
+      "unknown": "データなし"
+    },
+    "services": {
+      "website": {
+        "title": "ウェブサイト"
+      },
+      "api": {
+        "title": "Nowly API"
+      },
+      "library": {
+        "title": "プレゼンスライブラリ"
+      },
+      "cdn": {
+        "title": "Nowly Hostダウンロード"
+      }
+    }
+  }
+}

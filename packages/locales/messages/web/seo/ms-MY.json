@@ -1,0 +1,82 @@
+{
+  "metadata": {
+    "title": "Nowly | Discord Rich Presence untuk mana-mana laman web",
+    "description": "Nowly mengubah apa yang anda tonton, dengar atau main menjadi kehadiran Discord yang kaya dan langsung.",
+    "keywords": [
+      "Discord Rich Presence",
+      "aktiviti Discord",
+      "Nowly",
+      "sambungan pelayar",
+      "YouTube Discord",
+      "Spotify Discord",
+      "Netflix Discord"
+    ]
+  },
+  "pages": {
+    "library": {
+      "title": "Perpustakaan",
+      "description": "Semak imbas platform yang boleh dikongsi Nowly di Discord."
+    },
+    "desktop": {
+      "title": "Aplikasi desktop",
+      "description": "Muat turun aplikasi desktop untuk menghantar aktiviti anda ke Discord."
+    },
+    "extension": {
+      "title": "Sambungan pelayar",
+      "description": "Tambah sambungan Nowly ke Chrome atau Firefox untuk mengesan apa yang anda tonton, dengar atau main."
+    },
+    "changelog": {
+      "title": "Nota keluaran",
+      "description": "Lihat apa yang berubah dalam Nowly."
+    },
+    "canary": {
+      "title": "Nowly Canary",
+      "description": "Muat turun pembinaan Chrome atau Firefox yang tidak dibungkus digunakan untuk ujian."
+    },
+    "support": {
+      "title": "Bantuan dan hubungan",
+      "description": "Dapatkan bantuan dengan Nowly di Discord, laporkan pepijat atau kehadiran yang rosak di GitHub, atau tulis kepada pasukan secara peribadi."
+    },
+    "branding": {
+      "title": "Penjenamaan",
+      "description": "Susunan logo dan warna jenama untuk Nowly."
+    },
+    "status": {
+      "title": "Status",
+      "description": "Status langsung untuk laman web Nowly, API, perpustakaan kehadiran, dan muat turun hos."
+    },
+    "uninstall": {
+      "title": "Sambungan telah dibuang",
+      "description": "Kami berharap dapat melihat anda lagi. Beritahu kami apa yang tidak kena, ia membantu kami menambah baik Nowly."
+    },
+    "consent": {
+      "title": "Data anda",
+      "description": "Urus persetujuan analitik pilihan, dan lihat, eksport, atau padam data yang disimpan Nowly untuk peranti anda."
+    },
+    "roadmap": {
+      "title": "Pelan hala tuju",
+      "description": "Lihat perkara seterusnya untuk Nowly dan keutamaan yang sedang kami usahakan."
+    },
+    "extensionConnect": {
+      "title": "Sambungkan sambungan",
+      "description": "Log masuk dengan Discord untuk menyegerakkan Nowly antara pelayar anda."
+    },
+    "guides": {
+      "title": "Panduan",
+      "description": "Panduan untuk menyediakan Nowly, membaiki Discord Rich Presence, mengawal privasi anda dan mencipta presence anda sendiri."
+    },
+    "about": {
+      "title": "Perihal",
+      "description": "Siapa yang membina Nowly, mengapa ia wujud, cara ia berfungsi dan cara ia dibiayai."
+    },
+    "create-with-ai": {
+      "title": "Cipta presence dengan AI",
+      "description": "Sambungkan klien AI anda ke Nowly dan biar ia membina presence Discord untuk mana-mana laman web."
+    }
+  },
+  "not-found": {
+    "title": "Halaman tidak dijumpai",
+    "description": "Halaman ini tidak wujud atau telah dipindahkan.",
+    "home": "Kembali ke laman utama"
+  }
+}

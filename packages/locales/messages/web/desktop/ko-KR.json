@@ -1,0 +1,93 @@
+{
+  "desktopPage": {
+    "eyebrow": "데스크톱 앱",
+    "title": "Discord로의 로컬 브리지",
+    "description": "확장 프로그램이 탭을 읽습니다. 데스크톱 앱이 상태를 Discord로 전송합니다. 제목, 플랫폼, 재생 정보는 당신의 PC를 벗어나지 않습니다.",
+    "detected": "감지됨",
+    "version": "버전 {version}",
+    "card-title": "{platform}용 다운로드",
+    "platforms": {
+      "windows": "Windows",
+      "macos": "macOS",
+      "linux": "Linux"
+    },
+    "windows-installer": "Windows 설치 프로그램 (.exe)",
+    "windows-portable": "휴대용 압축 파일 (.zip)",
+    "macos-dmg": "디스크 이미지 (.dmg)",
+    "macos-archive": "압축 파일 (.tar.gz)",
+    "linux-deb": "Debian 패키지 (.deb)",
+    "linux-archive": "압축 파일 (.tar.gz)",
+    "open-source": "오픈소스",
+    "lightweight": "가벼운 용량",
+    "unsigned-title": "서명되지 않은 빌드",
+    "unsigned-desc": "Windows에서 SmartScreen 경고가 표시될 수 있습니다. 이 페이지에서 파일을 다운로드한 경우에만 '추가 정보'를 연 다음 '실행'을 선택하세요.",
+    "virustotal-link": "VirusTotal 분석 보기",
+    "signing-title": "Code signing policy",
+    "signing-status": "Windows 빌드는 아직 서명되지 않았습니다. 이 프로젝트는 코드 서명에 SignPath Foundation을 사용할 예정입니다:",
+    "signing-committers": "커미터 및 리뷰어",
+    "signing-approvers": "승인자",
+    "signing-privacy": "개인정보: <privacy>개인정보 처리방침</privacy>을 확인하세요.",
+    "signed-title": "Apple 공증 완료",
+    "signed-desc": "macOS 빌드는 공증되었습니다. Gatekeeper가 디스크 이미지를 허용해야 합니다.",
+    "linux-title": "Debian/Ubuntu: .deb 설치",
+    "linux-desc": "Debian, Ubuntu, Mint에서는 위의 .deb 패키지를 사용하세요 - 터미널 없이 스스로 설치됩니다. 다른 배포판에서는 압축 파일을 풀고 설치 스크립트를 실행하세요:",
+    "trust-title": "하는 일",
+    "trust-items": [
+      {
+        "title": "당신의 기기에 남습니다",
+        "text": "확장 프로그램은 탭을 확인합니다. 데스크톱 앱은 로컬에서 Discord와 통신합니다. nowly.me로는 아무것도 전송되지 않습니다."
+      },
+      {
+        "title": "Discord의 언어로 말합니다",
+        "text": "Discord는 이 로컬 브리지만 허용합니다. 그래서 브라우저 확장 프로그램만으로는 충분하지 않습니다."
+      },
+      {
+        "title": "백그라운드에서 조용히 실행",
+        "text": "가볍고, 지켜볼 창도 없으며, 상태를 업데이트하기 위해서만 실행됩니다."
+      }
+    ],
+    "guide-title": "설치하기",
+    "guide-items": [
+      {
+        "title": "올바른 파일 다운로드",
+        "text": "시스템에 맞는 설치 프로그램을 사용하세요. 설치 마법사를 실행하고 싶지 않다면 휴대용 압축 파일도 있습니다."
+      },
+      {
+        "title": "다운로드한 파일 열기",
+        "text": "앱을 실행하고 설정을 따라가세요. Windows에서 보호 알림이 나타나면 SmartScreen 안내를 읽어보세요."
+      },
+      {
+        "title": "프레즌스 설치",
+        "text": "라이브러리에서 YouTube 같은 것을 추가해 확장 프로그램과 데스크톱 앱이 서로 통신하는지 확인하세요."
+      },
+      {
+        "title": "Discord 확인",
+        "text": "Discord 데스크톱 앱을 켜둔 채로 지원되는 사이트를 열고 상태가 업데이트되는지 확인하세요."
+      }
+    ],
+    "guide-library": "라이브러리 열기",
+    "req-title": "요구 사항",
+    "req": {
+      "os": "운영체제",
+      "arch": "아키텍처",
+      "discord": "Discord",
+      "browser": "브라우저",
+      "storage": "저장공간",
+      "os-windows": "Windows 10 또는 Windows 11",
+      "os-macos": "macOS 11 Big Sur 이상",
+      "os-linux": "Linux 2.6.32+ / glibc 2.17+",
+      "arch-windows": "64비트 (x64)",
+      "arch-macos": "Intel x64 / Apple Silicon (ARM64)",
+      "arch-linux": "64비트 (x64)",
+      "discord-windows": "Discord 데스크톱 앱이 설치되어 실행 중이어야 함",
+      "discord-macos": "Discord 데스크톱 앱이 설치되어 실행 중이어야 함",
+      "discord-linux": "Discord 데스크톱 앱이 설치되어 실행 중이어야 함",
+      "browser-windows": "Chromium 브라우저 (Chrome, Edge, Brave, Opera) 또는 Firefox",
+      "browser-macos": "Chromium 브라우저 (Chrome, Edge, Brave, Opera) 또는 Firefox",
+      "browser-linux": "Chromium 브라우저 (Chrome, Edge, Brave, Opera) 또는 Firefox",
+      "storage-windows": "약 4MB",
+      "storage-macos": "약 4MB",
+      "storage-linux": "약 2MB"
+    }
+  }
+}

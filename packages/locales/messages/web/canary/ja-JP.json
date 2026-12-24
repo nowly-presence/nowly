@@ -1,0 +1,83 @@
+{
+  "canaryPage": {
+    "eyebrow": "Canary",
+    "title": "次のNowlyを試す",
+    "description": "Canaryはテスター向けに配布するパッケージ化されていないビルドです。ストアより高速に更新されますが、不具合が発生する可能性もあります。",
+    "detected": "検出済み",
+    "browsers": {
+      "chrome": "Chrome",
+      "firefox": "Firefox"
+    },
+    "card-title": "{browser}用をダウンロード",
+    "card-description": {
+      "chrome": "Chromeはストアからこれをインストールできません。展開したフォルダを自分で読み込みます。",
+      "firefox": "Firefoxはaddons.mozilla.orgからこれをインストールできません。一時的なアドオンとして読み込みます。"
+    },
+    "download": "Nowly Canaryをダウンロード",
+    "stable": {
+      "chrome": "Chromeストア版を入手",
+      "firefox": "Firefoxアドオンを入手"
+    },
+    "store-note": {
+      "chrome": "日常使いにはストアビルドを維持してください。Canaryは別の拡張機能IDを使うため併存できます。",
+      "firefox": "日常使いにはアドオンを維持してください。一時的なCanaryはFirefoxの再起動時に削除されます。"
+    },
+    "notes-title": "インストール前に",
+    "notes": [
+      {
+        "title": "意図的に不安定です",
+        "text": "これらのzipは最新の拡張機能開発を追跡しています。機能はストア審査なしで追加、変更、削除される可能性があります。"
+      },
+      {
+        "title": "ストアからの自動更新なし",
+        "text": "ブラウザはCanaryを自動更新しません。新しいzipが公開されたら再度ダウンロードし、ビルドを再読み込みしてください。"
+      },
+      {
+        "title": "フォルダを保持してください",
+        "text": "パッケージ化されていない、または一時的な読み込みはディスク上のディレクトリを参照します。削除または移動すると、拡張機能は消えます。"
+      }
+    ],
+    "guide-title": {
+      "chrome": "Chromeで読み込む",
+      "firefox": "Firefoxで読み込む"
+    },
+    "guide": {
+      "chrome": [
+        {
+          "title": "ダウンロードして展開",
+          "text": "zipを保存し、クリーンアップ時に削除しないフォルダに展開してください。"
+        },
+        {
+          "title": "chrome://extensionsを開く",
+          "text": "このアドレスをタブバーに貼り付けます。右上でデベロッパーモードを有効にしてください。"
+        },
+        {
+          "title": "パッケージ化されていない拡張機能を読み込む",
+          "text": "zipではなく展開したフォルダを選択してください。リストにNowly Canaryが表示されるはずです。"
+        },
+        {
+          "title": "新しいzipの後に再読み込み",
+          "text": "フォルダの中身を新しいビルドに置き換え、拡張機能カードの「再読み込み」をクリックしてください。"
+        }
+      ],
+      "firefox": [
+        {
+          "title": "ダウンロードして展開",
+          "text": "Firefox用のzipを保存し、保持するフォルダに展開してください。"
+        },
+        {
+          "title": "about:debuggingを開く",
+          "text": "about:debugging#/runtime/this-firefoxをアドレスバーに貼り付けてください。"
+        },
+        {
+          "title": "一時的なアドオンを読み込む",
+          "text": "zipではなく展開したフォルダ内のmanifest.jsonを選択してください。"
+        },
+        {
+          "title": "再起動後に再度読み込む",
+          "text": "Firefoxは終了時に一時的なアドオンを削除します。新しいzipの後は、フォルダを置き換えてから再度読み込んでください。"
+        }
+      ]
+    }
+  }
+}

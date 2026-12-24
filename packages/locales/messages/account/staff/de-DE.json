@@ -1,0 +1,22 @@
+{
+  "staff": {
+    "ai-history-title": "KI-Verlauf",
+    "ai-history-description": "Tool-Aufrufe der KI beim Erstellen dieser Presence, über alle Autoren hinweg, älteste zuerst. Nur das Team sieht das. Es wird nie veröffentlicht.",
+    "ai-history-none": "Zu dieser Presence wurde kein KI-Verlauf angehängt.",
+    "ai-history-block": "Revision {revision} von {author}",
+    "ai-history-range": "{count} Aufrufe, {from} bis {to}",
+    "ai-history-error": "Der KI-Verlauf konnte nicht geladen werden.",
+    "cosmetics-rarity": "Seltenheit",
+    "cosmetics-rarity-common": "Gewöhnlich",
+    "cosmetics-rarity-uncommon": "Ungewöhnlich",
+    "cosmetics-rarity-rare": "Selten",
+    "cosmetics-rarity-epic": "Episch",
+    "cosmetics-rarity-legendary": "Legendär",
+    "cosmetics-rarity-mythic": "Mythisch",
+    "cosmetics-rarity-exalted": "Erhaben",
+    "cosmetics-rarity-exotic": "Exotisch",
+    "cosmetics-rarity-transcendent": "Transzendent",
+    "cosmetics-rarity-unique": "Einzigartig",
+    "cosmetics-rarity-exclusive": "Exklusiv"
+  }
+}

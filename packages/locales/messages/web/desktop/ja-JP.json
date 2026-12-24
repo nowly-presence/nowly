@@ -1,0 +1,93 @@
+{
+  "desktopPage": {
+    "eyebrow": "デスクトップアプリ",
+    "title": "Discordへのローカルブリッジ",
+    "description": "拡張機能がタブを読み取ります。デスクトップアプリがあなたのステータスをDiscordに送信します。タイトル、プラットフォーム、再生状況はあなたのPCから外に出ません。",
+    "detected": "検出済み",
+    "version": "バージョン {version}",
+    "card-title": "{platform}用をダウンロード",
+    "platforms": {
+      "windows": "Windows",
+      "macos": "macOS",
+      "linux": "Linux"
+    },
+    "windows-installer": "Windowsインストーラー（.exe）",
+    "windows-portable": "ポータブルアーカイブ（.zip）",
+    "macos-dmg": "ディスクイメージ（.dmg）",
+    "macos-archive": "アーカイブ（.tar.gz）",
+    "linux-deb": "Debianパッケージ（.deb）",
+    "linux-archive": "アーカイブ（.tar.gz）",
+    "open-source": "オープンソース",
+    "lightweight": "軽量",
+    "unsigned-title": "未署名ビルド",
+    "unsigned-desc": "Windowsで SmartScreen の警告が表示される場合があります。このページからファイルをダウンロードした場合に限り、「詳細情報」を開き、「実行」を選んでください。",
+    "virustotal-link": "VirusTotal の分析を見る",
+    "signing-title": "Code signing policy",
+    "signing-status": "Windows 版はまだ署名されていません。このプロジェクトはコード署名に SignPath Foundation を利用する予定です:",
+    "signing-committers": "コミッターとレビュアー",
+    "signing-approvers": "承認者",
+    "signing-privacy": "プライバシー: <privacy>プライバシーポリシー</privacy>をご覧ください。",
+    "signed-title": "Appleによる公証済み",
+    "signed-desc": "macOSビルドは公証済みです。Gatekeeperはディスクイメージを許可するはずです。",
+    "linux-title": "Debian/Ubuntu: .debをインストール",
+    "linux-desc": "Debian、Ubuntu、Mintでは、上記の.debパッケージを使用してください。ターミナル不要で自動インストールされます。他のディストリビューションでは、アーカイブを展開してインストールスクリプトを実行してください：",
+    "trust-title": "できること",
+    "trust-items": [
+      {
+        "title": "あなたのマシンに留まります",
+        "text": "拡張機能はタブを確認します。デスクトップアプリはローカルでDiscordと通信します。nowly.meには何も送信されません。"
+      },
+      {
+        "title": "Discordの言語で話します",
+        "text": "Discordはこのローカルブリッジしか受け付けません。そのためブラウザ拡張機能だけでは不十分です。"
+      },
+      {
+        "title": "バックグラウンドで静かに動作",
+        "text": "小さく、監視するウィンドウもなく、ステータスの更新のためだけに動作します。"
+      }
+    ],
+    "guide-title": "インストール方法",
+    "guide-items": [
+      {
+        "title": "適切なファイルをダウンロード",
+        "text": "お使いのシステム用のインストーラーを使用してください。セットアップウィザードを実行したくない場合はポータブルアーカイブもあります。"
+      },
+      {
+        "title": "ダウンロードしたファイルを開く",
+        "text": "アプリを実行してセットアップに従ってください。Windowsでは、保護プロンプトが表示された場合はSmartScreenの注意事項をお読みください。"
+      },
+      {
+        "title": "プレゼンスをインストール",
+        "text": "ライブラリからYouTubeなどを追加し、拡張機能とデスクトップアプリが通信できているか確認してください。"
+      },
+      {
+        "title": "Discordを確認",
+        "text": "Discordデスクトップアプリを開いたまま、対応サイトを開き、ステータスが更新されるか確認してください。"
+      }
+    ],
+    "guide-library": "ライブラリを開く",
+    "req-title": "動作環境",
+    "req": {
+      "os": "OS",
+      "arch": "アーキテクチャ",
+      "discord": "Discord",
+      "browser": "ブラウザ",
+      "storage": "ストレージ",
+      "os-windows": "Windows 10 または Windows 11",
+      "os-macos": "macOS 11 Big Sur 以降",
+      "os-linux": "Linux 2.6.32+ / glibc 2.17+",
+      "arch-windows": "64ビット（x64）",
+      "arch-macos": "Intel x64 / Apple Silicon（ARM64）",
+      "arch-linux": "64ビット（x64）",
+      "discord-windows": "Discordデスクトップアプリがインストールされ実行中であること",
+      "discord-macos": "Discordデスクトップアプリがインストールされ実行中であること",
+      "discord-linux": "Discordデスクトップアプリがインストールされ実行中であること",
+      "browser-windows": "Chromiumブラウザ（Chrome、Edge、Brave、Opera）またはFirefox",
+      "browser-macos": "Chromiumブラウザ（Chrome、Edge、Brave、Opera）またはFirefox",
+      "browser-linux": "Chromiumブラウザ（Chrome、Edge、Brave、Opera）またはFirefox",
+      "storage-windows": "約4MB",
+      "storage-macos": "約4MB",
+      "storage-linux": "約2MB"
+    }
+  }
+}

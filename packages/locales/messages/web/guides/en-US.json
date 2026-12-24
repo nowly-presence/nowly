@@ -1,0 +1,31 @@
+{
+  "guidesPage": {
+    "eyebrow": "Guides",
+    "title": "Guides for Nowly and Discord Rich Presence",
+    "description": "Step-by-step help to set up Nowly, fix a status that won't show, choose what your friends see, and build your own presence.",
+    "categories": {
+      "start": "Getting started",
+      "creator": "Presence creator",
+      "troubleshooting": "Troubleshooting",
+      "privacy": "Privacy and control",
+      "discord": "Discord Rich Presence",
+      "developers": "For developers"
+    },
+    "minutes": "{count, plural, one {# min read} other {# min read}}",
+    "updated": "Updated {date}",
+    "toc": "On this page",
+    "related": "Keep reading",
+    "back": "All guides",
+    "fallback": "This guide hasn't been translated yet, so you're reading the English version.",
+    "cta": {
+      "title": "Ready to try it?",
+      "description": "Install the free extension, add the desktop app, and pick a presence from the library.",
+      "library": "Browse the library"
+    },
+    "help": {
+      "title": "Still stuck?",
+      "description": "Open a ticket on the Nowly Discord server and the team will help you.",
+      "cta": "Join the Discord"
+    }
+  }
+}

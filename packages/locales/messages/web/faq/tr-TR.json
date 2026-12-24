@@ -1,0 +1,208 @@
+{
+  "faq": {
+    "eyebrow": "SSS",
+    "title": "Hızlıca yanıtlanan sorular",
+    "description": "Kurulum, veri ve Discord hakkında temel bilgiler. Dokümantasyon ve Discord daha derine iner.",
+    "faq": "SSS’yi aç",
+    "items": [
+      {
+        "question": "Nowly nedir?",
+        "answer": "Nowly, izlediğin, dinlediğin veya oynadığın şeyi Discord Rich Presence olarak gösterir. Bir tarayıcı uzantısı, bir masaüstü uygulaması ve platform betiklerinden oluşan bir kitaplıktır."
+      },
+      {
+        "question": "Etkinliğim sunucularınızdan geçiyor mu?",
+        "answer": "Hayır. Etkinlik yerel kalır ve cihazından Discord'a gönderilir. Analizler isteğe bağlıdır ve varsayılan olarak kapalıdır."
+      },
+      {
+        "question": "Hangi platformlar destekleniyor?",
+        "answer": "Güncel liste kitaplıktadır. Uzantıyı güncellemeden yeni varlıklar eklenebilir, bu yüzden gerçekten kullandıklarını yükle."
+      }
+    ],
+    "more": "Adım adım anlatım mı istiyorsun? <guides>Rehberleri</guides> oku ya da <discord>Discord</discord>'da sor."
+  },
+  "faqPage": {
+    "eyebrow": "SSS",
+    "title": "Hızlıca yanıtlanan sorular",
+    "description": "Kurulum, veri ve Discord hakkında temel bilgiler. Dokümantasyon ve Discord daha derine iner.",
+    "categories": {
+      "discover": "Nowly'yi tanı",
+      "setup": "Kurulum",
+      "privacy": "Gizlilik",
+      "compare": "Karşılaştırma",
+      "creator": "Varlık oluşturucu",
+      "develop": "Geliştirme"
+    },
+    "items": [
+      {
+        "category": "discover",
+        "question": "Nowly nedir?",
+        "answer": "Nowly, desteklenen sitelerdeki etkinliği Discord Rich Presence olarak gösterir: varsa platformu, başlığı, görseli ve oynatma ilerlemesini. Tarayıcı uzantısını, masaüstü uygulamasını ve kitaplıktan yüklenen presence'ları birleştirir."
+      },
+      {
+        "category": "discover",
+        "question": "Nowly nasıl çalışır?",
+        "answer": "Uzantı desteklenen sitedeki etkinliği algılar. Yüklü presence gösterilecek bilgileri hazırlar, masaüstü uygulaması bunları yerel olarak Discord'a gönderir. Nowly, Discord uygulamasının yerini almaz."
+      },
+      {
+        "category": "discover",
+        "question": "Neden hem uzantı hem masaüstü uygulaması gerekli?",
+        "answer": "Uzantı tarayıcı sekmesindeki etkinliği okur. Masaüstü uygulaması, Discord'un durum güncellemelerini alması için yerel bağlantıyı sağlar."
+      },
+      {
+        "category": "discover",
+        "question": "Bilgisayarımda Discord yüklü olmalı mı?",
+        "answer": "Evet. Discord Desktop açık olmalı. Tarayıcı veya mobil sürüm tek başına Nowly'nin yerel bağlantısı için yeterli değildir."
+      },
+      {
+        "category": "discover",
+        "question": "Nowly hangi sitelerde çalışır?",
+        "answer": "Desteklenen siteler kitaplıkta listelenir. Her presence belirli bir platform içindir. Uzantıyı yeniden yüklemeden yeni presence'lar yayımlanabilir."
+      },
+      {
+        "category": "discover",
+        "question": "Netflix, YouTube, Spotify veya Apple TV+ ile çalışır mı?",
+        "answer": "Kitaplıkta o platforma özel bir presence varsa evet. Uyumluluk, presence'a ve platformun tarayıcıda sunduğu bilgilere bağlıdır."
+      },
+      {
+        "category": "setup",
+        "question": "Etkinliğimi Discord'da nasıl gösteririm?",
+        "answer": "Nowly uzantısını ve masaüstü uygulamasını kur, Discord Desktop'ı aç, kitaplıktan bir presence yükle ve desteklenen siteyi tarayıcıda aç."
+      },
+      {
+        "category": "setup",
+        "question": "Discord durumum neden görünmüyor?",
+        "answer": "Discord Desktop ile Nowly uygulamasının açık, kullandığın tarayıcıda uzantının kurulu, presence'ın etkin ve URL'nin destekleniyor olduğunu kontrol et. Kullanıcı betiği izni istenirse ver ve kurulumdan sonra sayfayı yenile."
+      },
+      {
+        "category": "setup",
+        "question": "Hangi tarayıcılar ve işletim sistemleri destekleniyor?",
+        "answer": "Uzantı Chrome, Firefox ve Edge, Brave, Opera gibi Chromium tabanlı tarayıcılarla çalışır. Masaüstü uygulaması Windows, macOS ve Linux için kullanılabilir."
+      },
+      {
+        "category": "setup",
+        "question": "Nowly ücretsiz mi?",
+        "answer": "Evet. Temel özellikler, uzantı, masaüstü uygulaması ve presence kitaplığı ücretsizdir. Web sitesindeki destek bağlantılarıyla projeye gönüllü katkıda bulunabilirsin."
+      },
+      {
+        "category": "setup",
+        "question": "Yalnızca bir presence yükleyebilir miyim?",
+        "answer": "Presence tek başına çalışmaz; önce Nowly uzantısı ve masaüstü uygulaması gerekir. Sonrasında yalnızca kullandığın platformların presence'larını yükleyebilirsin."
+      },
+      {
+        "category": "privacy",
+        "question": "Etkinliğim Nowly sunucularından geçiyor mu?",
+        "answer": "Hayır. Uzantıdan masaüstü uygulamasına, oradan da Discord'a yerel olarak gönderilir. İsteğe bağlı kullanım istatistikleri varsayılan olarak kapalıdır ve ayarlardan yönetilebilir."
+      },
+      {
+        "category": "privacy",
+        "question": "Nowly tarayıcımda ne okur?",
+        "answer": "Presence, desteklenen siteden yalnızca gereken bilgileri okur; örneğin video başlığı, kanal adı, sayfa veya oynatma durumu. Yalnızca yüklendiği sitelerde çalışır. Resmî presence'lar dağıtımdan önce kontrol edilir ve imzalanır."
+      },
+      {
+        "category": "privacy",
+        "question": "Discord etkinliğimi kim görebilir?",
+        "answer": "Discord'da etkinliğini görme izni olanlar durumunu görebilir. Görünen bilgiler Discord ayarlarına ve presence'a bağlıdır. Herkese açık durumda hassas bilgi gösterme."
+      },
+      {
+        "category": "privacy",
+        "question": "Nowly güvenli mi?",
+        "answer": "Nowly etkinliği yerel işler, istatistikleri varsayılan olarak kapatır ve resmî presence'ları kontrol edip imzalar. Proje kodu herkese açıktır. Resmî kaynaklardan yükle ve uzantının istediği izinleri incele."
+      },
+      {
+        "category": "compare",
+        "question": "Nowly ile PreMiD arasındaki fark nedir?",
+        "answer": "İkisi de web sitesi etkinliğini Discord'da gösterir. Nowly masaüstü uygulamasını yerel bağlantı için kullanır, yüklenebilir imzalı resmî presence'lar sunar ve isteğe bağlı istatistikleri varsayılan olarak kapatır. Seçim kullandığın platformlara bağlıdır."
+      },
+      {
+        "category": "compare",
+        "question": "Nowly ile başka bir Rich Presence aracını aynı anda kullanabilir miyim?",
+        "answer": "Önerilmez. Birkaç uygulama Discord etkinliğini aynı anda değiştirmeye çalışırsa durum beklenmedik şekilde değişebilir veya kaybolabilir. Nowly'yi denerken diğer araçları kapat."
+      },
+      {
+        "category": "creator",
+        "question": "Varlık oluşturucu nedir?",
+        "answer": "Kod yazmadan varlık hazırlamanı sağlayan, Nowly uzantısına yerleşik ve Kod yazmadan varlık hazırlamanı sağlayan bir araçtır. Görselleri, adı ve web sitesini ekler, Discord'un her sayfada ne göstereceğini seçer, sonucu test edip incelemeye gönderirsin."
+      },
+      {
+        "category": "creator",
+        "question": "Kullanmak için kod yazmayı bilmem gerekir mi?",
+        "answer": "Hayır. Yönlendirmeli adımları izler ve başlık ya da kanal adı gibi göstermek istediğin sayfa öğelerine tıklarsın. Ardından Nowly varlığı senin için oluşturur."
+      },
+      {
+        "category": "creator",
+        "question": "Oluşturucuyu nerede bulurum?",
+        "answer": "Bilgisayarda Chrome, Chromium tabanlı bir tarayıcı veya Firefox kullanarak Nowly uzantısının “Oluştur” sekmesini aç. Kitaplıkta sonuç vermeyen bir aramadan “Varlığı oluştur” düğmesiyle de başlayabilirsin. Sekme görünmüyorsa ayarlardaki “Gezinme” bölümünü kontrol et."
+      },
+      {
+        "category": "creator",
+        "question": "Her web sitesi için varlık oluşturabilir miyim?",
+        "answer": "Her zaman değil. Oluşturucu gömülü bir çerçevenin içindeki içeriği seçemez ve medya ilerlemesi yalnızca ana sayfadaki ilk video veya ses oynatıcısını okur. Ayrıca kitaplıkta zaten bulunan bir varlığın adını kullanamazsın ve her gönderim yayınlanmadan önce incelenir."
+      },
+      {
+        "category": "creator",
+        "question": "Discord'da neler gösterebilirim?",
+        "answer": "Her sayfa türü için bir veya iki satır metin, etkinlik türü, büyük bir görsel, en fazla iki düğme ve geçirilen süreyi ya da medya ilerlemesini ayarlayabilirsin. Metinlere sayfadan okunan öğeler eklenebilir ve koşullarla durum sayfanın gösterdiğine göre değiştirilebilir."
+      },
+      {
+        "category": "creator",
+        "question": "Hangi görselleri hazırlamam gerekiyor?",
+        "answer": "Bir afiş (1920 × 1080 JPG), arka planlı bir logo (300 × 300 PNG) ve arka planı şeffaf bir simge (128 × 128 PNG) gerekir. Nowly, her biri en fazla 12 MB olan PNG, JPEG, WebP veya SVG dosyalarını bu biçimlere uyarlar. Afiş telifsiz olmalı veya hizmet tarafından sağlanmış olmalı, onu kullanma iznin de bulunmalı."
+      },
+      {
+        "category": "creator",
+        "question": "Varlığımı göndermeden önce test edebilir miyim?",
+        "answer": "Evet. Sayfa düzenleyicisindeki canlı test etkin sekmeyi okur, durumun önizlemesini gösterir ve adres eşleşmezse veya bir öğe bulunamazsa uyarır. Nowly Desktop bağlıysa ve paylaşım duraklatılmamışsa test sırasında “Discord'umda göster” seçeneğini de kullanabilirsin."
+      },
+      {
+        "category": "creator",
+        "question": "Oluşturucu sayfada neleri okur?",
+        "answer": "Seçim yaptığında, vurguladığında veya test ettiğinde, eklediysen sekme başlığı ya da bağlantı önizleme bilgileri dahil seçtiğin öğeleri ve oynatıcının durumunu okur. Her öğenin örnek bir değeri taslağa kaydedilir, taslak eşitlemesi açıksa hesabınla eşitlenir ve varlıkla birlikte gönderilir. Ad, e-posta adresi veya özel mesaj gibi kişisel içerikleri seçme."
+      },
+      {
+        "category": "creator",
+        "question": "Nowly hesabı gerekli mi?",
+        "answer": "Taslak oluşturmak ve düzenlemek için gerekli değil. Bir varlığı incelemeye göndermek için Discord ile Nowly hesabına giriş yapman ve account.nowly.me üzerinden yayınlamaya izin vermen gerekir."
+      },
+      {
+        "category": "creator",
+        "question": "Taslaklarım kaydediliyor ve eşitleniyor mu?",
+        "answer": "Taslaklar tarayıcına otomatik olarak kaydedilir. Hesabında yayınlamaya izin verildiğinde en fazla 20 taslak cihazların arasında eşitlenebilir ve son değişiklik geçerli olur. Bir taslağı dosya olarak dışa aktarıp başka bir yerde içe de aktarabilirsin."
+      },
+      {
+        "category": "creator",
+        "question": "Varlığım hangi dillerde yayınlanır?",
+        "answer": "Otomatik çeviride tek bir dilde yazarsın ve Nowly yayından önce metinleri sitenin 11 dilinin tamamına çevirir. Çeviriyi kendin yaparsan varlık yazdığın dillerde yayınlanır ve İngilizce zorunludur."
+      },
+      {
+        "category": "creator",
+        "question": "İnceleme nasıl yapılır?",
+        "answer": "Nowly ekibi gönderimini inceler, sen de durumunu uzantıdan takip edersin. Ekip gönderimi onaylayabilir, değişiklik isteyebilir veya reddedebilir. Onaylanan varlık ardından herkese açık varlık deposuna eklenir ve yayın tamamlandığında kitaplıkta görünür."
+      },
+      {
+        "category": "creator",
+        "question": "Varlığım reddedilirse veya değişiklik istenirse ne yapmalıyım?",
+        "answer": "İnceleme yorumlarını uzantıdaki kontrol adımında veya account.nowly.me üzerindeki oluşturduklarının sayfasında oku. Taslağını düzelt, ardından “Yeniden gönder” seçeneğini kullan. Bir şey değişmediği sürece düğme devre dışı kalır."
+      },
+      {
+        "category": "creator",
+        "question": "Yayınlanmış bir varlığı değiştirebilir miyim?",
+        "answer": "Şimdilik oluşturucudan değiştiremezsin: yayınlanmış bir varlık için güncelleme gönderilemiyor. Düzeltilmesi gereken bir şey varsa Nowly Discord sunucusundan bize ulaş."
+      },
+      {
+        "category": "creator",
+        "question": "Yazar olarak kim gösterilir?",
+        "answer": "Varlığı gönderen Nowly hesabı, adı ve Discord hesabıyla birlikte yazar olarak gösterilir. Doldurman gereken bir yazar alanı yoktur."
+      },
+      {
+        "category": "develop",
+        "question": "Nowly için yeni bir varlık oluşturabilir miyim?",
+        "answer": "Evet, iki yolu var. Kod yazmadan, uzantının “Oluştur” sekmesindeki varlık oluşturucuyu kullan: Discord'un ne göstereceğini sayfa üzerinde seçip varlığı incelemeye gönderirsin. Kodla ise SDK, CLI ve belgeler bir varlığın nasıl oluşturulacağını, test edileceğini, doğrulanacağını ve GitHub'da önerileceğini anlatır."
+      },
+      {
+        "category": "develop",
+        "question": "Nowly açık kaynak mı?",
+        "answer": "Kod GitHub'da herkese açıktır ancak şu anda BUSL-1.1 lisansıyla dağıtılır. Kaynağı erişilebilir kılan bu lisans, OSI onaylı bir açık kaynak lisansı değildir. Presence'lar, SDK ve geliştirme araçları ayrı belgelenmiştir."
+      }
+    ]
+  }
+}

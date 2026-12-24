@@ -1,0 +1,93 @@
+{
+  "desktopPage": {
+    "eyebrow": "Aplikasi desktop",
+    "title": "Jambatan tempatan ke Discord",
+    "description": "Sambungan membaca tab. Aplikasi desktop menghantar status anda ke Discord. Tajuk, platform dan main balik tidak pernah meninggalkan PC anda.",
+    "detected": "Dikesan",
+    "version": "Versi {version}",
+    "card-title": "Muat turun untuk {platform}",
+    "platforms": {
+      "windows": "Windows",
+      "macos": "macOS",
+      "linux": "Linux"
+    },
+    "windows-installer": "Pemasang Windows (.exe)",
+    "windows-portable": "Arkib mudah alih (.zip)",
+    "macos-dmg": "Imej cakera (.dmg)",
+    "macos-archive": "Arkib (.tar.gz)",
+    "linux-deb": "Pakej Debian (.deb)",
+    "linux-archive": "Arkib (.tar.gz)",
+    "open-source": "Sumber terbuka",
+    "lightweight": "Saiz kecil",
+    "unsigned-title": "Pembinaan tidak ditandatangani",
+    "unsigned-desc": "Windows mungkin menunjukkan amaran SmartScreen. Buka \"Maklumat lanjut\", kemudian \"Jalankan juga\", hanya jika anda memuat turun fail ini daripada halaman ini.",
+    "virustotal-link": "Lihat analisis VirusTotal",
+    "signing-title": "Code signing policy",
+    "signing-status": "Binaan Windows belum ditandatangani. Projek ini akan menggunakan SignPath Foundation untuk tandatangan kod:",
+    "signing-committers": "Penyumbang kod dan penyemak",
+    "signing-approvers": "Pelulus",
+    "signing-privacy": "Privasi: lihat <privacy>dasar privasi</privacy> kami.",
+    "signed-title": "Disahkan notari oleh Apple",
+    "signed-desc": "Pembinaan macOS disahkan notari. Gatekeeper sepatutnya menerima imej cakera.",
+    "linux-title": "Debian/Ubuntu: pasang .deb",
+    "linux-desc": "Pada Debian, Ubuntu, atau Mint, gunakan pakej .deb di atas - ia memasang sendiri tanpa memerlukan terminal. Pada distro lain, ekstrak arkib dan jalankan skrip pemasangan:",
+    "trust-title": "Apa yang ia lakukan",
+    "trust-items": [
+      {
+        "title": "Kekal pada mesin anda",
+        "text": "Sambungan melihat tab. Aplikasi desktop bercakap dengan Discord secara setempat. Tiada apa-apa dihantar ke nowly.me."
+      },
+      {
+        "title": "Bercakap bahasa Discord",
+        "text": "Discord hanya menerima jambatan tempatan ini. Itulah sebabnya sambungan pelayar sahaja tidak mencukupi."
+      },
+      {
+        "title": "Senyap di latar belakang",
+        "text": "Ia kecil, tiada tetingkap untuk diperhatikan, dan hanya berjalan supaya status anda boleh dikemas kini."
+      }
+    ],
+    "guide-title": "Pasang",
+    "guide-items": [
+      {
+        "title": "Muat turun fail yang betul",
+        "text": "Gunakan pemasang untuk sistem anda. Arkib mudah alih tersedia jika anda tidak mahu menjalankan bestari pemasangan."
+      },
+      {
+        "title": "Buka fail yang dimuat turun",
+        "text": "Jalankan aplikasi dan ikuti persediaan. Pada Windows, baca nota SmartScreen jika gesaan perlindungan muncul."
+      },
+      {
+        "title": "Pasang kehadiran",
+        "text": "Daripada perpustakaan, tambah sesuatu seperti YouTube untuk menyemak sama ada sambungan dan aplikasi desktop saling berkomunikasi."
+      },
+      {
+        "title": "Semak Discord",
+        "text": "Pastikan aplikasi desktop Discord terbuka, mulakan laman yang disokong, kemudian semak sama ada status anda dikemas kini."
+      }
+    ],
+    "guide-library": "Buka perpustakaan",
+    "req-title": "Keperluan",
+    "req": {
+      "os": "Sistem operasi",
+      "arch": "Seni bina",
+      "discord": "Discord",
+      "browser": "Pelayar",
+      "storage": "Storan",
+      "os-windows": "Windows 10 atau Windows 11",
+      "os-macos": "macOS 11 Big Sur atau lebih baharu",
+      "os-linux": "Linux 2.6.32+ / glibc 2.17+",
+      "arch-windows": "64-bit (x64)",
+      "arch-macos": "Intel x64 / Apple Silicon (ARM64)",
+      "arch-linux": "64-bit (x64)",
+      "discord-windows": "Aplikasi desktop Discord dipasang dan sedang berjalan",
+      "discord-macos": "Aplikasi desktop Discord dipasang dan sedang berjalan",
+      "discord-linux": "Aplikasi desktop Discord dipasang dan sedang berjalan",
+      "browser-windows": "Pelayar Chromium (Chrome, Edge, Brave, Opera) atau Firefox",
+      "browser-macos": "Pelayar Chromium (Chrome, Edge, Brave, Opera) atau Firefox",
+      "browser-linux": "Pelayar Chromium (Chrome, Edge, Brave, Opera) atau Firefox",
+      "storage-windows": "Kira-kira 4 MB",
+      "storage-macos": "Kira-kira 4 MB",
+      "storage-linux": "Kira-kira 2 MB"
+    }
+  }
+}

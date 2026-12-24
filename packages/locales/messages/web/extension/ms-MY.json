@@ -1,0 +1,74 @@
+{
+  "extensionPage": {
+    "eyebrow": "Sambungan pelayar",
+    "title": "Sambungan yang membaca tab anda",
+    "description": "Nowly mengesan apa yang anda tonton, dengar atau main, kemudian menghantarnya ke aplikasi desktop untuk Discord.",
+    "detected": "Dikesan",
+    "card-title": "Tambah ke {browser}",
+    "browsers": {
+      "chrome": "Chrome",
+      "firefox": "Firefox"
+    },
+    "card-description": {
+      "chrome": "Tersedia di Chrome Web Store. Juga berfungsi pada Edge, Brave dan Opera.",
+      "firefox": "Tersedia di addons.mozilla.org."
+    },
+    "dev-version": "Lihat versi pembangunan",
+    "trust-title": "Apa yang ia lakukan",
+    "trust-items": [
+      {
+        "title": "Hanya laman yang anda pasang",
+        "text": "Kehadiran hanya berjalan sebaik sahaja dipasang daripada perpustakaan."
+      },
+      {
+        "title": "Tiada apa-apa meninggalkan PC anda",
+        "text": "Tajuk dan aktiviti pergi ke aplikasi desktop, bukan ke nowly.me."
+      },
+      {
+        "title": "Skrip yang ditandatangani",
+        "text": "Kehadiran rasmi disahkan sebelum ia dijalankan."
+      }
+    ],
+    "guide-title": "Pasang",
+    "guide-items": [
+      {
+        "title": "Tambah sambungan",
+        "text": "Daripada kedai pelayar anda, dengan satu klik."
+      },
+      {
+        "title": "Pasang aplikasi desktop",
+        "text": "Ia yang berkomunikasi dengan Discord."
+      },
+      {
+        "title": "Hidupkan kehadiran",
+        "text": "Daripada perpustakaan, tambah YouTube, Netflix atau Twitch."
+      }
+    ],
+    "guide-desktop": "Lihat aplikasi desktop",
+    "guide-library": "Buka perpustakaan"
+  },
+  "extensionConnectPage": {
+    "eyebrow": "Sambungan",
+    "title": "Sambungkan sambungan",
+    "description": "Log masuk dengan Discord untuk menyegerakkan presence dan tetapan anda antara pelayar anda. Ini pilihan: tanpa akaun, Nowly berfungsi seperti biasa.",
+    "checking": "Menyemak akaun anda...",
+    "sign-in-title": "Log masuk dengan Discord",
+    "sign-in-description": "Nowly hanya membaca nama, avatar dan alamat e-mel Discord anda. Aktiviti anda tidak pernah melalui pelayan kami.",
+    "sign-in": "Teruskan dengan Discord",
+    "connect-title": "Sambungkan pelayar ini",
+    "connect-description": "Sambungan Nowly anda akan dipautkan kepada akaun {name}.",
+    "connect": "Sambungkan sambungan",
+    "connecting": "Menyambungkan sambungan...",
+    "done-title": "Selesai",
+    "done-description": "Sambungan anda telah disambungkan. Anda boleh menutup tab ini dan kembali ke Nowly.",
+    "not-detected-title": "Sambungan tidak dikesan",
+    "not-detected-description": "Buka halaman ini dalam pelayar yang telah memasang Nowly, atau pasang sambungan terlebih dahulu.",
+    "error-title": "Langkah ini tidak dapat diselesaikan",
+    "error-description": "Pilih Cuba lagi untuk mengulangi langkah ini. Jika masalah berterusan, hubungi sokongan.",
+    "retry": "Cuba lagi",
+    "signed-in-as": "Log masuk sebagai {name}.",
+    "switch-account": "Bukan anda? Tukar akaun",
+    "mismatch-description": "Sambungan dilog masuk dengan akaun Nowly yang berbeza daripada sesi ini ({name}). Tukar akaun untuk membenarkan yang betul.",
+    "switch-account-action": "Tukar akaun"
+  }
+}

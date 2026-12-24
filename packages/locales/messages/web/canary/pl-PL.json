@@ -1,0 +1,83 @@
+{
+  "canaryPage": {
+    "eyebrow": "Canary",
+    "title": "Wypróbuj następne Nowly",
+    "description": "Canary to niepakowany build, który wysyłamy testerom. Jest szybszy niż sklepy i może się psuć.",
+    "detected": "Wykryto",
+    "browsers": {
+      "chrome": "Chrome",
+      "firefox": "Firefox"
+    },
+    "card-title": "Pobierz dla {browser}",
+    "card-description": {
+      "chrome": "Chrome nie może tego zainstalować ze sklepu. Sam ładujesz rozpakowany folder.",
+      "firefox": "Firefox nie może tego zainstalować z addons.mozilla.org. Ładujesz to jako tymczasowy dodatek."
+    },
+    "download": "Pobierz Nowly Canary",
+    "stable": {
+      "chrome": "Pobierz wersję ze sklepu Chrome",
+      "firefox": "Pobierz dodatek do Firefox"
+    },
+    "store-note": {
+      "chrome": "Zachowaj build ze sklepu do codziennego użytku. Canary może istnieć obok niego: używają innych ID rozszerzenia.",
+      "firefox": "Zachowaj dodatek do codziennego użytku. Tymczasowy Canary jest usuwany po restarcie Firefoksa."
+    },
+    "notes-title": "Przed instalacją",
+    "notes": [
+      {
+        "title": "Celowo niestabilne",
+        "text": "Te zipy śledzą najnowsze prace nad rozszerzeniem. Funkcje mogą pojawiać się, zmieniać lub znikać bez weryfikacji sklepu."
+      },
+      {
+        "title": "Brak aktualizacji ze sklepu",
+        "text": "Przeglądarka nie zaktualizuje automatycznie Canary. Gdy pojawi się nowy zip, pobierz go ponownie i przeładuj build."
+      },
+      {
+        "title": "Zachowaj folder",
+        "text": "Niepakowane lub tymczasowe ładowanie wskazuje na katalog na dysku. Jeśli go usuniesz lub przeniesiesz, rozszerzenie zniknie."
+      }
+    ],
+    "guide-title": {
+      "chrome": "Załaduj w Chrome",
+      "firefox": "Załaduj w Firefox"
+    },
+    "guide": {
+      "chrome": [
+        {
+          "title": "Pobierz i rozpakuj",
+          "text": "Zapisz zip, a następnie rozpakuj go do folderu, którego nie usuniesz podczas porządków."
+        },
+        {
+          "title": "Otwórz chrome://extensions",
+          "text": "Wklej ten adres na pasku kart. Włącz tryb dewelopera w prawym górnym rogu."
+        },
+        {
+          "title": "Załaduj rozpakowane",
+          "text": "Wybierz rozpakowany folder, nie zip. Powinieneś zobaczyć Nowly Canary na liście."
+        },
+        {
+          "title": "Przeładuj po nowym zipie",
+          "text": "Zastąp zawartość folderu nowym buildem, a następnie kliknij Przeładuj na karcie rozszerzenia."
+        }
+      ],
+      "firefox": [
+        {
+          "title": "Pobierz i rozpakuj",
+          "text": "Zapisz zip dla Firefox, a następnie rozpakuj go do folderu, który zachowasz."
+        },
+        {
+          "title": "Otwórz about:debugging",
+          "text": "Wklej about:debugging#/runtime/this-firefox na pasku adresu."
+        },
+        {
+          "title": "Załaduj tymczasowy dodatek",
+          "text": "Wybierz manifest.json wewnątrz rozpakowanego folderu, nie zip."
+        },
+        {
+          "title": "Załaduj ponownie po restarcie",
+          "text": "Firefox usuwa tymczasowe dodatki po zamknięciu. Po nowym zipie zastąp folder i załaduj go ponownie."
+        }
+      ]
+    }
+  }
+}

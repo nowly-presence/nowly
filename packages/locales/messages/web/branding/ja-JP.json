@@ -1,0 +1,26 @@
+{
+  "brandingPage": {
+    "eyebrow": "ブランディング",
+    "title": "ブランド素材",
+    "description": "Nowlyのロゴとブランドカラー。ロゴを変形、色変更、改変しないでください。",
+    "logo": "ロゴ",
+    "icon": "アイコン",
+    "colors": "カラー",
+    "download-svg": "SVG",
+    "download-png": "PNG",
+    "variants": {
+      "blue": "ブルー",
+      "dark": "ダーク（明るい背景用）",
+      "white": "ホワイト（暗い背景用）",
+      "canary": "Canary"
+    },
+    "swatches": {
+      "primary-light": "プライマリ（ライト）",
+      "primary-dark": "プライマリ（ダーク）",
+      "background-light": "背景（ライト）",
+      "background-dark": "背景（ダーク）",
+      "canary-accent": "Canaryアクセント",
+      "canary-ink": "Canaryインク"
+    }
+  }
+}

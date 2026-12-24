@@ -1,0 +1,22 @@
+{
+  "changelogPage": {
+    "eyebrow": "Sürüm notları",
+    "title": "Neler değişti",
+    "description": "En son mağaza derlemesinden ilk genel sürüme kadar her Nowly sürümü.",
+    "read": "Notları oku",
+    "banner-alt": "Nowly {version} web sitesi",
+    "docs": "Tam notlar",
+    "back": "Tüm sürümler",
+    "library": "Kitaplık",
+    "update-eyebrow": "Uzantı güncellemesi",
+    "update-title": "Nowly {version} yüklendi",
+    "update-description": "Bu sürümde değişenler şunlar.",
+    "meta-title": "Nowly {version}",
+    "missing": "Bu sürümün notları henüz sitede değil. Dokümantasyonda tam değişiklik günlüğüne yine de göz atabilirsin.",
+    "current-on-chrome": "Şu anda Chrome Web Mağazası'nda yayında",
+    "current-on-firefox": "Şu anda Firefox Add-ons'ta yayında",
+    "discord-title": "Bu güncelleme hakkında geri bildirimin var mı?",
+    "discord-description": "Bir hata, bir fikir ya da sadece bir düşünce: bize doğrudan Discord'da yaz.",
+    "discord-cta": "Discord'a katıl"
+  }
+}

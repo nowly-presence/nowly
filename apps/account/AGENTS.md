@@ -7,7 +7,7 @@ Private, `noindex` app. It only calls the API and has no database access.
 - Routes under `app/[locale]/(secure)/*` need a session. The layout guard only avoids rendering for anonymous visitors: the API re-checks session and role on every call.
 - `app/[locale]/connect` is public and handles its own sign-in. `?permission=admin` is refused for accounts without a role.
 - Account tabs live in `features/shell/lib/account-tabs.ts`, filtered by capability. API clients live in `features/account/lib`.
-- Strings live in `packages/locales/messages/account` (11 locales).
+- Strings live in `packages/locales/messages/account/<feature>/` (11 locales).
 - The public page handle is created by the API, never typed by the user.
 
 ## Security

@@ -1,0 +1,20 @@
+{
+  "consentPage": {
+    "eyebrow": "Prywatność",
+    "title": "Twoje dane",
+    "description": "Opcjonalne zliczanie stron i kliknięć pobierania bez trwałego identyfikatora. Wybór niezależny od rozszerzenia. Opcjonalne zliczanie funkcji i kategorii obecności. Znaczniki powrotu zostają na urządzeniu i są usuwane po wycofaniu zgody. Nie wysyłamy przeglądanych treści.",
+    "checking": "Szukam rozszerzenia Nowly...",
+    "not-detected-title": "Rozszerzenie nie wykryte",
+    "not-detected-description": "Otwórz tę stronę w przeglądarce, w której zainstalowano Nowly, aby zarządzać zgodą i danymi.",
+    "toggle-title": "Statystyki rozszerzenia",
+    "toggle-description": "Opcjonalne zliczanie funkcji i kategorii obecności. Znaczniki powrotu zostają na urządzeniu i są usuwane po wycofaniu zgody. Nie wysyłamy przeglądanych treści.",
+    "data-title": "Twoje dane",
+    "data-description": "Eksportuj lub usuń dane usług urządzenia. Nowe agregaty Umami nie mają ID urządzenia i nie są objęte eksportem.",
+    "export": "Eksportuj moje dane",
+    "delete": "Usuń moje dane",
+    "delete-confirm": "To trwale usuwa wszystko, co Nowly zapisało dla tego urządzenia. Tej operacji nie można cofnąć.",
+    "export-success": "Twoje dane zostały pobrane.",
+    "delete-success": "Twoje dane zostały usunięte.",
+    "action-error": "Nie udało się ukończyć tej operacji. Spróbuj ponownie lub skontaktuj się z pomocą techniczną, jeśli problem będzie się powtarzać."
+  }
+}

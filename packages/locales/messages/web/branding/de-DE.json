@@ -1,0 +1,26 @@
+{
+  "brandingPage": {
+    "eyebrow": "Branding",
+    "title": "Markenmaterial",
+    "description": "Logo-Varianten und Markenfarben für Nowly. Bitte das Logo nicht verzerren, umfärben oder verändern.",
+    "logo": "Logo",
+    "icon": "Icon",
+    "colors": "Farben",
+    "download-svg": "SVG",
+    "download-png": "PNG",
+    "variants": {
+      "blue": "Blau",
+      "dark": "Dunkel (helle Hintergründe)",
+      "white": "Weiß (dunkle Hintergründe)",
+      "canary": "Canary"
+    },
+    "swatches": {
+      "primary-light": "Primär (hell)",
+      "primary-dark": "Primär (dunkel)",
+      "background-light": "Hintergrund (hell)",
+      "background-dark": "Hintergrund (dunkel)",
+      "canary-accent": "Canary-Akzent",
+      "canary-ink": "Canary-Schrift"
+    }
+  }
+}

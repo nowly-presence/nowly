@@ -1,0 +1,122 @@
+{
+  "roadmapPage": {
+    "eyebrow": "Feuille de route",
+    "title": "La suite pour Nowly",
+    "description": "Une chronologie des étapes importantes déjà franchies et des prochaines évolutions de Nowly.",
+    "columns": [
+      {
+        "status": "À venir",
+        "title": "La suite",
+        "completed": false,
+        "description": "Aucun gros objectif n'est en vue pour l'instant. Nowly continue de s'améliorer par des mises à jour régulières, et la prochaine grande étape apparaîtra ici dès qu'elle sera décidée.",
+        "items": []
+      },
+      {
+        "status": "En cours",
+        "title": "Décembre 2026",
+        "completed": false,
+        "description": "L'hiver arrive sur Nowly avec le calendrier de l'Avent et les cosmétiques.",
+        "items": [
+          {
+            "title": "Calendrier de l'Avent",
+            "description": "Une porte s'ouvre chaque jour en décembre, et chacune offre un cosmétique à garder pour toujours."
+          },
+          {
+            "title": "Mon casier",
+            "description": "Équipe thèmes, compagnons, ambiances et effets. Ta collection te suit avec ton compte Nowly."
+          },
+          {
+            "title": "L'hiver sur le panneau",
+            "description": "De la neige, une guirlande et de petits chapeaux tout le mois de décembre, et un thème de Noël dès le 26 décembre."
+          }
+        ]
+      },
+      {
+        "status": "Déjà fait",
+        "title": "Novembre 2026",
+        "completed": true,
+        "description": "Rendre la création de présences accessible à davantage de personnes.",
+        "items": [
+          {
+            "title": "Créateur de présences no-code",
+            "description": "Construire une présence sans écrire de code, avec un parcours guidé et des options simples à configurer."
+          }
+        ]
+      },
+      {
+        "status": "Publier",
+        "title": "Octobre 2026",
+        "completed": true,
+        "description": "La prochaine étape côté personnalisation de l’activité Discord.",
+        "items": [
+          {
+            "title": "Statuts personnalisés",
+            "description": "Créer et utiliser des statuts personnalisés pour mieux contrôler ce qui apparaît sur Discord."
+          },
+          {
+            "title": "Thèmes saisonniers",
+            "description": "Premier thème saisonnier : celui d’octobre pour Halloween."
+          },
+          {
+            "title": "Synchronisation facultative du compte",
+            "description": "Connectez-vous avec Discord pour synchroniser vos présences et réglages entre navigateurs."
+          }
+        ]
+      },
+      {
+        "status": "Déjà fait",
+        "title": "Septembre 2026",
+        "completed": true,
+        "description": "Une nouvelle base pour le site, la bibliothèque et l’expérience d’utilisation.",
+        "items": [
+          {
+            "title": "Refonte de nowly.me",
+            "description": "Nouveau site, bibliothèque publique, pages de présences, application desktop, pages légales et support Chrome comme Firefox."
+          },
+          {
+            "title": "Nouvelle interface de l’extension",
+            "description": "Le side panel, la bibliothèque, l’activité, les réglages, l’onboarding et les diagnostics ont été repensés pour plus de fluidité et de cohérence avec le site."
+          },
+          {
+            "title": "Présences et activité plus riches",
+            "description": "Statistiques, likes, planification, pauses temporaires, tri, actions groupées et diagnostics sont désormais intégrés à l’expérience."
+          }
+        ]
+      },
+      {
+        "status": "Déjà fait",
+        "title": "Juillet 2026",
+        "completed": true,
+        "description": "Les outils de développement et la localisation des activités ont atteint un nouveau niveau.",
+        "items": [
+          {
+            "title": "SDK et CLI 1.0",
+            "description": "Des outils typés et validés pour créer, tester, packager et publier des présences."
+          },
+          {
+            "title": "Présences localisées",
+            "description": "Les textes d’activité peuvent suivre la langue choisie, avec des dictionnaires typés et signés."
+          }
+        ]
+      },
+      {
+        "status": "Déjà fait",
+        "title": "Depuis la création de Nowly",
+        "completed": true,
+        "description": "Les fondations qui ont construit l’écosystème Nowly.",
+        "items": [
+          {
+            "title": "L’écosystème Nowly",
+            "description": "Une extension navigateur, une application desktop locale, un SDK, un CLI et une bibliothèque de présences."
+          },
+          {
+            "title": "Une plateforme complète",
+            "description": "Un site public, une bibliothèque de présences, de la documentation, des téléchargements, du support et un suivi de statut."
+          }
+        ]
+      }
+    ],
+    "note": "Cette feuille de route donne une direction, pas des dates garanties. Les priorités peuvent évoluer avec Nowly et les retours de la communauté.",
+    "feedback": "Partager un avis"
+  }
+}

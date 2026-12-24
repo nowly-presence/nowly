@@ -1,0 +1,22 @@
+{
+  "staff": {
+    "ai-history-title": "AI 기록",
+    "ai-history-description": "모든 작성자를 합쳐, 이 프레즌스를 만드는 동안 AI가 실행한 도구 호출(오래된 순). 스태프에게만 보이며 공개되지 않습니다.",
+    "ai-history-none": "이 프레즌스에는 AI 기록이 첨부되지 않았습니다.",
+    "ai-history-block": "리비전 {revision}, 작성자 {author}",
+    "ai-history-range": "호출 {count}건, {from}부터 {to}까지",
+    "ai-history-error": "AI 기록을 불러오지 못했습니다.",
+    "cosmetics-rarity": "희귀도",
+    "cosmetics-rarity-common": "일반",
+    "cosmetics-rarity-uncommon": "고급",
+    "cosmetics-rarity-rare": "희귀",
+    "cosmetics-rarity-epic": "에픽",
+    "cosmetics-rarity-legendary": "전설",
+    "cosmetics-rarity-mythic": "신화",
+    "cosmetics-rarity-exalted": "초월",
+    "cosmetics-rarity-exotic": "이국적",
+    "cosmetics-rarity-transcendent": "초월적",
+    "cosmetics-rarity-unique": "고유",
+    "cosmetics-rarity-exclusive": "한정"
+  }
+}

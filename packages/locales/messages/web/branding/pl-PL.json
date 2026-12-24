@@ -1,0 +1,26 @@
+{
+  "brandingPage": {
+    "eyebrow": "Branding",
+    "title": "Materiały marki",
+    "description": "Warianty logo i kolory marki Nowly. Prosimy nie zniekształcać, przebarwiać ani zmieniać logo.",
+    "logo": "Logo",
+    "icon": "Ikona",
+    "colors": "Kolory",
+    "download-svg": "SVG",
+    "download-png": "PNG",
+    "variants": {
+      "blue": "Niebieski",
+      "dark": "Ciemny (jasne tła)",
+      "white": "Biały (ciemne tła)",
+      "canary": "Canary"
+    },
+    "swatches": {
+      "primary-light": "Podstawowy (jasny)",
+      "primary-dark": "Podstawowy (ciemny)",
+      "background-light": "Tło (jasne)",
+      "background-dark": "Tło (ciemne)",
+      "canary-accent": "Akcent Canary",
+      "canary-ink": "Tekst Canary"
+    }
+  }
+}

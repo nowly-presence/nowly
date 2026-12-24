@@ -1,0 +1,208 @@
+{
+  "faq": {
+    "eyebrow": "FAQ",
+    "title": "Szybkie odpowiedzi na pytania",
+    "description": "To, co najważniejsze o instalacji, danych i Discordzie. Dokumentacja i Discord idą dalej.",
+    "faq": "Otwórz FAQ",
+    "items": [
+      {
+        "question": "Czym jest Nowly?",
+        "answer": "Nowly pokazuje to, co oglądasz, słuchasz lub w co grasz, jako Discord Rich Presence. To rozszerzenie przeglądarki, aplikacja desktopowa i biblioteka skryptów platform."
+      },
+      {
+        "question": "Czy moja aktywność przechodzi przez wasze serwery?",
+        "answer": "Nie. Aktywność zostaje lokalnie i jest wysyłana do Discorda z Twojego urządzenia. Analityka jest opcjonalna i domyślnie wyłączona."
+      },
+      {
+        "question": "Jakie platformy są obsługiwane?",
+        "answer": "Aktualna lista to biblioteka. Nowe obecności mogą być dodawane bez aktualizacji rozszerzenia, więc instaluj te, których faktycznie używasz."
+      }
+    ],
+    "more": "Wolisz instrukcję krok po kroku? Przeczytaj <guides>poradniki</guides> albo zapytaj na <discord>Discordzie</discord>."
+  },
+  "faqPage": {
+    "eyebrow": "FAQ",
+    "title": "Szybkie odpowiedzi na pytania",
+    "description": "To, co najważniejsze o instalacji, danych i Discordzie. Dokumentacja i Discord idą dalej.",
+    "categories": {
+      "discover": "Poznaj Nowly",
+      "setup": "Konfiguracja",
+      "privacy": "Prywatność",
+      "compare": "Porównanie",
+      "creator": "Kreator obecności",
+      "develop": "Tworzenie"
+    },
+    "items": [
+      {
+        "category": "discover",
+        "question": "Czym jest Nowly?",
+        "answer": "Nowly pokazuje aktywność z obsługiwanych stron jako Discord Rich Presence: platformę, tytuł, grafikę i postęp odtwarzania, gdy są dostępne. Łączy rozszerzenie przeglądarki, aplikację komputerową i instalowane obecności z biblioteki."
+      },
+      {
+        "category": "discover",
+        "question": "Jak działa Nowly?",
+        "answer": "Rozszerzenie wykrywa aktywność na obsługiwanej stronie. Zainstalowana obecność przygotowuje informacje, a aplikacja komputerowa przesyła je lokalnie do Discorda. Nowly nie zastępuje aplikacji Discord."
+      },
+      {
+        "category": "discover",
+        "question": "Dlaczego potrzebuję rozszerzenia i aplikacji komputerowej?",
+        "answer": "Rozszerzenie odczytuje aktywność w karcie przeglądarki. Aplikacja komputerowa tworzy lokalne połączenie, dzięki któremu Discord odbiera aktualizacje statusu."
+      },
+      {
+        "category": "discover",
+        "question": "Czy muszę zainstalować Discorda na komputerze?",
+        "answer": "Tak. Discord Desktop musi być uruchomiony. Wersja przeglądarkowa lub mobilna nie wystarcza do lokalnego połączenia Nowly."
+      },
+      {
+        "category": "discover",
+        "question": "Jakie strony działają z Nowly?",
+        "answer": "Listę obsługiwanych stron znajdziesz w bibliotece. Każda obecność dotyczy konkretnej platformy. Nowe obecności mogą być publikowane bez ponownej instalacji rozszerzenia."
+      },
+      {
+        "category": "discover",
+        "question": "Czy Nowly działa z Netflixem, YouTube, Spotify lub Apple TV+?",
+        "answer": "Tak, jeśli w bibliotece jest odpowiednia obecność. Zgodność zależy od obecności i informacji udostępnianych przez platformę w przeglądarce."
+      },
+      {
+        "category": "setup",
+        "question": "Jak wyświetlić aktywność na Discordzie?",
+        "answer": "Zainstaluj rozszerzenie i aplikację komputerową Nowly, uruchom Discord Desktop, zainstaluj obecność z biblioteki i otwórz obsługiwaną stronę w przeglądarce."
+      },
+      {
+        "category": "setup",
+        "question": "Dlaczego mój status na Discordzie się nie wyświetla?",
+        "answer": "Sprawdź, czy Discord Desktop i Nowly są uruchomione, rozszerzenie jest w używanej przeglądarce, obecność jest włączona, a adres strony obsługiwany. Jeśli przeglądarka prosi o zgodę na skrypty użytkownika, udziel jej i odśwież stronę po instalacji."
+      },
+      {
+        "category": "setup",
+        "question": "Jakie przeglądarki i systemy są obsługiwane?",
+        "answer": "Rozszerzenie działa w Chrome, Firefoksie i przeglądarkach Chromium, takich jak Edge, Brave i Opera. Aplikacja komputerowa jest dostępna dla Windows, macOS i Linux."
+      },
+      {
+        "category": "setup",
+        "question": "Czy Nowly jest darmowy?",
+        "answer": "Tak. Główne funkcje, rozszerzenie, aplikacja komputerowa i biblioteka obecności są bezpłatne. Projekt możesz dobrowolnie wspierać przez linki na stronie."
+      },
+      {
+        "category": "setup",
+        "question": "Czy mogę zainstalować tylko jedną obecność?",
+        "answer": "Obecność nie działa samodzielnie: najpierw potrzebujesz rozszerzenia i aplikacji komputerowej Nowly. Potem instaluj tylko obecności dla używanych platform."
+      },
+      {
+        "category": "privacy",
+        "question": "Czy moja aktywność trafia na serwery Nowly?",
+        "answer": "Nie. Jest przesyłana lokalnie z rozszerzenia do aplikacji komputerowej, a następnie do Discorda. Opcjonalne statystyki użycia są domyślnie wyłączone i można nimi zarządzać w ustawieniach."
+      },
+      {
+        "category": "privacy",
+        "question": "Co Nowly odczytuje w przeglądarce?",
+        "answer": "Obecność odczytuje tylko potrzebne informacje z obsługiwanej strony, np. tytuł filmu, nazwę kanału, stronę lub stan odtwarzania. Działa tylko na stronach, dla których ją zainstalowano. Oficjalne obecności są sprawdzane i podpisywane przed dystrybucją."
+      },
+      {
+        "category": "privacy",
+        "question": "Kto może widzieć moją aktywność na Discordzie?",
+        "answer": "Osoby uprawnione do oglądania Twojej aktywności na Discordzie mogą zobaczyć status. Zależy to od ustawień Discorda i danych podanych przez obecność. Nie pokazuj w publicznym statusie wrażliwych informacji."
+      },
+      {
+        "category": "privacy",
+        "question": "Czy Nowly jest bezpieczny?",
+        "answer": "Nowly przetwarza aktywność lokalnie, domyślnie wyłącza statystyki oraz sprawdza i podpisuje oficjalne obecności. Kod projektu jest publiczny. Instaluj z oficjalnych źródeł i sprawdzaj uprawnienia rozszerzenia."
+      },
+      {
+        "category": "compare",
+        "question": "Czym Nowly różni się od PreMiD?",
+        "answer": "Oba narzędzia pokazują aktywność stron na Discordzie. Nowly używa aplikacji komputerowej jako lokalnego połączenia, instalowanych i podpisanych oficjalnych obecności oraz opcjonalnych statystyk wyłączonych domyślnie. Wybór zależy od potrzebnych platform."
+      },
+      {
+        "category": "compare",
+        "question": "Czy mogę używać Nowly i innego narzędzia Rich Presence jednocześnie?",
+        "answer": "Nie jest to zalecane. Kilka aplikacji może jednocześnie zmieniać Twoją aktywność na Discordzie, powodując zmiany lub zniknięcie statusu. Wyłącz inne narzędzia podczas testowania Nowly."
+      },
+      {
+        "category": "creator",
+        "question": "Czym jest kreator obecności?",
+        "answer": "To narzędzie wbudowane w rozszerzenie Nowly, do tworzenia obecności bez kodu. Dodajesz obrazy, nazwę i stronę, wybierasz, co Discord pokazuje na każdej podstronie, testujesz wynik i wysyłasz go do weryfikacji."
+      },
+      {
+        "category": "creator",
+        "question": "Czy muszę umieć programować, żeby z niego korzystać?",
+        "answer": "Nie. Przechodzisz przez kolejne kroki i klikasz elementy strony, które chcesz pokazać, na przykład tytuł lub nazwę kanału. Nowly sam zbuduje z nich obecność."
+      },
+      {
+        "category": "creator",
+        "question": "Gdzie znajdę kreator?",
+        "answer": "Otwórz zakładkę „Twórz” w rozszerzeniu Nowly w Chrome, przeglądarce opartej na Chromium lub w Firefoksie na komputerze. Możesz też zacząć od wyszukiwania w bibliotece bez wyników, przyciskiem „Utwórz obecność”. Jeśli nie widzisz zakładki, sprawdź sekcję „Nawigacja” w ustawieniach."
+      },
+      {
+        "category": "creator",
+        "question": "Czy mogę stworzyć obecność dla dowolnej strony?",
+        "answer": "Nie zawsze. Kreator nie może wybrać treści znajdujących się w osadzonej ramce, a postęp mediów odczytuje tylko pierwszy odtwarzacz wideo lub audio na stronie głównej. Nie możesz też użyć nazwy obecności, która jest już w bibliotece, a każde zgłoszenie jest weryfikowane przed publikacją."
+      },
+      {
+        "category": "creator",
+        "question": "Co mogę pokazać na Discordzie?",
+        "answer": "Dla każdego rodzaju strony możesz ustawić jeden lub dwa wiersze tekstu, typ aktywności, duży obraz, maksymalnie dwa przyciski oraz czas na stronie lub postęp mediów. Teksty mogą zawierać elementy odczytane ze strony, a warunki pozwalają zmieniać status zależnie od jej zawartości."
+      },
+      {
+        "category": "creator",
+        "question": "Jakie obrazy muszę przygotować?",
+        "answer": "Potrzebujesz banera (JPG 1920 × 1080), logo z tłem (PNG 300 × 300) i ikony z przezroczystym tłem (PNG 128 × 128). Nowly dopasuje do tych formatów Twoje pliki PNG, JPEG, WebP lub SVG, maksymalnie 12 MB każdy. Baner musi być wolny od opłat licencyjnych lub udostępniony przez serwis, a Ty musisz mieć prawo go użyć."
+      },
+      {
+        "category": "creator",
+        "question": "Czy mogę przetestować obecność przed wysłaniem?",
+        "answer": "Tak. Test na żywo w edytorze strony odczytuje bieżącą kartę, pokazuje podgląd statusu i ostrzega, gdy adres nie pasuje lub nie można znaleźć elementu. Podczas testu możesz też użyć opcji „Pokaż na moim Discordzie”, jeśli Nowly Desktop jest połączony, a udostępnianie nie jest wstrzymane."
+      },
+      {
+        "category": "creator",
+        "question": "Co kreator odczytuje ze strony?",
+        "answer": "Gdy wybierasz, podświetlasz lub testujesz, odczytuje wskazane przez Ciebie elementy, w tym tytuł karty lub informacje z podglądu linku, jeśli je dodasz, a także stan odtwarzacza. Przykładowa wartość każdego elementu jest zapisywana w szkicu, synchronizowana z kontem przy włączonej synchronizacji szkiców i wysyłana razem z obecnością. Nie wybieraj treści osobistych, takich jak imię i nazwisko, adres e-mail lub prywatne wiadomości."
+      },
+      {
+        "category": "creator",
+        "question": "Czy potrzebuję konta Nowly?",
+        "answer": "Nie, aby tworzyć i edytować szkice. Aby wysłać obecność do weryfikacji, musisz zalogować się na konto Nowly przez Discord i zezwolić na publikowanie na account.nowly.me."
+      },
+      {
+        "category": "creator",
+        "question": "Czy moje szkice są zapisywane i synchronizowane?",
+        "answer": "Szkice zapisują się automatycznie w przeglądarce. Gdy na koncie dozwolone jest publikowanie, między urządzeniami można synchronizować do 20 szkiców, a pierwszeństwo ma ostatnia zmiana. Możesz też wyeksportować szkic do pliku i zaimportować go w innym miejscu."
+      },
+      {
+        "category": "creator",
+        "question": "W jakich językach publikowana jest moja obecność?",
+        "answer": "Przy tłumaczeniu automatycznym piszesz w jednym języku, a Nowly przed publikacją tłumaczy teksty na wszystkie 11 języków strony. Jeśli tłumaczysz samodzielnie, obecność ukaże się w uzupełnionych przez Ciebie językach, a angielski jest wymagany."
+      },
+      {
+        "category": "creator",
+        "question": "Jak przebiega weryfikacja?",
+        "answer": "Zespół Nowly sprawdza Twoje zgłoszenie, a jego status śledzisz w rozszerzeniu. Zespół może je zatwierdzić, poprosić o zmiany lub je odrzucić. Zatwierdzona obecność trafia następnie do publicznego repozytorium obecności i pojawia się w bibliotece po zakończeniu publikacji."
+      },
+      {
+        "category": "creator",
+        "question": "Co zrobić, gdy obecność zostanie odrzucona lub pojawi się prośba o zmiany?",
+        "answer": "Przeczytaj komentarze z weryfikacji w kroku sprawdzania w rozszerzeniu lub na stronie swoich projektów na account.nowly.me. Popraw szkic, a potem wybierz „Wyślij ponownie”. Przycisk pozostaje nieaktywny, dopóki nic się nie zmieni."
+      },
+      {
+        "category": "creator",
+        "question": "Czy mogę zmienić już opublikowaną obecność?",
+        "answer": "Na razie nie z poziomu kreatora: nie można wysłać aktualizacji opublikowanej obecności. Jeśli coś wymaga poprawy, napisz do nas na serwerze Discord Nowly."
+      },
+      {
+        "category": "creator",
+        "question": "Kto jest podany jako autor?",
+        "answer": "Konto Nowly, które wysyła obecność, jest pokazywane jako jej autor wraz z nazwą i kontem Discord. Nie ma pola autora do wypełnienia."
+      },
+      {
+        "category": "develop",
+        "question": "Czy mogę stworzyć nową obecność dla Nowly?",
+        "answer": "Tak, na dwa sposoby. Bez kodu skorzystaj z kreatora obecności w zakładce „Twórz” w rozszerzeniu: wybierasz na stronie, co ma pokazywać Discord, i wysyłasz obecność do weryfikacji. Jeśli wolisz kod, SDK, CLI i dokumentacja wyjaśniają, jak stworzyć, przetestować, sprawdzić i zaproponować obecność na GitHubie."
+      },
+      {
+        "category": "develop",
+        "question": "Czy Nowly jest open source?",
+        "answer": "Kod jest publiczny na GitHubie, ale obecnie objęty licencją BUSL-1.1, która udostępnia kod źródłowy i nie jest licencją open source uznaną przez OSI. Obecności, SDK i narzędzia programistyczne mają osobną dokumentację."
+      }
+    ]
+  }
+}

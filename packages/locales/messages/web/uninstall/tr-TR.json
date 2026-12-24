@@ -1,0 +1,17 @@
+{
+  "uninstallPage": {
+    "eyebrow": "Hoşça kal",
+    "title": "Nowly’yi kullandığın için teşekkürler",
+    "description": "Nowly’nin bu cihazla ilişkilendirdiği verileri saklamayı veya silmeyi seçebilirsin.",
+    "feedback-title": "Bize söylemek istediğin bir şey var mı?",
+    "feedback-description": "Bir hata, eksik bir varlık veya sadece geri bildirim: bize ulaşmanın en hızlı yolu Discord'dur.",
+    "discord": "Discord'a katıl",
+    "data-description": "Bu veriler Nowly’de saklanan cihaz bilgilerini, varlıkları, beğenileri ve özel görselleri içerir. Toplu istatistikler etkilenmez.",
+    "keep": "Bu cihazın verilerini sakla",
+    "delete": "Bu cihazın verilerini sil",
+    "delete-confirm": "Bu cihazla ilişkili veriler Nowly’den kalıcı olarak silinsin mi? Bu işlem geri alınamaz. Toplu istatistikler etkilenmez.",
+    "keep-success": "Bu cihazla ilişkili veriler Nowly’de saklanmaya devam ediyor.",
+    "delete-success": "Bu cihazla ilişkili veriler Nowly’den silindi.",
+    "action-error": "İşlem tamamlanamadı. Tekrar dene; sorun devam ederse destek ekibiyle iletişime geç."
+  }
+}

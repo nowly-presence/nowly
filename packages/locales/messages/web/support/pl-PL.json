@@ -1,0 +1,64 @@
+{
+  "supportPage": {
+    "eyebrow": "Wsparcie",
+    "contact": {
+      "title": "Skontaktuj się z zespołem",
+      "description": "Wyślij nam prywatną wiadomość, a odpowiemy Ci e-mailem.",
+      "required-note": "Pola oznaczone symbolem * są wymagane.",
+      "name": "Imię (opcjonalnie)",
+      "name-placeholder": "Twoje imię",
+      "email": "E-mail",
+      "email-placeholder": "ty@przyklad.pl",
+      "subject": "Temat",
+      "subject-placeholder": "Jak możemy pomóc?",
+      "message": "Wiadomość",
+      "message-placeholder": "Opisz, w czym potrzebujesz pomocy...",
+      "submit": "Wyślij wiadomość",
+      "sending": "Wysyłanie...",
+      "success": "Twoja wiadomość została wysłana.",
+      "error": "Nie udało się wysłać wiadomości. Spróbuj ponownie."
+    },
+    "title": "Pomoc i kontakt",
+    "description": "Na Discordzie najszybciej uzyskasz pomoc, GitHub prowadzi publiczny ślad, a formularz trafia prywatnie do zespołu.",
+    "donate": {
+      "title": "Wesprzyj Nowly",
+      "description": "Rozszerzenie i aplikacja na komputer są darmowe, bez reklam i subskrypcji. Darowizny pokrywają koszty serwerów, CDN i czasu pracy, żeby tak zostało."
+    },
+    "sections": {
+      "community": "Społeczność",
+      "presences": "Obecności",
+      "technical": "Techniczne"
+    },
+    "discord": {
+      "title": "Zgłoszenie na Discordzie",
+      "description": "Dołącz do serwera Nowly i otwórz zgłoszenie, aby porozmawiać z zespołem."
+    },
+    "docs": {
+      "title": "Rozwiązywanie problemów",
+      "description": "Poprawki dla aplikacji desktopowej, Discord Desktop, brakującej aktywności i uprawnień."
+    },
+    "broken": {
+      "title": "Uszkodzona obecność",
+      "description": "Zgłoś platformę, która przestała wykrywać aktywność, pokazuje błędne informacje lub sama się czyści."
+    },
+    "request": {
+      "title": "Poproś o obecność",
+      "description": "Zaproponuj nową platformę do dodania do biblioteki Nowly."
+    },
+    "bug": {
+      "title": "Zgłoś błąd",
+      "description": "Zgłoś problem ze stroną, rozszerzeniem, API lub aplikacją desktopową."
+    },
+    "feature": {
+      "title": "Zaproponuj ulepszenie",
+      "description": "Podziel się pomysłem na doświadczenie, ustawienia lub narzędzia wokół Nowly."
+    },
+    "other": {
+      "title": "Inna prośba",
+      "description": "Otwórz puste zgłoszenie, jeśli Twój temat nie pasuje do żadnego z gotowych formularzy."
+    },
+    "email": "Wolisz e-mail? Napisz na <link>{email}</link>.",
+    "privacy": "Aby wyeksportować lub usunąć dane, które Nowly przechowuje dla Twojego urządzenia, przejdź do <link>Twoje dane</link>.",
+    "publisher": "Wydawcą Nowly jest K.Ring, jednoosobowa działalność gospodarcza zarejestrowana we Francji. Adres, numer rejestracyjny i dane hostingu znajdziesz w <link>nocie prawnej</link>."
+  }
+}

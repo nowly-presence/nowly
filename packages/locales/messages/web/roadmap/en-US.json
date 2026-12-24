@@ -1,0 +1,122 @@
+{
+  "roadmapPage": {
+    "eyebrow": "Roadmap",
+    "title": "What's next for Nowly",
+    "description": "A timeline of Nowly’s most important milestones and what we’re building next.",
+    "columns": [
+      {
+        "status": "Coming up",
+        "title": "What comes next",
+        "completed": false,
+        "description": "No big goal is in sight for now. Nowly keeps getting better through regular updates, and the next major step will appear here once it is decided.",
+        "items": []
+      },
+      {
+        "status": "In progress",
+        "title": "December 2026",
+        "completed": false,
+        "description": "Winter comes to Nowly with the Advent calendar and cosmetics.",
+        "items": [
+          {
+            "title": "Advent calendar",
+            "description": "A door opens each day in December, and each one gives a cosmetic you keep forever."
+          },
+          {
+            "title": "My locker",
+            "description": "Equip themes, companions, ambiences and effects. Your collection follows you with your Nowly account."
+          },
+          {
+            "title": "Winter on the panel",
+            "description": "Snow, a garland and little hats all December, and a Christmas theme from December 26."
+          }
+        ]
+      },
+      {
+        "status": "Shipped",
+        "title": "November 2026",
+        "completed": true,
+        "description": "Make presence creation accessible to more people.",
+        "items": [
+          {
+            "title": "No-code presence creator",
+            "description": "Build a presence without writing code through a guided flow with simple configuration options."
+          }
+        ]
+      },
+      {
+        "status": "Publish",
+        "title": "October 2026",
+        "completed": true,
+        "description": "The next step for personalising Discord activity.",
+        "items": [
+          {
+            "title": "Custom statuses",
+            "description": "Create and use custom statuses to control more precisely what appears on Discord."
+          },
+          {
+            "title": "Seasonal themes",
+            "description": "The first seasonal theme: an October theme for Halloween."
+          },
+          {
+            "title": "Optional account sync",
+            "description": "Sign in with Discord to sync your presences and settings across browsers."
+          }
+        ]
+      },
+      {
+        "status": "Shipped",
+        "title": "September 2026",
+        "completed": true,
+        "description": "A new foundation for the website, library, and product experience.",
+        "items": [
+          {
+            "title": "nowly.me rebuilt",
+            "description": "New website, public library, presence pages, desktop app, legal pages, and Chrome plus Firefox support."
+          },
+          {
+            "title": "New extension interface",
+            "description": "The side panel, library, activity, settings, onboarding, and diagnostics were rebuilt for a smoother flow aligned with the website."
+          },
+          {
+            "title": "Richer presence activity",
+            "description": "Stats, likes, scheduling, temporary pauses, sorting, bulk actions, and diagnostics are now part of the experience."
+          }
+        ]
+      },
+      {
+        "status": "Shipped",
+        "title": "July 2026",
+        "completed": true,
+        "description": "Developer tooling and localized activity text reached a new stage.",
+        "items": [
+          {
+            "title": "SDK and CLI 1.0",
+            "description": "Typed and validated tools for creating, testing, packaging, and publishing presences."
+          },
+          {
+            "title": "Localized presences",
+            "description": "Activity text can follow the selected language through typed, signed dictionaries."
+          }
+        ]
+      },
+      {
+        "status": "Shipped",
+        "title": "Since Nowly began",
+        "completed": true,
+        "description": "The foundations that built the Nowly ecosystem.",
+        "items": [
+          {
+            "title": "The Nowly ecosystem",
+            "description": "A browser extension, local desktop app, SDK, CLI, and presence library."
+          },
+          {
+            "title": "A complete platform",
+            "description": "A public website, presence library, documentation, downloads, support, and live service status."
+          }
+        ]
+      }
+    ],
+    "note": "This roadmap is directional, not a promise of dates. Priorities may change as Nowly and its community grow.",
+    "feedback": "Share feedback"
+  }
+}

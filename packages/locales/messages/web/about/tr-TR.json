@@ -1,0 +1,58 @@
+{
+  "authorPage": {
+    "badge": "Yazar",
+    "back": "Kitaplığa dön",
+    "description": "{count, plural, one {# varlık} other {# varlık}}",
+    "meta-description": "{name} tarafından oluşturulan Nowly varlıkları.",
+    "view-in-library": "Kitaplıkta gör"
+  },
+  "aboutPage": {
+    "eyebrow": "Hakkında",
+    "title": "Nowly hakkında",
+    "description": "Nowly, izlediklerini, dinlediklerini ve göz attıklarını Discord'da gösterir; etkinliğini Discord dışında hiçbir yere göndermez. İşte onu kimin yaptığı, neden yaptığı ve nasıl finanse edildiği.",
+    "sections": [
+      {
+        "title": "Nowly neden var",
+        "body": "Discord oynadığın oyunu gösterir, ama bilgisayarda yaptıklarımızın çoğu tarayıcıda olur: diziler, müzik, canlı yayınlar, araçlar. Bunu Discord'a taşıyan araçlar zaten vardı. Biz dakikalar içinde kurulan, ne yaptığını açıklayan ve etkinliğini sana ait sayan bir araç istedik. Nowly'nin ilk kararlı sürümü Haziran 2026'da çıktı."
+      },
+      {
+        "title": "Kim yapıyor",
+        "body": "Nowly, Fransa'da küçük bir ekip tarafından yapılan bağımsız bir projedir; presence'ları topluluk üyeleri yazar. Yayıncısı Fransız bir şahıs işletmesi olan K.Ring'dir ve tüm ayrıntılar yasal bildirimdedir. Arkasında yatırımcı ya da verilerine dayanan bir iş modeli yoktur."
+      },
+      {
+        "title": "Nasıl çalışır",
+        "body": "Bir tarayıcı uzantısı, desteklenen sayfaları her site için bir tane olan presence adlı küçük betiklerle okur. Bilgisayarındaki masaüstü uygulaması sonucu yerel bağlantı üzerinden Discord uygulamasına iletir. Etkinliğin hiçbir zaman Nowly sunucularından geçmez: sunucular yalnızca web sitesini, kütüphaneyi ve hesap eşitleme gibi isteğe bağlı özellikleri sunar."
+      },
+      {
+        "title": "Neyi savunuyoruz",
+        "body": "Varsayılan olarak gizlilik: göz atma etkinliği çoğu presence'ta kapalıdır ve kullanım istatistikleri sen açana kadar kapalıdır. Güvenlik: her resmi presence sana ulaşmadan önce incelenir ve imzalanır. Dürüstlük: kod herkese açıktır, gizlilik politikası sade bir dille yazılmıştır ve bu sitedeki rehberler ürünün gerçekten ne yaptığını anlatır."
+      },
+      {
+        "title": "Nowly nasıl finanse ediliyor",
+        "body": "Uzantı, masaüstü uygulaması ve tüm presence'lar ücretsizdir ve reklam içermez. Projeye gönüllü olarak destek olmak isteyenler, sunucu, CDN ve geliştirme maliyetlerine katkıda bulunmak için Ko-fi veya GitHub Sponsors üzerinden bağış yapabilir. Web sitesinde, rehber yazılarında açıkça etiketlenmiş birkaç reklam da görünebilir; indirme sayfalarında ve uzantıda asla görünmez."
+      },
+      {
+        "title": "Açık kaynak ve lisanslar",
+        "body": "Nowly’nin herkese açık depoları (uygulama, presence, SDK, CLI ve bot) MIT lisansıyla açık kaynaktır. Kod, lisans koşullarına göre incelenebilir, değiştirilebilir ve paylaşılabilir. Ayrı özel dahili yayın CLI aracı ve üçüncü taraf içerikleri dahil değildir."
+      }
+    ],
+    "facts": {
+      "title": "Kısaca Nowly",
+      "presences": "Kütüphanede {count} presence",
+      "languages": "Web sitesi ve uzantı 11 dilde",
+      "systems": "Windows, macOS ve Linux için masaüstü uygulaması",
+      "browsers": "Chrome, Firefox, Edge, Brave ve Opera için uzantı",
+      "launch": "İlk kararlı sürüm Haziran 2026'da",
+      "origin": "Fransa'da yapıldı"
+    },
+    "team": {
+      "title": "Ekip",
+      "community": "Bir de <link>kütüphanedeki</link> sayfasında adı geçen her presence yazarı."
+    },
+    "links": {
+      "contact": "Bize ulaş",
+      "roadmap": "Yol haritası",
+      "changelog": "Sürüm notları"
+    }
+  }
+}

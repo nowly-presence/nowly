@@ -1,0 +1,83 @@
+{
+  "canaryPage": {
+    "eyebrow": "Canary",
+    "title": "Probiere das nächste Nowly",
+    "description": "Canary ist der ungepackte Build, den wir an Tester ausliefern. Er ist schneller als die Stores und kann kaputtgehen.",
+    "detected": "Erkannt",
+    "browsers": {
+      "chrome": "Chrome",
+      "firefox": "Firefox"
+    },
+    "card-title": "Für {browser} herunterladen",
+    "card-description": {
+      "chrome": "Chrome kann das nicht aus dem Store installieren. Du lädst den entpackten Ordner selbst.",
+      "firefox": "Firefox kann das nicht von addons.mozilla.org installieren. Du lädst es als temporäres Add-on."
+    },
+    "download": "Nowly Canary herunterladen",
+    "stable": {
+      "chrome": "Chrome-Store-Version holen",
+      "firefox": "Firefox-Add-on holen"
+    },
+    "store-note": {
+      "chrome": "Behalte den Store-Build für den täglichen Gebrauch. Canary kann daneben existieren: sie nutzen unterschiedliche Erweiterungs-IDs.",
+      "firefox": "Behalte das Add-on für den täglichen Gebrauch. Ein temporäres Canary wird beim Neustart von Firefox entfernt."
+    },
+    "notes-title": "Vor der Installation",
+    "notes": [
+      {
+        "title": "Absichtlich instabil",
+        "text": "Diese Zips folgen der neuesten Erweiterungsarbeit. Funktionen können ohne Store-Prüfung erscheinen, sich ändern oder verschwinden."
+      },
+      {
+        "title": "Keine Store-Updates",
+        "text": "Der Browser aktualisiert Canary nicht automatisch. Sobald ein neues Zip veröffentlicht wird, lade es erneut herunter und lade den Build neu."
+      },
+      {
+        "title": "Behalte den Ordner",
+        "text": "Der ungepackte oder temporäre Ladevorgang zeigt auf ein Verzeichnis auf der Festplatte. Löschst oder verschiebst du es, verschwindet die Erweiterung."
+      }
+    ],
+    "guide-title": {
+      "chrome": "In Chrome laden",
+      "firefox": "In Firefox laden"
+    },
+    "guide": {
+      "chrome": [
+        {
+          "title": "Herunterladen und entpacken",
+          "text": "Speichere das Zip und entpacke es in einen Ordner, den du nicht bei einer Bereinigung löschst."
+        },
+        {
+          "title": "chrome://extensions öffnen",
+          "text": "Füge diese Adresse in die Adressleiste ein. Aktiviere den Entwicklermodus oben rechts."
+        },
+        {
+          "title": "Entpackt laden",
+          "text": "Wähle den entpackten Ordner, nicht das Zip. Du solltest Nowly Canary in der Liste sehen."
+        },
+        {
+          "title": "Nach neuem Zip neu laden",
+          "text": "Ersetze den Ordnerinhalt durch den neuen Build und klicke auf „Neu laden“ auf der Erweiterungskarte."
+        }
+      ],
+      "firefox": [
+        {
+          "title": "Herunterladen und entpacken",
+          "text": "Speichere das Firefox-Zip und entpacke es in einen Ordner, den du behältst."
+        },
+        {
+          "title": "about:debugging öffnen",
+          "text": "Füge about:debugging#/runtime/this-firefox in die Adressleiste ein."
+        },
+        {
+          "title": "Temporäres Add-on laden",
+          "text": "Wähle manifest.json im entpackten Ordner, nicht das Zip."
+        },
+        {
+          "title": "Nach einem Neustart erneut laden",
+          "text": "Firefox entfernt temporäre Add-ons beim Beenden. Ersetze nach einem neuen Zip den Ordner und lade es erneut."
+        }
+      ]
+    }
+  }
+}

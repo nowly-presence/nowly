@@ -1,0 +1,20 @@
+{
+  "consentPage": {
+    "eyebrow": "Privacy",
+    "title": "Your data",
+    "description": "Optional page and download-click counts, without a persistent visitor ID. This choice is separate from the extension. Optional feature and presence-category counts. Return-day markers stay on this device and are erased when disabled. No browsing content is sent.",
+    "checking": "Looking for the Nowly extension...",
+    "not-detected-title": "Extension not detected",
+    "not-detected-description": "Open this page from the browser where Nowly is installed to manage your consent and data.",
+    "toggle-title": "Extension statistics",
+    "toggle-description": "Optional feature and presence-category counts. Return-day markers stay on this device and are erased when disabled. No browsing content is sent.",
+    "data-title": "Your data",
+    "data-description": "Export or erase device-linked service data. New Umami aggregates have no device identifier and are not included in a device export.",
+    "export": "Export my data",
+    "delete": "Delete my data",
+    "delete-confirm": "This permanently deletes everything Nowly has stored for this device. This cannot be undone.",
+    "export-success": "Your data was downloaded.",
+    "delete-success": "Your data has been deleted.",
+    "action-error": "We could not complete this request. Try again, or contact support if the problem continues."
+  }
+}

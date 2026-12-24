@@ -1,0 +1,82 @@
+{
+  "metadata": {
+    "title": "Nowly | Her web sitesi için Discord Rich Presence",
+    "description": "Nowly, izlediğin, dinlediğin veya oynadığın şeyi zengin, canlı bir Discord varlığına dönüştürür.",
+    "keywords": [
+      "Discord Rich Presence",
+      "Discord etkinliği",
+      "Nowly",
+      "tarayıcı uzantısı",
+      "YouTube Discord",
+      "Spotify Discord",
+      "Netflix Discord"
+    ]
+  },
+  "pages": {
+    "library": {
+      "title": "Kitaplık",
+      "description": "Nowly'nin Discord'da paylaşabileceği platformlara göz at."
+    },
+    "desktop": {
+      "title": "Masaüstü uygulaması",
+      "description": "Etkinliğini Discord'a göndermek için masaüstü uygulamasını indir."
+    },
+    "extension": {
+      "title": "Tarayıcı uzantısı",
+      "description": "İzlediğin, dinlediğin veya oynadığın şeyi algılamak için Nowly uzantısını Chrome veya Firefox'a ekle."
+    },
+    "changelog": {
+      "title": "Sürüm notları",
+      "description": "Nowly'de neler değiştiğini gör."
+    },
+    "canary": {
+      "title": "Nowly Canary",
+      "description": "Test için kullanılan paketlenmemiş Chrome veya Firefox derlemesini indir."
+    },
+    "support": {
+      "title": "Yardım ve iletişim",
+      "description": "Discord'da Nowly ile ilgili yardım al, GitHub'da bir hatayı veya bozuk bir varlığı bildir ya da ekibe özel olarak yaz."
+    },
+    "branding": {
+      "title": "Marka kimliği",
+      "description": "Nowly için logo düzenlemeleri ve marka renkleri."
+    },
+    "status": {
+      "title": "Durum",
+      "description": "Nowly web sitesi, API, varlık kitaplığı ve host indirmeleri için canlı durum."
+    },
+    "uninstall": {
+      "title": "Uzantı kaldırıldı",
+      "description": "Seni tekrar görmeyi umuyoruz. Neyin ters gittiğini söyle, Nowly'yi geliştirmemize yardımcı oluyor."
+    },
+    "consent": {
+      "title": "Verilerin",
+      "description": "İsteğe bağlı analiz iznini yönet ve Nowly'nin cihazın için sakladığı verileri görüntüle, dışa aktar veya sil."
+    },
+    "roadmap": {
+      "title": "Yol haritası",
+      "description": "Nowly için sırada ne olduğunu ve önceliklerimizi görün."
+    },
+    "extensionConnect": {
+      "title": "Uzantıyı bağla",
+      "description": "Nowly'yi tarayıcıların arasında eşitlemek için Discord ile giriş yap."
+    },
+    "guides": {
+      "title": "Rehberler",
+      "description": "Nowly'yi kurmak, Discord Rich Presence sorunlarını çözmek, gizliliğini yönetmek ve kendi presence'ını yapmak için rehberler."
+    },
+    "about": {
+      "title": "Hakkında",
+      "description": "Nowly'yi kimin yaptığı, neden var olduğu, nasıl çalıştığı ve nasıl finanse edildiği."
+    },
+    "create-with-ai": {
+      "title": "Yapay zekayla presence oluştur",
+      "description": "Yapay zeka istemcini Nowly'ye bağla ve herhangi bir web sitesi için Discord presence'ı kurmasına izin ver."
+    }
+  },
+  "not-found": {
+    "title": "Sayfa bulunamadı",
+    "description": "Bu sayfa mevcut değil ya da taşındı.",
+    "home": "Ana sayfaya dön"
+  }
+}
