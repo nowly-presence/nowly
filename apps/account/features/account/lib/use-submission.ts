@@ -52,6 +52,7 @@ export const useSubmission = (id: string, fallbackError?: string) => {
   };
 
   const isAuthor = detail?.author?.id === user.id;
+  const canSelfReview = user.capabilities.includes("manage");
 
   return {
     load,
@@ -59,7 +60,7 @@ export const useSubmission = (id: string, fallbackError?: string) => {
     busy,
     error,
     act,
-    reviewer: user.capabilities.includes("review") && !isAuthor,
+    reviewer: user.capabilities.includes("review") && (!isAuthor || canSelfReview),
     publisher: user.capabilities.includes("publish"),
     canPublish: user.capabilities.includes("publish") && detail !== null && canPublishSubmission(detail.status),
     verdicts: detail ? allowedVerdicts(detail.status) : []

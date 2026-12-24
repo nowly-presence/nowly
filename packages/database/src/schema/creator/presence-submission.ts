@@ -22,6 +22,10 @@ export const presenceSubmission = pgTable(
     }),
     prError: text("pr_error"),
     prRevision: integer("pr_revision"),
+    dismissedAt: timestamp("dismissed_at", {
+      withTimezone: true,
+      precision: 6
+    }),
     publishedAt: timestamp("published_at", {
       withTimezone: true,
       precision: 6

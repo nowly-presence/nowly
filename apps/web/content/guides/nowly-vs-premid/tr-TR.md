@@ -51,4 +51,4 @@ PreMiD ve Nowly açık kaynaktır. Nowly’nin herkese açık uygulama, presence
 3. Kullandıklarının yerine geçecek varlıkları [kitaplıktan](/library) yükle.
 4. Yan paneldeki tanıyı, ardından Discord profilini kontrol et.
 
-PreMiD'de kullandığın bir şey kitaplıkta yoksa [destek sayfasından](/support) talep et: düzenli olarak yeni varlıklar eklenir. Dilersen [geliştirici rehberiyle](/guides/create-your-first-presence) kendin de bir varlık yazabilirsin.
+PreMiD'de kullandığın bir şey kitaplıkta yoksa [destek sayfasından](/contact) talep et: düzenli olarak yeni varlıklar eklenir. Dilersen [geliştirici rehberiyle](/guides/create-your-first-presence) kendin de bir varlık yazabilirsin.

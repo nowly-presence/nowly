@@ -13,15 +13,17 @@ export const SubmissionConditions = ({ page, text }: {
   if (!page.conditions?.length) return null;
 
   return (
-    <div className="mt-3 text-xs">
+    <div className="mt-3 min-w-0 text-xs">
       <p className="font-medium text-foreground">{t("conditions")}</p>
-      <ol className="mt-1 flex list-decimal flex-col gap-2 pl-4 text-muted-foreground">
+      <ol className="mt-1 flex min-w-0 list-decimal flex-col gap-2 pl-4 text-muted-foreground">
         {page.conditions.map((condition) => (
-          <li key={condition.id} className="break-all">
-            <p className="font-mono text-foreground">{conditionRule(page, condition)}</p>
+          <li key={condition.id} className="min-w-0 break-words [overflow-wrap:anywhere]">
+            <p className="break-all font-mono text-foreground">{conditionRule(page, condition)}</p>
             <ul className="list-disc pl-4">
               {condition.actions.map((action) => (
-                <li key={action.id}>{conditionAction(page, action, text)}</li>
+                <li key={action.id} className="break-words [overflow-wrap:anywhere]">
+                  {conditionAction(page, action, text)}
+                </li>
               ))}
             </ul>
             {condition.elseActions.length > 0 ? (
@@ -29,7 +31,9 @@ export const SubmissionConditions = ({ page, text }: {
                 <p className="mt-1">{t("conditions-else")}</p>
                 <ul className="list-disc pl-4">
                   {condition.elseActions.map((action) => (
-                    <li key={action.id}>{conditionAction(page, action, text)}</li>
+                    <li key={action.id} className="break-words [overflow-wrap:anywhere]">
+                      {conditionAction(page, action, text)}
+                    </li>
                   ))}
                 </ul>
               </>

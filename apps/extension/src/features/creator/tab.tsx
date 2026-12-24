@@ -1,5 +1,6 @@
 import { parseCreatorDraftFile } from "@/shared/creator/creator-draft-file";
 import type { CreateTabActivities } from "@/components/shared/create-tab-slot";
+import { sendMessage } from "@/lib/messages";
 import { useNav } from "@/hooks/navigation-provider";
 import { CreatorHome } from "@/features/creator/home";
 import { useCreatorDrafts } from "@/hooks/use-creator-drafts";
@@ -36,7 +37,15 @@ export const CreatorTab = ({ activities }: {
       ready={ready}
       onCreate={() => void start().then(open)}
       onOpen={open}
-      onDelete={(id) => void remove(id)}
+      onDelete={(id) => {
+        const submission = list.find((draft) => draft.id === id)?.submission;
+
+        if (submission?.status !== "rejected") return void remove(id);
+
+        void sendMessage("CREATOR_DISMISS_SUBMISSION", { id: submission.id }).then(async (done) => {
+          if (done) await remove(id);
+        });
+      }}
       onImport={(file) => void file.text().then((text) => (parseCreatorDraftFile(text).ok ? importDraft(file) : activities.onImport(file)))}
       activities={activities}
       onExport={exportDraft}

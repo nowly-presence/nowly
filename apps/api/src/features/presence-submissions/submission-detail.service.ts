@@ -1,7 +1,8 @@
 import { getDb } from "@/db/client";
+import { latestPresenceAnnouncement } from "@/features/presence/announcement/queue";
 import { user } from "@nowly/database/schema/auth";
 import { creatorPresence, presenceSubmission, presenceSubmissionEvent, presenceSubmissionReview, presenceSubmissionRevision } from "@nowly/database/schema/creator";
-import { asc, count, desc, eq, inArray } from "drizzle-orm";
+import { and, asc, count, desc, eq, inArray, isNull } from "drizzle-orm";
 import { buildTextFiles, normalizeDraft, parseCreatorDefinition } from "@nowly/presence-creator";
 import { QUEUE_FILTERS, queueStatuses, type QueueFilter } from "@nowly/presence-creator/creator-submission-policy";
 import { accountDiscordId } from "./submission-account";
@@ -68,6 +69,25 @@ const latestNames = async (ids: string[]): Promise<Map<string, string>> => {
   return found;
 };
 
+const latestAssets = async (ids: string[]): Promise<Map<string, ReturnType<typeof assetUrls>>> => {
+  if (!ids.length) return new Map();
+
+  const rows = await getDb()
+    .select({
+      submissionId: presenceSubmissionRevision.submissionId,
+      assets: presenceSubmissionRevision.assets
+    })
+    .from(presenceSubmissionRevision)
+    .where(inArray(presenceSubmissionRevision.submissionId, ids))
+    .orderBy(asc(presenceSubmissionRevision.number));
+
+  const found = new Map<string, ReturnType<typeof assetUrls>>();
+
+  for (const row of rows) found.set(row.submissionId, assetUrls(row.assets));
+
+  return found;
+};
+
 const person = (id: string | null, byId: Map<string, string>) => (id ? { id, name: byId.get(id) ?? null } : null);
 
 const originalAuthor = async (kind: string, definition: unknown, submitterId: string): Promise<string | null> => {
@@ -92,10 +112,11 @@ export const getSubmissionDetail = async (id: string) => {
 
   if (!row) return null;
 
-  const [revisions, reviews, events] = await Promise.all([
+  const [revisions, reviews, events, announcement] = await Promise.all([
     db.select().from(presenceSubmissionRevision).where(eq(presenceSubmissionRevision.submissionId, id)).orderBy(asc(presenceSubmissionRevision.number)),
     db.select().from(presenceSubmissionReview).where(eq(presenceSubmissionReview.submissionId, id)).orderBy(asc(presenceSubmissionReview.createdAt)),
-    db.select().from(presenceSubmissionEvent).where(eq(presenceSubmissionEvent.submissionId, id)).orderBy(asc(presenceSubmissionEvent.createdAt))
+    db.select().from(presenceSubmissionEvent).where(eq(presenceSubmissionEvent.submissionId, id)).orderBy(asc(presenceSubmissionEvent.createdAt)),
+    latestPresenceAnnouncement(row.slug)
   ]);
 
   const byId = await names([
@@ -126,6 +147,7 @@ export const getSubmissionDetail = async (id: string) => {
       revision: row.prRevision,
       error: row.prError
     },
+    announcement: row.status === "in_progress" || row.status === "published" ? announcement : null,
     revisions: revisions.map((item) => ({
       number: item.number,
       author: person(item.authorId, byId),
@@ -184,16 +206,18 @@ export const listReviewQueue = async (filter: QueueFilter = "pending") => {
     .orderBy(filter === "pending" ? asc(presenceSubmission.updatedAt) : desc(presenceSubmission.updatedAt))
     .limit(QUEUE_LIMIT);
 
-  const [byId, titles] = await Promise.all([
+  const [byId, titles, assets] = await Promise.all([
     names(rows.map((row) => row.authorId)),
-    latestNames(rows.map((row) => row.id))
+    latestNames(rows.map((row) => row.id)),
+    latestAssets(rows.map((row) => row.id))
   ]);
   return rows.map((row) => ({
     ...toSummary(row),
     kind: row.kind,
     slug: row.slug,
     name: titles.get(row.id) ?? row.slug,
-    author: person(row.authorId, byId)
+    author: person(row.authorId, byId),
+    assets: assets.get(row.id) ?? {}
   }));
 };
 
@@ -201,7 +225,7 @@ export const listOwnCreations = async (userId: string) => {
   const rows = await getDb()
     .select()
     .from(presenceSubmission)
-    .where(eq(presenceSubmission.authorId, userId))
+    .where(and(eq(presenceSubmission.authorId, userId), isNull(presenceSubmission.dismissedAt)))
     .orderBy(desc(presenceSubmission.updatedAt))
     .limit(CREATIONS_LIMIT);
 

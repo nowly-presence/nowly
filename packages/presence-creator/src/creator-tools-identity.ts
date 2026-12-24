@@ -131,10 +131,29 @@ export const IDENTITY_TOOLS = [
     name: "add_feature",
     group: "identity",
     description:
-      "Adds a feature: one short line saying what the presence does for the user (for example 'Shows the product you are viewing'). At least one is required, at most five, in the base locale.",
-    input: z.object({ text: z.string().min(1).max(FEATURE_MAX_LENGTH) }),
-    run: (draft, { text }) => {
+      "Adds a feature: one short line saying what the presence does for the user (for example 'Shows the product you are viewing'). At least one is required, at most five. Without index it adds a new feature in the base locale (or in locale if given). With index (1-based, an existing feature) and locale it writes that feature's text for that locale, to translate it.",
+    input: z.object({
+      text: z.string().min(1).max(FEATURE_MAX_LENGTH),
+      locale: locale.optional(),
+      index: z.number().int().min(1).max(FEATURES_MAX).optional()
+    }),
+    run: (draft, { text, locale: target, index }) => {
       const filled = draft.features.filter((feature) => Object.values(feature).some((value) => value?.trim()));
+
+      const language = target ?? draft.baseLocale;
+
+      if (index !== undefined) {
+        const existing = filled[index - 1];
+        return existing
+          ? {
+              draft: {
+                ...draft,
+                features: filled.map((feature, position) => (position === index - 1 ? { ...feature, [language]: text } : feature))
+              },
+              summary: `${index}, ${language}: ${text}`
+            }
+          : fail(`No feature at index ${index}: there are ${filled.length}.`);
+      }
 
       return filled.length >= FEATURES_MAX
         ? fail(`At most ${FEATURES_MAX} features.`)
@@ -143,12 +162,54 @@ export const IDENTITY_TOOLS = [
               ...draft,
               features: [
                 ...filled,
-                { [draft.baseLocale]: text }
+                { [language]: text }
               ]
             },
             summary: text
           };
     }
+  }),
+  defineTool({
+    name: "remove_feature",
+    group: "identity",
+    description: "Deletes a feature (index from 1).",
+    input: z.object({ index: z.number().int().min(1).max(FEATURES_MAX) }),
+    run: (draft, { index }) =>
+      draft.features[index - 1]
+        ? {
+            draft: {
+              ...draft,
+              features: draft.features.filter((_, position) => position !== index - 1)
+            },
+            summary: String(index)
+          }
+        : fail(`No feature at index ${index}: there are ${draft.features.length}.`)
+  }),
+  defineTool({
+    name: "set_browsing_fallback",
+    group: "pages",
+    description: "Turns on or off the generic 'Browsing' presence shown on the domains when no page matches.",
+    input: z.object({ enabled: z.boolean() }),
+    run: (draft, { enabled }) => ({
+      draft: {
+        ...draft,
+        browsingFallback: enabled
+      },
+      summary: String(enabled)
+    })
+  }),
+  defineTool({
+    name: "set_discord_app_id",
+    group: "identity",
+    description: "Sets the Discord application id (17 to 20 digits) the presence runs under. Send an empty string to use the default one.",
+    input: z.object({ id: z.string().regex(/^(\d{17,20})?$/) }),
+    run: (draft, { id }) => ({
+      draft: {
+        ...draft,
+        discordAppId: id || undefined
+      },
+      summary: id || "default"
+    })
   }),
   defineTool({
     name: "add_option",

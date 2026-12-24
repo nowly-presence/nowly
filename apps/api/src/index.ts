@@ -1,6 +1,7 @@
 import { createApp } from "@/app";
 import { hasDatabase } from "@/db/client";
 import { startAnnouncementTranslations } from "@/features/announcements/announcements.job";
+import { startPresenceAnnouncements } from "@/features/presence/announcement/queue";
 import { serve } from "@hono/node-server";
 import { serverEnv } from "@nowly/env/server";
 
@@ -15,6 +16,9 @@ serve(
   (info) => {
     console.log(`API running on port ${info.port}`);
 
-    if (hasDatabase()) startAnnouncementTranslations();
+    if (hasDatabase()) {
+      startAnnouncementTranslations();
+      startPresenceAnnouncements();
+    }
   }
 );

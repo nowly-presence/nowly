@@ -12,7 +12,7 @@ import { Link, useRouter } from "@/i18n/navigation";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, Button } from "@nowly/ui";
 import { RiArrowLeftLine, RiDeleteBinLine } from "@nowly/ui/icons";
 import { useTranslations } from "next-intl";
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 export const ReportDetailPage = ({ id }: {
   id: string;
@@ -26,7 +26,35 @@ export const ReportDetailPage = ({ id }: {
   const [busy, setBusy] = useState(false);
   const [sendFailed, setSendFailed] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
+  const [newMessageIds, setNewMessageIds] = useState<ReadonlySet<string>>(new Set());
+  const known = useRef<{
+    reportId: string;
+    ids: Set<string>;
+  } | null>(null);
   const mine = report?.assigneeId === user.id;
+
+  useEffect(() => {
+    if (!report) return;
+
+    const ids = new Set(report.messages.map((message) => message.id));
+
+    const current = known.current;
+
+    if (!current || current.reportId !== report.id) {
+      known.current = {
+        reportId: report.id,
+        ids
+      };
+      setNewMessageIds(new Set());
+      return;
+    }
+
+    const fresh = report.messages.filter((message) => !current.ids.has(message.id) && !(message.authorRole === "staff" && message.authorName === user.name));
+
+    for (const id of ids) current.ids.add(id);
+
+    if (fresh.length > 0) setNewMessageIds((current) => new Set([...current, ...fresh.map((message) => message.id)]));
+  }, [report, user.name]);
 
   const send = async (input: ReportSend): Promise<boolean> => {
     setBusy(true);
@@ -35,6 +63,7 @@ export const ReportDetailPage = ({ id }: {
     try {
       await sendReportMessage(id, input);
       await reload();
+      setNewMessageIds(new Set());
       return true;
     } catch {
       setSendFailed(true);
@@ -90,7 +119,7 @@ export const ReportDetailPage = ({ id }: {
         {failed && !report ? <p className="text-sm text-destructive">{t("error")}</p> : null}
         {report ? (
           <>
-            <ReportThread messages={report.messages} selfName={user.name} onNote={setNoteTarget} />
+            <ReportThread reportId={report.id} messages={report.messages} selfName={user.name} newMessageIds={newMessageIds} onNote={setNoteTarget} />
             <div className="sticky bottom-0 bg-background pt-2 pb-4">
               {sendFailed ? <p className="mb-2 text-xs text-destructive">{t("reports-send-error")}</p> : null}
               <ReportComposer

@@ -138,6 +138,7 @@ export const IdentityStep = ({ draft, update }: {
               placeholder={CREATOR_DEFAULT_COLOR}
               label={t("creator.identity.color")}
               hueLabel={t("creator.identity.hue")}
+              pickLabel={t("creator.identity.pickColor")}
             />
           </Field>
         </Tool>

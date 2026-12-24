@@ -184,25 +184,11 @@
   },
   "community": {
     "eyebrow": "Topluluk",
-    "title": "Nowly topluluğuna katıl",
-    "description": "Sorular sor, yeni platformlar öner ve Nowly kullanan diğer kişilerle ipuçlarını paylaş.",
+    "title": "Topluluğa katıl",
+    "description": "Soru sor, yeni platformlar öner ve Nowly'yi geliştiren ve kullanan kişilerle ipuçları paylaş.",
     "cta": "Discord'a katıl",
     "members": "{count, plural, one {# üye} other {# üye}}",
     "online": "{count, number} çevrimiçi",
-    "support": "Nowly ücretsizdir. <link>Projeyi destekle</link>",
-    "items": [
-      {
-        "title": "Gerçek insanlardan yardım",
-        "description": "Kurulumda sorun mu var ya da bir varlık görünmüyor mu? Bir bilet aç ve doğrudan ekiple konuş."
-      },
-      {
-        "title": "Sıradakini şekillendir",
-        "description": "Eksik bir platform, bozuk bir varlık ya da iyi bir fikir mi var? Bize doğrudan Discord'da yaz."
-      },
-      {
-        "title": "Diğer kullanıcılarla tanış",
-        "description": "Kurulumunu paylaş, ipuçlarını değiş tokuş et ve Nowly'deki yenilikleri takip et."
-      }
-    ]
+    "support": "Nowly ücretsizdir. <link>Projeyi destekle</link>"
   }
 }

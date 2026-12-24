@@ -37,7 +37,7 @@
     "files-title": "생성된 파일",
     "files-description": "서버가 정의로부터 만든 파일입니다. 게시되는 것은 이 파일들입니다.",
     "thread-title": "검토 스레드",
-    "thread-description": "검토, 댓글, 상태 변경을 오래된 순으로 표시합니다.",
+    "thread-description": "검토, 댓글, 상태 변경을 최신 순으로 표시합니다.",
     "thread-empty": "아직 아무 일도 없었습니다.",
     "event-submitted": "제출됨",
     "event-resubmitted": "다시 제출됨",

@@ -136,5 +136,8 @@
   "creator.options.enabled": "Enabled",
   "creator.options.nameFrameHint": "Used in rules and texts.",
   "creator.options.nameField": "Technical name",
-  "creator.identity.addressHint": "Subdomains are included."
+  "creator.identity.addressHint": "Subdomains are included.",
+  "creator.home.deleteRejectedDescription": "거절된 이 프레즌스는 계정과 동기화된 모든 기기에서 삭제돼요. 복구할 수 없어요. 검토자는 자체 기록을 보관해요.",
+  "creator.home.deleteForever": "영구 삭제",
+  "creator.identity.pickColor": "화면에서 색상 추출"
 }

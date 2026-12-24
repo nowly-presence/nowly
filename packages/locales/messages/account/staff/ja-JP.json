@@ -1,5 +1,27 @@
 {
   "staff": {
+    "notifications-title": "通知",
+    "notifications-empty": "通知はまだありません。",
+    "notifications-mark-all": "すべて既読にする",
+    "notifications-enable": "通知を有効にする",
+    "notifications-enable-description": "プレゼンスがレビューに送信されたときや通報に新しいメッセージが届いたときに、このページを閉じていても通知を受け取れます。",
+    "notifications-enabled": "通知は有効です",
+    "notifications-blocked": "ブラウザーで通知がブロックされています。",
+    "notifications-unsupported": "このブラウザーは通知に対応していません。",
+    "notifications-open": "開く",
+    "notification-submission-create-title": "レビュー待ちの新しいプレゼンス: {name}",
+    "notification-submission-update-title": "レビュー待ちの更新: {name}",
+    "notification-submission-body": "{author} がこのプレゼンスをレビューに送信しました。",
+    "notification-report-created-title": "新しい通報: {name}",
+    "notification-report-message-title": "新しいメッセージ: {name}",
+    "notification-report-body": "{author}: {preview}",
+    "col-kind": "種類",
+    "col-revision": "リビジョン",
+    "reports-new-messages": "新しいメッセージ",
+    "reports-translate": "翻訳",
+    "reports-translating": "翻訳中...",
+    "reports-show-original": "原文を表示",
+    "reports-translate-error": "このメッセージを翻訳できませんでした。",
     "ai-history-title": "AI履歴",
     "ai-history-description": "全作成者を通じて、このプレゼンスの作成中にAIが実行したツール呼び出し（古い順）。スタッフのみ閲覧でき、公開されません。",
     "ai-history-none": "このプレゼンスにはAI履歴が添付されていません。",
@@ -17,6 +39,12 @@
     "cosmetics-rarity-exotic": "エキゾチック",
     "cosmetics-rarity-transcendent": "トランセンデント",
     "cosmetics-rarity-unique": "ユニーク",
-    "cosmetics-rarity-exclusive": "限定"
+    "cosmetics-rarity-exclusive": "限定",
+    "announcement-title": "Discord でのお知らせ",
+    "announcement-description": "このプレゼンスのお知らせ画像を投稿する時間枠です。",
+    "announcement-scheduled": "{date} に予定",
+    "announcement-sent": "{date} に公開済み",
+    "announcement-publish-now": "今すぐ公開",
+    "audit-presence-announcement-publish": "プレゼンスのお知らせを公開しました"
   }
 }

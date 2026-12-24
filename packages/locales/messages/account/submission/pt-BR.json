@@ -37,7 +37,7 @@
     "files-title": "Arquivos gerados",
     "files-description": "Os arquivos que o servidor construiu a partir da definição. São os que seriam publicados.",
     "thread-title": "Fio de revisão",
-    "thread-description": "Revisões, comentários e mudanças de status, do mais antigo ao mais recente.",
+    "thread-description": "Revisões, comentários e mudanças de status, do mais recente para o mais antigo.",
     "thread-empty": "Nada aconteceu ainda.",
     "event-submitted": "Enviada",
     "event-resubmitted": "Reenviada",

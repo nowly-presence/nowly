@@ -1,0 +1,28 @@
+{
+  "donatePage": {
+    "title": "Sokong Nowly",
+    "description": "Sambungan dan aplikasi desktop adalah percuma, tanpa iklan atau langganan. Derma membiayai pelayan, CDN dan pembangunan.",
+    "where": {
+      "title": "Ke mana derma anda pergi",
+      "description": "Setiap sumbangan membantu Nowly terus berjalan dan kekal bebas.",
+      "items": [
+        {
+          "title": "Pelayan dan API",
+          "description": "Pengehosan untuk laman web, pustaka kehadiran dan borang hubungan."
+        },
+        {
+          "title": "CDN dan muat turun",
+          "description": "Penghantaran kemas kini sambungan, pemasang dan fail kehadiran yang pantas dan boleh dipercayai."
+        },
+        {
+          "title": "Masa pembangunan",
+          "description": "Lebih banyak masa untuk kehadiran baharu, pembaikan dan penambahbaikan pada sambungan dan aplikasi desktop."
+        },
+        {
+          "title": "Percuma untuk semua",
+          "description": "Tanpa iklan dan langganan, supaya Nowly kekal boleh diakses oleh setiap pengguna."
+        }
+      ]
+    }
+  }
+}

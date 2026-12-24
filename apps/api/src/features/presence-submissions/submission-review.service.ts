@@ -1,5 +1,6 @@
 import { getDb } from "@/db/client";
 import { recordAdminAction, type AuditActor } from "@/features/admin/audit.service";
+import { publishPresenceAnnouncementNow } from "@/features/presence/announcement/queue";
 import type { Transaction } from "@nowly/database/client";
 import { creatorPresence, presenceSubmission, presenceSubmissionEvent, presenceSubmissionReview, presenceSubmissionRevision } from "@nowly/database/schema/creator";
 import type { CreatorDefinition } from "@nowly/presence-creator";
@@ -26,6 +27,7 @@ export type ReviewInput = {
   message: string;
   comments: FieldComment[];
   definition?: CreatorDefinition;
+  allowSelfReview: boolean;
 };
 
 const lockSubmission = async (tx: Transaction, id: string, revision: number) => {
@@ -41,7 +43,7 @@ export const reviewSubmission = async (input: ReviewInput): Promise<SubmissionSu
   getDb().transaction(async (tx) => {
     const row = await lockSubmission(tx, input.submissionId, input.revision);
 
-    if (row.authorId === input.reviewerId) throw new SubmissionError("OWN_SUBMISSION", "You cannot review your own submission.");
+    if (row.authorId === input.reviewerId && !input.allowSelfReview) throw new SubmissionError("OWN_SUBMISSION", "You cannot review your own submission.");
 
     const target = verdictTarget(input.verdict, row.status);
 
@@ -150,6 +152,33 @@ export const publishSubmission = async (input: {
     );
     return { ...toSummary(updated), withoutReview };
   });
+
+export const publishSubmissionAnnouncement = async (input: {
+  adminId: string;
+  submissionId: string;
+}) => {
+  const [row] = await getDb().select({ slug: presenceSubmission.slug }).from(presenceSubmission).where(eq(presenceSubmission.id, input.submissionId)).limit(1);
+
+  if (!row) throw new SubmissionError("SUBMISSION_NOT_FOUND", "This submission does not exist.");
+
+  try {
+    const announcement = await publishPresenceAnnouncementNow({
+      slug: row.slug,
+      actor: {
+        kind: "user",
+        userId: input.adminId
+      }
+    });
+
+    if (!announcement) throw new SubmissionError("ANNOUNCEMENT_NOT_SCHEDULED", "No announcement is scheduled for this presence.");
+
+    return announcement;
+  } catch (error) {
+    if (error instanceof SubmissionError) throw error;
+
+    throw new SubmissionError("ANNOUNCEMENT_FAILED", error instanceof Error ? error.message : "The announcement could not be published.");
+  }
+};
 
 export const markSubmissionPublished = async (input: { slug: string; commit: string; pr: number; actor: AuditActor }): Promise<SubmissionSummary> =>
   getDb().transaction(async (tx) => {

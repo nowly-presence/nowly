@@ -8,6 +8,8 @@ import type { CreatorTestReport } from "@nowly/presence-creator/creator-types";
 import { isEditableSubmissionStatus, OPEN_STATUSES } from "@nowly/presence-creator/creator-submission-policy";
 import { and, desc, eq, inArray, sql } from "drizzle-orm";
 import { randomBytes, randomUUID } from "node:crypto";
+import { recordStaffNotifications } from "@/features/notifications/notification.service";
+import { sendPushNotifications } from "@/features/notifications/notification.push";
 import { getHostList } from "@/features/safety/host-lists";
 import { hasObjectStorage } from "@/shared/object-storage";
 import { contentRefusal } from "@nowly/shared/content-rules";
@@ -224,7 +226,7 @@ export const submitPresence = async (input: {
   const revision = (current?.revision ?? 0) + 1;
   const assets = await storeCreatorImages(id, revision, images);
 
-  return db
+  const result = await db
     .transaction(async (tx) => {
       const now = new Date();
       await tx.execute(sql`select pg_advisory_xact_lock(hashtextextended(${`presence-submission:${slug}`}, 0))`);
@@ -260,6 +262,7 @@ export const submitPresence = async (input: {
               kind: base ? "update" : "create",
               baseRevision: base?.revision ?? null,
               note: null,
+              dismissedAt: null,
               updatedAt: now
             })
             .where(eq(presenceSubmission.id, existing.id))
@@ -298,12 +301,45 @@ export const submitPresence = async (input: {
         status: "submitted",
         actorId: input.userId
       });
-      return toSummary(row);
+      const notifications = await recordStaffNotifications(tx, {
+        kind: "submission_submitted",
+        targetId: id,
+        subject: definition.name,
+        actorName: author.name,
+        details: {
+          submissionKind: base ? "update" : "create",
+          revision
+        },
+        excludeUserId: input.userId
+      });
+      return {
+        summary: toSummary(row),
+        notifications
+      };
     })
     .catch(async (error: unknown) => {
       await removeCreatorImages(storedKeys(assets)).catch(() => undefined);
       throw error;
     });
+  void sendPushNotifications(result.notifications).catch(() => undefined);
+  return result.summary;
+};
+
+export const dismissSubmission = async (userId: string, id: string): Promise<void> => {
+  const db = getDb();
+
+  await db.transaction(async (tx) => {
+    const [row] = await tx
+      .select({ status: presenceSubmission.status })
+      .from(presenceSubmission)
+      .where(and(eq(presenceSubmission.id, id), eq(presenceSubmission.authorId, userId)))
+      .for("update");
+
+    if (!row) throw new SubmissionError("SUBMISSION_NOT_FOUND", "Submission not found.");
+    if (row.status !== "rejected") throw new SubmissionError("INVALID_TRANSITION", "Only a refused submission can be removed.");
+
+    await tx.update(presenceSubmission).set({ dismissedAt: new Date() }).where(eq(presenceSubmission.id, id));
+  });
 };
 
 export const listOwnSubmissions = async (userId: string, ids: string[]): Promise<SubmissionSummary[]> => {

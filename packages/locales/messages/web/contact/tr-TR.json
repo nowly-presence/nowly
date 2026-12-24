@@ -1,0 +1,40 @@
+{
+  "contactPage": {
+    "eyebrow": "İletişim",
+    "title": "İletişim",
+    "description": "Bir soru, sorun veya fikrin mi var? Sana uygun kanalı seç ya da ekibe özel bir mesaj gönder.",
+    "channels": {
+      "title": "Bir kanal seç",
+      "discord": {
+        "title": "Discord",
+        "description": "Ekip ve topluluktan hızlı soru-cevap ve canlı yardım."
+      },
+      "email": {
+        "title": "E-posta",
+        "description": "{email} adresine yaz, e-posta ile yanıtlayalım."
+      },
+      "github": {
+        "title": "GitHub",
+        "description": "Hata bildir, özellik iste veya bozuk bir varlığı herkese açık bildir."
+      }
+    },
+    "contact": {
+      "title": "Ekiple iletişime geçin",
+      "description": "Bize özel bir mesaj gönderin, size e-posta ile yanıt verelim.",
+      "required-note": "* ile işaretlenen alanlar zorunludur.",
+      "name": "Ad (isteğe bağlı)",
+      "name-placeholder": "Adınız",
+      "email": "E-posta",
+      "email-placeholder": "siz@ornek.com",
+      "subject": "Konu",
+      "subject-placeholder": "Nasıl yardımcı olabiliriz?",
+      "message": "Mesaj",
+      "message-placeholder": "Hangi konuda yardıma ihtiyacınız olduğunu anlatın...",
+      "submit": "Mesaj gönder",
+      "sending": "Gönderiliyor...",
+      "success": "Mesajınız gönderildi.",
+      "error": "Mesajınız gönderilemedi. Lütfen tekrar deneyin."
+    },
+    "privacy": "Nowly'nin cihazın için sakladığı verileri dışa aktarmak veya silmek için <link>Verilerin</link> sayfasına git."
+  }
+}

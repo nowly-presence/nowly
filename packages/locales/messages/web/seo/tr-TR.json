@@ -33,10 +33,6 @@
       "title": "Nowly Canary",
       "description": "Test için kullanılan paketlenmemiş Chrome veya Firefox derlemesini indir."
     },
-    "support": {
-      "title": "Yardım ve iletişim",
-      "description": "Discord'da Nowly ile ilgili yardım al, GitHub'da bir hatayı veya bozuk bir varlığı bildir ya da ekibe özel olarak yaz."
-    },
     "branding": {
       "title": "Marka kimliği",
       "description": "Nowly için logo düzenlemeleri ve marka renkleri."
@@ -72,6 +68,18 @@
     "create-with-ai": {
       "title": "Yapay zekayla presence oluştur",
       "description": "Yapay zeka istemcini Nowly'ye bağla ve herhangi bir web sitesi için Discord presence'ı kurmasına izin ver."
+    },
+    "contact": {
+      "title": "İletişim",
+      "description": "Nowly ile ilgili yardım al, bir hata veya eksik varlık bildir ya da ekibe özel bir mesaj gönder."
+    },
+    "discord": {
+      "title": "Nowly Discord'a katıl",
+      "description": "Ekipten ve diğer kullanıcılardan yardım al, yenilikleri takip et, varlıklar ve özellikler için fikirlerini paylaş."
+    },
+    "donate": {
+      "title": "Nowly'yi destekle",
+      "description": "Nowly ücretsizdir, reklam ve abonelik yoktur. Bağışların nereye gittiğini gör ve Ko-fi ya da GitHub Sponsors ile projeyi destekle."
     }
   },
   "not-found": {

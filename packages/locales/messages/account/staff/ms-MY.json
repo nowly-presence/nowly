@@ -1,5 +1,27 @@
 {
   "staff": {
+    "notifications-title": "Pemberitahuan",
+    "notifications-empty": "Tiada pemberitahuan lagi.",
+    "notifications-mark-all": "Tandakan semua sebagai dibaca",
+    "notifications-enable": "Dayakan pemberitahuan",
+    "notifications-enable-description": "Terima pemberitahuan apabila kehadiran dihantar untuk semakan atau laporan menerima mesej baharu, walaupun halaman ini ditutup.",
+    "notifications-enabled": "Pemberitahuan didayakan",
+    "notifications-blocked": "Pemberitahuan disekat dalam pelayar anda.",
+    "notifications-unsupported": "Pelayar ini tidak menyokong pemberitahuan.",
+    "notifications-open": "Buka",
+    "notification-submission-create-title": "Kehadiran baharu untuk disemak: {name}",
+    "notification-submission-update-title": "Kemas kini untuk disemak: {name}",
+    "notification-submission-body": "{author} menghantar kehadiran ini untuk semakan.",
+    "notification-report-created-title": "Laporan baharu: {name}",
+    "notification-report-message-title": "Mesej baharu: {name}",
+    "notification-report-body": "{author}: {preview}",
+    "col-kind": "Jenis",
+    "col-revision": "Revisi",
+    "reports-new-messages": "Mesej baharu",
+    "reports-translate": "Terjemah",
+    "reports-translating": "Menterjemah...",
+    "reports-show-original": "Tunjuk asal",
+    "reports-translate-error": "Mesej ini tidak dapat diterjemahkan.",
     "ai-history-title": "Sejarah AI",
     "ai-history-description": "Panggilan alat oleh AI semasa membina presence ini, merentasi semua pengarang, yang terlama dahulu. Hanya kakitangan boleh melihatnya. Ia tidak pernah diterbitkan.",
     "ai-history-none": "Tiada sejarah AI dilampirkan pada presence ini.",
@@ -17,6 +39,12 @@
     "cosmetics-rarity-exotic": "Eksotik",
     "cosmetics-rarity-transcendent": "Transenden",
     "cosmetics-rarity-unique": "Unik",
-    "cosmetics-rarity-exclusive": "Eksklusif"
+    "cosmetics-rarity-exclusive": "Eksklusif",
+    "announcement-title": "Pengumuman Discord",
+    "announcement-description": "Slot untuk imej pengumuman kehadiran ini.",
+    "announcement-scheduled": "Dijadualkan pada {date}",
+    "announcement-sent": "Diterbitkan pada {date}",
+    "announcement-publish-now": "Terbitkan sekarang",
+    "audit-presence-announcement-publish": "menerbitkan pengumuman kehadiran"
   }
 }

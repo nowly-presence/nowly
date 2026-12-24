@@ -33,10 +33,6 @@
       "title": "Nowly Canary",
       "description": "テスト用のパッケージ化されていないChromeまたはFirefoxビルドをダウンロード。"
     },
-    "support": {
-      "title": "ヘルプとお問い合わせ",
-      "description": "Discord で Nowly のヘルプを受けたり、GitHub でバグや動かないプレゼンスを報告したり、チームに非公開で連絡したりできます。"
-    },
     "branding": {
       "title": "ブランディング",
       "description": "Nowlyのロゴとブランドカラー。"
@@ -72,6 +68,18 @@
     "create-with-ai": {
       "title": "AIでプレゼンスを作成",
       "description": "AIクライアントをNowlyに接続して、任意のウェブサイト向けのDiscordプレゼンスを作らせましょう。"
+    },
+    "contact": {
+      "title": "お問い合わせ",
+      "description": "Nowly のヘルプ、バグや未対応のプレゼンスの報告、チームへの非公開メッセージはこちらから。"
+    },
+    "discord": {
+      "title": "Nowly の Discord に参加",
+      "description": "チームや他のユーザーからヘルプを受け、最新情報を追い、プレゼンスや機能のアイデアを共有できます。"
+    },
+    "donate": {
+      "title": "Nowly を支援",
+      "description": "Nowly は広告もサブスクもない無料のツールです。寄付の使途を見て、Ko-fi や GitHub Sponsors でプロジェクトを支援できます。"
     }
   },
   "not-found": {

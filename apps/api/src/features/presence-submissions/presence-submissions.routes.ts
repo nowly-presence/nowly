@@ -16,9 +16,9 @@ import { getAiHistory } from "./ai-history.service";
 import { getCreatorPresence, getSubmissionAuthorId, getSubmissionDetail, countReviewQueue, listOwnCreations, listOwnPublishedCreations, listReviewQueue } from "./submission-detail.service";
 import { openPendingPullRequests, openSubmissionPullRequest } from "./submission-pull-request";
 import { verifyPublication } from "./submission-verify";
-import { markPullRequestClosed, markSubmissionPublished, publishSubmission, reviewSubmission } from "./submission-review.service";
+import { markPullRequestClosed, markSubmissionPublished, publishSubmission, publishSubmissionAnnouncement, reviewSubmission } from "./submission-review.service";
 import { PUBLISHED_DRAFTS_PER_HOUR, ProposalBodySchema, PublishBodySchema, PublishedWebhookSchema, QueueFilterSchema, PullRequestClosedWebhookSchema, ReviewBodySchema, SubmitBodySchema, SUBMISSION_BODY_LIMIT, SUBMISSIONS_PER_HOUR, SubmissionIdsSchema } from "./submission.schemas";
-import { listOwnSubmissions, submitPresence } from "./submission.service";
+import { dismissSubmission, listOwnSubmissions, submitPresence } from "./submission.service";
 
 const SUBMIT_RATE_LIMIT = rateLimit({
   name: "presence-submissions",
@@ -73,18 +73,17 @@ export const presenceSubmissionRoutes = new Hono<AppEnv>()
     );
 
     try {
-      return c.json(
-        await submitPresence({
-          userId: accountOf(c).userId,
-          definition: body.data.definition,
-          translate: body.data.translate,
-          baseRevision: body.data.baseRevision,
-          test: body.data.test,
-          aiCalls: body.data.aiCalls,
-          assets: body.data.assets
-        }),
-        201
-      );
+      const summary = await submitPresence({
+        userId: accountOf(c).userId,
+        definition: body.data.definition,
+        translate: body.data.translate,
+        baseRevision: body.data.baseRevision,
+        test: body.data.test,
+        aiCalls: body.data.aiCalls,
+        assets: body.data.assets
+      });
+      if (summary.prUrl) void openSubmissionPullRequest(summary.id).catch(() => undefined);
+      return c.json(summary, 201);
     } catch (error) {
       return failure(c, error);
     }
@@ -95,6 +94,14 @@ export const presenceSubmissionRoutes = new Hono<AppEnv>()
     if (!ids.success) return c.json({ error: "INVALID_QUERY" }, 400);
 
     return c.json(await listOwnSubmissions(accountOf(c).userId, ids.data));
+  })
+  .delete("/me/presence-submissions/:id", requireExtensionToken("creator"), async (c) => {
+    try {
+      await dismissSubmission(accountOf(c).userId, c.req.param("id"));
+      return c.body(null, 204);
+    } catch (error) {
+      return failure(c, error);
+    }
   })
   .get("/me/creations", requireSession, async (c) => {
     c.header("Cache-Control", "no-store");
@@ -194,7 +201,8 @@ export const presenceSubmissionRoutes = new Hono<AppEnv>()
         await reviewSubmission({
           ...body.data,
           reviewerId: accountOf(c).userId,
-          submissionId: c.req.param("id")
+          submissionId: c.req.param("id"),
+          allowSelfReview: c.get("staff").capabilities.includes("manage")
         })
       );
     } catch (error) {
@@ -203,8 +211,9 @@ export const presenceSubmissionRoutes = new Hono<AppEnv>()
   })
   .post("/presence-submissions/:id/proposals", requireExtensionToken("creator"), limitBody(SUBMISSION_BODY_LIMIT), async (c) => {
     const reviewerId = accountOf(c).userId;
+    const role = await getUserRole(reviewerId);
 
-    if (!hasCapability(await getUserRole(reviewerId), "review")) return c.json({ error: "FORBIDDEN" }, 403);
+    if (!hasCapability(role, "review")) return c.json({ error: "FORBIDDEN" }, 403);
 
     const body = ProposalBodySchema.safeParse(await jsonBody(c));
     const definition = body.success ? parseCreatorDefinition(body.data.definition) : null;
@@ -220,7 +229,8 @@ export const presenceSubmissionRoutes = new Hono<AppEnv>()
           verdict: "request_changes",
           message: body.data.message,
           comments: [],
-          definition
+          definition,
+          allowSelfReview: hasCapability(role, "manage")
         })
       );
     } catch (error) {
@@ -240,6 +250,18 @@ export const presenceSubmissionRoutes = new Hono<AppEnv>()
       });
       void openSubmissionPullRequest(published.id).catch(() => undefined);
       return c.json(published);
+    } catch (error) {
+      return failure(c, error);
+    }
+  })
+  .post("/presence-submissions/:id/announcement/publish-now", requireCapability("publish"), async (c) => {
+    try {
+      return c.json(
+        await publishSubmissionAnnouncement({
+          adminId: accountOf(c).userId,
+          submissionId: c.req.param("id")
+        })
+      );
     } catch (error) {
       return failure(c, error);
     }

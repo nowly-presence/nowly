@@ -1,5 +1,27 @@
 {
   "staff": {
+    "notifications-title": "Ειδοποιήσεις",
+    "notifications-empty": "Δεν υπάρχουν ακόμη ειδοποιήσεις.",
+    "notifications-mark-all": "Σήμανση όλων ως αναγνωσμένων",
+    "notifications-enable": "Ενεργοποίηση ειδοποιήσεων",
+    "notifications-enable-description": "Λάβετε ειδοποίηση όταν μια presence αποστέλλεται για έλεγχο ή μια αναφορά λαμβάνει νέο μήνυμα, ακόμη και με κλειστή αυτή τη σελίδα.",
+    "notifications-enabled": "Οι ειδοποιήσεις είναι ενεργές",
+    "notifications-blocked": "Οι ειδοποιήσεις αποκλείονται στο πρόγραμμα περιήγησης.",
+    "notifications-unsupported": "Αυτό το πρόγραμμα περιήγησης δεν υποστηρίζει ειδοποιήσεις.",
+    "notifications-open": "Άνοιγμα",
+    "notification-submission-create-title": "Νέα presence για έλεγχο: {name}",
+    "notification-submission-update-title": "Ενημέρωση για έλεγχο: {name}",
+    "notification-submission-body": "Ο/Η {author} έστειλε αυτήν την presence για έλεγχο.",
+    "notification-report-created-title": "Νέα αναφορά: {name}",
+    "notification-report-message-title": "Νέο μήνυμα: {name}",
+    "notification-report-body": "{author}: {preview}",
+    "col-kind": "Τύπος",
+    "col-revision": "Έκδοση",
+    "reports-new-messages": "Νέα μηνύματα",
+    "reports-translate": "Μετάφραση",
+    "reports-translating": "Μετάφραση...",
+    "reports-show-original": "Εμφάνιση πρωτοτύπου",
+    "reports-translate-error": "Δεν ήταν δυνατή η μετάφραση αυτού του μηνύματος.",
     "ai-history-title": "Ιστορικό AI",
     "ai-history-description": "Κλήσεις εργαλείων της AI κατά τη δημιουργία αυτού του presence, από όλους τους δημιουργούς, από το παλαιότερο. Το βλέπει μόνο η ομάδα. Δεν δημοσιεύεται ποτέ.",
     "ai-history-none": "Δεν επισυνάφθηκε ιστορικό AI σε αυτό το presence.",
@@ -17,6 +39,12 @@
     "cosmetics-rarity-exotic": "Εξωτικό",
     "cosmetics-rarity-transcendent": "Υπερβατικό",
     "cosmetics-rarity-unique": "Μοναδικό",
-    "cosmetics-rarity-exclusive": "Αποκλειστικό"
+    "cosmetics-rarity-exclusive": "Αποκλειστικό",
+    "announcement-title": "Ανακοίνωση Discord",
+    "announcement-description": "Χρονική θέση για την εικόνα ανακοίνωσης αυτής της παρουσίας.",
+    "announcement-scheduled": "Προγραμματισμένη για {date}",
+    "announcement-sent": "Δημοσιεύτηκε στις {date}",
+    "announcement-publish-now": "Δημοσίευση τώρα",
+    "audit-presence-announcement-publish": "δημοσίευσε μια ανακοίνωση παρουσίας"
   }
 }

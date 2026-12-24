@@ -184,25 +184,11 @@
   },
   "community": {
     "eyebrow": "コミュニティ",
-    "title": "Nowlyコミュニティに参加しよう",
-    "description": "質問したり、新しいプラットフォームを提案したり、Nowlyユーザー同士でヒントを共有できます。",
+    "title": "コミュニティに参加",
+    "description": "質問をしたり、新しいプラットフォームを提案したり、Nowly を作り使う人たちとヒントを交換しましょう。",
     "cta": "Discordに参加",
     "members": "{count, plural, other {#人のメンバー}}",
     "online": "{count, number}人がオンライン",
-    "support": "Nowly は無料です。<link>プロジェクトを支援する</link>",
-    "items": [
-      {
-        "title": "人から直接サポート",
-        "description": "インストールのトラブルや、プレゼンスが表示されない場合は、チケットを作成してチームに直接相談できます。"
-      },
-      {
-        "title": "次の機能づくりに参加",
-        "description": "足りないプラットフォーム、動かなくなったプレゼンス、アイデアがあればDiscordで直接教えてください。"
-      },
-      {
-        "title": "他のユーザーと交流",
-        "description": "セットアップを共有したり、ヒントを交換したり、Nowlyの最新情報をチェックできます。"
-      }
-    ]
+    "support": "Nowly は無料です。<link>プロジェクトを支援する</link>"
   }
 }

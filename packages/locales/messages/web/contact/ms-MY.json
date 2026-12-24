@@ -1,0 +1,40 @@
+{
+  "contactPage": {
+    "eyebrow": "Hubungi",
+    "title": "Hubungi kami",
+    "description": "Ada soalan, masalah atau idea? Pilih saluran yang sesuai atau hantar mesej peribadi kepada pasukan.",
+    "channels": {
+      "title": "Pilih saluran",
+      "discord": {
+        "title": "Discord",
+        "description": "Soalan pantas dan bantuan langsung daripada pasukan dan komuniti."
+      },
+      "email": {
+        "title": "E-mel",
+        "description": "Tulis kepada {email} dan kami akan membalas melalui e-mel."
+      },
+      "github": {
+        "title": "GitHub",
+        "description": "Laporkan pepijat, minta ciri atau laporkan kehadiran rosak secara awam."
+      }
+    },
+    "contact": {
+      "title": "Hubungi pasukan",
+      "description": "Hantar mesej peribadi kepada kami dan kami akan membalas melalui e-mel.",
+      "required-note": "Medan bertanda * adalah wajib.",
+      "name": "Nama (pilihan)",
+      "name-placeholder": "Nama anda",
+      "email": "E-mel",
+      "email-placeholder": "anda@contoh.com",
+      "subject": "Subjek",
+      "subject-placeholder": "Bagaimana kami boleh membantu?",
+      "message": "Mesej",
+      "message-placeholder": "Beritahu kami perkara yang anda perlukan bantuan...",
+      "submit": "Hantar mesej",
+      "sending": "Menghantar...",
+      "success": "Mesej anda telah dihantar.",
+      "error": "Mesej anda tidak dapat dihantar. Sila cuba lagi."
+    },
+    "privacy": "Untuk mengeksport atau memadam data yang disimpan oleh Nowly untuk peranti anda, pergi ke <link>Data anda</link>."
+  }
+}

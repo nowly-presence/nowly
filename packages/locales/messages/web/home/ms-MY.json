@@ -184,25 +184,11 @@
   },
   "community": {
     "eyebrow": "Komuniti",
-    "title": "Sertai komuniti Nowly",
-    "description": "Tanya soalan, cadangkan platform baharu dan kongsi petua dengan pengguna Nowly yang lain.",
+    "title": "Sertai komuniti",
+    "description": "Tanya soalan, cadangkan platform baharu dan kongsi petua dengan mereka yang membina dan menggunakan Nowly.",
     "cta": "Sertai Discord",
     "members": "{count, plural, other {# ahli}}",
     "online": "{count, number} dalam talian",
-    "support": "Nowly percuma. <link>Sokong projek ini</link>",
-    "items": [
-      {
-        "title": "Bantuan daripada insan sebenar",
-        "description": "Masalah pemasangan atau kehadiran yang tidak muncul? Buka tiket dan bercakap terus dengan pasukan."
-      },
-      {
-        "title": "Bentuk apa yang seterusnya",
-        "description": "Platform tiada, kehadiran rosak atau ada idea bagus? Beritahu kami terus di Discord."
-      },
-      {
-        "title": "Kenali pengguna lain",
-        "description": "Kongsi persediaan anda, tukar petua dan ikuti perkembangan terkini Nowly."
-      }
-    ]
+    "support": "Nowly percuma. <link>Sokong projek ini</link>"
   }
 }

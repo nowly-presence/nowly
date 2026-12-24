@@ -136,5 +136,8 @@
   "creator.options.enabled": "Enabled",
   "creator.options.nameFrameHint": "Used in rules and texts.",
   "creator.options.nameField": "Technical name",
-  "creator.identity.addressHint": "Subdomains are included."
+  "creator.identity.addressHint": "Subdomains are included.",
+  "creator.home.deleteRejectedDescription": "Diese abgelehnte Präsenz wird aus deinem Konto und von allen synchronisierten Geräten entfernt. Du kannst sie nicht wiederherstellen. Die Prüfer behalten ihren eigenen Verlauf.",
+  "creator.home.deleteForever": "Endgültig löschen",
+  "creator.identity.pickColor": "Farbe vom Bildschirm aufnehmen"
 }

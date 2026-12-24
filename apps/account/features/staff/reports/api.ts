@@ -103,3 +103,15 @@ export const assignReport = async (id: string, assigneeId: string | null) => {
 export const deleteReport = async (id: string) => {
   await ensureOk(await request(`/admin/presence-reports/${encodeURIComponent(id)}`, { method: "DELETE" }));
 };
+
+export const translateReportMessage = async (id: string, messageId: string, locale: string): Promise<string> => {
+  const response = await request(`/admin/presence-reports/${encodeURIComponent(id)}/messages/${encodeURIComponent(messageId)}/translate`, {
+    method: "POST",
+    body: JSON.stringify({ locale })
+  });
+  return (
+    await json<{
+      text: string;
+    }>(response)
+  ).text;
+};

@@ -11,9 +11,9 @@ import type { ReactNode } from "react";
 const IMAGE_KEYS = ["thumbnail", "logo", "icon"] as const;
 
 const Row = ({ label, children }: { label: string; children: ReactNode }) => (
-  <div className="grid grid-cols-[7rem_1fr] gap-3 text-sm">
-    <dt className="text-muted-foreground">{label}</dt>
-    <dd className="min-w-0 break-words text-foreground">{children}</dd>
+  <div className="grid min-w-0 grid-cols-[7rem_minmax(0,1fr)] gap-3 text-sm">
+    <dt className="break-words text-muted-foreground [overflow-wrap:anywhere]">{label}</dt>
+    <dd className="min-w-0 break-words text-foreground [overflow-wrap:anywhere]">{children}</dd>
   </div>
 );
 
@@ -59,10 +59,10 @@ export const ReviewSectionCard = ({ section, definition, assets }: {
   );
 
   if (section === "texts") return (
-    <dl className="flex flex-col gap-2">
+    <dl className="flex min-w-0 flex-col gap-2">
       <Row label={t("f-description")}>{text(definition.description)}</Row>
       <Row label={t("f-long")}>
-        <span className="whitespace-pre-line">{text(definition.longDescription)}</span>
+        <span className="whitespace-pre-line break-words [overflow-wrap:anywhere]">{text(definition.longDescription)}</span>
       </Row>
       <Row label={t("f-locales")}>
         <span className="flex flex-wrap gap-1">
@@ -78,11 +78,11 @@ export const ReviewSectionCard = ({ section, definition, assets }: {
   );
 
   if (section === "pages") return (
-    <ul className="flex flex-col gap-3">
+    <ul className="flex min-w-0 flex-col gap-3">
       {definition.pages.map((page) => (
-        <li key={page.id} className="rounded-[10px] bg-foreground/4 p-3 ring-1 ring-foreground/10">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="text-sm font-medium text-foreground">{page.name}</span>
+        <li key={page.id} className="min-w-0 rounded-[10px] bg-foreground/4 p-3 ring-1 ring-foreground/10">
+          <div className="flex min-w-0 flex-wrap items-center justify-between gap-2">
+            <span className="min-w-0 break-words text-sm font-medium text-foreground [overflow-wrap:anywhere]">{page.name}</span>
             <Badge variant="outline">{page.activityType}</Badge>
           </div>
           <p className="mt-1 break-all text-xs text-muted-foreground">
@@ -90,12 +90,12 @@ export const ReviewSectionCard = ({ section, definition, assets }: {
               ? t("f-match-any")
               : `${page.match.mode} ${[page.match.path, ...(page.match.extraPaths ?? [])].filter(Boolean).join(", ")}`}
           </p>
-          <p className="mt-2 text-sm text-foreground">{text(page.details)}</p>
-          {text(page.state) ? <p className="text-sm text-muted-foreground">{text(page.state)}</p> : null}
+          <p className="mt-2 whitespace-pre-line break-words text-sm text-foreground [overflow-wrap:anywhere]">{text(page.details)}</p>
+          {text(page.state) ? <p className="break-words text-sm text-muted-foreground [overflow-wrap:anywhere]">{text(page.state)}</p> : null}
           {pageButtons(page).length > 0 ? (
             <div className="mt-2 flex flex-wrap gap-1.5">
               {pageButtons(page).map((button, index) => (
-                <Badge key={index} variant="outline">
+                <Badge key={index} variant="outline" className="h-auto max-w-full whitespace-normal break-words py-1 [overflow-wrap:anywhere]">
                   {text(button.label)}
                 </Badge>
               ))}

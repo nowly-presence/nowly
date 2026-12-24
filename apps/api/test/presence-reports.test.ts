@@ -1,5 +1,6 @@
 import { adminAuditEvent } from "@nowly/database/schema/admin";
 import { user } from "@nowly/database/schema/auth";
+import { staffNotification } from "@nowly/database/schema/notification";
 import { presenceReport } from "@nowly/database/schema/report";
 import { eq } from "drizzle-orm";
 import sharp from "sharp";
@@ -360,6 +361,29 @@ describe("presence reports", () => {
     await call("POST", `/admin/presence-reports/${id}/messages`, moderator, { message: "Hello" });
     const all = await call("GET", "/presence-reports/updates", reporter());
     expect(all.json().reports[0].unread).toBe(true);
+  });
+
+  it("notifies staff of new reports and reporter messages, and removes the notifications with the thread", async () => {
+    const { id } = (await create()).json();
+
+    const created = await database.db.select().from(staffNotification).where(eq(staffNotification.targetId, id));
+    expect(created.map((row) => row.userId).sort()).toEqual([ADMIN, MODERATOR].sort());
+    expect(created[0]).toMatchObject({
+      kind: "report_created",
+      subject: "youtube",
+      actorName: "Anonyme",
+      preview: "Title is wrong in fullscreen"
+    });
+
+    await call("POST", `/presence-reports/${id}/messages`, reporter(), { message: "Also on Shorts" });
+
+    const all = await database.db.select().from(staffNotification).where(eq(staffNotification.targetId, id));
+    expect(all).toHaveLength(4);
+    expect(all.filter((row) => row.kind === "report_message")).toHaveLength(2);
+    expect(all.find((row) => row.kind === "report_message")).toMatchObject({ preview: "Also on Shorts" });
+
+    await call("DELETE", `/admin/presence-reports/${id}`, admin);
+    expect(await database.db.select().from(staffNotification)).toHaveLength(0);
   });
 
   it("guards the staff routes by capability and audits actions", async () => {

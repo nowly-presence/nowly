@@ -1,5 +1,27 @@
 {
   "staff": {
+    "notifications-title": "Powiadomienia",
+    "notifications-empty": "Brak powiadomień.",
+    "notifications-mark-all": "Oznacz wszystkie jako przeczytane",
+    "notifications-enable": "Włącz powiadomienia",
+    "notifications-enable-description": "Otrzymuj powiadomienie, gdy presence zostanie wysłane do przeglądu lub zgłoszenie otrzyma nową wiadomość, nawet gdy ta strona jest zamknięta.",
+    "notifications-enabled": "Powiadomienia są włączone",
+    "notifications-blocked": "Powiadomienia są zablokowane w przeglądarce.",
+    "notifications-unsupported": "Ta przeglądarka nie obsługuje powiadomień.",
+    "notifications-open": "Otwórz",
+    "notification-submission-create-title": "Nowe presence do przeglądu: {name}",
+    "notification-submission-update-title": "Aktualizacja do przeglądu: {name}",
+    "notification-submission-body": "{author} wysłał to presence do przeglądu.",
+    "notification-report-created-title": "Nowe zgłoszenie: {name}",
+    "notification-report-message-title": "Nowa wiadomość: {name}",
+    "notification-report-body": "{author}: {preview}",
+    "col-kind": "Typ",
+    "col-revision": "Wersja",
+    "reports-new-messages": "Nowe wiadomości",
+    "reports-translate": "Przetłumacz",
+    "reports-translating": "Tłumaczenie...",
+    "reports-show-original": "Pokaż oryginał",
+    "reports-translate-error": "Nie udało się przetłumaczyć tej wiadomości.",
     "ai-history-title": "Historia AI",
     "ai-history-description": "Wywołania narzędzi wykonane przez AI podczas tworzenia tej obecności, od wszystkich autorów, od najstarszych. Widoczne tylko dla zespołu. Nigdy nie jest publikowane.",
     "ai-history-none": "Do tej obecności nie dołączono historii AI.",
@@ -17,6 +39,12 @@
     "cosmetics-rarity-exotic": "Egzotyczny",
     "cosmetics-rarity-transcendent": "Transcendentny",
     "cosmetics-rarity-unique": "Unikatowy",
-    "cosmetics-rarity-exclusive": "Ekskluzywny"
+    "cosmetics-rarity-exclusive": "Ekskluzywny",
+    "announcement-title": "Ogłoszenie na Discordzie",
+    "announcement-description": "Termin publikacji obrazu ogłoszenia tej obecności.",
+    "announcement-scheduled": "Zaplanowano na {date}",
+    "announcement-sent": "Opublikowano {date}",
+    "announcement-publish-now": "Opublikuj teraz",
+    "audit-presence-announcement-publish": "opublikował ogłoszenie obecności"
   }
 }

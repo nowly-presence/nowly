@@ -168,6 +168,23 @@ export const fetchPublishedCreations = async (): Promise<
   }
 };
 
+export const dismissSubmission = async (id: string): Promise<boolean> => {
+  const account = await getAccount();
+
+  if (!isCreatorAccount(account)) return false;
+
+  try {
+    const response = await fetch(`${getEffectiveApiUrl()}/me/presence-submissions/${encodeURIComponent(id)}`, {
+      method: "DELETE",
+      cache: "no-store",
+      headers: { Authorization: `Bearer ${account.token}` }
+    });
+    return response.ok || response.status === HTTP_NOT_FOUND;
+  } catch {
+    return false;
+  }
+};
+
 export const fetchSubmissions = async (ids: string[]): Promise<CreatorSubmission[]> => {
   const account = await getAccount();
 

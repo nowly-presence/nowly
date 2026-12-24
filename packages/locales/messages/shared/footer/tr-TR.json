@@ -23,7 +23,6 @@
     "docs": "Dokümantasyon",
     "changelog": "Sürüm notları",
     "canary": "Canary",
-    "support": "Destek",
     "status": "Durum",
     "branding": "Marka kimliği",
     "community": "Topluluk",
@@ -40,6 +39,9 @@
     "guides": "Rehberler",
     "company": "Nowly",
     "about": "Hakkında",
-    "contact": "İletişim"
+    "contact": "İletişim",
+    "donate": "Bağış yap",
+    "create-with-ai": "Yapay zekayla oluştur",
+    "back-to-top": "Başa dön"
   }
 }

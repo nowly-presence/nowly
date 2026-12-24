@@ -33,10 +33,6 @@
       "title": "Nowly Canary",
       "description": "Pobierz niepakowany build Chrome lub Firefox używany do testów."
     },
-    "support": {
-      "title": "Pomoc i kontakt",
-      "description": "Uzyskaj pomoc z Nowly na Discordzie, zgłoś błąd lub niedziałającą obecność na GitHubie albo napisz prywatnie do zespołu."
-    },
     "branding": {
       "title": "Branding",
       "description": "Warianty logo i kolory marki Nowly."
@@ -72,6 +68,18 @@
     "create-with-ai": {
       "title": "Twórz presence z AI",
       "description": "Połącz klienta AI z Nowly i pozwól mu zbudować presence Discord dla dowolnej strony."
+    },
+    "contact": {
+      "title": "Kontakt",
+      "description": "Uzyskaj pomoc z Nowly, zgłoś błąd lub brakującą obecność albo napisz do zespołu prywatną wiadomość."
+    },
+    "discord": {
+      "title": "Dołącz do Discorda Nowly",
+      "description": "Uzyskaj pomoc od zespołu i innych użytkowników, śledź nowości i dziel się pomysłami na obecności i funkcje."
+    },
+    "donate": {
+      "title": "Wesprzyj Nowly",
+      "description": "Nowly jest darmowe, bez reklam i subskrypcji. Sprawdź, na co idą darowizny, i wesprzyj projekt na Ko-fi lub GitHub Sponsors."
     }
   },
   "not-found": {

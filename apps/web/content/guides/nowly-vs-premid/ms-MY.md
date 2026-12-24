@@ -51,4 +51,4 @@ PreMiD dan Nowly ialah sumber terbuka. Repositori awam Nowly (aplikasi, presence
 3. Pasang daripada [pustaka](/library) presence yang menggantikan presence yang anda gunakan.
 4. Semak diagnostik dalam panel sisi, kemudian profil Discord anda.
 
-Jika sesuatu yang anda gunakan di PreMiD tiada dalam pustaka, mintalah melalui [halaman sokongan](/support): presence baharu ditambah secara berkala, dan sesiapa sahaja boleh menulisnya dengan [panduan pembangun](/guides/create-your-first-presence).
+Jika sesuatu yang anda gunakan di PreMiD tiada dalam pustaka, mintalah melalui [halaman sokongan](/contact): presence baharu ditambah secara berkala, dan sesiapa sahaja boleh menulisnya dengan [panduan pembangun](/guides/create-your-first-presence).

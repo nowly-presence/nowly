@@ -23,7 +23,6 @@
     "docs": "문서",
     "changelog": "릴리스 노트",
     "canary": "Canary",
-    "support": "지원",
     "status": "상태",
     "branding": "브랜딩",
     "community": "커뮤니티",
@@ -40,6 +39,9 @@
     "guides": "가이드",
     "company": "Nowly",
     "about": "소개",
-    "contact": "문의"
+    "contact": "문의",
+    "donate": "후원",
+    "create-with-ai": "AI로 만들기",
+    "back-to-top": "맨 위로"
   }
 }

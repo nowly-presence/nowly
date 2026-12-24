@@ -1,5 +1,7 @@
 import { getDb } from "@/db/client";
 import { type AuditActor, recordAdminAction } from "@/features/admin/audit.service";
+import { sendPushNotifications } from "@/features/notifications/notification.push";
+import { deleteStaffNotificationsForTarget, recordStaffNotifications } from "@/features/notifications/notification.service";
 import type { Executor } from "@nowly/database/client";
 import { user } from "@nowly/database/schema/auth";
 import { presenceReport, presenceReportMessage } from "@nowly/database/schema/report";
@@ -191,8 +193,8 @@ export type CreateReportInput = {
   context: Record<string, string>;
 };
 
-export const createReport = async (input: CreateReportInput): Promise<ReportSummaryView> =>
-  getDb().transaction(async (tx) => {
+export const createReport = async (input: CreateReportInput): Promise<ReportSummaryView> => {
+  const result = await getDb().transaction(async (tx) => {
     const [open] = await tx
       .select({ total: sql<number>`count(*)::int` })
       .from(presenceReport)
@@ -232,11 +234,25 @@ export const createReport = async (input: CreateReportInput): Promise<ReportSumm
       visibility: "public",
       body: input.message
     });
-    return summaryOf(report, {
-      authorRole: "reporter",
-      body: input.message
+    const notifications = await recordStaffNotifications(tx, {
+      kind: "report_created",
+      targetId: id,
+      subject: input.slug,
+      actorName: reporterLabelOf(report),
+      preview: input.message.slice(0, 200),
+      excludeUserId: input.reporter.userId
     });
+    return {
+      summary: summaryOf(report, {
+        authorRole: "reporter",
+        body: input.message
+      }),
+      notifications
+    };
   });
+  void sendPushNotifications(result.notifications).catch(() => undefined);
+  return result.summary;
+};
 
 export const listReporterReports = async (reporter: Reporter): Promise<ReportSummaryView[]> => {
   const db = getDb();
@@ -293,16 +309,12 @@ export const getReporterReport = async (
     };
   });
 
-export const postReporterMessage = async (
-  reporter: Reporter,
-  id: string,
-  input: {
-    message: string;
-    answerTo?: string;
-    attachments?: string[];
-  }
-): Promise<ReportMessageView[]> =>
-  getDb().transaction(async (tx) => {
+export const postReporterMessage = async (reporter: Reporter, id: string, input: {
+  message: string;
+  answerTo?: string;
+  attachments?: string[];
+}): Promise<ReportMessageView[]> => {
+  const result = await getDb().transaction(async (tx) => {
     const report = await lockReport(tx, id);
 
     if (!report || !ownedBy(report, reporter)) throw new ReportError("REPORT_NOT_FOUND");
@@ -358,15 +370,29 @@ export const postReporterMessage = async (
         resolvedAt: next === status ? report.resolvedAt : null
       })
       .where(eq(presenceReport.id, id));
-    return loadMessages(
-      tx,
-      {
-        ...report,
-        status: next
-      },
-      "reporter"
-    );
+    const notifications = await recordStaffNotifications(tx, {
+      kind: "report_message",
+      targetId: id,
+      subject: report.slug,
+      actorName: reporterLabelOf(report),
+      preview: input.message ? input.message.slice(0, 200) : null,
+      excludeUserId: reporter.userId
+    });
+    return {
+      messages: await loadMessages(
+        tx,
+        {
+          ...report,
+          status: next
+        },
+        "reporter"
+      ),
+      notifications
+    };
   });
+  void sendPushNotifications(result.notifications).catch(() => undefined);
+  return result.messages;
+};
 
 export const setReporterClosed = async (reporter: Reporter, id: string, closed: boolean): Promise<ReportSummaryView> =>
   getDb().transaction(async (tx) => {
@@ -614,6 +640,7 @@ export const deleteReport = async (actor: AuditActor, id: string): Promise<void>
 
     if (removed.length === 0) throw new ReportError("REPORT_NOT_FOUND");
 
+    await deleteStaffNotificationsForTarget(tx, id);
     await recordAdminAction(tx, actor, {
       action: "report.delete",
       targetType: "report",

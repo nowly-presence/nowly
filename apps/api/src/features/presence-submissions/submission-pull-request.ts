@@ -4,11 +4,11 @@ import { hasTranslator } from "@/shared/translation";
 import { user } from "@nowly/database/schema/auth";
 import { creatorPresence, presenceSubmission, presenceSubmissionEvent, presenceSubmissionRevision } from "@nowly/database/schema/creator";
 import { buildTextFiles, normalizeDraft, parseCreatorDefinition, presenceFolder, validateDraft } from "@nowly/presence-creator";
-import { and, asc, eq, isNull, lt, or } from "drizzle-orm";
+import { and, asc, eq, isNotNull, isNull, lt, or } from "drizzle-orm";
 import { randomUUID } from "node:crypto";
 import { z } from "zod";
 import { withContributors } from "./submission-contributors";
-import { baseContributors, commitOnBase, deletedEntry, fileExists, listFolderFiles, createPullRequest, findReusablePullRequest, pullRequestBody, pushBranch, refreshPullRequest, textEntry, uploadBlob } from "./nolo-repository";
+import { baseContributors, branchHead, commitOnBase, commitOnParent, deletedEntry, fileExists, listFolderFiles, createPullRequest, findReusablePullRequest, pullRequestBody, pushBranch, refreshPullRequest, textEntry, uploadBlob } from "./nolo-repository";
 import { CREATOR_IMAGE_KINDS, IMAGE_SPECS } from "./submission-images";
 import { accountDiscordId } from "./submission-account";
 import { assertCodeUnchanged } from "./submission-code-check";
@@ -32,7 +32,7 @@ const AssetsSchema = z.object({
 
 const pending = (now: Date) =>
   and(
-    eq(presenceSubmission.status, "in_progress"),
+    or(eq(presenceSubmission.status, "in_progress"), and(eq(presenceSubmission.status, "submitted"), isNotNull(presenceSubmission.prNumber))),
     or(isNull(presenceSubmission.prRevision), lt(presenceSubmission.prRevision, presenceSubmission.revision)),
     or(isNull(presenceSubmission.prClaimedAt), lt(presenceSubmission.prClaimedAt, new Date(now.getTime() - PR_LEASE_MS)))
   );
@@ -175,13 +175,16 @@ const buildPullRequest = async (row: typeof presenceSubmission.$inferSelect): Pr
   );
 
   const generated = new Set(files.map((file) => file.path));
-  const removed = row.kind === "update" ? (await listFolderFiles(github, `${folder}/locales`)).filter((path) => !generated.has(path)) : [];
-  const message = `feat(${row.slug}): ${row.kind === "create" ? "add" : "update"} ${draft.name} from the creator`;
-  const commitSha = await commitOnBase(github, [...files.map((file) => textEntry(file.path, file.content)), ...images, ...removed.map(deletedEntry)], message);
-
   const branch = `creator/${row.slug}-${row.id.slice(0, SHORT_ID_LENGTH)}`;
+  const head = await branchHead(github, branch);
+  const removed = (await listFolderFiles(github, `${folder}/locales`, head ? branch : undefined)).filter((path) => !generated.has(path));
+
+  const message = `feat(${row.slug}): ${row.kind === "create" ? "add" : "update"} ${draft.name} from the creator`;
+  const entries = [...files.map((file) => textEntry(file.path, file.content)), ...images, ...removed.map(deletedEntry)];
+  const commitSha = head ? await commitOnParent(github, head, entries, message) : await commitOnBase(github, entries, message);
+
   const reusable = await findReusablePullRequest(github, branch);
-  await pushBranch(github, branch, commitSha);
+  await pushBranch(github, branch, commitSha, head !== null);
 
   const content = {
     title: message,

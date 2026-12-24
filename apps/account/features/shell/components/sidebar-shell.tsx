@@ -9,7 +9,7 @@ import { RiLogoutBoxRLine } from "@nowly/ui/icons";
 import { LocaleSelector } from "@nowly/ui/locale-selector";
 import { cn } from "@nowly/ui/utils";
 import { useTranslations } from "next-intl";
-import type { ComponentType, PropsWithChildren } from "react";
+import type { ComponentType, PropsWithChildren, ReactNode } from "react";
 
 export type SidebarItem = {
   href: string;
@@ -29,11 +29,12 @@ export type SidebarLink = {
   }>;
 };
 
-export const SidebarShell = ({ tag, navLabel, items, links, children }: PropsWithChildren<{
+export const SidebarShell = ({ tag, navLabel, items, links, headerAction, children }: PropsWithChildren<{
   tag: string;
   navLabel: string;
   items: readonly SidebarItem[];
   links: readonly SidebarLink[];
+  headerAction?: ReactNode;
 }>) => {
   const t = useTranslations("staff");
   const user = useSessionUser();
@@ -48,7 +49,10 @@ export const SidebarShell = ({ tag, navLabel, items, links, children }: PropsWit
       <aside className="flex shrink-0 flex-col gap-4 border-b border-border p-3 lg:sticky lg:top-0 lg:h-dvh lg:w-64 lg:border-r lg:border-b-0 lg:p-4">
         <div className="flex items-center justify-between gap-2 px-1">
           <BrandLockup width={104} height={42} className="h-9 w-auto" />
-          <Badge variant="secondary">{tag}</Badge>
+          <div className="flex items-center gap-1">
+            {headerAction}
+            <Badge variant="secondary">{tag}</Badge>
+          </div>
         </div>
         <nav aria-label={navLabel} className="flex gap-1 overflow-x-auto lg:flex-1 lg:flex-col lg:overflow-visible">
           {items.map((item) => {

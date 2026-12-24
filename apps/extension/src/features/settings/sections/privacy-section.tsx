@@ -8,8 +8,11 @@ import { Row, SwitchRow } from "@/ui/row";
 import { Section } from "@/ui/section";
 import { Sheet } from "@/ui/sheet";
 import { useToast } from "@/ui/toast";
-import { RiDownload2Line } from "@remixicon/react";
+import { RiBarChartBoxLine, RiDeleteBinLine, RiDownload2Line, RiFileDownloadLine } from "@remixicon/react";
 import { useState } from "react";
+import { SettingsIcon } from "@/features/settings/icon";
+
+const ICON_CLASS = "size-[18px] text-muted";
 
 export const PrivacySection = () => {
   const { state, refresh } = useExtensionState();
@@ -43,6 +46,7 @@ export const PrivacySection = () => {
       <Group>
         <SwitchRow
           align="start"
+          leading={<SettingsIcon icon={<RiBarChartBoxLine className={ICON_CLASS} />} />}
           title={t("settings.analytics")}
           description={
             <span className="flex flex-col gap-1.5">
@@ -56,6 +60,7 @@ export const PrivacySection = () => {
         />
 
         <Row
+          leading={<SettingsIcon icon={<RiFileDownloadLine className={ICON_CLASS} />} />}
           title={t("settings.export")}
           description={t("settings.exportHint")}
           trailing={
@@ -66,6 +71,7 @@ export const PrivacySection = () => {
         />
 
         <Row
+          leading={<SettingsIcon icon={<RiDeleteBinLine className="size-[18px] text-danger" />} />}
           title={t("settings.delete")}
           description={t("settings.deleteHint")}
           trailing={

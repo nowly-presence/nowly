@@ -2,7 +2,7 @@ import { FALLBACK_LOCALE } from "@nowly/locales";
 import { formatBytes, getPresenceAliasIssues, type PresenceAliasEntry } from "@nowly/shared";
 import { generateChangelog, translateChangelog } from "@/shared/changelog.service";
 import { sha256Base64Url } from "@/shared/crypto.service";
-import { announcePresence } from "./presence-announcement";
+import { schedulePresenceAnnouncement } from "./announcement/queue";
 import { serializeJsonField } from "./presence.service";
 import { getAllPresenceMetas, getAllPresenceSlugs, getPresenceVersion, getVersionHistory, savePresenceRelease, setArchived } from "./presence.repository";
 
@@ -171,7 +171,7 @@ export const processPresenceSync = async (body: PresenceSyncBody): Promise<Prese
       },
       archived: false
     });
-    void announcePresence({
+    await schedulePresenceAnnouncement({
       slug: p.slug,
       name: p.name,
       version,
@@ -183,7 +183,7 @@ export const processPresenceSync = async (body: PresenceSyncBody): Promise<Prese
         discord: p.metadata?.author?.discord,
         github: p.authorGithub ?? p.metadata?.author?.github
       }
-    });
+    }).catch((error: unknown) => console.warn(`Presence announcement scheduling failed for ${p.slug}`, error));
     results.push({
       slug: p.slug,
       version,

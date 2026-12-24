@@ -1,0 +1,28 @@
+{
+  "donatePage": {
+    "title": "Apoiar o Nowly",
+    "description": "A extensão e o app de desktop são gratuitos, sem anúncios nem assinaturas. As doações pagam servidores, CDN e desenvolvimento.",
+    "where": {
+      "title": "Para onde vão as doações",
+      "description": "Cada contribuição ajuda a manter o Nowly funcionando e independente.",
+      "items": [
+        {
+          "title": "Servidores e API",
+          "description": "Hospedagem do site, da biblioteca de presenças e do formulário de contato."
+        },
+        {
+          "title": "CDN e downloads",
+          "description": "Entrega rápida e confiável de atualizações da extensão, instaladores e arquivos de presenças."
+        },
+        {
+          "title": "Tempo de desenvolvimento",
+          "description": "Mais tempo para novas presenças, correções e melhorias na extensão e no app de desktop."
+        },
+        {
+          "title": "Gratuito para todos",
+          "description": "Sem anúncios nem assinaturas, para que o Nowly continue acessível a todos os usuários."
+        }
+      ]
+    }
+  }
+}

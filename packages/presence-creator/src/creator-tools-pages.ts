@@ -1,10 +1,10 @@
 import { SUPPORTED_LOCALES } from "@nowly/locales";
 import { z } from "zod";
 import { missingVariables } from "./creator-activity";
-import { BUTTONS_MAX, createButton, createPage, creatorId, EXTRA_PATHS_MAX } from "./creator-draft";
-import { BUTTON_LABEL_MAX_LENGTH, PAGE_NAME_MAX_LENGTH, PAGE_TEXT_MAX_LENGTH, PAGES_MAX, PATH_MAX_LENGTH, TEMPLATE_MAX_LENGTH } from "./creator-schema";
+import { createPage, creatorId, EXTRA_PATHS_MAX } from "./creator-draft";
+import { PAGE_NAME_MAX_LENGTH, PAGE_TEXT_MAX_LENGTH, PAGES_MAX, PATH_MAX_LENGTH, TEMPLATE_MAX_LENGTH } from "./creator-schema";
 import { defineTool, editPage, fail, knownVariables, pageIndex, textFor, variableIn } from "./creator-tool-kit";
-import type { CreatorImage, CreatorLink, CreatorPage } from "./creator-types";
+import type { CreatorImage, CreatorPage, CreatorSmallImage } from "./creator-types";
 
 const locale = z.enum(SUPPORTED_LOCALES).optional();
 const page = z.string().min(1).describe("Page id or name");
@@ -12,7 +12,7 @@ const matchMode = z.enum(["any", "equals", "startsWith", "contains", "pattern", 
 const activityType = z.enum(["watching", "listening", "playing", "competing"]);
 const path = z.string().max(PATH_MAX_LENGTH);
 
-const imageInput = z.discriminatedUnion("kind", [
+export const imageInput = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("logo") }),
   z.object({
     kind: z.literal("variable"),
@@ -24,8 +24,9 @@ const imageInput = z.discriminatedUnion("kind", [
   })
 ]);
 
-const linkInput = z.discriminatedUnion("kind", [
-  z.object({ kind: z.literal("page") }),
+const smallImageInput = z.discriminatedUnion("kind", [
+  z.object({ kind: z.literal("none") }),
+  z.object({ kind: z.literal("icon") }),
   z.object({
     kind: z.literal("variable"),
     variable: z.string().min(1)
@@ -242,44 +243,47 @@ export const PAGE_TOOLS = [
       })
   }),
   defineTool({
-    name: "add_button",
+    name: "set_page_small_image",
     group: "pages",
-    description: "Adds a button with a label and a link.",
+    description:
+      "Picks the small image, the round badge at the bottom right of the large image: the presence icon, a variable read from the page, a custom template, or none to remove it.",
     input: z.object({
       page,
-      label: z.string().min(1).max(BUTTON_LABEL_MAX_LENGTH),
-      link: linkInput.default({ kind: "page" }),
-      locale
+      image: smallImageInput
     }),
     run: (draft, input) =>
       editPage(draft, input.page, (current) => {
-        if (current.buttons.length >= BUTTONS_MAX) return fail(`At most ${BUTTONS_MAX} buttons.`);
+        const { image } = input;
 
-        let link: CreatorLink;
-
-        if (input.link.kind === "variable") {
-          const found = variableIn(current, input.link.variable);
-
-          if (!found) return fail(`No variable "${input.link.variable}" on this page.`);
-
-          link = {
-            kind: "variable",
-            variableId: found.id
-          };
-        } else link = input.link;
-
-        const button = {
-          ...createButton(),
-          label: textFor(draft, {}, input.label, input.locale),
-          link
-        };
-        return {
+        if (image.kind === "none") return {
           page: {
             ...current,
-            buttons: [...current.buttons, button]
+            smallImage: undefined
           },
-          summary: input.label
+          summary: "none"
         };
+        if (image.kind !== "variable") return {
+          page: {
+            ...current,
+            smallImage: image
+          },
+          summary: image.kind
+        };
+
+        const found = variableIn(current, image.variable);
+
+        return found
+          ? {
+              page: {
+                ...current,
+                smallImage: {
+                  kind: "variable",
+                  variableId: found.id
+                } satisfies CreatorSmallImage
+              },
+              summary: found.name
+            }
+          : fail(`No variable "${image.variable}" on this page.`);
       })
   })
 ];

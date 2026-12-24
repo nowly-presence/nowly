@@ -1,0 +1,10 @@
+{
+  "discordPage": {
+    "eyebrow": "コミュニティ",
+    "title": "Nowly の Discord に参加",
+    "description": "質問をしたり、新しいプラットフォームを提案したり、Nowly を作り使う人たちとヒントを交換しましょう。",
+    "cta": "サーバーに参加",
+    "members": "{count, plural, other {# 人のメンバー}}",
+    "online": "{count, number} 人オンライン"
+  }
+}

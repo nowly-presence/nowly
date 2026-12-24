@@ -90,35 +90,29 @@ const renderImage = async (input: PresenceAnnouncement): Promise<Buffer | null> 
   }
 };
 
-// Never throws: a Discord outage must not fail the release sync.
-export const announcePresence = async (input: PresenceAnnouncement): Promise<void> => {
+export const postPresenceAnnouncement = async (input: PresenceAnnouncement): Promise<void> => {
   const webhookUrl = serverEnv.DISCORD_WEBHOOK_PRESENCE_URL;
 
-  if (!webhookUrl) return;
+  if (!webhookUrl) throw new Error("DISCORD_WEBHOOK_PRESENCE_URL is not configured.");
 
-  try {
-    const image = await renderImage(input);
+  const image = await renderImage(input);
 
-    const discord = input.author?.discord?.trim();
-    const inServer = discord && DISCORD_ID.test(discord) ? (await isCommunityMember(discord)) === true : false;
-    const message = {
-      ...input,
-      author: { ...input.author, inServer }
-    };
+  const discord = input.author?.discord?.trim();
+  const inServer = discord && DISCORD_ID.test(discord) ? (await isCommunityMember(discord)) === true : false;
+  const message = {
+    ...input,
+    author: { ...input.author, inServer }
+  };
+  const form = new FormData();
 
-    const form = new FormData();
+  form.set("payload_json", JSON.stringify(buildPresenceAnnouncement(message, image !== null)));
 
-    form.set("payload_json", JSON.stringify(buildPresenceAnnouncement(message, image !== null)));
+  if (image) form.set("files[0]", new Blob([new Uint8Array(image)], { type: "image/png" }), IMAGE_NAME);
 
-    if (image) form.set("files[0]", new Blob([new Uint8Array(image)], { type: "image/png" }), IMAGE_NAME);
+  const response = await fetch(webhookUrl, {
+    method: "POST",
+    body: form
+  });
 
-    const response = await fetch(webhookUrl, {
-      method: "POST",
-      body: form
-    });
-
-    if (!response.ok) console.warn(`Presence announcement rejected (${response.status}) for ${input.slug}`);
-  } catch (error) {
-    console.warn(`Presence announcement failed for ${input.slug}`, error);
-  }
+  if (!response.ok) throw new Error(`Presence announcement rejected (${response.status})`);
 };

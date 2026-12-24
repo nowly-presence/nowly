@@ -33,10 +33,6 @@
       "title": "Nowly Canary",
       "description": "테스트용 패키징되지 않은 Chrome 또는 Firefox 빌드를 다운로드하세요."
     },
-    "support": {
-      "title": "도움말 및 문의",
-      "description": "Discord에서 Nowly 도움을 받고, GitHub에서 버그나 고장 난 프레즌스를 신고하거나, 팀에 비공개로 문의하세요."
-    },
     "branding": {
       "title": "브랜딩",
       "description": "Nowly의 로고 조합과 브랜드 색상."
@@ -72,6 +68,18 @@
     "create-with-ai": {
       "title": "AI로 프레즌스 만들기",
       "description": "AI 클라이언트를 Nowly에 연결해 어떤 웹사이트든 Discord 프레즌스를 만들게 하세요."
+    },
+    "contact": {
+      "title": "문의하기",
+      "description": "Nowly 도움을 받거나 버그, 누락된 프레즌스를 신고하거나 팀에 비공개 메시지를 보내세요."
+    },
+    "discord": {
+      "title": "Nowly Discord 참여하기",
+      "description": "팀과 다른 사용자에게 도움을 받고, 새로운 소식을 확인하고, 프레즌스와 기능 아이디어를 공유하세요."
+    },
+    "donate": {
+      "title": "Nowly 후원하기",
+      "description": "Nowly는 광고도 구독도 없는 무료 도구입니다. 후원금이 어디에 쓰이는지 확인하고 Ko-fi 또는 GitHub Sponsors로 프로젝트를 후원하세요."
     }
   },
   "not-found": {

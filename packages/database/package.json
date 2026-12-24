@@ -55,6 +55,8 @@
     "./schema/feature-flag/*": "./src/schema/feature-flag/*.ts",
     "./schema/redeem-code": "./src/schema/redeem-code/index.ts",
     "./schema/redeem-code/*": "./src/schema/redeem-code/*.ts",
+    "./schema/notification": "./src/schema/notification/index.ts",
+    "./schema/notification/*": "./src/schema/notification/*.ts",
     "./migrate": "./src/migrate.ts"
   },
   "scripts": {

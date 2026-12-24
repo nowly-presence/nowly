@@ -1,5 +1,27 @@
 {
   "staff": {
+    "notifications-title": "Benachrichtigungen",
+    "notifications-empty": "Noch keine Benachrichtigungen.",
+    "notifications-mark-all": "Alle als gelesen markieren",
+    "notifications-enable": "Benachrichtigungen aktivieren",
+    "notifications-enable-description": "Erhalte eine Benachrichtigung, wenn eine Presence zur Prüfung gesendet wird oder eine Meldung eine neue Nachricht erhält, auch wenn diese Seite geschlossen ist.",
+    "notifications-enabled": "Benachrichtigungen sind aktiviert",
+    "notifications-blocked": "Benachrichtigungen sind in deinem Browser blockiert.",
+    "notifications-unsupported": "Dieser Browser unterstützt keine Benachrichtigungen.",
+    "notifications-open": "Öffnen",
+    "notification-submission-create-title": "Neue Presence zur Prüfung: {name}",
+    "notification-submission-update-title": "Aktualisierung zur Prüfung: {name}",
+    "notification-submission-body": "{author} hat diese Presence zur Prüfung gesendet.",
+    "notification-report-created-title": "Neue Meldung: {name}",
+    "notification-report-message-title": "Neue Nachricht: {name}",
+    "notification-report-body": "{author}: {preview}",
+    "col-kind": "Typ",
+    "col-revision": "Revision",
+    "reports-new-messages": "Neue Nachrichten",
+    "reports-translate": "Übersetzen",
+    "reports-translating": "Wird übersetzt...",
+    "reports-show-original": "Original anzeigen",
+    "reports-translate-error": "Diese Nachricht konnte nicht übersetzt werden.",
     "ai-history-title": "KI-Verlauf",
     "ai-history-description": "Tool-Aufrufe der KI beim Erstellen dieser Presence, über alle Autoren hinweg, älteste zuerst. Nur das Team sieht das. Es wird nie veröffentlicht.",
     "ai-history-none": "Zu dieser Presence wurde kein KI-Verlauf angehängt.",
@@ -17,6 +39,12 @@
     "cosmetics-rarity-exotic": "Exotisch",
     "cosmetics-rarity-transcendent": "Transzendent",
     "cosmetics-rarity-unique": "Einzigartig",
-    "cosmetics-rarity-exclusive": "Exklusiv"
+    "cosmetics-rarity-exclusive": "Exklusiv",
+    "announcement-title": "Discord-Ankündigung",
+    "announcement-description": "Zeitfenster für das Ankündigungsbild dieser Präsenz.",
+    "announcement-scheduled": "Geplant für {date}",
+    "announcement-sent": "Veröffentlicht am {date}",
+    "announcement-publish-now": "Jetzt veröffentlichen",
+    "audit-presence-announcement-publish": "hat eine Präsenzankündigung veröffentlicht"
   }
 }

@@ -37,7 +37,7 @@
     "files-title": "Fichiers générés",
     "files-description": "Les fichiers construits par le serveur à partir de la définition. Ce sont ceux qui seraient publiés.",
     "thread-title": "Fil de relecture",
-    "thread-description": "Relectures, commentaires et changements de statut, du plus ancien au plus récent.",
+    "thread-description": "Relectures, commentaires et changements de statut, du plus récent au plus ancien.",
     "thread-empty": "Il ne s'est encore rien passé.",
     "event-submitted": "Envoyée",
     "event-resubmitted": "Renvoyée",

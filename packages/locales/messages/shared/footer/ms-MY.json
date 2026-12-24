@@ -23,7 +23,6 @@
     "docs": "Dokumentasi",
     "changelog": "Nota keluaran",
     "canary": "Canary",
-    "support": "Sokongan",
     "status": "Status",
     "branding": "Penjenamaan",
     "community": "Komuniti",
@@ -40,6 +39,9 @@
     "guides": "Panduan",
     "company": "Nowly",
     "about": "Perihal",
-    "contact": "Hubungi"
+    "contact": "Hubungi",
+    "donate": "Derma",
+    "create-with-ai": "Cipta dengan AI",
+    "back-to-top": "Kembali ke atas"
   }
 }

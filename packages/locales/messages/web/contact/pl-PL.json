@@ -1,0 +1,40 @@
+{
+  "contactPage": {
+    "eyebrow": "Kontakt",
+    "title": "Kontakt",
+    "description": "Pytanie, problem czy pomysł? Wybierz najlepszy kanał albo wyślij zespołowi prywatną wiadomość.",
+    "channels": {
+      "title": "Wybierz kanał",
+      "discord": {
+        "title": "Discord",
+        "description": "Szybkie pytania i pomoc na żywo od zespołu i społeczności."
+      },
+      "email": {
+        "title": "E-mail",
+        "description": "Napisz na {email}, a odpowiemy e-mailem."
+      },
+      "github": {
+        "title": "GitHub",
+        "description": "Zgłoś błąd, zaproponuj funkcję lub zgłoś uszkodzoną obecność publicznie."
+      }
+    },
+    "contact": {
+      "title": "Skontaktuj się z zespołem",
+      "description": "Wyślij nam prywatną wiadomość, a odpowiemy Ci e-mailem.",
+      "required-note": "Pola oznaczone symbolem * są wymagane.",
+      "name": "Imię (opcjonalnie)",
+      "name-placeholder": "Twoje imię",
+      "email": "E-mail",
+      "email-placeholder": "ty@przyklad.pl",
+      "subject": "Temat",
+      "subject-placeholder": "Jak możemy pomóc?",
+      "message": "Wiadomość",
+      "message-placeholder": "Opisz, w czym potrzebujesz pomocy...",
+      "submit": "Wyślij wiadomość",
+      "sending": "Wysyłanie...",
+      "success": "Twoja wiadomość została wysłana.",
+      "error": "Nie udało się wysłać wiadomości. Spróbuj ponownie."
+    },
+    "privacy": "Aby wyeksportować lub usunąć dane, które Nowly przechowuje dla Twojego urządzenia, przejdź do <link>Twoje dane</link>."
+  }
+}

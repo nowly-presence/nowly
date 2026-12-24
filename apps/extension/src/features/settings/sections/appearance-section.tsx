@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { RiComputerLine, RiGlobalLine, RiLayoutRightLine, RiMoonLine, RiSunLine, RiTranslate2, RiWindowLine } from "@remixicon/react";
+import { RiComputerLine, RiFontSize, RiGlobalLine, RiLayoutRightLine, RiLeafLine, RiMoonLine, RiPaletteLine, RiSparklingLine, RiSunLine, RiTranslate2, RiWindowLine } from "@remixicon/react";
 import { FeatureReveal } from "@/components/shared/feature-reveal";
 import { useExtensionState } from "@/hooks/extension-state-provider";
 import { useI18n } from "@/hooks/i18n-provider";
@@ -16,10 +16,12 @@ import { SwitchRow } from "@/ui/row";
 import { Section } from "@/ui/section";
 import { Segmented } from "@/ui/segmented";
 import { Select, type SelectOption } from "@/ui/select";
+import { SettingsIcon } from "@/features/settings/icon";
 
 const PER_PRESENCE = "per-presence";
 
 const optionIconClass = "shrink-0 text-muted";
+const iconClass = "size-[18px] text-muted";
 
 export const AppearanceSection = () => {
   const { state, updateSettings } = useExtensionState();
@@ -45,7 +47,7 @@ export const AppearanceSection = () => {
   return (
     <Section title={t("settings.appearance")}>
       <Group>
-        <FieldRow title={t("settings.theme")}>
+        <FieldRow leading={<SettingsIcon icon={<RiPaletteLine className={iconClass} />} />} title={t("settings.theme")} description={t("settings.themeHint")}>
           <Segmented<AppearanceMode>
             label={t("settings.theme")}
             value={settings.appearance ?? "system"}
@@ -70,7 +72,11 @@ export const AppearanceSection = () => {
           />
         </FieldRow>
         {canChoosePanelMode() && (
-          <FieldRow title={t("settings.panelMode")} description={t("settings.panelModeHint")}>
+          <FieldRow
+            leading={<SettingsIcon icon={<RiLayoutRightLine className={iconClass} />} />}
+            title={t("settings.panelMode")}
+            description={t("settings.panelModeHint")}
+          >
             <Segmented<PanelMode>
               label={t("settings.panelMode")}
               value={resolvePanelMode(settings)}
@@ -91,6 +97,7 @@ export const AppearanceSection = () => {
           </FieldRow>
         )}
         <SwitchRow
+          leading={<SettingsIcon icon={<RiLeafLine className={iconClass} />} />}
           title={t("settings.seasonalThemes")}
           description={t("settings.seasonalThemesHint")}
           checked={settings.seasonalThemes !== false}
@@ -100,6 +107,7 @@ export const AppearanceSection = () => {
         <div>
           <FeatureReveal {...BACKGROUND_ANIMATION_REVEAL} chained text={t("reveal.backgroundAnimation")} hint={t("reveal.backgroundAnimationHint")}>
             <SwitchRow
+              leading={<SettingsIcon icon={<RiSparklingLine className={iconClass} />} />}
               title={t("settings.backgroundAnimation")}
               description={t("settings.backgroundAnimationHint")}
               checked={settings.backgroundAnimation === true}
@@ -108,14 +116,17 @@ export const AppearanceSection = () => {
             />
           </FeatureReveal>
         </div>
-        <FieldRow title={t("settings.textSize")} layout="stacked">
+        <FieldRow
+          leading={<SettingsIcon icon={<RiFontSize className={iconClass} />} />}
+          title={t("settings.textSize")}
+          description={t("settings.textSizeHint")}
+        >
           <FeatureReveal {...TEXT_SIZE_REVEAL} chained nextId={BACKGROUND_ANIMATION_REVEAL.id} text={t("reveal.textSize")} hint={t("reveal.textSizeHint")}>
             <OptionCards<TextSize>
               label={t("settings.textSize")}
               value={settings.textSize ?? "medium"}
               onValueChange={(value) => void updateSettings({ textSize: value })}
-              size="sm"
-              columns={3}
+              variant="inline"
               options={[
                 {
                   value: "normal",
@@ -136,7 +147,12 @@ export const AppearanceSection = () => {
             />
           </FeatureReveal>
         </FieldRow>
-        <FieldRow title={t("settings.language")} controlClassName="w-44">
+        <FieldRow
+          leading={<SettingsIcon icon={<RiGlobalLine className={iconClass} />} />}
+          title={t("settings.language")}
+          description={t("settings.languageHint")}
+          controlClassName="w-44"
+        >
           <Select
             aria-label={t("settings.language")}
             value={preference}
@@ -158,6 +174,7 @@ export const AppearanceSection = () => {
           />
         </FieldRow>
         <FieldRow
+          leading={<SettingsIcon icon={<RiTranslate2 className={iconClass} />} />}
           title={t("settings.presenceLanguage")}
           description={t("settings.presenceLanguageHint")}
           note={restricted ? t("settings.presenceLanguageNote", { perPresence: t("settings.perPresence") }) : undefined}

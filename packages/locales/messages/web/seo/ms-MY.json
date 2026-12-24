@@ -33,10 +33,6 @@
       "title": "Nowly Canary",
       "description": "Muat turun pembinaan Chrome atau Firefox yang tidak dibungkus digunakan untuk ujian."
     },
-    "support": {
-      "title": "Bantuan dan hubungan",
-      "description": "Dapatkan bantuan dengan Nowly di Discord, laporkan pepijat atau kehadiran yang rosak di GitHub, atau tulis kepada pasukan secara peribadi."
-    },
     "branding": {
       "title": "Penjenamaan",
       "description": "Susunan logo dan warna jenama untuk Nowly."
@@ -72,6 +68,18 @@
     "create-with-ai": {
       "title": "Cipta presence dengan AI",
       "description": "Sambungkan klien AI anda ke Nowly dan biar ia membina presence Discord untuk mana-mana laman web."
+    },
+    "contact": {
+      "title": "Hubungi",
+      "description": "Dapatkan bantuan dengan Nowly, laporkan pepijat atau kehadiran yang hilang, atau hantar mesej peribadi kepada pasukan."
+    },
+    "discord": {
+      "title": "Sertai Discord Nowly",
+      "description": "Dapatkan bantuan daripada pasukan dan pengguna lain, ikuti berita terkini dan kongsi idea untuk kehadiran dan ciri."
+    },
+    "donate": {
+      "title": "Sokong Nowly",
+      "description": "Nowly percuma, tanpa iklan atau langganan. Lihat ke mana derma pergi dan sokong projek di Ko-fi atau GitHub Sponsors."
     }
   },
   "not-found": {

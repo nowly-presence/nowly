@@ -233,7 +233,7 @@
       },
       {
         "title": "Contact",
-        "body": "Courriel : <a href=\"mailto:{publisherEmail}\">{publisherEmail}</a> ou utilisez le formulaire privé de la <a href=\"/support\">page support</a>. Voir les <a href=\"/legal-notice\">mentions légales</a>."
+        "body": "Courriel : <a href=\"mailto:{publisherEmail}\">{publisherEmail}</a> ou utilisez le formulaire privé de la <a href=\"/contact\">page contact</a>. Voir les <a href=\"/legal-notice\">mentions légales</a>."
       }
     ]
   }

@@ -1,5 +1,7 @@
-import { ButtonAnchor } from "@nowly/ui/button-link";
+import { PreviewSurface } from "@/components/preview-surface";
+import { SplitIntro, SplitSection } from "@/features/home/components/split-section";
 import { docsHref } from "@/features/seo/lib/seo";
+import { ButtonAnchor } from "@nowly/ui/button-link";
 import { RiArrowRightLine } from "@remixicon/react";
 import { getTranslations } from "next-intl/server";
 
@@ -12,28 +14,16 @@ export const OpenSourceSection = async () => {
   const t = await getTranslations("open-source");
 
   return (
-    <section className="home-section-deferred px-5 py-28 sm:px-10 sm:py-36">
-      <div className="mx-auto grid w-full max-w-[1200px] items-center gap-12 lg:grid-cols-[minmax(0,24rem)_minmax(0,1fr)] lg:gap-16">
-        <div>
-          <p className="mb-3 text-[0.7rem] font-medium uppercase tracking-[0.2em] text-accent">{t("eyebrow")}</p>
-          <h2 className="text-pretty text-[26px] font-normal leading-tight text-foreground sm:text-[2.15rem]">{t("title")}</h2>
-          <p className="mt-2 text-base leading-relaxed text-muted-foreground sm:text-lg">{t("description")}</p>
-          <div className="mt-8">
-            <ButtonAnchor href={docsHref("/presence-development/creating-your-first-presence")} rel="noreferrer" target="_blank" variant="inverted">
-              {t("docs")}
-              <RiArrowRightLine data-icon="inline-end" />
-            </ButtonAnchor>
-          </div>
-        </div>
-
-        <div className="overflow-hidden rounded-[16px] bg-code-surface shadow-[0_0_0_1px_var(--border)]">
-          <div className="flex items-center gap-2 border-b border-border px-4 py-2.5">
+    <SplitSection
+      media={
+        <PreviewSurface>
+          <div className="flex items-center gap-2 border-b border-border px-5 py-3">
             <span className="size-2 rounded-full bg-foreground/20" />
             <span className="size-2 rounded-full bg-foreground/20" />
             <span className="size-2 rounded-full bg-foreground/20" />
             <span className="ml-2 font-mono text-[11px] tracking-wide text-muted-foreground">{t("file")}</span>
           </div>
-          <pre className="overflow-x-auto p-5 font-mono text-[13px] leading-[1.7] sm:text-sm">
+          <pre className="overflow-x-auto p-5 font-mono text-[13px] leading-[1.7] sm:p-6">
             <code>
               <span className={muted}>{"const "}</span>
               <span className={fn}>presence</span>
@@ -75,8 +65,15 @@ export const OpenSourceSection = async () => {
               <span className={muted}>{"})"}</span>
             </code>
           </pre>
-        </div>
-      </div>
-    </section>
+        </PreviewSurface>
+      }
+    >
+      <SplitIntro eyebrow={t("eyebrow")} title={t("title")} description={t("description")}>
+        <ButtonAnchor href={docsHref("/presence-development/creating-your-first-presence")} rel="noreferrer" target="_blank" variant="inverted">
+          {t("docs")}
+          <RiArrowRightLine data-icon="inline-end" />
+        </ButtonAnchor>
+      </SplitIntro>
+    </SplitSection>
   );
 };

@@ -1,7 +1,8 @@
 import { adminAuditEvent } from "@nowly/database/schema/admin";
 import { user } from "@nowly/database/schema/auth";
 import { creatorPresence, presenceSubmission, presenceSubmissionEvent, presenceSubmissionRevision } from "@nowly/database/schema/creator";
-import { presence } from "@nowly/database/schema/presence";
+import { staffNotification } from "@nowly/database/schema/notification";
+import { presence, presenceAnnouncement } from "@nowly/database/schema/presence";
 import { creatorDefinition, presenceFolder, presenceSlug } from "@nowly/presence-creator";
 import { sampleCreatorDraft } from "@nowly/presence-creator/creator-fixtures";
 import { eq } from "drizzle-orm";
@@ -375,6 +376,61 @@ describe("submitting a presence", () => {
     expect(reserved.json().error).toBe("DISCORD_APP_RESERVED");
   });
 
+  it("notifies staff when a presence enters the submitted column, including resubmissions", async () => {
+    const { id } = (await submit()).json();
+
+    const first = await database.db.select().from(staffNotification);
+    expect(first.map((row) => row.userId).sort()).toEqual([ADMIN, MODERATOR].sort());
+    expect(first[0]).toMatchObject({
+      kind: "submission_submitted",
+      targetId: id,
+      subject: SAMPLE.name,
+      actorName: AUTHOR,
+      readAt: null
+    });
+    expect(first[0].details).toMatchObject({
+      submissionKind: "create",
+      revision: 1
+    });
+
+    await review(MODERATOR, id, {
+      revision: 1,
+      verdict: "request_changes",
+      message: "Again"
+    });
+    await submit(creator, {
+      definition: definition({ color: "#123456" }),
+      translate: true
+    });
+
+    const notifications = await database.db.select().from(staffNotification).where(eq(staffNotification.targetId, id));
+    expect(notifications).toHaveLength(4);
+    expect(
+      notifications.filter(
+        (row) =>
+          row.kind === "submission_submitted" &&
+          (
+            row.details as {
+              revision?: number;
+            }
+          ).revision === 2
+      )
+    ).toHaveLength(2);
+    expect(
+      notifications.find(
+        (row) =>
+          (
+            row.details as {
+              revision?: number;
+            }
+          ).revision === 2
+      )
+    ).toMatchObject({
+      subject: SAMPLE.name,
+      actorName: AUTHOR
+    });
+  });
+
   it("answers 422 with a readable message for an invalid definition", async () => {
     const res = await submit(creator, {
       definition: definition({
@@ -694,6 +750,31 @@ describe("creator presences", () => {
   });
 });
 
+describe("dismissing a refused submission", () => {
+  const dismiss = async (id: string) =>
+    inject(await app(), {
+      method: "DELETE",
+      url: `/me/presence-submissions/${id}`,
+      headers: creator
+    });
+
+  it("hides it from its author only once refused, and keeps it for staff", async () => {
+    const { id } = (await submit()).json();
+
+    expect((await dismiss(id)).statusCode).toBe(409);
+
+    await review(MODERATOR, id, {
+      revision: 1,
+      verdict: "reject",
+      message: "Not suitable"
+    });
+    expect((await dismiss("unknown")).statusCode).toBe(404);
+    expect((await dismiss(id)).statusCode).toBe(204);
+    expect((await asSession(AUTHOR, { url: "/me/creations" })).json().items).toEqual([]);
+    expect((await asSession(MODERATOR, { url: "/presence-submissions/queue?status=rejected" })).json().items).toHaveLength(1);
+  });
+});
+
 describe("account creations", () => {
   it("lists only the signed-in author's creations with their name", async () => {
     const { id } = (await submit()).json();
@@ -736,11 +817,17 @@ describe("account creations", () => {
     expect((await inject(await app(), { url: "/me/published-presences" })).statusCode).toBe(401);
   });
 
-  it("names queue items and the detail view", async () => {
+  it("names queue items and the detail view and exposes the submission assets in the queue", async () => {
     const { id } = (await submit()).json();
 
-    expect((await asSession(MODERATOR, { url: "/presence-submissions/queue" })).json().items[0]).toMatchObject({ name: SAMPLE.name });
-    expect((await detail(AUTHOR, id)).json()).toMatchObject({ name: SAMPLE.name });
+    const item = (await asSession(MODERATOR, { url: "/presence-submissions/queue" })).json().items[0];
+    const view = (await detail(AUTHOR, id)).json();
+    expect(item).toMatchObject({ name: SAMPLE.name });
+    expect(view).toMatchObject({ name: SAMPLE.name });
+    expect(item.assets).toEqual(view.assets);
+    expect(item.assets.thumbnail).toMatch(/^https:\/\/cdn\.test\//);
+    expect(item.assets.logo).toMatch(/^https:\/\/cdn\.test\//);
+    expect(item.assets.icon).toMatch(/^https:\/\/cdn\.test\//);
   });
 });
 
@@ -783,6 +870,69 @@ describe("reviewing and publishing", () => {
     expect((await database.db.select().from(adminAuditEvent)).map((event) => event.action)).toEqual(["submission.review", "submission.publish"]);
   });
 
+  it("lets an admin review and publish their own submission", async () => {
+    await database.db.update(user).set({ discordId: "9999" }).where(eq(user.id, ADMIN));
+    const adminCreator = {
+      authorization: `Bearer ${await seedExtensionToken({
+        userId: ADMIN,
+        scopes: ["creator"]
+      })}`
+    };
+    const { id } = (await submit(adminCreator)).json();
+
+    const proposed = await inject(await app(), {
+      method: "POST",
+      url: `/presence-submissions/${id}/proposals`,
+      headers: adminCreator,
+      payload: {
+        revision: 1,
+        message: "Changed the color",
+        definition: definition({ color: "#123456" })
+      }
+    });
+    expect(proposed.json().status).toBe("changes_requested");
+
+    const resent = await submit(adminCreator, {
+      definition: definition({ color: "#123456" }),
+      translate: true
+    });
+    expect(resent.json()).toMatchObject({
+      id,
+      status: "submitted",
+      revision: 2
+    });
+    expect(
+      (
+        await review(ADMIN, id, {
+          revision: 2,
+          verdict: "approve"
+        })
+      ).json()
+    ).toMatchObject({ status: "approved" });
+    expect((await publish(ADMIN, id, 2)).json()).toMatchObject({
+      status: "in_progress",
+      withoutReview: false
+    });
+  });
+
+  it("refuses a moderator reviewing their own submission", async () => {
+    await database.db.update(user).set({ discordId: "7777" }).where(eq(user.id, MODERATOR));
+    const moderatorCreator = {
+      authorization: `Bearer ${await seedExtensionToken({
+        userId: MODERATOR,
+        scopes: ["creator"]
+      })}`
+    };
+    const { id } = (await submit(moderatorCreator)).json();
+
+    const res = await review(MODERATOR, id, {
+      revision: 1,
+      verdict: "approve"
+    });
+    expect(res.statusCode).toBe(403);
+    expect(res.json().error).toBe("OWN_SUBMISSION");
+  });
+
   it("marks a direct admin publication as published without review", async () => {
     const { id } = (await submit()).json();
     expect((await publish(ADMIN, id, 1)).json().withoutReview).toBe(true);
@@ -793,6 +943,74 @@ describe("reviewing and publishing", () => {
       actor: { id: ADMIN },
       details: { withoutReview: true }
     });
+  });
+
+  it("shows the scheduled announcement on the review detail and lets an admin publish it now", async () => {
+    const { id } = (await submit()).json();
+    await database.db.update(presenceSubmission).set({ status: "in_progress" }).where(eq(presenceSubmission.id, id));
+    const scheduledFor = new Date(Date.now() + 60 * 60 * 1000);
+    await database.db.insert(presence).values({ slug });
+    await database.db.insert(presenceAnnouncement).values({
+      id: "announcement-1",
+      slug,
+      version: "1.0.0",
+      kind: "published",
+      payload: {
+        slug,
+        name: SAMPLE.name,
+        version: "1.0.0",
+        kind: "published",
+        changelog: "First release."
+      },
+      scheduledFor
+    });
+
+    expect((await detail(MODERATOR, id)).json().announcement).toMatchObject({
+      id: "announcement-1",
+      scheduledFor: scheduledFor.toISOString(),
+      status: "scheduled",
+      sentAt: null
+    });
+
+    const url = `/presence-submissions/${id}/announcement/publish-now`;
+    expect(
+      (
+        await asSession(MODERATOR, {
+          method: "POST",
+          url
+        })
+      ).statusCode
+    ).toBe(403);
+    vi.stubEnv("DISCORD_WEBHOOK_PRESENCE_URL", "https://discord.com/api/webhooks/test/token");
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (input: string | URL | Request) => {
+        if (String(input).includes("cdn.nowly.me")) return new Response(null, { status: 404 });
+
+        return new Response(null, { status: 204 });
+      })
+    );
+
+    const published = await asSession(ADMIN, {
+      method: "POST",
+      url
+    });
+    expect(published.statusCode).toBe(200);
+    expect(published.json()).toMatchObject({
+      id: "announcement-1",
+      status: "sent"
+    });
+    expect((await detail(ADMIN, id)).json().announcement).toMatchObject({
+      id: "announcement-1",
+      status: "sent"
+    });
+
+    const again = await asSession(ADMIN, {
+      method: "POST",
+      url
+    });
+    expect(again.statusCode).toBe(409);
+    expect(again.json().error).toBe("ANNOUNCEMENT_NOT_SCHEDULED");
   });
 
   it("refuses stale revisions, own reviews, invalid transitions and empty change requests", async () => {

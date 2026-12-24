@@ -1,0 +1,28 @@
+{
+  "donatePage": {
+    "title": "Support Nowly",
+    "description": "The extension and the desktop app are free, with no ads or subscriptions. Donations pay for servers, the CDN and development time.",
+    "where": {
+      "title": "Where your donation goes",
+      "description": "Every contribution helps keep Nowly running and independent.",
+      "items": [
+        {
+          "title": "Servers and API",
+          "description": "Hosting for the website, the presence library and the contact form."
+        },
+        {
+          "title": "CDN and downloads",
+          "description": "Fast, reliable delivery of extension updates, installers and presence files."
+        },
+        {
+          "title": "Development time",
+          "description": "More time for new presences, fixes and improvements to the extension and desktop app."
+        },
+        {
+          "title": "Free for everyone",
+          "description": "No ads and no subscriptions, so Nowly stays accessible to every user."
+        }
+      ]
+    }
+  }
+}

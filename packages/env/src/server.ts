@@ -54,7 +54,10 @@ export const serverEnv = createEnv({
     WORKERS_AI_API_TOKEN: required.optional(),
     WORKERS_AI_MODEL: required.default("@cf/google/gemma-4-26b-a4b-it"),
     STATUS_CHECK_INTERVAL_HOURS: z.coerce.number().int().positive().default(1),
-    STATUS_SAMPLE_LIMIT: z.coerce.number().int().positive().default(168)
+    STATUS_SAMPLE_LIMIT: z.coerce.number().int().positive().default(168),
+    VAPID_PUBLIC_KEY: required.optional(),
+    VAPID_PRIVATE_KEY: required.optional(),
+    VAPID_SUBJECT: required.default("mailto:hello@nowly.me")
   },
   runtimeEnv: process.env,
   emptyStringAsUndefined: true,

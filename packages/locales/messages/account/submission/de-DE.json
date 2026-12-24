@@ -37,7 +37,7 @@
     "files-title": "Generierte Dateien",
     "files-description": "Die Dateien, die der Server aus der Definition erstellt hat. Sie würden veröffentlicht.",
     "thread-title": "Prüfverlauf",
-    "thread-description": "Prüfungen, Kommentare und Statusänderungen, älteste zuerst.",
+    "thread-description": "Prüfungen, Kommentare und Statusänderungen, neueste zuerst.",
     "thread-empty": "Noch ist nichts passiert.",
     "event-submitted": "Eingereicht",
     "event-resubmitted": "Erneut gesendet",

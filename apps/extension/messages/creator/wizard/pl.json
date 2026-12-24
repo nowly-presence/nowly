@@ -136,5 +136,8 @@
   "creator.options.enabled": "Enabled",
   "creator.options.nameFrameHint": "Used in rules and texts.",
   "creator.options.nameField": "Technical name",
-  "creator.identity.addressHint": "Subdomains are included."
+  "creator.identity.addressHint": "Subdomains are included.",
+  "creator.home.deleteRejectedDescription": "Ta odrzucona obecność zostanie usunięta z Twojego konta i ze wszystkich zsynchronizowanych urządzeń. Nie będzie można jej odzyskać. Recenzenci zachowują własną historię.",
+  "creator.home.deleteForever": "Usuń na stałe",
+  "creator.identity.pickColor": "Pobierz kolor z ekranu"
 }

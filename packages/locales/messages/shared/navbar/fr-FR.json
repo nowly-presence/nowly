@@ -3,8 +3,8 @@
     "skip-content": "Aller au contenu",
     "docs": "Documentation",
     "library": "Bibliothèque",
-    "roadmap": "Feuille de route",
     "open-menu": "Ouvrir le menu",
-    "guides": "Guides"
+    "guides": "Guides",
+    "changelog": "Notes de mise à jour"
   }
 }

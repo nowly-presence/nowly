@@ -7,7 +7,7 @@
 
   **Show what you watch, listen to and do on the web as a Discord Rich Presence.**
 
-  [Get Nowly](https://nowly.me/extension) · [Explore presences](https://nowly.me/library) · [Documentation](https://docs.nowly.me) · [Get help](https://nowly.me/support) · [Sponsor Nowly](https://github.com/sponsors/nowly-presence)
+  [Get Nowly](https://nowly.me/extension) · [Explore presences](https://nowly.me/library) · [Documentation](https://docs.nowly.me) · [Get help](https://nowly.me/contact) · [Sponsor Nowly](https://github.com/sponsors/nowly-presence)
 </div>
 
 ## How it works

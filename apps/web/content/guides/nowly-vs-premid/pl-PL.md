@@ -51,4 +51,4 @@ PreMiD i Nowly są otwartoźródłowe. Publiczne repozytoria Nowly (aplikacja, p
 3. Zainstaluj z [biblioteki](/library) obecności zastępujące te, których używałeś.
 4. Sprawdź diagnostykę w panelu bocznym, a potem swój profil na Discordzie.
 
-Jeśli w bibliotece brakuje czegoś, z czego korzystałeś w PreMiD, poproś o dodanie na [stronie pomocy](/support). Nowe obecności pojawiają się regularnie, a każdy może napisać własną, korzystając z [poradnika dla programistów](/guides/create-your-first-presence).
+Jeśli w bibliotece brakuje czegoś, z czego korzystałeś w PreMiD, poproś o dodanie na [stronie pomocy](/contact). Nowe obecności pojawiają się regularnie, a każdy może napisać własną, korzystając z [poradnika dla programistów](/guides/create-your-first-presence).

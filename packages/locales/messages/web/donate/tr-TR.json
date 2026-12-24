@@ -1,0 +1,28 @@
+{
+  "donatePage": {
+    "title": "Nowly'yi destekle",
+    "description": "Uzantı ve masaüstü uygulaması reklamsız ve aboneliksiz ücretsizdir. Bağışlar sunucuları, CDN'i ve geliştirmeyi karşılar.",
+    "where": {
+      "title": "Bağışın nereye gidiyor",
+      "description": "Her katkı Nowly'yi çalışır ve bağımsız tutmaya yardımcı olur.",
+      "items": [
+        {
+          "title": "Sunucular ve API",
+          "description": "Web sitesi, varlık kitaplığı ve iletişim formu için barındırma."
+        },
+        {
+          "title": "CDN ve indirmeler",
+          "description": "Uzantı güncellemeleri, yükleyiciler ve varlık dosyalarının hızlı ve güvenilir dağıtımı."
+        },
+        {
+          "title": "Geliştirme zamanı",
+          "description": "Yeni varlıklar, düzeltmeler ve uzantı ile masaüstü uygulaması iyileştirmeleri için daha fazla zaman."
+        },
+        {
+          "title": "Herkes için ücretsiz",
+          "description": "Reklam ve abonelik olmadan Nowly her kullanıcı için erişilebilir kalır."
+        }
+      ]
+    }
+  }
+}

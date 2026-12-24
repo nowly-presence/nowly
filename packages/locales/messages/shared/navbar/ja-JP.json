@@ -3,8 +3,8 @@
     "skip-content": "本文へ移動",
     "docs": "ドキュメント",
     "library": "ライブラリ",
-    "roadmap": "ロードマップ",
     "open-menu": "メニューを開く",
-    "guides": "ガイド"
+    "guides": "ガイド",
+    "changelog": "リリースノート"
   }
 }

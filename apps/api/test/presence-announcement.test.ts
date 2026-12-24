@@ -1,5 +1,5 @@
-import { haloOpacity, warpTile } from "@/features/presence/announcement/card";
-import { announcePresence, buildPresenceAnnouncement } from "@/features/presence/presence-announcement";
+import { haloOpacity, paletteFor, warpTile } from "@/features/presence/announcement/card";
+import { buildPresenceAnnouncement, postPresenceAnnouncement } from "@/features/presence/presence-announcement";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("@nowly/env/server", async (importOriginal) => {
@@ -24,7 +24,10 @@ const input = {
 } as const;
 
 describe("presence announcement", () => {
-  afterEach(() => vi.restoreAllMocks());
+  afterEach(() => {
+    vi.restoreAllMocks();
+    vi.unstubAllGlobals();
+  });
 
   it("posts the title, name, changelog and page link", () => {
     const message = buildPresenceAnnouncement(input, true);
@@ -86,6 +89,15 @@ describe("presence announcement", () => {
     expect(haloOpacity("#ffffff")).toBeCloseTo(0.18, 2);
   });
 
+  it("uses a light background for dark accents and the dark one for light accents", () => {
+    expect(paletteFor("#1f1118").background).toBe("#EEF5FC");
+    expect(paletteFor("#5e3f52").background).toBe("#EEF5FC");
+    expect(paletteFor("#cb1f27").background).toBe("#EEF5FC");
+    expect(paletteFor("#4287f5").background).toBe("#07080C");
+    expect(paletteFor("#f5429c").background).toBe("#07080C");
+    expect(paletteFor("#f2edf0").background).toBe("#07080C");
+  });
+
   it("warps the tile into the 3D quad", () => {
     const flat = Buffer.alloc(8 * 8 * 4, 255);
     const out = warpTile(flat, 8, 414);
@@ -94,10 +106,10 @@ describe("presence announcement", () => {
     expect(out[3]).toBe(0);
   });
 
-  it("swallows a webhook failure", async () => {
+  it("rejects when the webhook fails", async () => {
     vi.spyOn(console, "warn").mockImplementation(() => undefined);
     vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("down")));
 
-    await expect(announcePresence(input)).resolves.toBeUndefined();
+    await expect(postPresenceAnnouncement(input)).rejects.toThrow("down");
   });
 });

@@ -37,7 +37,7 @@
     "files-title": "Wygenerowane pliki",
     "files-description": "Pliki zbudowane przez serwer na podstawie definicji. To one zostałyby opublikowane.",
     "thread-title": "Wątek sprawdzania",
-    "thread-description": "Recenzje, komentarze i zmiany statusu, od najstarszych.",
+    "thread-description": "Recenzje, komentarze i zmiany statusu, od najnowszych.",
     "thread-empty": "Nic się jeszcze nie wydarzyło.",
     "event-submitted": "Wysłane",
     "event-resubmitted": "Wysłane ponownie",

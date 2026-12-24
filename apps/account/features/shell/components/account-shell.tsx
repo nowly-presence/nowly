@@ -4,6 +4,7 @@ import { useSessionUser } from "@/features/account/components/session-provider";
 import { SidebarShell, type SidebarItem } from "@/features/shell/components/sidebar-shell";
 import { ACCOUNT_TABS } from "@/features/shell/lib/account-tabs";
 import { hasModerationAccess } from "@/features/staff/shell/navigation";
+import { BackToTop } from "@nowly/ui/back-to-top";
 import { RiComputerLine, RiGlobalLine, RiMagicLine, RiShapesLine, RiShieldUserLine, RiUserLine } from "@nowly/ui/icons";
 import { useTranslations } from "next-intl";
 import type { ComponentType, PropsWithChildren } from "react";
@@ -34,23 +35,26 @@ export const AccountShell = ({ children }: PropsWithChildren) => {
   }));
 
   return (
-    <SidebarShell
-      tag={shell("account-badge")}
-      navLabel={shell("account-nav-label")}
-      items={items}
-      links={
-        hasModerationAccess(user.capabilities)
-          ? [
-              {
-                href: "/moderation",
-                label: shell("staff-link"),
-                icon: RiShieldUserLine
-              }
-            ]
-          : []
-      }
-    >
-      {children}
-    </SidebarShell>
+    <>
+      <SidebarShell
+        tag={shell("account-badge")}
+        navLabel={shell("account-nav-label")}
+        items={items}
+        links={
+          hasModerationAccess(user.capabilities)
+            ? [
+                {
+                  href: "/moderation",
+                  label: shell("staff-link"),
+                  icon: RiShieldUserLine
+                }
+              ]
+            : []
+        }
+      >
+        {children}
+      </SidebarShell>
+      <BackToTop />
+    </>
   );
 };

@@ -33,10 +33,6 @@
       "title": "Nowly Canary",
       "description": "Download the unpacked Chrome or Firefox build used for testing."
     },
-    "support": {
-      "title": "Help and contact",
-      "description": "Get help with Nowly on Discord, report a bug or a broken presence on GitHub, or write to the team privately."
-    },
     "branding": {
       "title": "Branding",
       "description": "Logo lockups and brand colors for Nowly."
@@ -72,6 +68,18 @@
     "create-with-ai": {
       "title": "Create presences with AI",
       "description": "Connect your AI client to Nowly and let it build a Discord presence for any website."
+    },
+    "contact": {
+      "title": "Contact us",
+      "description": "Get help with Nowly, report a bug or a missing presence, or send the team a private message."
+    },
+    "discord": {
+      "title": "Join the Nowly Discord",
+      "description": "Get help from the team and other users, follow what is new, and share ideas for presences and features."
+    },
+    "donate": {
+      "title": "Support Nowly",
+      "description": "Nowly is free, with no ads or subscriptions. See where donations go and support the project on Ko-fi or GitHub Sponsors."
     }
   },
   "not-found": {

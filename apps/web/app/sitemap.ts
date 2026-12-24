@@ -71,7 +71,9 @@ const sitemap = async (): Promise<MetadataRoute.Sitemap> => {
     entry("/branding", "monthly", 0.4),
     entry("/changelog", "monthly", 0.6),
     ...getChangelogReleases(FALLBACK_LOCALE).map((release) => entry(`/changelog/${release.version}`, "yearly", 0.5, { lastModified: parseDate(release.date) })),
-    entry("/support", "monthly", 0.6),
+    entry("/contact", "monthly", 0.6),
+    entry("/discord", "monthly", 0.55),
+    entry("/donate", "monthly", 0.55),
     entry("/status", "hourly", 0.4),
     ...catalog.map((presence) =>
       entry(`/library/${presence.slug}`, "weekly", 0.75, {

@@ -103,23 +103,22 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/redem",
-        destination: "/support",
+        destination: "/contact",
         permanent: true
       },
       {
         source: "/support/redeem",
-        destination: "/support",
-        permanent: true
-      },
-      // Help and contact share one page: /support (the form is #contact).
-      {
-        source: "/contact",
-        destination: "/support",
+        destination: "/contact",
         permanent: true
       },
       {
-        source: "/:locale(fr|es|de|pt-BR|pl|ja|ko|tr|ms|el)/contact",
-        destination: "/:locale/support",
+        source: "/support",
+        destination: "/contact",
+        permanent: true
+      },
+      {
+        source: "/:locale(fr|es|de|pt-BR|pl|ja|ko|tr|ms|el)/support",
+        destination: "/:locale/contact",
         permanent: true
       }
     ];

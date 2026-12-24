@@ -23,7 +23,6 @@
     "docs": "Documentation",
     "changelog": "Release notes",
     "canary": "Canary",
-    "support": "Support",
     "status": "Status",
     "branding": "Branding",
     "community": "Community",
@@ -40,6 +39,9 @@
     "guides": "Guides",
     "company": "Nowly",
     "about": "About",
-    "contact": "Contact"
+    "contact": "Contact",
+    "donate": "Donate",
+    "create-with-ai": "Create with AI",
+    "back-to-top": "Back to top"
   }
 }

@@ -16,13 +16,44 @@ type OptionCardsProps<T extends string> = {
   onValueChange: (value: T) => void;
   label: string;
   size?: "default" | "sm" | "xs";
+  variant?: "cards" | "inline";
   columns?: number;
   className?: string;
 };
 
-export const OptionCards = <T extends string>({ options, value, onValueChange, label, size = "default", columns, className }: OptionCardsProps<T>) => {
+export const OptionCards = <
+  T extends string
+>({ options, value, onValueChange, label, size = "default", variant = "cards", columns, className }: OptionCardsProps<T>) => {
   const compact = size === "xs";
   const small = size === "sm" || compact;
+
+  if (variant === "inline") {
+    return (
+      <div role="radiogroup" aria-label={label} className={cn("inline-flex rounded-md border border-line bg-canvas p-0.5", className)}>
+        {options.map((option) => {
+          const active = option.value === value;
+
+          return (
+            <button
+              key={option.value}
+              type="button"
+              role="radio"
+              aria-checked={active}
+              aria-label={option.ariaLabel ?? option.label}
+              title={option.label}
+              onClick={() => onValueChange(option.value)}
+              className={cn(
+                "flex h-7 min-w-9 items-center justify-center rounded-[8px] px-2 font-medium transition-colors duration-150",
+                active ? "bg-surface text-ink shadow-[0_0_0_1px_var(--muted-border)]" : "text-muted hover:text-ink"
+              )}
+            >
+              <span aria-hidden>{option.preview ?? option.label}</span>
+            </button>
+          );
+        })}
+      </div>
+    );
+  }
 
   return (
     <div

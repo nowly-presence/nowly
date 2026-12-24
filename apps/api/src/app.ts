@@ -15,6 +15,7 @@ import { customAssetsCronRoutes, customAssetsRoutes } from "@/features/custom-as
 import { deviceRoutes } from "@/features/device/device.routes";
 import { discordCommunityRoutes } from "@/features/discord-community/discord-community.routes";
 import { mcpRelayRoutes } from "@/features/mcp-relay/routes";
+import { notificationRoutes } from "@/features/notifications/notifications.routes";
 import { imageProxyRoutes } from "@/features/image-proxy/image-proxy.routes";
 import { publicProfileRoutes } from "@/features/public-profile/public-profile.routes";
 import { presenceRoutes } from "@/features/presence/presence.routes";
@@ -95,6 +96,7 @@ export const createApp = ({ logRequests = false }: AppOptions = {}) => {
   app.route("/admin/extension-blocks", extensionBlocksAdminRoutes);
   app.route("/admin/feature-flags", featureFlagsAdminRoutes);
   app.route("/admin/stats", statsAdminRoutes);
+  app.route("/admin/notifications", notificationRoutes);
   app.route("/admin", adminRoutes);
   app.route("/", presenceSubmissionRoutes);
   app.route("/", presenceReportRoutes);

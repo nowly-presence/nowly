@@ -75,6 +75,7 @@ export type SubmissionListItem = {
 
 export type QueueItem = SubmissionListItem & {
   author: SubmissionPerson;
+  assets: SubmissionAssets;
 };
 
 export type FieldComment = {
@@ -117,6 +118,13 @@ export type SubmissionFile = {
 
 export type SubmissionAssets = Partial<Record<"thumbnail" | "logo" | "icon", string>>;
 
+export type SubmissionAnnouncement = {
+  id: string;
+  scheduledFor: string;
+  status: "scheduled" | "sent";
+  sentAt: string | null;
+};
+
 export type SubmissionDetail = SubmissionListItem & {
   note?: string;
   baseRevision: number | null;
@@ -133,6 +141,7 @@ export type SubmissionDetail = SubmissionListItem & {
     revision: number | null;
     error: string | null;
   };
+  announcement: SubmissionAnnouncement | null;
   revisions: SubmissionRevisionSummary[];
   reviews: SubmissionReview[];
   history: SubmissionHistoryEntry[];
@@ -241,4 +250,8 @@ export const publishSubmission = async (id: string, revision: number): Promise<v
       body: JSON.stringify({ revision })
     })
   );
+};
+
+export const publishAnnouncementNow = async (id: string): Promise<void> => {
+  await readJson<unknown>(await request(`/presence-submissions/${encodeURIComponent(id)}/announcement/publish-now`, { method: "POST" }));
 };

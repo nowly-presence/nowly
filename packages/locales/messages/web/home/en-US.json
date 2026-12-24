@@ -184,25 +184,11 @@
   },
   "community": {
     "eyebrow": "Community",
-    "title": "Join the Nowly community",
-    "description": "Ask questions, suggest new platforms and swap tips with other people using Nowly.",
+    "title": "Join the community",
+    "description": "Ask questions, suggest new platforms and share tips with the people building and using Nowly.",
     "cta": "Join the Discord",
     "members": "{count, plural, one {# member} other {# members}}",
     "online": "{count, number} online",
-    "support": "Nowly is free to use. <link>Support the project</link>",
-    "items": [
-      {
-        "title": "Help from real people",
-        "description": "Install issue or a presence that won’t show? Open a ticket and talk to the team directly."
-      },
-      {
-        "title": "Shape what comes next",
-        "description": "Missing platform, broken presence or a good idea? Tell us directly on Discord."
-      },
-      {
-        "title": "Meet other users",
-        "description": "Share your setup, swap tips and keep up with what’s new in Nowly."
-      }
-    ]
+    "support": "Nowly is free to use. <link>Support the project</link>"
   }
 }

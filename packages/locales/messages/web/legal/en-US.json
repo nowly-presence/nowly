@@ -233,7 +233,7 @@
       },
       {
         "title": "Contact",
-        "body": "Email <a href=\"mailto:{publisherEmail}\">{publisherEmail}</a> or use the private contact form on the <a href=\"/support\">support page</a>. See the <a href=\"/legal-notice\">legal notice</a>."
+        "body": "Email <a href=\"mailto:{publisherEmail}\">{publisherEmail}</a> or use the private contact form on the <a href=\"/contact\">contact page</a>. See the <a href=\"/legal-notice\">legal notice</a>."
       }
     ]
   }

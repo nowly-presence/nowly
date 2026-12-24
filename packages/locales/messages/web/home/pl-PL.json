@@ -184,25 +184,11 @@
   },
   "community": {
     "eyebrow": "Społeczność",
-    "title": "Dołącz do społeczności Nowly",
-    "description": "Zadawaj pytania, proponuj nowe platformy i wymieniaj się wskazówkami z innymi użytkownikami Nowly.",
+    "title": "Dołącz do społeczności",
+    "description": "Zadawaj pytania, proponuj nowe platformy i wymieniaj się wskazówkami z ludźmi, którzy tworzą i używają Nowly.",
     "cta": "Dołącz do Discorda",
     "members": "{count, plural, one {# członek} few {# członków} many {# członków} other {# członków}}",
     "online": "{count, number} online",
-    "support": "Nowly jest darmowe. <link>Wesprzyj projekt</link>",
-    "items": [
-      {
-        "title": "Pomoc od prawdziwych ludzi",
-        "description": "Problem z instalacją albo obecność się nie wyświetla? Otwórz zgłoszenie i porozmawiaj bezpośrednio z zespołem."
-      },
-      {
-        "title": "Wpływaj na to, co dalej",
-        "description": "Brakuje platformy, obecność nie działa albo masz dobry pomysł? Napisz do nas bezpośrednio na Discordzie."
-      },
-      {
-        "title": "Poznaj innych użytkowników",
-        "description": "Pokaż swoją konfigurację, wymieniaj się wskazówkami i bądź na bieżąco z nowościami w Nowly."
-      }
-    ]
+    "support": "Nowly jest darmowe. <link>Wesprzyj projekt</link>"
   }
 }

@@ -1,5 +1,27 @@
 {
   "staff": {
+    "notifications-title": "알림",
+    "notifications-empty": "아직 알림이 없습니다.",
+    "notifications-mark-all": "모두 읽음으로 표시",
+    "notifications-enable": "알림 켜기",
+    "notifications-enable-description": "이 페이지를 닫아도 프레젠스가 검토에 제출되거나 신고에 새 메시지가 오면 알림을 받습니다.",
+    "notifications-enabled": "알림이 켜져 있습니다",
+    "notifications-blocked": "브라우저에서 알림이 차단되어 있습니다.",
+    "notifications-unsupported": "이 브라우저는 알림을 지원하지 않습니다.",
+    "notifications-open": "열기",
+    "notification-submission-create-title": "검토할 새 프레젠스: {name}",
+    "notification-submission-update-title": "검토할 업데이트: {name}",
+    "notification-submission-body": "{author}님이 이 프레젠스를 검토에 제출했습니다.",
+    "notification-report-created-title": "새 신고: {name}",
+    "notification-report-message-title": "새 메시지: {name}",
+    "notification-report-body": "{author}: {preview}",
+    "col-kind": "유형",
+    "col-revision": "리비전",
+    "reports-new-messages": "새 메시지",
+    "reports-translate": "번역",
+    "reports-translating": "번역 중...",
+    "reports-show-original": "원문 보기",
+    "reports-translate-error": "이 메시지를 번역하지 못했습니다.",
     "ai-history-title": "AI 기록",
     "ai-history-description": "모든 작성자를 합쳐, 이 프레즌스를 만드는 동안 AI가 실행한 도구 호출(오래된 순). 스태프에게만 보이며 공개되지 않습니다.",
     "ai-history-none": "이 프레즌스에는 AI 기록이 첨부되지 않았습니다.",
@@ -17,6 +39,12 @@
     "cosmetics-rarity-exotic": "이국적",
     "cosmetics-rarity-transcendent": "초월적",
     "cosmetics-rarity-unique": "고유",
-    "cosmetics-rarity-exclusive": "한정"
+    "cosmetics-rarity-exclusive": "한정",
+    "announcement-title": "Discord 공지",
+    "announcement-description": "이 프레즌스의 공지 이미지를 게시할 시간대입니다.",
+    "announcement-scheduled": "{date}에 예약됨",
+    "announcement-sent": "{date}에 게시됨",
+    "announcement-publish-now": "지금 게시",
+    "audit-presence-announcement-publish": "프레즌스 공지를 게시했습니다"
   }
 }

@@ -37,7 +37,7 @@
     "files-title": "生成されたファイル",
     "files-description": "サーバーが定義から生成したファイル。公開されるのはこれらです。",
     "thread-title": "レビューのスレッド",
-    "thread-description": "レビュー、コメント、ステータスの変更を古い順に表示します。",
+    "thread-description": "レビュー、コメント、ステータスの変更を新しい順に表示します。",
     "thread-empty": "まだ何も起きていません。",
     "event-submitted": "送信済み",
     "event-resubmitted": "再送信",

@@ -136,5 +136,8 @@
   "creator.options.enabled": "Activée",
   "creator.options.nameFrameHint": "Sert dans les règles et les textes.",
   "creator.options.nameField": "Nom technique",
-  "creator.identity.addressHint": "Les sous-domaines sont inclus."
+  "creator.identity.addressHint": "Les sous-domaines sont inclus.",
+  "creator.home.deleteRejectedDescription": "Cette présence refusée est retirée de votre compte et de tous vos appareils synchronisés. Vous ne pourrez pas la récupérer. Les relecteurs gardent leur propre historique.",
+  "creator.home.deleteForever": "Supprimer définitivement",
+  "creator.identity.pickColor": "Prélever une couleur à l'écran"
 }

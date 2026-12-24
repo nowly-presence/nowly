@@ -1,0 +1,10 @@
+{
+  "discordPage": {
+    "eyebrow": "Społeczność",
+    "title": "Dołącz do Discorda Nowly",
+    "description": "Zadawaj pytania, proponuj nowe platformy i wymieniaj się wskazówkami z ludźmi, którzy tworzą i używają Nowly.",
+    "cta": "Dołącz do serwera",
+    "members": "{count, plural, one {# członek} other {# członków}}",
+    "online": "{count, number} online"
+  }
+}

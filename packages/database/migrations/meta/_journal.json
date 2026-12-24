@@ -169,6 +169,27 @@
       "when": 1797799512649,
       "tag": "0023_early_moondragon",
       "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "7",
+      "when": 1797890152921,
+      "tag": "0024_dry_micromax",
+      "breakpoints": true
+    },
+    {
+      "idx": 25,
+      "version": "7",
+      "when": 1797972545039,
+      "tag": "0025_clumsy_rocket_raccoon",
+      "breakpoints": true
+    },
+    {
+      "idx": 26,
+      "version": "7",
+      "when": 1797988921768,
+      "tag": "0026_absurd_sue_storm",
+      "breakpoints": true
     }
   ]
 }

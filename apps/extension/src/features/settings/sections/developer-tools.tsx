@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { RiUploadCloud2Line } from "@remixicon/react";
+import { RiArchiveLine, RiBookOpenLine, RiCalendarEventLine, RiDiscordLine, RiGiftLine, RiImageLine, RiLoopLeftLine, RiRefreshLine, RiServerLine, RiStarLine, RiTerminalLine, RiUploadCloud2Line } from "@remixicon/react";
 import { useExtensionState } from "@/hooks/extension-state-provider";
 import { useFeatureReveals } from "@/hooks/feature-reveal-provider";
 import { useI18n } from "@/hooks/i18n-provider";
@@ -19,9 +19,11 @@ import { Row, SwitchRow } from "@/ui/row";
 import { Select } from "@/ui/select";
 import { Sheet } from "@/ui/sheet";
 import { useToast } from "@/ui/toast";
+import { SettingsIcon } from "@/features/settings/icon";
 
 const HTTP_URL = /^https?:\/\/.+/;
 const SEASON_AUTO = "auto";
+const ICON_CLASS = "size-[18px] text-muted";
 
 export const DeveloperTools = () => {
   const { state, refresh, updateSettings } = useExtensionState();
@@ -80,7 +82,12 @@ export const DeveloperTools = () => {
 
   return (
     <>
-      <FieldRow title={t("settings.customApi")} layout="stacked" controlClassName="flex gap-2">
+      <FieldRow
+        leading={<SettingsIcon icon={<RiServerLine className={ICON_CLASS} />} />}
+        title={t("settings.customApi")}
+        layout="stacked"
+        controlClassName="flex gap-2"
+      >
         <div className="flex-1">
           <Input
             value={apiDraft}
@@ -94,8 +101,14 @@ export const DeveloperTools = () => {
           {t("action.save")}
         </Button>
       </FieldRow>
-      <Row title={t("settings.logs")} onClick={() => push({ name: "logs" })} chevron />
       <Row
+        leading={<SettingsIcon icon={<RiTerminalLine className={ICON_CLASS} />} />}
+        title={t("settings.logs")}
+        onClick={() => push({ name: "logs" })}
+        chevron
+      />
+      <Row
+        leading={<SettingsIcon icon={<RiRefreshLine className={ICON_CLASS} />} />}
         title={t("settings.checkUpdates")}
         trailing={
           <Button size="sm" variant="secondary" loading={busy === "updates"} onClick={() => void checkUpdates()}>
@@ -105,6 +118,7 @@ export const DeveloperTools = () => {
       />
       {IS_CANARY && (
         <Row
+          leading={<SettingsIcon icon={<RiArchiveLine className={ICON_CLASS} />} />}
           title={t("settings.localZip")}
           description={t("settings.localZipHint")}
           trailing={
@@ -126,13 +140,14 @@ export const DeveloperTools = () => {
       {IS_CANARY && (
         <>
           <SwitchRow
+            leading={<SettingsIcon icon={<RiImageLine className={ICON_CLASS} />} />}
             title={t("settings.canaryStableBrand")}
             description={t("settings.canaryStableBrandHint")}
             checked={state.settings.canaryShowStableBrand === true}
             label={t("settings.canaryStableBrand")}
             onChange={(checked) => void updateSettings({ canaryShowStableBrand: checked })}
           />
-          <FieldRow title={t("settings.forceSeason")} controlClassName="w-44">
+          <FieldRow leading={<SettingsIcon icon={<RiCalendarEventLine className={ICON_CLASS} />} />} title={t("settings.forceSeason")} controlClassName="w-44">
             <Select
               aria-label={t("settings.forceSeason")}
               value={override ?? SEASON_AUTO}
@@ -154,6 +169,7 @@ export const DeveloperTools = () => {
             />
           </FieldRow>
           <Row
+            leading={<SettingsIcon icon={<RiLoopLeftLine className={ICON_CLASS} />} />}
             title={t("settings.resetLocal")}
             description={t("settings.resetLocalHint")}
             trailing={
@@ -163,6 +179,7 @@ export const DeveloperTools = () => {
             }
           />
           <Row
+            leading={<SettingsIcon icon={<RiGiftLine className={ICON_CLASS} />} />}
             title={t("settings.replayReveals")}
             description={t("settings.replayRevealsHint")}
             trailing={
@@ -174,6 +191,7 @@ export const DeveloperTools = () => {
         </>
       )}
       <Row
+        leading={<SettingsIcon icon={<RiStarLine className={ICON_CLASS} />} />}
         title={t("settings.replayReview")}
         trailing={
           <Button size="sm" variant="secondary" onClick={() => void saveReviewPrompt({ firstSeenAt: 0 })}>
@@ -182,6 +200,7 @@ export const DeveloperTools = () => {
         }
       />
       <Row
+        leading={<SettingsIcon icon={<RiDiscordLine className={ICON_CLASS} />} />}
         title={t("settings.replayDiscord")}
         trailing={
           <Button
@@ -201,6 +220,7 @@ export const DeveloperTools = () => {
         }
       />
       <Row
+        leading={<SettingsIcon icon={<RiBookOpenLine className={ICON_CLASS} />} />}
         title={t("settings.replayOnboarding")}
         trailing={
           <Button size="sm" variant="secondary" onClick={replayOnboarding}>
