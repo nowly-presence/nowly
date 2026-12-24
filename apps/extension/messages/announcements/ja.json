@@ -1,0 +1,15 @@
+{
+  "announcements.subtitle": "お知らせ、サービス情報、リリースノート。",
+  "announcements.pinned": "固定されたお知らせ",
+  "announcements.started": "開始：{date}",
+  "announcements.estimatedEnd": "終了予定：{date}",
+  "announcements.expires": "有効期限：{date}",
+  "announcements.offline": "保存されたコピーです。接続できないか更新に失敗しました。お知らせが変更されている可能性があります。",
+  "announcements.updated": "最終確認：{date}",
+  "announcements.loading": "ニュースを確認中…",
+  "announcements.refresh": "ニュースを更新",
+  "announcements.empty": "表示するニュースはありません",
+  "announcements.emptyHint": "公開されたお知らせやリリースノートがここに表示されます。更新して再試行してください。",
+  "announcements.unavailable": "このお知らせは利用できなくなりました",
+  "announcements.unavailableHint": "終了または期限切れの可能性があります。最新のお知らせはニュースをご覧ください。"
+}

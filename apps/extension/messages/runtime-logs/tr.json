@@ -1,0 +1,12 @@
+{
+  "logs.title": "Çalışma günlükleri",
+  "logs.copy": "Günlükleri kopyala",
+  "logs.clear": "Günlükleri temizle",
+  "logs.empty": "Henüz günlük yok",
+  "logs.emptyHint": "Varlıklar, masaüstü uygulaması ve API olayları burada görünür.",
+  "logs.filter.all": "Tümü",
+  "logs.filter.presence": "Varlıklar",
+  "logs.filter.native": "Masaüstü",
+  "logs.filter.api": "API",
+  "logs.filter.settings": "Ayarlar"
+}

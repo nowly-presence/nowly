@@ -11,7 +11,7 @@
 
 - Add a screen: `features/<name>/<name>-view.tsx`, registered as a tab in `entrypoints/sidepanel/app.tsx` or as a `Route` in `hooks/navigation-provider.tsx`. App-wide overlays mount once at the end of `app.tsx`.
 - Add a background capability: see `src/background/AGENTS.md`. Logic shared by background and UI goes in `shared/`.
-- Add a UI string: add the `area.name` key to every `messages/*.json` (a missing locale fails the build).
+- Add a UI string: add the `area.name` key to the 11 files of one `messages/<feature>/` folder (the folder already holding that area; creator ones are under `messages/creator/`). A missing locale fails `lint`. A new folder needs `pnpm --filter @nowly/extension gen`; never edit `messages/*.ts`.
 - Add a screen header: use `ScreenTitle`. Content stays in a centred `max-w-xl` column, with no opaque full-screen background (it would hide the animated backdrop). Sticky bars use `bg-bar`.
 - Announce a feature to existing users: `<FeatureReveal id version text hint?>`.
 - Add a connect button: use `components/shared/account-connect-button.tsx` (`permission="creator"` for publishing). Never add another connect message, URL or flow, and never open `nowly.me/extension/connect`.

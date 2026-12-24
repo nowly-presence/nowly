@@ -1,0 +1,12 @@
+{
+  "logs.title": "Logs de execução",
+  "logs.copy": "Copiar logs",
+  "logs.clear": "Limpar logs",
+  "logs.empty": "Nenhum log ainda",
+  "logs.emptyHint": "Eventos das presenças, do app de desktop e da API aparecem aqui.",
+  "logs.filter.all": "Todos",
+  "logs.filter.presence": "Presenças",
+  "logs.filter.native": "Desktop",
+  "logs.filter.api": "API",
+  "logs.filter.settings": "Configurações"
+}

@@ -1,0 +1,7 @@
+{
+  "createChoice.title": "Apa yang anda mahu cipta untuk {host}?",
+  "createChoice.custom": "Kehadiran tersuai",
+  "createChoice.customHint": "Teks dan imej anda sendiri, pada profil anda sahaja.",
+  "createChoice.presence": "Kehadiran untuk semua",
+  "createChoice.presenceHint": "Membaca tapak sendiri. Boleh terbit selepas semakan."
+}

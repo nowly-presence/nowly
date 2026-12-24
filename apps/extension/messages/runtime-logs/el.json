@@ -1,0 +1,12 @@
+{
+  "logs.title": "Αρχεία καταγραφής",
+  "logs.copy": "Αντιγραφή αρχείων",
+  "logs.clear": "Εκκαθάριση αρχείων",
+  "logs.empty": "Δεν υπάρχουν αρχεία ακόμη",
+  "logs.emptyHint": "Εδώ εμφανίζονται συμβάντα από παρουσίες, την εφαρμογή υπολογιστή και το API.",
+  "logs.filter.all": "Όλα",
+  "logs.filter.presence": "Παρουσίες",
+  "logs.filter.native": "Υπολογιστής",
+  "logs.filter.api": "API",
+  "logs.filter.settings": "Ρυθμίσεις"
+}

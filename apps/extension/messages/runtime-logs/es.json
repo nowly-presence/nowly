@@ -1,0 +1,12 @@
+{
+  "logs.title": "Registros",
+  "logs.copy": "Copiar registros",
+  "logs.clear": "Borrar registros",
+  "logs.empty": "Sin registros",
+  "logs.emptyHint": "Aquí aparecen los eventos de presencias, de la app de escritorio y de la API.",
+  "logs.filter.all": "Todo",
+  "logs.filter.presence": "Presencias",
+  "logs.filter.native": "Escritorio",
+  "logs.filter.api": "API",
+  "logs.filter.settings": "Ajustes"
+}

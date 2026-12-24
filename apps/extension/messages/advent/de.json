@@ -1,0 +1,13 @@
+{
+  "advent.title": "Adventskalender",
+  "advent.subtitle": "{count} von {total} Geschenken geöffnet. Was du öffnest, gehört dir für immer.",
+  "advent.open": "Türchen {day} öffnen",
+  "advent.locked": "Türchen {day}, noch nicht verfügbar",
+  "advent.reward": "Neues Geschenk",
+  "advent.sign-in": "Für dieses Geschenk brauchst du ein Nowly-Konto. Melde dich an und öffne es dann erneut.",
+  "advent.condition": "Dieses Geschenk ist noch nicht für dich.",
+  "advent.offline": "Nowly erreicht seinen Server nicht. Die Türchen gehen wieder auf, sobald du online bist.",
+  "gift.title": "Ein Geschenk für dich",
+  "gift.open": "Öffnen",
+  "gift.hint": "Öffne es, um zu sehen, was drin ist. Es gehört dir für immer."
+}

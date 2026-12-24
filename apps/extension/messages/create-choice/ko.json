@@ -1,0 +1,7 @@
+{
+  "createChoice.title": "{host}에 무엇을 만들까요?",
+  "createChoice.custom": "맞춤 프레즌스",
+  "createChoice.customHint": "내가 직접 정한 글과 이미지가 내 프로필에만 표시됩니다.",
+  "createChoice.presence": "모두의 프레즌스",
+  "createChoice.presenceHint": "사이트를 자동으로 읽으며, 검토 후 게시할 수 있습니다."
+}

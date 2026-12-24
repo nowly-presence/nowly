@@ -1,0 +1,13 @@
+{
+  "advent.title": "Calendario de Adviento",
+  "advent.subtitle": "{count} de {total} regalos abiertos. Lo que abres es tuyo para siempre.",
+  "advent.open": "Abrir la casilla {day}",
+  "advent.locked": "Casilla {day}, aún no disponible",
+  "advent.reward": "Nuevo regalo",
+  "advent.sign-in": "Este regalo necesita una cuenta de Nowly. Inicia sesión y vuelve a abrirlo.",
+  "advent.condition": "Este regalo aún no es para ti.",
+  "advent.offline": "Nowly no puede conectar con su servidor. Las casillas volverán a abrirse cuando tengas conexión.",
+  "gift.title": "Un regalo para ti",
+  "gift.open": "Abrir",
+  "gift.hint": "Ábrelo para descubrir qué contiene. Será tuyo para siempre."
+}

@@ -1,0 +1,7 @@
+{
+  "createChoice.title": "{host} için ne oluşturmak istiyorsunuz?",
+  "createChoice.custom": "Özel presence",
+  "createChoice.customHint": "Kendi metin ve görselleriniz, yalnızca profilinizde.",
+  "createChoice.presence": "Herkes için presence",
+  "createChoice.presenceHint": "Siteyi kendi okur. İncelemeden sonra yayınlanabilir."
+}

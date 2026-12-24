@@ -25,6 +25,7 @@
   "type": "module",
   "license": "MIT",
   "scripts": {
+    "gen": "node --experimental-strip-types scripts/gen-messages.ts",
     "dev": "tsx scripts/build.ts chrome --canary --watch",
     "watch:canary": "tsx scripts/build.ts chrome --canary --watch",
     "build": "tsx scripts/build.ts chrome && tsx scripts/build.ts firefox",

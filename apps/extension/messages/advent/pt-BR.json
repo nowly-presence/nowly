@@ -1,0 +1,13 @@
+{
+  "advent.title": "Calendário do Advento",
+  "advent.subtitle": "{count} de {total} presentes abertos. O que você abre é seu para sempre.",
+  "advent.open": "Abrir a casa {day}",
+  "advent.locked": "Casa {day}, ainda não disponível",
+  "advent.reward": "Novo presente",
+  "advent.sign-in": "Este presente precisa de uma conta Nowly. Entre e abra de novo.",
+  "advent.condition": "Este presente ainda não é para você.",
+  "advent.offline": "O Nowly não consegue acessar o servidor. As portas voltam a abrir quando você estiver online.",
+  "gift.title": "Um presente para você",
+  "gift.open": "Abrir",
+  "gift.hint": "Abra para descobrir o que tem dentro. Ele fica com você para sempre."
+}

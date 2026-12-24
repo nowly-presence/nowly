@@ -1,0 +1,13 @@
+{
+  "advent.title": "Kalendar Advent",
+  "advent.subtitle": "{count} daripada {total} hadiah dibuka. Apa yang anda buka menjadi milik anda selamanya.",
+  "advent.open": "Buka petak {day}",
+  "advent.locked": "Petak {day}, belum tersedia",
+  "advent.reward": "Hadiah baharu",
+  "advent.sign-in": "Hadiah ini memerlukan akaun Nowly. Log masuk, kemudian buka semula.",
+  "advent.condition": "Hadiah ini belum untuk anda.",
+  "advent.offline": "Nowly tidak dapat menghubungi pelayannya. Pintu boleh dibuka semula apabila anda dalam talian.",
+  "gift.title": "Hadiah untuk anda",
+  "gift.open": "Buka",
+  "gift.hint": "Buka untuk melihat isinya. Ia kekal milik anda selamanya."
+}

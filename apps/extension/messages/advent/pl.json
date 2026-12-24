@@ -1,0 +1,13 @@
+{
+  "advent.title": "Kalendarz adwentowy",
+  "advent.subtitle": "Otwarte prezenty: {count} z {total}. To, co otworzysz, zostaje z Tobą na zawsze.",
+  "advent.open": "Otwórz okienko {day}",
+  "advent.locked": "Okienko {day}, jeszcze niedostępne",
+  "advent.reward": "Nowy prezent",
+  "advent.sign-in": "Ten prezent wymaga konta Nowly. Zaloguj się i otwórz go ponownie.",
+  "advent.condition": "Ten prezent nie jest jeszcze dla Ciebie.",
+  "advent.offline": "Nowly nie może połączyć się z serwerem. Okienka otworzą się znowu, gdy wrócisz do sieci.",
+  "gift.title": "Prezent dla Ciebie",
+  "gift.open": "Otwórz",
+  "gift.hint": "Otwórz go, aby zobaczyć, co jest w środku. Zostaje Twój na zawsze."
+}

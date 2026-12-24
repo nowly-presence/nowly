@@ -1,0 +1,13 @@
+{
+  "advent.title": "Advent takvimi",
+  "advent.subtitle": "{total} hediyeden {count} tanesi açıldı. Açtığın her şey sonsuza kadar senin.",
+  "advent.open": "{day}. günü aç",
+  "advent.locked": "{day}. gün henüz açılamaz",
+  "advent.reward": "Yeni hediye",
+  "advent.sign-in": "Bu hediye için bir Nowly hesabı gerekiyor. Giriş yap, ardından tekrar aç.",
+  "advent.condition": "Bu hediye henüz senin için değil.",
+  "advent.offline": "Nowly sunucusuna ulaşamıyor. Tekrar çevrimiçi olduğunda kapılar açılır.",
+  "gift.title": "Sana bir hediye",
+  "gift.open": "Aç",
+  "gift.hint": "İçinde ne olduğunu görmek için aç. Sonsuza dek senin olur."
+}

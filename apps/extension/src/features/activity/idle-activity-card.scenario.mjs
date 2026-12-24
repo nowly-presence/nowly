@@ -219,7 +219,7 @@ export default async ({
     const results = [];
     for (const locale of LOCALES) {
       const dictionary = JSON.parse(
-        readFileSync(`apps/extension/messages/${locale}.json`, "utf8"),
+        readFileSync(`apps/extension/messages/layout/${locale}.json`, "utf8"),
       );
       await worker.evaluate(
         (locale) => chrome.storage.local.set({ localePreference: locale }),

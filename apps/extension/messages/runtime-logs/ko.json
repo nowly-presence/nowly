@@ -1,0 +1,12 @@
+{
+  "logs.title": "실행 로그",
+  "logs.copy": "로그 복사",
+  "logs.clear": "로그 지우기",
+  "logs.empty": "아직 로그가 없어요",
+  "logs.emptyHint": "프레즌스, 데스크톱 앱, API의 이벤트가 여기에 표시돼요.",
+  "logs.filter.all": "전체",
+  "logs.filter.presence": "프레즌스",
+  "logs.filter.native": "데스크톱",
+  "logs.filter.api": "API",
+  "logs.filter.settings": "설정"
+}

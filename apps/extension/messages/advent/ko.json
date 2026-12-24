@@ -1,0 +1,13 @@
+{
+  "advent.title": "대림절 달력",
+  "advent.subtitle": "선물 {total}개 중 {count}개를 열었어요. 연 선물은 영원히 내 것이에요.",
+  "advent.open": "{day}일 칸 열기",
+  "advent.locked": "{day}일 칸은 아직 열 수 없어요",
+  "advent.reward": "새 선물",
+  "advent.sign-in": "이 선물을 받으려면 Nowly 계정이 필요해요. 로그인한 뒤 다시 열어 주세요.",
+  "advent.condition": "아직 받을 수 없는 선물이에요.",
+  "advent.offline": "Nowly가 서버에 연결할 수 없어요. 다시 온라인이 되면 문을 열 수 있어요.",
+  "gift.title": "당신을 위한 선물",
+  "gift.open": "열기",
+  "gift.hint": "열어서 무엇이 들어 있는지 확인해 보세요. 영원히 당신의 것이에요."
+}

@@ -1,0 +1,12 @@
+{
+  "logs.title": "Laufzeitprotokolle",
+  "logs.copy": "Protokolle kopieren",
+  "logs.clear": "Protokolle leeren",
+  "logs.empty": "Noch keine Protokolle",
+  "logs.emptyHint": "Ereignisse von Präsenzen, der Desktop-App und der API erscheinen hier.",
+  "logs.filter.all": "Alle",
+  "logs.filter.presence": "Präsenzen",
+  "logs.filter.native": "Desktop",
+  "logs.filter.api": "API",
+  "logs.filter.settings": "Einstellungen"
+}

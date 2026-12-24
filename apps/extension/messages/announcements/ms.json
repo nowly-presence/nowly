@@ -1,0 +1,15 @@
+{
+  "announcements.subtitle": "Pengumuman, notis perkhidmatan dan nota keluaran.",
+  "announcements.pinned": "Pengumuman disematkan",
+  "announcements.started": "Mula: {date}",
+  "announcements.estimatedEnd": "Anggaran tamat: {date}",
+  "announcements.expires": "Luput: {date}",
+  "announcements.offline": "Salinan tersimpan. Tiada sambungan atau muat semula gagal. Notis mungkin telah berubah.",
+  "announcements.updated": "Semakan terakhir: {date}",
+  "announcements.loading": "Menyemak berita…",
+  "announcements.refresh": "Muat semula berita",
+  "announcements.empty": "Tiada berita untuk dipaparkan",
+  "announcements.emptyHint": "Pengumuman dan nota keluaran yang diterbitkan muncul di sini. Muat semula untuk mencuba lagi.",
+  "announcements.unavailable": "Notis ini tidak lagi tersedia",
+  "announcements.unavailableHint": "Ia mungkin telah tamat atau luput. Kembali ke Berita untuk notis terkini."
+}

@@ -1,0 +1,13 @@
+{
+  "advent.title": "アドベントカレンダー",
+  "advent.subtitle": "{total}個中{count}個のプレゼントを開けました。開けたものはずっとあなたのものです。",
+  "advent.open": "{day}日のマスを開ける",
+  "advent.locked": "{day}日のマスはまだ開けられません",
+  "advent.reward": "新しいプレゼント",
+  "advent.sign-in": "このギフトには Nowly アカウントが必要です。サインインしてからもう一度開いてください。",
+  "advent.condition": "このギフトはまだ受け取れません。",
+  "advent.offline": "Nowly がサーバーに接続できません。オンラインに戻ると扉が開けるようになります。",
+  "gift.title": "あなたへのギフト",
+  "gift.open": "開ける",
+  "gift.hint": "開けて中身を確かめましょう。ずっとあなたのものです。"
+}

@@ -1,0 +1,12 @@
+{
+  "logs.title": "Runtime logs",
+  "logs.copy": "Copy logs",
+  "logs.clear": "Clear logs",
+  "logs.empty": "No logs yet",
+  "logs.emptyHint": "Events from presences, the desktop app and the API show up here.",
+  "logs.filter.all": "All",
+  "logs.filter.presence": "Presences",
+  "logs.filter.native": "Desktop",
+  "logs.filter.api": "API",
+  "logs.filter.settings": "Settings"
+}
