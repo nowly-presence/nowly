@@ -242,6 +242,7 @@
     "announcement-scheduled": "Zaplanowano na {date}",
     "announcement-sent": "Opublikowano {date}",
     "announcement-publish-now": "Opublikuj teraz",
+    "announcement-download-image": "Pobierz obraz",
     "audit-presence-announcement-publish": "opublikował ogłoszenie obecności"
   }
 }

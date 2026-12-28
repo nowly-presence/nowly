@@ -4,6 +4,7 @@ import { z } from "zod";
 export const SUBMISSION_BODY_LIMIT = 8 * 1024 * 1024;
 export const SUBMISSIONS_PER_HOUR = 5;
 export const PUBLISHED_DRAFTS_PER_HOUR = 30;
+export const ANNOUNCEMENT_IMAGES_PER_MINUTE = 10;
 export const FIELD_COMMENTS_MAX = 50;
 const IDS_MAX = 50;
 const ID_PATTERN = /^[a-f0-9]{24}$/;

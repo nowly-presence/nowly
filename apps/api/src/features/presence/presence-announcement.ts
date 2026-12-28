@@ -71,7 +71,8 @@ export const buildPresenceAnnouncement = (input: PresenceAnnouncement, withImage
   };
 };
 
-const renderImage = async (input: PresenceAnnouncement): Promise<Buffer | null> => {
+/** The card exactly as Discord attaches it; null when the logo is not on the CDN. */
+export const renderPresenceAnnouncementImage = async (input: PresenceAnnouncement): Promise<Buffer | null> => {
   try {
     const response = await fetchCdn(`${CDN_BASE_URL}/presences/${encodeURIComponent(input.slug)}/assets/logo.png`);
 
@@ -95,7 +96,7 @@ export const postPresenceAnnouncement = async (input: PresenceAnnouncement): Pro
 
   if (!webhookUrl) throw new Error("DISCORD_WEBHOOK_PRESENCE_URL is not configured.");
 
-  const image = await renderImage(input);
+  const image = await renderPresenceAnnouncementImage(input);
 
   const discord = input.author?.discord?.trim();
   const inServer = discord && DISCORD_ID.test(discord) ? (await isCommunityMember(discord)) === true : false;

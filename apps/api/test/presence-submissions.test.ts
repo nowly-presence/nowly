@@ -1013,6 +1013,58 @@ describe("reviewing and publishing", () => {
     expect(again.json().error).toBe("ANNOUNCEMENT_NOT_SCHEDULED");
   });
 
+  it("renders the announcement card for an admin without publishing it", async () => {
+    const { id } = (await submit()).json();
+    await database.db.update(presenceSubmission).set({ status: "in_progress" }).where(eq(presenceSubmission.id, id));
+    const url = `/presence-submissions/${id}/announcement/image`;
+
+    const missing = await asSession(ADMIN, { url });
+    expect(missing.statusCode).toBe(409);
+    expect(missing.json().error).toBe("ANNOUNCEMENT_NOT_SCHEDULED");
+
+    await database.db.insert(presence).values({ slug });
+    await database.db.insert(presenceAnnouncement).values({
+      id: "announcement-1",
+      slug,
+      version: "1.0.0",
+      kind: "published",
+      payload: {
+        slug,
+        name: SAMPLE.name,
+        version: "1.0.0",
+        kind: "published",
+        changelog: "First release."
+      },
+      scheduledFor: new Date(Date.now() + 60 * 60 * 1000)
+    });
+    expect((await asSession(MODERATOR, { url })).statusCode).toBe(403);
+
+    const logo = new Uint8Array(Buffer.from(images.logo.split(",")[1], "base64"));
+    const fetchMock = vi.fn(async (input: string | URL | Request) =>
+      String(input).includes("cdn.nowly.me") ? new Response(logo, { status: 200 }) : new Response(null, { status: 204 })
+    );
+    vi.stubGlobal("fetch", fetchMock);
+
+    const image = await asSession(ADMIN, { url });
+    expect(image.statusCode).toBe(200);
+    expect(image.headers["content-type"]).toBe("image/png");
+    expect(image.headers["cache-control"]).toBe("no-store");
+    expect(image.rawPayload.subarray(0, 8)).toEqual(Buffer.from("89504e470d0a1a0a", "hex"));
+
+    // Only the CDN was read: nothing reached Discord and the announcement is still scheduled.
+    expect(fetchMock.mock.calls.map(([input]) => String(input))).toEqual([`https://cdn.nowly.me/presences/${slug}/assets/logo.png`]);
+    expect((await detail(ADMIN, id)).json().announcement).toMatchObject({
+      id: "announcement-1",
+      status: "scheduled",
+      sentAt: null
+    });
+
+    vi.stubGlobal("fetch", vi.fn(async () => new Response(null, { status: 404 })));
+    const unavailable = await asSession(ADMIN, { url });
+    expect(unavailable.statusCode).toBe(404);
+    expect(unavailable.json().error).toBe("ANNOUNCEMENT_IMAGE_UNAVAILABLE");
+  });
+
   it("refuses stale revisions, own reviews, invalid transitions and empty change requests", async () => {
     const { id } = (await submit()).json();
     expect(

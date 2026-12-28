@@ -206,7 +206,8 @@ export const publishPresenceAnnouncementNow = async (input: {
   });
 };
 
-export const latestPresenceAnnouncement = async (slug: string): Promise<AnnouncementSummary | null> => {
+// The pending announcement, else the last one sent.
+const latestRow = async (slug: string): Promise<Row | null> => {
   const db = getDb();
   const [pending] = await db
     .select()
@@ -215,7 +216,7 @@ export const latestPresenceAnnouncement = async (slug: string): Promise<Announce
     .orderBy(asc(presenceAnnouncement.scheduledFor), asc(presenceAnnouncement.createdAt))
     .limit(1);
 
-  if (pending) return summary(pending);
+  if (pending) return pending;
 
   const [sent] = await db
     .select()
@@ -224,5 +225,17 @@ export const latestPresenceAnnouncement = async (slug: string): Promise<Announce
     .orderBy(desc(presenceAnnouncement.sentAt), desc(presenceAnnouncement.createdAt))
     .limit(1);
 
-  return sent ? summary(sent) : null;
+  return sent ?? null;
+};
+
+export const latestPresenceAnnouncement = async (slug: string): Promise<AnnouncementSummary | null> => {
+  const row = await latestRow(slug);
+
+  return row ? summary(row) : null;
+};
+
+export const latestPresenceAnnouncementPayload = async (slug: string): Promise<PresenceAnnouncement | null> => {
+  const row = await latestRow(slug);
+
+  return row ? (row.payload as PresenceAnnouncement) : null;
 };

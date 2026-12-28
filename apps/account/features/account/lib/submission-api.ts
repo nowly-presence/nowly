@@ -158,13 +158,16 @@ export class SubmissionRequestError extends Error {
   }
 }
 
+const readError = async (response: Response): Promise<SubmissionRequestError> => {
+  const body: unknown = await response.json().catch(() => null);
+
+  return new SubmissionRequestError(response.status, isRecord(body) && typeof body.error === "string" ? body.error : null);
+};
+
 const readJson = async <T>(response: Response): Promise<T> => {
   if (response.ok) return (await response.json()) as T;
 
-  const body: unknown = await response.json().catch(() => null);
-
-  const code = isRecord(body) && typeof body.error === "string" ? body.error : null;
-  throw new SubmissionRequestError(response.status, code);
+  throw await readError(response);
 };
 
 export const fetchCreations = async (): Promise<SubmissionListItem[]> =>
@@ -254,4 +257,18 @@ export const publishSubmission = async (id: string, revision: number): Promise<v
 
 export const publishAnnouncementNow = async (id: string): Promise<void> => {
   await readJson<unknown>(await request(`/presence-submissions/${encodeURIComponent(id)}/announcement/publish-now`, { method: "POST" }));
+};
+
+/** The Discord card as it will be posted. Nothing is published. */
+export const downloadAnnouncementImage = async (id: string, filename: string): Promise<void> => {
+  const response = await request(`/presence-submissions/${encodeURIComponent(id)}/announcement/image`);
+
+  if (!response.ok) throw await readError(response);
+
+  const url = URL.createObjectURL(await response.blob());
+  const anchor = document.createElement("a");
+  anchor.href = url;
+  anchor.download = filename;
+  anchor.click();
+  URL.revokeObjectURL(url);
 };

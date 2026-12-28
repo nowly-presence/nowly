@@ -242,6 +242,7 @@
     "announcement-scheduled": "{date} için planlandı",
     "announcement-sent": "{date} tarihinde yayınlandı",
     "announcement-publish-now": "Şimdi yayınla",
+    "announcement-download-image": "Görseli indir",
     "audit-presence-announcement-publish": "bir varlık duyurusu yayınladı"
   }
 }

@@ -4,7 +4,7 @@ import { REVIEW_MESSAGE_MAX_LENGTH } from "@nowly/presence-creator/creator-submi
 import { SubmissionChanges } from "@/features/account/components/submission-changes";
 import { SubmissionFiles } from "@/features/account/components/submission-files";
 import { SubmissionThread } from "@/features/account/components/submission-thread";
-import { publishAnnouncementNow, publishSubmission, retrySubmissionPullRequest, sendReview, verifyPublication, type PublicationCheck, type PullRequestOutcome, type FieldComment, type ReviewVerdict } from "@/features/account/lib/submission-api";
+import { downloadAnnouncementImage, publishAnnouncementNow, publishSubmission, retrySubmissionPullRequest, sendReview, verifyPublication, type PublicationCheck, type PullRequestOutcome, type FieldComment, type ReviewVerdict } from "@/features/account/lib/submission-api";
 import { useSubmission } from "@/features/account/lib/use-submission";
 import { Frame } from "@/features/shell/components/frame";
 import { ReviewSectionCard } from "@/features/staff/review/review-section-card";
@@ -14,8 +14,8 @@ import { AiHistory } from "@/features/staff/review/ai-history";
 import { AuthorTest } from "@/features/staff/review/author-test";
 import { TestInExtension } from "@/features/staff/review/test-in-extension";
 import { Link } from "@/i18n/navigation";
-import { Button, RadioGroup, RadioGroupItem, Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue, Textarea } from "@nowly/ui";
-import { RiArrowLeftLine } from "@nowly/ui/icons";
+import { Button, RadioGroup, RadioGroupItem, Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue, Spinner, Textarea } from "@nowly/ui";
+import { RiArrowLeftLine, RiDownload2Line } from "@nowly/ui/icons";
 import { cn } from "@nowly/ui/utils";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
@@ -44,12 +44,24 @@ export const ReviewDetail = ({ id }: {
   const [verdict, setVerdict] = useState<DecisionVerdict | null>(null);
   const [checked, setChecked] = useState<PublicationCheck | null>(null);
   const [retryLog, setRetryLog] = useState<PullRequestOutcome | "running" | null>(null);
+  const [imageBusy, setImageBusy] = useState(false);
+  const [imageFailed, setImageFailed] = useState(false);
 
   const act = async (action: () => Promise<void>): Promise<void> => {
     if (!(await runAction(action))) return;
 
     setMessage("");
     setConfirmPublish(false);
+  };
+
+  const onDownloadImage = (): void => {
+    if (!detail) return;
+
+    setImageBusy(true);
+    setImageFailed(false);
+    downloadAnnouncementImage(id, `${detail.slug}-announcement.png`)
+      .catch(() => setImageFailed(true))
+      .finally(() => setImageBusy(false));
   };
 
   const decide = (value: ReviewVerdict): void => {
@@ -226,6 +238,13 @@ export const ReviewDetail = ({ id }: {
                           })
                         })}
                   </p>
+                  {publisher ? (
+                    <Button variant="outline" className="w-full" disabled={busy || imageBusy} onClick={onDownloadImage}>
+                      {imageBusy ? <Spinner data-icon="inline-start" /> : <RiDownload2Line data-icon="inline-start" />}
+                      {t("announcement-download-image")}
+                    </Button>
+                  ) : null}
+                  {imageFailed ? <p className="text-sm text-destructive">{t("error")}</p> : null}
                   {error ? <p className="break-words text-sm text-destructive [overflow-wrap:anywhere]">{error}</p> : null}
                 </Frame>
               ) : null}

@@ -242,6 +242,7 @@
     "announcement-scheduled": "Dijadualkan pada {date}",
     "announcement-sent": "Diterbitkan pada {date}",
     "announcement-publish-now": "Terbitkan sekarang",
+    "announcement-download-image": "Muat turun imej",
     "audit-presence-announcement-publish": "menerbitkan pengumuman kehadiran"
   }
 }

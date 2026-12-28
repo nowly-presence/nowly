@@ -4,7 +4,7 @@ import { requireCapability } from "@/features/admin/admin.middleware";
 import { getUserRole } from "@/features/admin/roles.service";
 import { requireSecret } from "@/features/auth/auth.middleware";
 import { limitBody } from "@/middleware/body-limit";
-import { HOUR_MS, rateLimit } from "@/middleware/rate-limit";
+import { HOUR_MS, MINUTE_MS, rateLimit } from "@/middleware/rate-limit";
 import { jsonBody } from "@/shared/request-body";
 import { serverEnv } from "@nowly/env/server";
 import { parseCreatorDefinition } from "@nowly/presence-creator";
@@ -16,8 +16,8 @@ import { getAiHistory } from "./ai-history.service";
 import { getCreatorPresence, getSubmissionAuthorId, getSubmissionDetail, countReviewQueue, listOwnCreations, listOwnPublishedCreations, listReviewQueue } from "./submission-detail.service";
 import { openPendingPullRequests, openSubmissionPullRequest } from "./submission-pull-request";
 import { verifyPublication } from "./submission-verify";
-import { markPullRequestClosed, markSubmissionPublished, publishSubmission, publishSubmissionAnnouncement, reviewSubmission } from "./submission-review.service";
-import { PUBLISHED_DRAFTS_PER_HOUR, ProposalBodySchema, PublishBodySchema, PublishedWebhookSchema, QueueFilterSchema, PullRequestClosedWebhookSchema, ReviewBodySchema, SubmitBodySchema, SUBMISSION_BODY_LIMIT, SUBMISSIONS_PER_HOUR, SubmissionIdsSchema } from "./submission.schemas";
+import { markPullRequestClosed, markSubmissionPublished, publishSubmission, publishSubmissionAnnouncement, renderSubmissionAnnouncementImage, reviewSubmission } from "./submission-review.service";
+import { ANNOUNCEMENT_IMAGES_PER_MINUTE, PUBLISHED_DRAFTS_PER_HOUR, ProposalBodySchema, PublishBodySchema, PublishedWebhookSchema, QueueFilterSchema, PullRequestClosedWebhookSchema, ReviewBodySchema, SubmitBodySchema, SUBMISSION_BODY_LIMIT, SUBMISSIONS_PER_HOUR, SubmissionIdsSchema } from "./submission.schemas";
 import { dismissSubmission, listOwnSubmissions, submitPresence } from "./submission.service";
 
 const SUBMIT_RATE_LIMIT = rateLimit({
@@ -30,6 +30,11 @@ const PUBLISHED_DRAFT_RATE_LIMIT = rateLimit({
   name: "creator-presence-drafts",
   max: PUBLISHED_DRAFTS_PER_HOUR,
   windowMs: HOUR_MS
+});
+const ANNOUNCEMENT_IMAGE_RATE_LIMIT = rateLimit({
+  name: "announcement-image",
+  max: ANNOUNCEMENT_IMAGES_PER_MINUTE,
+  windowMs: MINUTE_MS
 });
 
 const requireWebhookSecret = requireSecret(() => serverEnv.CREATOR_WEBHOOK_SECRET, "CREATOR_WEBHOOK_SECRET_MISSING");
@@ -262,6 +267,18 @@ export const presenceSubmissionRoutes = new Hono<AppEnv>()
           submissionId: c.req.param("id")
         })
       );
+    } catch (error) {
+      return failure(c, error);
+    }
+  })
+  .get("/presence-submissions/:id/announcement/image", requireCapability("publish"), ANNOUNCEMENT_IMAGE_RATE_LIMIT, async (c) => {
+    try {
+      const image = await renderSubmissionAnnouncementImage(c.req.param("id"));
+
+      if (!image) return c.json({ error: "ANNOUNCEMENT_IMAGE_UNAVAILABLE" }, 404);
+
+      c.header("Cache-Control", "no-store");
+      return c.body(new Uint8Array(image), 200, { "Content-Type": "image/png" });
     } catch (error) {
       return failure(c, error);
     }

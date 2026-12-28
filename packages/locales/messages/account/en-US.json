@@ -813,6 +813,7 @@
     "announcement-scheduled": "Scheduled for {date}",
     "announcement-sent": "Published on {date}",
     "announcement-publish-now": "Publish now",
+    "announcement-download-image": "Download image",
     "audit-presence-announcement-publish": "published a presence announcement"
   }
 }

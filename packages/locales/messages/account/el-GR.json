@@ -242,6 +242,7 @@
     "announcement-scheduled": "Προγραμματισμένη για {date}",
     "announcement-sent": "Δημοσιεύτηκε στις {date}",
     "announcement-publish-now": "Δημοσίευση τώρα",
+    "announcement-download-image": "Λήψη εικόνας",
     "audit-presence-announcement-publish": "δημοσίευσε μια ανακοίνωση παρουσίας"
   }
 }

@@ -1,6 +1,7 @@
 import { getDb } from "@/db/client";
 import { recordAdminAction, type AuditActor } from "@/features/admin/audit.service";
-import { publishPresenceAnnouncementNow } from "@/features/presence/announcement/queue";
+import { latestPresenceAnnouncementPayload, publishPresenceAnnouncementNow } from "@/features/presence/announcement/queue";
+import { renderPresenceAnnouncementImage } from "@/features/presence/presence-announcement";
 import type { Transaction } from "@nowly/database/client";
 import { creatorPresence, presenceSubmission, presenceSubmissionEvent, presenceSubmissionReview, presenceSubmissionRevision } from "@nowly/database/schema/creator";
 import type { CreatorDefinition } from "@nowly/presence-creator";
@@ -153,13 +154,23 @@ export const publishSubmission = async (input: {
     return { ...toSummary(updated), withoutReview };
   });
 
+const submissionOf = async (submissionId: string) => {
+  const [row] = await getDb()
+    .select({ slug: presenceSubmission.slug, status: presenceSubmission.status })
+    .from(presenceSubmission)
+    .where(eq(presenceSubmission.id, submissionId))
+    .limit(1);
+
+  if (!row) throw new SubmissionError("SUBMISSION_NOT_FOUND", "This submission does not exist.");
+
+  return row;
+};
+
 export const publishSubmissionAnnouncement = async (input: {
   adminId: string;
   submissionId: string;
 }) => {
-  const [row] = await getDb().select({ slug: presenceSubmission.slug }).from(presenceSubmission).where(eq(presenceSubmission.id, input.submissionId)).limit(1);
-
-  if (!row) throw new SubmissionError("SUBMISSION_NOT_FOUND", "This submission does not exist.");
+  const row = await submissionOf(input.submissionId);
 
   try {
     const announcement = await publishPresenceAnnouncementNow({
@@ -178,6 +189,16 @@ export const publishSubmissionAnnouncement = async (input: {
 
     throw new SubmissionError("ANNOUNCEMENT_FAILED", error instanceof Error ? error.message : "The announcement could not be published.");
   }
+};
+
+/** The announcement card for staff to reuse. Renders it without posting anything. */
+export const renderSubmissionAnnouncementImage = async (submissionId: string): Promise<Buffer | null> => {
+  const { slug, status } = await submissionOf(submissionId);
+  const payload = status === "in_progress" || status === "published" ? await latestPresenceAnnouncementPayload(slug) : null;
+
+  if (!payload) throw new SubmissionError("ANNOUNCEMENT_NOT_SCHEDULED", "No announcement is scheduled for this presence.");
+
+  return renderPresenceAnnouncementImage(payload);
 };
 
 export const markSubmissionPublished = async (input: { slug: string; commit: string; pr: number; actor: AuditActor }): Promise<SubmissionSummary> =>

@@ -242,6 +242,7 @@
     "announcement-scheduled": "{date} に予定",
     "announcement-sent": "{date} に公開済み",
     "announcement-publish-now": "今すぐ公開",
+    "announcement-download-image": "画像をダウンロード",
     "audit-presence-announcement-publish": "プレゼンスのお知らせを公開しました"
   }
 }
