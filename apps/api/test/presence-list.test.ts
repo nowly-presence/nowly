@@ -1,4 +1,5 @@
-import { afterAll, beforeAll, beforeEach, expect, it } from "vitest";
+import { afterAll, afterEach, beforeAll, beforeEach, expect, it, vi } from "vitest";
+import { invalidatePresenceCatalog } from "@/features/presence/catalog-cache";
 import { presenceRoutes } from "@/features/presence/presence.routes";
 import { getPresenceListData } from "@/features/presence/presence.repository";
 import { device, devicePresence, presenceActiveDevice } from "@nowly/database/schema/device";
@@ -16,7 +17,11 @@ let database: TestDatabase;
 beforeAll(async () => {
   database = await createTestDatabase();
 });
-beforeEach(() => database.reset());
+beforeEach(async () => {
+  invalidatePresenceCatalog();
+  await database.reset();
+});
+afterEach(vi.unstubAllEnvs);
 afterAll(() => database.close());
 
 it("lists unarchived presences with installs, fresh activity and likes, without deleting stale activity", async () => {
@@ -191,4 +196,33 @@ it("adds the Discord avatar of a contributor to the listed presence", async () =
       avatar: "https://cdn.discordapp.com/avatars/5678/def.png"
     }
   ]);
+});
+
+it("shows a newly published presence on the next catalog request", async () => {
+  vi.stubEnv("API_SECRET_KEY", "test-secret");
+  const app = mount("/presences", presenceRoutes);
+
+  const before = await inject(app, { url: "/presences" });
+  expect(before.json()).toHaveLength(0);
+
+  const published = await inject(app, {
+    method: "POST",
+    url: "/presences/sync",
+    headers: { authorization: "Bearer test-secret" },
+    payload: {
+      presences: [
+        {
+          slug: "fresh",
+          type: "new",
+          name: "Fresh",
+          author: "dev",
+          changelog: "New presence"
+        }
+      ]
+    }
+  });
+  expect(published.statusCode).toBe(200);
+
+  const after = await inject(app, { url: "/presences" });
+  expect(after.json().map((item: { slug: string }) => item.slug)).toEqual(["fresh"]);
 });

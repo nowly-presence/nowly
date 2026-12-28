@@ -7,35 +7,14 @@ import { jsonBody } from "@/shared/request-body";
 import { buildLocaleObject } from "@nowly/locales";
 import { presenceActiveBodySchema, presenceLikeBodySchema, presenceLikeQuerySchema, presencePutBodySchema, presenceReportBodySchema, presenceSyncBodySchema } from "@nowly/shared/schemas";
 import { Hono, type Context } from "hono";
-import { clearActiveDevice, clearActiveDevicesForDevice, getGlobalPresenceStats, getLikeCount, getPresenceListData, getPresenceMeta, getPresenceStats, getVersionHistory, hasLikedPresence, likePresence, markActiveDevice, savePresenceRelease, unlikePresence } from "./presence.repository";
+import { cachedPresenceList, refreshPresenceCatalog } from "./catalog-cache";
+import { clearActiveDevice, clearActiveDevicesForDevice, getGlobalPresenceStats, getLikeCount, getPresenceMeta, getPresenceStats, getVersionHistory, hasLikedPresence, likePresence, markActiveDevice, savePresenceRelease, unlikePresence } from "./presence.repository";
 import { buildRelease } from "./presence.service";
 import { presenceDisplayName, sanitizeReportMessage, submitPresenceReport } from "./presence-report";
 import { describeSyncIssues, PresenceAliasConflictError, processPresenceSync, type PresenceSyncBody } from "./presence.sync";
 
 const STATS_CACHE = "public, max-age=5, stale-while-revalidate=10";
 const REPORT_WINDOW_MS = 10 * MINUTE_MS;
-
-// The catalog is large and read on every library visit; changes may take up to this long to show.
-const LIST_TTL_MS = MINUTE_MS;
-let listCache:
-  | {
-      expiresAt: number;
-      data: ReturnType<typeof getPresenceListData>;
-    }
-  | undefined;
-
-const cachedPresenceList = () => {
-  if (!listCache || listCache.expiresAt <= Date.now()) {
-    const data = getPresenceListData();
-    listCache = {
-      expiresAt: Date.now() + LIST_TTL_MS,
-      data
-    };
-    data.catch(() => (listCache = undefined));
-  }
-
-  return listCache.data;
-};
 
 const isHiddenArchive = async (slug: string, c: Context): Promise<boolean> => {
   const stats = await getPresenceStats(slug);
@@ -237,6 +216,7 @@ export const presenceRoutes = new Hono()
       addedAt: body.added ? new Date(body.added) : undefined,
       updatedAt: body.updated ? new Date(body.updated) : body.version ? publishedAt : undefined
     });
+    await refreshPresenceCatalog();
 
     return c.json({ ok: true });
   })

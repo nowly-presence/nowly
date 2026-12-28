@@ -20,3 +20,4 @@ process.env.WORKERS_AI_MODEL ??= "@cf/google/gemma-4-26b-a4b-it";
 // No test calls a real translator or model: a test that needs one stubs a fake key and fetch.
 delete process.env.AZURE_TRANSLATOR_KEY;
 delete process.env.WORKERS_AI_API_TOKEN;
+delete process.env.PRESENCE_REVALIDATE_SECRET;

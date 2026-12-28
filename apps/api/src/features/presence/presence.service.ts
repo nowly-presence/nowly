@@ -1,5 +1,6 @@
 import { fetchCdnFile, isCdnPathSegment } from "@/shared/cdn";
 import { sha256Base64Url, canonicalJson, signedPayload, signPresenceRelease } from "@/shared/crypto.service";
+import { refreshPresenceCatalog } from "./catalog-cache";
 import { backfillPresenceSettings, getPresenceMeta, getPresenceStats } from "./presence.repository";
 
 export const serializeJsonField = (value: unknown): string | undefined => {
@@ -55,6 +56,7 @@ export const buildRelease = async (slug: string, version?: string) => {
 
       try {
         await backfillPresenceSettings(slug, versionText, parsed);
+        await refreshPresenceCatalog();
       } catch (error) {
         console.warn(`Settings backfill failed for ${slug}@${versionText}`, error);
       }

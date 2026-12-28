@@ -16,6 +16,7 @@ export const serverEnv = createEnv({
     BETTER_AUTH_SECRET: required,
     BETTER_AUTH_URL: z.string().trim().url().default("http://localhost:3001"),
     PRESENCE_SIGNING_PRIVATE_KEY: required,
+    PRESENCE_REVALIDATE_SECRET: required.optional(),
     API_SECRET_KEY: required.optional(),
     DEVICE_TOKEN_SECRET: required.optional(),
     DISCORD_WEBHOOK_REPORT_URL: z.string().trim().url().optional(),

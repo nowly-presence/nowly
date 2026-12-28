@@ -3,6 +3,7 @@ import { formatBytes, getPresenceAliasIssues, type PresenceAliasEntry } from "@n
 import { generateChangelog, translateChangelog } from "@/shared/changelog.service";
 import { sha256Base64Url } from "@/shared/crypto.service";
 import { schedulePresenceAnnouncement } from "./announcement/queue";
+import { refreshPresenceCatalog } from "./catalog-cache";
 import { serializeJsonField } from "./presence.service";
 import { getAllPresenceMetas, getAllPresenceSlugs, getPresenceVersion, getVersionHistory, savePresenceRelease, setArchived } from "./presence.repository";
 
@@ -103,9 +104,7 @@ const bumpPatch = (version: string): string => {
   return parts.join(".");
 };
 
-export const processPresenceSync = async (body: PresenceSyncBody): Promise<PresenceSyncResponse> => {
-  await assertNoAliasConflicts(body.presences ?? []);
-
+const applyPresenceSync = async (body: PresenceSyncBody): Promise<PresenceSyncResponse> => {
   const results: PresenceSyncResult[] = [];
   const seen = new Set<string>();
 
@@ -211,4 +210,14 @@ export const processPresenceSync = async (body: PresenceSyncBody): Promise<Prese
   }
 
   return { results, archived };
+};
+
+export const processPresenceSync = async (body: PresenceSyncBody): Promise<PresenceSyncResponse> => {
+  await assertNoAliasConflicts(body.presences ?? []);
+
+  try {
+    return await applyPresenceSync(body);
+  } finally {
+    await refreshPresenceCatalog();
+  }
 };

@@ -1,4 +1,5 @@
 import { getDb } from "@/db/client";
+import { refreshPresenceCatalog } from "@/features/presence/catalog-cache";
 import { removePresenceFolder } from "@/features/presence-submissions/nolo-repository";
 import { githubInstallationClient, hasGithubApp } from "@/shared/github-app";
 import { removeCreatorImages, storedKeys } from "@/features/presence-submissions/submission-storage";
@@ -58,15 +59,11 @@ export const listHiddenPresences = async (): Promise<
   });
 };
 
-export const setPresenceHidden = async (
-  actor: AuditActor,
-  slug: string,
-  hidden: boolean
-): Promise<{
+export const setPresenceHidden = async (actor: AuditActor, slug: string, hidden: boolean): Promise<{
   found: boolean;
   changed: boolean;
-}> =>
-  getDb().transaction(async (tx) => {
+}> => {
+  const result = await getDb().transaction(async (tx) => {
     const [row] = await tx.select({ archived: presence.archived }).from(presence).where(eq(presence.slug, slug)).for("update");
 
     if (!row) return {
@@ -90,6 +87,11 @@ export const setPresenceHidden = async (
       changed: true
     };
   });
+
+  if (result.changed) await refreshPresenceCatalog();
+
+  return result;
+};
 
 export type RepositoryRemoval = "removed" | "missing" | "failed" | "disabled";
 
@@ -140,6 +142,8 @@ export const deletePresenceCompletely = async (actor: AuditActor, slug: string):
     });
     return true;
   });
+
+  if (found) await refreshPresenceCatalog();
 
   if (found && hasObjectStorage()) {
     const keys = [...submissionKeys, ...(await catalogKeys(slug).catch(() => []))];

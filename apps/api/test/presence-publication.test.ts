@@ -38,6 +38,33 @@ afterEach(vi.unstubAllGlobals);
 afterAll(() => database.close());
 
 describe("presence publication", () => {
+  it("notifies the website to revalidate its catalog after a publication", async () => {
+    vi.stubEnv("PRESENCE_REVALIDATE_SECRET", "revalidate-secret");
+    const fetchMock = vi.fn(async () => Response.json({ revalidated: true }));
+    vi.stubGlobal("fetch", fetchMock);
+
+    const synced = await request("POST", "sync", {
+      presences: [
+        {
+          slug: "youtube",
+          type: "new",
+          name: "YouTube",
+          author: "dev",
+          changelog: "New presence"
+        }
+      ]
+    });
+
+    expect(synced.statusCode).toBe(200);
+    expect(fetchMock).toHaveBeenCalledWith(
+      "https://nowly.test/api/revalidate/presences",
+      expect.objectContaining({
+        method: "POST",
+        headers: { authorization: "Bearer revalidate-secret" }
+      })
+    );
+  });
+
   it("stores supplied dates on first publication and keeps the original added date on updates", async () => {
     const added = "2024-01-01";
     const updated = "2024-06-01";

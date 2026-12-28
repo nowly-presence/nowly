@@ -9,3 +9,4 @@
 - `POST /sync` validates its whole body first (`presenceSyncBodySchema`) and writes nothing when one entry is invalid. It rejects the whole batch on an alias conflict (`PRESENCE_ALIAS_CONFLICT`).
 - Publishing never fails because of release-note generation (`@/shared/changelog.service`): fall back to commit titles, then the category template.
 - Aliases are resolved only by the website. API routes use the canonical slug.
+- Catalog writes call `refreshPresenceCatalog`: it clears the in-memory list cache and POSTs `FRONTEND_URL/api/revalidate/presences` with `PRESENCE_REVALIDATE_SECRET` so the website library updates without a redeploy.

@@ -7,6 +7,8 @@ import { FALLBACK_LOCALE, SUPPORTED_LOCALES, type LocaleString } from "@nowly/lo
 import { presenceAliases } from "@nowly/shared";
 import { cache } from "react";
 
+export const PRESENCE_CATALOG_TAG = "presence-catalog";
+
 export type PresencePlatform = {
   slug: string;
   name: string;
@@ -152,7 +154,10 @@ const parseUrls = (value: unknown): string[] => {
 const fetchCatalog = async (baseUrl: string): Promise<unknown[]> => {
   try {
     const response = await fetch(`${baseUrl}/presences`, {
-      next: { revalidate: 3600 }
+      next: {
+        revalidate: 3600,
+        tags: [PRESENCE_CATALOG_TAG]
+      }
     });
 
     if (!response.ok) return [];
@@ -299,7 +304,10 @@ export const getPresenceVersionHistory = cache(async (slug: string): Promise<Pre
 
   try {
     const response = await fetch(`${PRODUCTION_API_URL}/presences/${encodeURIComponent(normalized)}/versions`, {
-      next: { revalidate: 3600 }
+      next: {
+        revalidate: 3600,
+        tags: [PRESENCE_CATALOG_TAG]
+      }
     });
 
     if (!response.ok) return [];
