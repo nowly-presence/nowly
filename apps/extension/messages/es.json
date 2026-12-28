@@ -1486,5 +1486,18 @@
   "settings.panelMode": "Abrir Nowly en",
   "settings.panelModePanel": "Panel lateral",
   "settings.panelModePopup": "Ventana emergente",
-  "settings.panelModeHint": "La ventana emergente es una versión ligera con Actividad y Biblioteca."
+  "settings.panelModeHint": "La ventana emergente es una versión ligera con Actividad y Biblioteca.",
+  "newYear.title": "¡Feliz año 2027!",
+  "newYear.thanks": "¡Gracias por instalar Nowly!\n\nCuando lanzamos el proyecto, simplemente esperábamos atraer a algunos usuarios. Hoy sois más de 500 los que habéis descargado la extensión. Es mucho más de lo que imaginábamos y queremos agradeceros sinceramente vuestro apoyo.\n\nAsí que no os vayáis demasiado rápido, ¡acabamos de empezar! Al fin y al cabo, en Nowly somos una verdadera familia. ;)",
+  "newYear.progress": "El proyecto sigue evolucionando y mejorando cada día, y en gran parte es gracias a vosotros. Nowly fue gratuito en 2026 y lo seguirá siendo en 2027. Su desarrollo depende completamente de las contribuciones de la comunidad: vuestras ideas, vuestros comentarios, vuestras correcciones y, para quien lo desee, vuestro apoyo a través de nuestra página de donaciones.",
+  "newYear.wish": "Os deseamos un excelente año 2027, lleno de felicidad, éxito y, sobre todo, mucha salud.\n\nGracias por formar parte de la aventura Nowly.",
+  "newYear.joinDiscord": "Unirse al Discord",
+  "newYear.donate": "Hacer una donación",
+  "newYear.countdownLabel": "Tiempo hasta el nuevo año: {days} días, {hours} horas, {minutes} minutos y {seconds} segundos",
+  "settings.replayNewYear": "Repetir la animación de Año Nuevo",
+  "settings.replayNewYearHint": "Vuelve a mostrar el mensaje y los confeti de Año Nuevo 2027.",
+  "newYear.countdownDays": "{days}d",
+  "settings.newYearCountdownPreview": "Vista previa de la cuenta atrás de Fin de Año",
+  "settings.newYearCountdownPreviewHint": "Pone la cuenta atrás a 1 min 10 s antes de 2027 para ver la cuenta atrás gigante.",
+  "settings.newYearCountdownPreviewStart": "1 min 10 s"
 }

@@ -32,6 +32,8 @@ import { LockerView } from "@/features/locker/locker-view";
 import { RecapPrompt } from "@/features/recap/recap-prompt";
 import { CosmeticStage } from "@/features/cosmetic-stage/cosmetic-stage";
 import { CreatorCosmeticsNotice } from "@/features/creator/creator-cosmetics-notice";
+import { NewYearFinalCountdown } from "@/features/new-year/new-year-final-countdown";
+import { NewYearOverlay } from "@/features/new-year/new-year-overlay";
 import { Skeleton } from "@/ui/skeleton";
 
 const CustomActivityEditorView = lazy(async () => ({
@@ -282,6 +284,8 @@ const AppContent = () => {
           <OfferedGift />
           <RecapPrompt />
           <CreateChoiceSheet />
+          <NewYearOverlay />
+          <NewYearFinalCountdown />
         </main>
       </div>
     </FeatureRevealProvider>

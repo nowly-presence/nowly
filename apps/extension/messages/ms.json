@@ -1486,5 +1486,18 @@
   "settings.panelMode": "Buka Nowly dalam",
   "settings.panelModePanel": "Panel sisi",
   "settings.panelModePopup": "Popup",
-  "settings.panelModeHint": "Popup ialah versi ringan dengan Aktiviti dan Pustaka."
+  "settings.panelModeHint": "Popup ialah versi ringan dengan Aktiviti dan Pustaka.",
+  "newYear.title": "Selamat Tahun Baru 2027!",
+  "newYear.thanks": "Terima kasih kerana memasang Nowly!\n\nApabila kami memulakan projek ini, kami hanya berharap untuk menarik beberapa pengguna. Hari ini, lebih daripada 500 orang telah memuat turun sambungan ini. Ia jauh melebihi imaginasi kami dan kami ingin mengucapkan terima kasih atas sokongan anda.\n\nJadi, jangan pergi terlalu cepat, kami baru sahaja bermula! Lagipun, di Nowly, kami adalah keluarga sebenar ;)",
+  "newYear.progress": "Projek ini terus berkembang dan bertambah baik setiap hari, dan itu sebahagian besarnya berkat anda. Nowly percuma pada 2026 dan akan kekal percuma pada 2027. Pembangunannya bergantung sepenuhnya pada sumbangan komuniti: idea anda, maklum balas anda, pembetulan anda dan, bagi yang mahu, sokongan anda melalui halaman derma kami.",
+  "newYear.wish": "Kami mengucapkan selamat tahun 2027 yang cemerlang, penuh kebahagiaan, kejayaan dan yang paling penting, kesihatan!\n\nTerima kasih kerana menjadi sebahagian daripada pengembaraan Nowly.",
+  "newYear.joinDiscord": "Sertai Discord",
+  "newYear.donate": "Buat derma",
+  "newYear.countdownLabel": "Masa sehingga tahun baharu: {days} hari, {hours} jam, {minutes} minit dan {seconds} saat",
+  "settings.replayNewYear": "Main semula animasi Tahun Baru",
+  "settings.replayNewYearHint": "Menunjukkan semula mesej dan konfeti Tahun Baru 2027.",
+  "newYear.countdownDays": "{days}h",
+  "settings.newYearCountdownPreview": "Pratontong kira detik Tahun Baru",
+  "settings.newYearCountdownPreviewHint": "Menetapkan kira detik kepada 1 minit 10 saat sebelum 2027 untuk melihat kira detik gergasi.",
+  "settings.newYearCountdownPreviewStart": "1 minit 10 saat"
 }

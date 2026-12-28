@@ -1486,5 +1486,18 @@
   "settings.panelMode": "Open Nowly in",
   "settings.panelModePanel": "Side panel",
   "settings.panelModePopup": "Popup",
-  "settings.panelModeHint": "The popup is a lighter version with Activity and Library."
+  "settings.panelModeHint": "The popup is a lighter version with Activity and Library.",
+  "newYear.title": "Happy New Year 2027!",
+  "newYear.thanks": "Thank you for installing Nowly!\n\nWhen we started the project, we simply hoped to attract a few users. Today, more than 500 of you have downloaded the extension. That is far beyond what we imagined, and we sincerely thank you for your support.\n\nSo don't leave too quickly, we are only just getting started! After all, at Nowly, we are a real family. ;)",
+  "newYear.progress": "The project keeps evolving and improving every day, and that is largely thanks to you. Nowly was free in 2026 and will remain free in 2027. Its development relies entirely on contributions from its community: your ideas, your feedback, your fixes and, for those who wish, your support through our donation page.",
+  "newYear.wish": "We wish you an excellent year 2027, filled with happiness, success and above all good health!\n\nThank you for being part of the Nowly adventure.",
+  "newYear.joinDiscord": "Join the Discord",
+  "newYear.donate": "Donate",
+  "newYear.countdownLabel": "Time until the new year: {days} days, {hours} hours, {minutes} minutes and {seconds} seconds",
+  "settings.replayNewYear": "Replay the New Year animation",
+  "settings.replayNewYearHint": "Replays the 2027 New Year message and confetti.",
+  "newYear.countdownDays": "{days}d",
+  "settings.newYearCountdownPreview": "New Year countdown preview",
+  "settings.newYearCountdownPreviewHint": "Sets the countdown to 1 min 10 s before 2027 to preview the giant countdown.",
+  "settings.newYearCountdownPreviewStart": "1 min 10 s"
 }

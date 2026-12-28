@@ -1486,5 +1486,18 @@
   "settings.panelMode": "Nowlyを開く場所",
   "settings.panelModePanel": "サイドパネル",
   "settings.panelModePopup": "ポップアップ",
-  "settings.panelModeHint": "ポップアップはアクティビティとライブラリだけの軽量版です。"
+  "settings.panelModeHint": "ポップアップはアクティビティとライブラリだけの軽量版です。",
+  "newYear.title": "2027年、あけましておめでとうございます！",
+  "newYear.thanks": "Nowlyをインストールしてくださり、ありがとうございます！\n\nプロジェクトを始めたときは、ただ何人かのユーザーに使ってもらえればと考えていました。今日では500人以上が拡張機能をダウンロードしてくれました。想像をはるかに超えることで、心から感謝しています。\n\nだから、もう少し一緒にいてください。まだ始まったばかりですから！Nowlyは本当の家族です ;)。",
+  "newYear.progress": "プロジェクトは日々進化し、改善され続けています。それは多くの部分で皆さんのおかげです。Nowlyは2026年も無料で、2027年も無料のままです。その開発は、コミュニティの貢献に完全に支えられています。皆さんのアイデア、フィードバック、修正、そして希望する方からの寄付ページを通じた支援です。",
+  "newYear.wish": "皆さんに、幸せと成功、そして何よりも健康に満ちた素晴らしい2027年を願っています。\n\nNowlyの冒険の一部になってくれてありがとうございます。",
+  "newYear.joinDiscord": "Discordに参加",
+  "newYear.donate": "寄付する",
+  "newYear.countdownLabel": "新年まであと{days}日、{hours}時間{minutes}分{seconds}秒",
+  "settings.replayNewYear": "新年のアニメーションをもう一度再生",
+  "settings.replayNewYearHint": "2027年の新年メッセージと紙吹雪をもう一度表示します。",
+  "newYear.countdownDays": "{days}日",
+  "settings.newYearCountdownPreview": "新年カウントダウンのプレビュー",
+  "settings.newYearCountdownPreviewHint": "2027年の1分10秒前にカウントダウンを設定し、大きなカウントダウンを表示します。",
+  "settings.newYearCountdownPreviewStart": "1分10秒"
 }

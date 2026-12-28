@@ -1486,5 +1486,18 @@
   "settings.panelMode": "Ouvrir Nowly dans",
   "settings.panelModePanel": "Panneau latéral",
   "settings.panelModePopup": "Popup",
-  "settings.panelModeHint": "Le popup est une version allégée avec Activité et Bibliothèque."
+  "settings.panelModeHint": "Le popup est une version allégée avec Activité et Bibliothèque.",
+  "newYear.title": "Bonne année 2027 !",
+  "newYear.thanks": "Merci d'avoir installé Nowly !\n\nLorsque nous avons lancé le projet, nous espérions simplement attirer quelques utilisateurs. Aujourd'hui, vous êtes plus de 500 à avoir téléchargé l'extension. C'est bien plus que ce que nous imaginions, et nous tenions à vous remercier sincèrement pour votre soutien.\n\nAlors, ne partez pas trop vite, on commence tout juste ! Après tout, chez Nowly, on est une vraie famille. ;)",
+  "newYear.progress": "Le projet continue d'évoluer et de s'améliorer chaque jour, et c'est en grande partie grâce à vous. Nowly était gratuit en 2026 et le restera en 2027. Son développement repose entièrement sur les contributions de sa communauté : vos idées, vos retours, vos correctifs et, pour ceux qui le souhaitent, votre soutien via notre page de dons.",
+  "newYear.wish": "Nous vous souhaitons une excellente année 2027, remplie de bonheur, de réussite et surtout de bonne santé !\n\nMerci de faire partie de l'aventure Nowly.",
+  "newYear.joinDiscord": "Rejoindre le Discord",
+  "newYear.donate": "Faire un don",
+  "newYear.countdownLabel": "Temps restant avant la nouvelle année : {days} jours, {hours} heures, {minutes} minutes et {seconds} secondes",
+  "settings.replayNewYear": "Relancer l'animation de nouvelle année",
+  "settings.replayNewYearHint": "Rejoue le message et les confettis de la nouvelle année 2027.",
+  "newYear.countdownDays": "{days}j",
+  "settings.newYearCountdownPreview": "Aperçu du compte à rebours de fin d'année",
+  "settings.newYearCountdownPreviewHint": "Place le compte à rebours à 1 min 10 s avant 2027 pour voir le compte à rebours géant.",
+  "settings.newYearCountdownPreviewStart": "1 min 10 s"
 }

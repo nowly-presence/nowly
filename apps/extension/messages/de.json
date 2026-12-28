@@ -1486,5 +1486,18 @@
   "settings.panelMode": "Nowly öffnen in",
   "settings.panelModePanel": "Seitenleiste",
   "settings.panelModePopup": "Popup",
-  "settings.panelModeHint": "Das Popup ist eine leichtere Version mit Aktivität und Bibliothek."
+  "settings.panelModeHint": "Das Popup ist eine leichtere Version mit Aktivität und Bibliothek.",
+  "newYear.title": "Frohes neues Jahr 2027!",
+  "newYear.thanks": "Danke, dass du Nowly installiert hast!\n\nAls wir das Projekt starteten, hofften wir einfach, ein paar Nutzer anzuziehen. Heute habt ihr die Erweiterung mehr als 500 Mal heruntergeladen. Das ist weit mehr, als wir uns vorgestellt haben, und wir danken euch aufrichtig für eure Unterstützung.\n\nAlso geh nicht zu schnell, wir fangen gerade erst an! Schließlich sind wir bei Nowly eine echte Familie. ;)",
+  "newYear.progress": "Das Projekt entwickelt sich jeden Tag weiter und wird besser, und das ist größtenteils euch zu verdanken. Nowly war 2026 kostenlos und bleibt auch 2027 kostenlos. Seine Entwicklung basiert vollständig auf den Beiträgen der Community: eure Ideen, euer Feedback, eure Korrekturen und, wer möchte, eure Unterstützung über unsere Spendenseite.",
+  "newYear.wish": "Wir wünschen euch ein hervorragendes Jahr 2027, voller Glück, Erfolg und vor allem Gesundheit!\n\nDanke, dass ihr Teil des Nowly-Abenteuers seid.",
+  "newYear.joinDiscord": "Discord beitreten",
+  "newYear.donate": "Spenden",
+  "newYear.countdownLabel": "Zeit bis zum neuen Jahr: {days} Tage, {hours} Stunden, {minutes} Minuten und {seconds} Sekunden",
+  "settings.replayNewYear": "Neujahrs-Animation erneut abspielen",
+  "settings.replayNewYearHint": "Spielt die Neujahrsbotschaft und das Konfetti für 2027 erneut ab.",
+  "newYear.countdownDays": "{days}T",
+  "settings.newYearCountdownPreview": "Vorschau des Silvester-Countdowns",
+  "settings.newYearCountdownPreviewHint": "Setzt den Countdown auf 1 Min. 10 s vor 2027, um den riesigen Countdown zu sehen.",
+  "settings.newYearCountdownPreviewStart": "1 Min. 10 s"
 }

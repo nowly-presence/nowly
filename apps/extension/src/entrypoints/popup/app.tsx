@@ -5,6 +5,8 @@ import { PopupTabs, type PopupTab } from "@/entrypoints/popup/popup-tabs";
 import { Header } from "@/features/layout/header";
 import { Layer } from "@/features/layout/layer";
 import { LegalGate } from "@/features/legal/legal-gate";
+import { NewYearFinalCountdown } from "@/features/new-year/new-year-final-countdown";
+import { NewYearOverlay } from "@/features/new-year/new-year-overlay";
 import { useExtensionState } from "@/hooks/extension-state-provider";
 import { useNav, type Route } from "@/hooks/navigation-provider";
 import { useResolvedTheme } from "@/hooks/use-theme";
@@ -92,6 +94,8 @@ const PopupContent = () => {
         ))}
       </main>
       <PopupTabs value={tab} onChange={setTab} />
+      <NewYearOverlay />
+      <NewYearFinalCountdown />
     </div>
   );
 };

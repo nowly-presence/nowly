@@ -12,7 +12,7 @@ export const SupportCard = () => {
   if (!visible) return null;
 
   const support = () => {
-    openUrl(siteUrl("/support#donate"));
+    openUrl(siteUrl("/donate"));
     snooze("support");
   };
 

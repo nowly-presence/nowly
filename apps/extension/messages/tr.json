@@ -1486,5 +1486,18 @@
   "settings.panelMode": "Nowly şurada açılsın",
   "settings.panelModePanel": "Yan panel",
   "settings.panelModePopup": "Açılır pencere",
-  "settings.panelModeHint": "Açılır pencere, Etkinlik ve Kitaplık içeren daha hafif bir sürümdür."
+  "settings.panelModeHint": "Açılır pencere, Etkinlik ve Kitaplık içeren daha hafif bir sürümdür.",
+  "newYear.title": "2027 yeni yılınız kutlu olsun!",
+  "newYear.thanks": "Nowly'yi yüklediğiniz için teşekkürler!\n\nProjeyi başlattığımızda sadece birkaç kullanıcı çekmeyi umuyorduk. Bugün 500'den fazla kişi uzantıyı indirdi. Bu hayal ettiğimizden çok daha fazlası ve desteğiniz için içtenlikle teşekkür ederiz.\n\nO yüzden çok hızlı ayrılmayın, daha yeni başladık! Sonuçta Nowly'de gerçek bir aileyiz ;)",
+  "newYear.progress": "Proje her geçen gün gelişmeye ve iyileşmeye devam ediyor ve bu büyük ölçüde sizin sayenizde. Nowly 2026'da ücretsizdi ve 2027'de de ücretsiz kalacak. Gelişimi tamamen topluluğun katkılarına dayanıyor: fikirleriniz, geri bildirimleriniz, düzeltmeleriniz ve isteyenler için bağış sayfamız üzerinden desteğiniz.",
+  "newYear.wish": "Size mutluluk, başarı ve her şeyden önce sağlık dolu harika bir 2027 yılı diliyoruz.\n\nNowly macerasının bir parçası olduğunuz için teşekkürler.",
+  "newYear.joinDiscord": "Discord'a katıl",
+  "newYear.donate": "Bağış yap",
+  "newYear.countdownLabel": "Yeni yıla kalan süre: {days} gün, {hours} saat, {minutes} dakika ve {seconds} saniye",
+  "settings.replayNewYear": "Yeni yıl animasyonunu yeniden oynat",
+  "settings.replayNewYearHint": "2027 yeni yıl mesajını ve konfetileri yeniden gösterir.",
+  "newYear.countdownDays": "{days}g",
+  "settings.newYearCountdownPreview": "Yeni yıl geri sayımı önizlemesi",
+  "settings.newYearCountdownPreviewHint": "Büyük geri sayımı görmek için geri sayımı 2027'ye 1 dk 10 sn kaldığina ayarlar.",
+  "settings.newYearCountdownPreviewStart": "1 dk 10 sn"
 }
