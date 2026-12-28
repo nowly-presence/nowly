@@ -37,6 +37,8 @@ import { FollowCosmeticsNotice } from "@/features/ai-builder/follow-cosmetics-no
 import { FollowOverlay } from "@/features/ai-builder/follow-overlay";
 import { OnboardingView } from "@/features/onboarding/view";
 import { RouteView, TabView } from "@/entrypoints/sidepanel/views";
+import { NewYearFinalCountdown } from "@/features/new-year/new-year-final-countdown";
+import { NewYearOverlay } from "@/features/new-year/new-year-overlay";
 
 const TABS = DOCK_TABS;
 const ACCOUNT_SYNC_REVEAL = {
@@ -230,6 +232,8 @@ const AppContent = () => {
           <OfferedGift />
           <RecapPrompt />
           <CreateChoiceSheet />
+          <NewYearOverlay />
+          <NewYearFinalCountdown />
         </main>
         <AiSheet />
       </div>

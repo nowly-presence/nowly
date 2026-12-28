@@ -37,6 +37,7 @@ export const previewParams = {
   developer: params.get("dev") === "1",
   review: params.get("review") === "1",
   discord: params.get("discord") === "1",
+  newYear: params.get("newyear") === "1",
   blocked: params.get("blocked") === "1",
   reveal: params.get("reveal") === "1",
   customLive: CUSTOM_MODES.find((value) => value === params.get("custom")) ?? "none",

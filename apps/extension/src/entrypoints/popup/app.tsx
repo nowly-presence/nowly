@@ -10,6 +10,8 @@ import { OnboardingView } from "@/features/onboarding/view";
 import { PresenceDetailView } from "@/features/presence/detail-view";
 import { Layer } from "@/features/layout/layer";
 import { LegalGate } from "@/features/legal/gate";
+import { NewYearFinalCountdown } from "@/features/new-year/new-year-final-countdown";
+import { NewYearOverlay } from "@/features/new-year/new-year-overlay";
 import { useExtensionState } from "@/hooks/extension-state-provider";
 import { useNav, type Route } from "@/hooks/navigation-provider";
 import { useResolvedTheme } from "@/hooks/use-theme";
@@ -86,6 +88,8 @@ const PopupContent = () => {
         ))}
       </main>
       <PopupTabs value={tab} onChange={setTab} />
+      <NewYearOverlay />
+      <NewYearFinalCountdown />
     </div>
   );
 };

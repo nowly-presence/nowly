@@ -10,6 +10,7 @@ import { IS_CANARY } from "@/shared/brand";
 import { API_BASE_URL } from "@/shared/constants";
 import { DISCORD_PROMPT_KEY } from "@/shared/discord-prompt";
 import { saveReviewPrompt } from "@/shared/review-prompt";
+import { clearNewYearCountdownPreview, requestNewYearReplay, setNewYearCountdownPreview } from "@/shared/new-year";
 import { isSeasonOverride, saveSeasonOverride } from "@/shared/seasonal-themes";
 import { bytesToBase64 } from "@/shared/zip-bytes";
 import { Button } from "@/ui/button";
@@ -186,6 +187,29 @@ export const DeveloperTools = () => {
               <Button size="sm" variant="secondary" onClick={reveals.replay}>
                 {t("action.replay")}
               </Button>
+            }
+          />
+          <Row
+            title={t("settings.replayNewYear")}
+            description={t("settings.replayNewYearHint")}
+            trailing={
+              <Button size="sm" variant="secondary" onClick={() => void requestNewYearReplay()}>
+                {t("action.replay")}
+              </Button>
+            }
+          />
+          <Row
+            title={t("settings.newYearCountdownPreview")}
+            description={t("settings.newYearCountdownPreviewHint")}
+            trailing={
+              <div className="flex gap-2">
+                <Button size="sm" variant="secondary" onClick={() => void setNewYearCountdownPreview(70_000)}>
+                  {t("settings.newYearCountdownPreviewStart")}
+                </Button>
+                <Button size="sm" variant="ghost" onClick={() => void clearNewYearCountdownPreview()}>
+                  {t("action.reset")}
+                </Button>
+              </div>
             }
           />
         </>

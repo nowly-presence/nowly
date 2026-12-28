@@ -10,6 +10,7 @@ import { useI18n } from "@/hooks/i18n-provider";
 import { useNav } from "@/hooks/navigation-provider";
 import { connectionOf } from "@/lib/presence-status";
 import { useExtensionState } from "@/hooks/extension-state-provider";
+import { NewYearCountdown } from "@/features/layout/new-year-countdown";
 
 const ACCOUNT_AVATAR_SIZE = 22;
 
@@ -57,6 +58,8 @@ export const Header = ({ theme, extra }: {
               {t(`header.${connection}`)}
             </button>
           </FeatureReveal>
+          <NewYearCountdown />
+          {extra}
           {extra}
         </div>
       </div>
