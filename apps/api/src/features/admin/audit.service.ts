@@ -23,6 +23,7 @@ export type AuditAction =
   | "submission.review"
   | "submission.publish"
   | "submission.published"
+  | "presence-pull.review"
   | "presence.hide"
   | "presence.show"
   | "presence.delete"
@@ -55,7 +56,17 @@ export type AuditAction =
 export type AuditEntry = {
   action: AuditAction;
   targetType:
-    "announcement" | "user" | "submission" | "presence" | "report" | "cosmetic" | "cosmetic-offer" | "extension-block" | "redeem-code" | "feature-flag";
+    | "announcement"
+    | "user"
+    | "submission"
+    | "presence-pull"
+    | "presence"
+    | "report"
+    | "cosmetic"
+    | "cosmetic-offer"
+    | "extension-block"
+    | "redeem-code"
+    | "feature-flag";
   targetId: string | null;
   details?: Record<string, unknown>;
 };

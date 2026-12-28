@@ -22,6 +22,7 @@ import { presenceRoutes } from "@/features/presence/presence.routes";
 import { presenceReportRoutes } from "@/features/presence-reports/presence-reports.routes";
 import { safetyRoutes } from "@/features/safety/safety.routes";
 import { presenceSubmissionRoutes } from "@/features/presence-submissions/presence-submissions.routes";
+import { presencePullsRoutes } from "@/features/presence-pulls/presence-pulls.routes";
 import { creatorDraftRoutes } from "@/features/creator-drafts/creator-drafts.routes";
 import { securityRoutes } from "@/features/security/security.routes";
 import { statusRoutes } from "@/features/status/status.routes";
@@ -99,6 +100,7 @@ export const createApp = ({ logRequests = false }: AppOptions = {}) => {
   app.route("/admin/notifications", notificationRoutes);
   app.route("/admin", adminRoutes);
   app.route("/", presenceSubmissionRoutes);
+  app.route("/", presencePullsRoutes);
   app.route("/", presenceReportRoutes);
   app.route("/", creatorDraftRoutes);
 
