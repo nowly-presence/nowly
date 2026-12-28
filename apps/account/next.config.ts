@@ -11,7 +11,7 @@ const contentSecurityPolicy = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline'${isDevelopment ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
-  `img-src 'self' data: blob: https://cdn.discordapp.com ${SUBMISSION_IMAGES_ORIGIN}`,
+  `img-src 'self' data: blob: https://cdn.discordapp.com https://raw.githubusercontent.com ${SUBMISSION_IMAGES_ORIGIN}`,
   "font-src 'self'",
   `connect-src 'self' ${API_ORIGIN}`,
   "frame-ancestors 'none'",

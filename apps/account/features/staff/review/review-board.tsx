@@ -5,6 +5,7 @@ import { fetchReviewQueue, type QueueItem, type SubmissionStatus } from "@/featu
 import { PageHeader } from "@/features/shell/components/page-header";
 import { useStaffNotifications } from "@/features/staff/notifications/provider";
 import { PresenceBanner } from "@/features/staff/presences/presence-banner";
+import { PullList } from "@/features/staff/pulls/list";
 import { PeekPanel } from "@/features/staff/review/peek-panel";
 import { cn } from "@nowly/ui/utils";
 import { useFormatter, useTranslations } from "next-intl";
@@ -115,6 +116,9 @@ export const ReviewBoard = () => {
           <PeekPanel item={selected} onChanged={load} />
         </div>
       ) : null}
+      <div className="mt-6">
+        <PullList />
+      </div>
     </>
   );
 };
