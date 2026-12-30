@@ -2,6 +2,7 @@
 
 import { useSessionUser } from "@/features/account/components/session-provider";
 import { fetchReviewQueue } from "@/features/account/lib/submission-api";
+import { fetchOpenPulls } from "@/features/staff/pulls/api";
 import { SidebarShell, type SidebarItem } from "@/features/shell/components/sidebar-shell";
 import { NotificationBell } from "@/features/staff/notifications/notification-bell";
 import { StaffNotificationsProvider } from "@/features/staff/notifications/provider";
@@ -38,8 +39,11 @@ export const ModerationShell = ({ children }: PropsWithChildren) => {
   useEffect(() => {
     if (!user.capabilities.includes("review")) return;
 
-    fetchReviewQueue("pending")
-      .then((queue) => setPending(queue.counts.pending))
+    Promise.all([
+      fetchReviewQueue("pending"),
+      fetchOpenPulls().catch(() => [])
+    ])
+      .then(([queue, pulls]) => setPending(queue.counts.pending + pulls.length))
       .catch(() => setPending(null));
   }, [user.capabilities]);
 

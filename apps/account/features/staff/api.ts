@@ -1,5 +1,6 @@
 import { apiFetch as request, ensureOk, isRecord } from "@/lib/api-client";
 import type { AdminUser } from "@/features/account/lib/account-api";
+import type { SubmissionAnnouncement } from "@/features/account/lib/submission-api";
 import type { UserRole } from "@nowly/shared/roles";
 import type { Announcement, AnnouncementInput } from "@nowly/shared/announcements";
 
@@ -161,4 +162,38 @@ export const updateAnnouncement = async (id: string, input: AnnouncementInput, t
 
 export const deleteAnnouncement = async (id: string): Promise<void> => {
   await ensureOk(await request(`/announcements/${encodeURIComponent(id)}`, { method: "DELETE" }));
+};
+
+export type PublishedCodePresence = {
+  slug: string;
+  name: string;
+  version: string | null;
+  author: string | null;
+  updatedAt: string;
+  announcement: SubmissionAnnouncement | null;
+};
+
+export const fetchPublishedCodePresences = async (): Promise<PublishedCodePresence[]> => {
+  const body = (await (await ensureOk(await request("/presence-announcements/published"))).json()) as {
+    items: PublishedCodePresence[];
+  };
+  return body.items;
+};
+
+export const schedulePresenceAnnouncement = async (slug: string): Promise<SubmissionAnnouncement> =>
+  (await (await ensureOk(await request(`/presence-announcements/${encodeURIComponent(slug)}/schedule`, { method: "POST" }))).json()) as SubmissionAnnouncement;
+
+export const publishPresenceAnnouncementNow = async (slug: string): Promise<void> => {
+  await ensureOk(await request(`/presence-announcements/${encodeURIComponent(slug)}/publish-now`, { method: "POST" }));
+};
+
+export const downloadPresenceAnnouncementImage = async (slug: string, filename: string): Promise<void> => {
+  const response = await ensureOk(await request(`/presence-announcements/${encodeURIComponent(slug)}/image`));
+
+  const url = URL.createObjectURL(await response.blob());
+  const anchor = document.createElement("a");
+  anchor.href = url;
+  anchor.download = filename;
+  anchor.click();
+  URL.revokeObjectURL(url);
 };

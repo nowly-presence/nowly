@@ -60,6 +60,7 @@ export const useSubmission = (id: string, fallbackError?: string) => {
     busy,
     error,
     act,
+    reload,
     reviewer: user.capabilities.includes("review") && (!isAuthor || canSelfReview),
     publisher: user.capabilities.includes("publish"),
     canPublish: user.capabilities.includes("publish") && detail !== null && canPublishSubmission(detail.status),

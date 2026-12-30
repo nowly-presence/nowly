@@ -18,6 +18,7 @@ import { mcpRelayRoutes } from "@/features/mcp-relay/routes";
 import { notificationRoutes } from "@/features/notifications/notifications.routes";
 import { imageProxyRoutes } from "@/features/image-proxy/image-proxy.routes";
 import { publicProfileRoutes } from "@/features/public-profile/public-profile.routes";
+import { presenceAnnouncementRoutes } from "@/features/presence/announcement/routes";
 import { presenceRoutes } from "@/features/presence/presence.routes";
 import { presenceReportRoutes } from "@/features/presence-reports/presence-reports.routes";
 import { safetyRoutes } from "@/features/safety/safety.routes";
@@ -101,6 +102,7 @@ export const createApp = ({ logRequests = false }: AppOptions = {}) => {
   app.route("/admin", adminRoutes);
   app.route("/", presenceSubmissionRoutes);
   app.route("/", presencePullsRoutes);
+  app.route("/presence-announcements", presenceAnnouncementRoutes);
   app.route("/", presenceReportRoutes);
   app.route("/", creatorDraftRoutes);
 

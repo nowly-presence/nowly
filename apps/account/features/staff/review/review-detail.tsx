@@ -4,9 +4,10 @@ import { REVIEW_MESSAGE_MAX_LENGTH } from "@nowly/presence-creator/creator-submi
 import { SubmissionChanges } from "@/features/account/components/submission-changes";
 import { SubmissionFiles } from "@/features/account/components/submission-files";
 import { SubmissionThread } from "@/features/account/components/submission-thread";
-import { downloadAnnouncementImage, publishAnnouncementNow, publishSubmission, retrySubmissionPullRequest, sendReview, verifyPublication, type PublicationCheck, type PullRequestOutcome, type FieldComment, type ReviewVerdict } from "@/features/account/lib/submission-api";
+import { publishSubmission, retrySubmissionPullRequest, sendReview, verifyPublication, type PublicationCheck, type PullRequestOutcome, type FieldComment, type ReviewVerdict } from "@/features/account/lib/submission-api";
 import { useSubmission } from "@/features/account/lib/use-submission";
 import { Frame } from "@/features/shell/components/frame";
+import { AnnouncementPanel } from "@/features/staff/review/announcement-panel";
 import { ReviewSectionCard } from "@/features/staff/review/review-section-card";
 import { REVIEW_SECTIONS, SECTION_FIELD, type ReviewSection, type SectionVerdict } from "@/features/staff/review/review-sections";
 import { ReviewSummary } from "@/features/staff/review/review-summary";
@@ -14,10 +15,10 @@ import { AiHistory } from "@/features/staff/review/ai-history";
 import { AuthorTest } from "@/features/staff/review/author-test";
 import { TestInExtension } from "@/features/staff/review/test-in-extension";
 import { Link } from "@/i18n/navigation";
-import { Button, RadioGroup, RadioGroupItem, Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue, Spinner, Textarea } from "@nowly/ui";
-import { RiArrowLeftLine, RiDownload2Line } from "@nowly/ui/icons";
+import { Button, RadioGroup, RadioGroupItem, Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue, Textarea } from "@nowly/ui";
+import { RiArrowLeftLine } from "@nowly/ui/icons";
 import { cn } from "@nowly/ui/utils";
-import { useFormatter, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { useState } from "react";
 
 type DecisionVerdict = Extract<ReviewVerdict, "approve" | "request_changes" | "reject">;
@@ -30,8 +31,7 @@ export const ReviewDetail = ({ id }: {
 }) => {
   const t = useTranslations("staff");
   const sub = useTranslations("submissionPage");
-  const format = useFormatter();
-  const { load, detail, busy, error, act: runAction, reviewer, publisher, canPublish, verdicts } = useSubmission(id, t("error"));
+  const { load, detail, busy, error, act: runAction, reload, reviewer, publisher, canPublish, verdicts } = useSubmission(id, t("error"));
   const [marks, setMarks] = useState<Record<ReviewSection, SectionVerdict>>({
     identity: null,
     images: null,
@@ -44,24 +44,12 @@ export const ReviewDetail = ({ id }: {
   const [verdict, setVerdict] = useState<DecisionVerdict | null>(null);
   const [checked, setChecked] = useState<PublicationCheck | null>(null);
   const [retryLog, setRetryLog] = useState<PullRequestOutcome | "running" | null>(null);
-  const [imageBusy, setImageBusy] = useState(false);
-  const [imageFailed, setImageFailed] = useState(false);
 
   const act = async (action: () => Promise<void>): Promise<void> => {
     if (!(await runAction(action))) return;
 
     setMessage("");
     setConfirmPublish(false);
-  };
-
-  const onDownloadImage = (): void => {
-    if (!detail) return;
-
-    setImageBusy(true);
-    setImageFailed(false);
-    downloadAnnouncementImage(id, `${detail.slug}-announcement.png`)
-      .catch(() => setImageFailed(true))
-      .finally(() => setImageBusy(false));
   };
 
   const decide = (value: ReviewVerdict): void => {
@@ -212,41 +200,15 @@ export const ReviewDetail = ({ id }: {
                 </Frame>
               ) : null}
               {detail.announcement ? (
-                <Frame
-                  title={t("announcement-title")}
-                  description={t("announcement-description")}
-                  action={
-                    publisher && detail.announcement.status === "scheduled" ? (
-                      <Button variant="secondary" disabled={busy} onClick={() => void act(() => publishAnnouncementNow(id))}>
-                        {t("announcement-publish-now")}
-                      </Button>
-                    ) : undefined
-                  }
-                >
-                  <p className="text-sm text-muted-foreground">
-                    {detail.announcement.status === "sent"
-                      ? t("announcement-sent", {
-                          date: format.dateTime(new Date(detail.announcement.sentAt ?? detail.announcement.scheduledFor), {
-                            dateStyle: "medium",
-                            timeStyle: "short"
-                          })
-                        })
-                      : t("announcement-scheduled", {
-                          date: format.dateTime(new Date(detail.announcement.scheduledFor), {
-                            dateStyle: "medium",
-                            timeStyle: "short"
-                          })
-                        })}
-                  </p>
-                  {publisher ? (
-                    <Button variant="outline" className="w-full" disabled={busy || imageBusy} onClick={onDownloadImage}>
-                      {imageBusy ? <Spinner data-icon="inline-start" /> : <RiDownload2Line data-icon="inline-start" />}
-                      {t("announcement-download-image")}
-                    </Button>
-                  ) : null}
-                  {imageFailed ? <p className="text-sm text-destructive">{t("error")}</p> : null}
-                  {error ? <p className="break-words text-sm text-destructive [overflow-wrap:anywhere]">{error}</p> : null}
-                </Frame>
+                <AnnouncementPanel
+                  source={{
+                    kind: "submission",
+                    id
+                  }}
+                  slug={detail.slug}
+                  announcement={detail.announcement}
+                  onChanged={() => reload()}
+                />
               ) : null}
               {canPublish ? (
                 <Frame

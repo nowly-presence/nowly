@@ -21,7 +21,7 @@ export type AnnouncementSummary = {
   sentAt: string | null;
 };
 
-const summary = (row: Pick<Row, "id" | "scheduledFor" | "status" | "sentAt">): AnnouncementSummary => ({
+export const announcementSummary = (row: Pick<Row, "id" | "scheduledFor" | "status" | "sentAt">): AnnouncementSummary => ({
   id: row.id,
   scheduledFor: row.scheduledFor.toISOString(),
   status: row.status === "sent" ? "sent" : "scheduled",
@@ -53,7 +53,7 @@ export const schedulePresenceAnnouncement = async (input: PresenceAnnouncement, 
       .onConflictDoNothing()
       .returning();
 
-    if (row) return summary(row);
+    if (row) return announcementSummary(row);
   }
 
   return null;
@@ -199,11 +199,32 @@ export const publishPresenceAnnouncementNow = async (input: {
     });
   });
 
-  return summary({
+  return announcementSummary({
     ...claimed,
     status: "sent",
     sentAt
   });
+};
+
+export const presenceAnnouncementForVersion = async (slug: string, version: string): Promise<AnnouncementSummary | null> => {
+  const db = getDb();
+  const [pending] = await db
+    .select()
+    .from(presenceAnnouncement)
+    .where(and(eq(presenceAnnouncement.slug, slug), eq(presenceAnnouncement.version, version), eq(presenceAnnouncement.status, "scheduled")))
+    .orderBy(asc(presenceAnnouncement.scheduledFor), asc(presenceAnnouncement.createdAt))
+    .limit(1);
+
+  if (pending) return announcementSummary(pending);
+
+  const [sent] = await db
+    .select()
+    .from(presenceAnnouncement)
+    .where(and(eq(presenceAnnouncement.slug, slug), eq(presenceAnnouncement.version, version), eq(presenceAnnouncement.status, "sent")))
+    .orderBy(desc(presenceAnnouncement.sentAt), desc(presenceAnnouncement.createdAt))
+    .limit(1);
+
+  return sent ? announcementSummary(sent) : null;
 };
 
 // The pending announcement, else the last one sent.
@@ -231,7 +252,7 @@ const latestRow = async (slug: string): Promise<Row | null> => {
 export const latestPresenceAnnouncement = async (slug: string): Promise<AnnouncementSummary | null> => {
   const row = await latestRow(slug);
 
-  return row ? summary(row) : null;
+  return row ? announcementSummary(row) : null;
 };
 
 export const latestPresenceAnnouncementPayload = async (slug: string): Promise<PresenceAnnouncement | null> => {
