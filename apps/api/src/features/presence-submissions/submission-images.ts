@@ -148,15 +148,18 @@ const checkImage = async (kind: CreatorImageKind, dataUrl: string): Promise<Crea
 
 const isFailure = (value: CreatorImage | ImageFailure): value is ImageFailure => "ok" in value;
 
+export const checkCreatorImage = async (kind: CreatorImageKind, dataUrl: string): Promise<CreatorImage | ImageFailure> =>
+  checkImage(kind, dataUrl).catch((): ImageFailure => ({
+    ok: false,
+    kind,
+    reason: "format"
+  }));
+
 export const checkCreatorImages = async (assets: Record<CreatorImageKind, string>): Promise<ImageCheck> => {
   const images: CreatorImage[] = [];
 
   for (const kind of CREATOR_IMAGE_KINDS) {
-    const result = await checkImage(kind, assets[kind]).catch((): ImageFailure => ({
-      ok: false,
-      kind,
-      reason: "format"
-    }));
+    const result = await checkCreatorImage(kind, assets[kind]);
 
     if (isFailure(result)) return result;
 

@@ -1,5 +1,6 @@
 import type { AppEnv } from "@/context";
 import { accountOf } from "@/features/account/extension-token.middleware";
+import { limitBody } from "@/middleware/body-limit";
 import { MINUTE_MS, rateLimit } from "@/middleware/rate-limit";
 import { jsonBody } from "@/shared/request-body";
 import { USER_ROLES } from "@nowly/shared/roles";
@@ -8,6 +9,7 @@ import { z } from "zod";
 import { requireCapability } from "./admin.middleware";
 import { listAdminActions } from "./audit.service";
 import { listCreatorCodeLocks, setCreatorCodeLocked } from "./creator-code-lock.service";
+import { PresenceAssetError, updatePresenceAsset } from "./presence-asset.service";
 import { deletePresenceCompletely, listHiddenPresences, setPresenceHidden } from "./presence-moderation.service";
 import { listStaffUsers, searchAdminUsers, setUserRole, setUserVerified } from "./roles.service";
 
@@ -21,6 +23,9 @@ const VerifiedBodySchema = z.strictObject({ verified: z.boolean() });
 const UserSearchSchema = z.strictObject({ q: z.string().trim().min(2).max(64) });
 const HiddenBodySchema = z.strictObject({ hidden: z.boolean() });
 const CodeLockBodySchema = z.strictObject({ locked: z.boolean() });
+const PresenceAssetBodySchema = z.strictObject({ image: z.string().min(1) });
+const PresenceAssetTypeSchema = z.enum(["thumbnail", "logo", "icon"]);
+const PRESENCE_ASSET_BODY_LIMIT = 8 * 1024 * 1024;
 const SlugSchema = z
   .string()
   .trim()
@@ -122,6 +127,40 @@ export const adminRoutes = new Hono<AppEnv>()
       hidden: body.data.hidden,
       changed: result.changed
     });
+  })
+  .put("/presences/:slug/assets/:type", requireCapability("publish"), limitBody(PRESENCE_ASSET_BODY_LIMIT), async (c) => {
+    const slug = z.string().trim().min(1).max(96).safeParse(c.req.param("slug"));
+    const type = PresenceAssetTypeSchema.safeParse(c.req.param("type"));
+    const body = PresenceAssetBodySchema.safeParse(await jsonBody(c));
+
+    if (!slug.success || !type.success || !body.success) return c.json({ error: "INVALID_REQUEST_BODY" }, 400);
+
+    try {
+      return c.json(
+        await updatePresenceAsset({
+          actor: {
+            kind: "user",
+            userId: accountOf(c).userId
+          },
+          slug: slug.data,
+          kind: type.data,
+          image: body.data.image
+        })
+      );
+    } catch (error) {
+      if (error instanceof PresenceAssetError) {
+        return c.json(
+          {
+            error: error.code,
+            message: error.detail,
+            ...(error.reason ? { reason: error.reason } : {})
+          },
+          error.status
+        );
+      }
+
+      throw error;
+    }
   })
   .delete("/presences/:slug", requireCapability("publish"), async (c) => {
     const slug = SlugSchema.safeParse(c.req.param("slug"));

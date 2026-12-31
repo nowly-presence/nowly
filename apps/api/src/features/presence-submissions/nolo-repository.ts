@@ -281,6 +281,46 @@ export const pullRequestBody = (input: {
   ].join("\n");
 };
 
+const IMAGE_EXTENSION = /^(?:png|jpe?g|webp)$/i;
+
+export const updatePresenceAssetOnBase = async (github: GithubClient, input: {
+  slug: string;
+  kind: "thumbnail" | "logo" | "icon";
+  fileName: string;
+  bytes: Buffer;
+  message: string;
+}): Promise<{
+  commit: string;
+} | null> => {
+  const baseSha = RefSchema.parse(await github("GET", repoPath(`/git/ref/heads/${encodePath(serverEnv.NOLO_BASE_BRANCH)}`))).object.sha;
+  const baseTree = CommitSchema.parse(await github("GET", repoPath(`/git/commits/${encodePath(baseSha)}`))).tree.sha;
+  const { tree } = TreeSchema.parse(await github("GET", repoPath(`/git/trees/${baseTree}?recursive=1`)));
+  const folder = tree.flatMap((entry) => {
+    const match = PRESENCE_METADATA.exec(entry.path);
+    return match && presenceSlug(match[2]) === input.slug ? [match[1]] : [];
+  })[0];
+
+  if (!folder) return null;
+
+  const blob = await uploadBlob(github, `${folder}/assets/${input.fileName}`, input.bytes);
+
+  const assetPrefix = `${folder}/assets/${input.kind}.`;
+  const replaced = tree
+    .filter(
+      (entry) =>
+        entry.type === "blob" && entry.path.startsWith(assetPrefix) && IMAGE_EXTENSION.test(entry.path.slice(assetPrefix.length)) && entry.path !== blob.path
+    )
+    .map((entry) => deletedEntry(entry.path));
+
+  const commit = await commitOnParent(github, baseSha, [blob, ...replaced], input.message);
+
+  await github("PATCH", repoPath(`/git/refs/heads/${encodePath(serverEnv.NOLO_BASE_BRANCH)}`), {
+    sha: commit,
+    force: false
+  });
+  return { commit };
+};
+
 export const removePresenceFolder = async (github: GithubClient, slug: string): Promise<"removed" | "missing"> => {
   const baseSha = RefSchema.parse(await github("GET", repoPath(`/git/ref/heads/${encodePath(serverEnv.NOLO_BASE_BRANCH)}`))).object.sha;
   const baseTree = CommitSchema.parse(await github("GET", repoPath(`/git/commits/${baseSha}`))).tree.sha;

@@ -8,4 +8,6 @@ export const siteBaseUrl = (): string => (process.env.NEXT_PUBLIC_BASE_URL ?? PR
 
 export const presenceLogoUrl = (slug: string): string => `${CDN_BASE_URL}/presences/${encodeURIComponent(slug)}/assets/logo.png`;
 
+export const presenceIconUrl = (slug: string): string => `${CDN_BASE_URL}/presences/${encodeURIComponent(slug)}/assets/icon.png`;
+
 export const presenceThumbnailUrl = (slug: string): string => `${CDN_BASE_URL}/presences/${encodeURIComponent(slug)}/assets/thumbnail.jpg`;

@@ -197,3 +197,45 @@ export const downloadPresenceAnnouncementImage = async (slug: string, filename: 
   anchor.click();
   URL.revokeObjectURL(url);
 };
+
+export type PresenceAssetKind = "thumbnail" | "logo" | "icon";
+
+export class PresenceAssetRequestError extends Error {
+  readonly status: number;
+  readonly code: string | null;
+  readonly reason: string | null;
+
+  constructor(status: number, code: string | null, reason: string | null) {
+    super(code ?? `HTTP_${status}`);
+    this.status = status;
+    this.code = code;
+    this.reason = reason;
+  }
+}
+
+export const updatePresenceAsset = async (slug: string, kind: PresenceAssetKind, image: string): Promise<{
+  slug: string;
+  kind: PresenceAssetKind;
+  fileName: string;
+  version: string;
+}> => {
+  const response = await request(`/admin/presences/${encodeURIComponent(slug)}/assets/${kind}`, {
+    method: "PUT",
+    body: JSON.stringify({ image })
+  });
+
+  const body: unknown = await response.json().catch(() => null);
+
+  if (!response.ok) {
+    const code = isRecord(body) && typeof body.error === "string" ? body.error : null;
+    const reason = isRecord(body) && typeof body.reason === "string" ? body.reason : null;
+    throw new PresenceAssetRequestError(response.status, code, reason);
+  }
+
+  return body as {
+    slug: string;
+    kind: PresenceAssetKind;
+    fileName: string;
+    version: string;
+  };
+};

@@ -3,6 +3,7 @@
 import { Frame } from "@/features/shell/components/frame";
 import { PageHeader } from "@/features/shell/components/page-header";
 import { deletePresence, fetchCreatorCodeLocks, fetchHiddenPresences, fetchPublicPresences, setCreatorCodeLocked, setPresenceHidden, type RepositoryRemoval, type PresenceEntry } from "@/features/staff/api";
+import { PresenceAssetsDialog } from "@/features/staff/presences/presence-assets-dialog";
 import { presenceLogoUrl } from "@/lib/api-base";
 import { Badge, Button, Input } from "@nowly/ui";
 import { RiArrowLeftSLine, RiArrowRightSLine } from "@nowly/ui/icons";
@@ -22,6 +23,8 @@ export const PresencesPage = () => {
   const [removal, setRemoval] = useState<RepositoryRemoval | null>(null);
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
+  const [editingImages, setEditingImages] = useState<PresenceEntry | null>(null);
+  const [assetRevisions, setAssetRevisions] = useState<Record<string, number>>({});
 
   const load = useCallback((): void => {
     Promise.all([
@@ -121,7 +124,7 @@ export const PresencesPage = () => {
               <div key={entry.slug} className="flex flex-wrap items-center justify-between gap-3 px-4 py-2.5">
                 <div className="flex min-w-0 items-center gap-3">
                   <img
-                    src={presenceLogoUrl(entry.slug)}
+                    src={`${presenceLogoUrl(entry.slug)}${assetRevisions[entry.slug] ? `?v=${assetRevisions[entry.slug]}` : ""}`}
                     alt=""
                     width={36}
                     height={36}
@@ -137,6 +140,9 @@ export const PresencesPage = () => {
                   </div>
                 </div>
                 <div className="flex gap-1.5">
+                  <Button size="sm" variant="outline" disabled={busy} onClick={() => setEditingImages(entry)}>
+                    {t("presences-assets-open")}
+                  </Button>
                   {typeof locks[entry.slug] === "boolean" ? (
                     <Button size="sm" variant="outline" disabled={busy} onClick={() => run(setCreatorCodeLocked(entry.slug, !locks[entry.slug]))}>
                       {locks[entry.slug] ? t("presences-unlock") : t("presences-lock")}
@@ -165,6 +171,19 @@ export const PresencesPage = () => {
           </Frame>
         ) : null}
       </div>
+      {editingImages ? (
+        <PresenceAssetsDialog
+          entry={editingImages}
+          revision={assetRevisions[editingImages.slug] ?? 0}
+          onClose={() => setEditingImages(null)}
+          onUpdated={() =>
+            setAssetRevisions((current) => ({
+              ...current,
+              [editingImages.slug]: Date.now()
+            }))
+          }
+        />
+      ) : null}
     </>
   );
 };
